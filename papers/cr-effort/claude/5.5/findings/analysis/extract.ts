@@ -4,8 +4,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { decode } from "@toon-format/toon";
-import { MAIN_FINAL_BATCHES } from "../../../artifact/analysis/build-results.ts";
-import { csvCell, readCsv, readLabels, type Row } from "../../../artifact/analysis/lib.ts";
+import { MAIN_FINAL_BATCHES } from "../../analysis/build-results.ts";
+import { csvCell, readCsv, readLabels, type Row } from "../../analysis/lib.ts";
 import { locationCodes, NO_LOCATION } from "./location.ts";
 import { redactor } from "./redact.ts";
 
@@ -15,7 +15,7 @@ export const COLUMNS = [
 ];
 export const EXPECTED = { fail: 217, malformed: 15 };
 
-const PAPER = resolve(import.meta.dirname, "..", "..", "..");
+const RUN = resolve(import.meta.dirname, "..", "..");
 const VAULT_REF = "origin/cr-effort";
 const VAULT_BATCHES = "claude/5.5";
 const VAULT_SHARD = "fa7afee-models-sonnet-haiku";
@@ -205,8 +205,8 @@ function compareReviews(a: Row, b: Row): number {
 
 export function insideCheckout(path: string): string | null {
   const roots = [
-    gitText(PAPER, ["rev-parse", "--show-toplevel"]).trim(),
-    dirname(resolve(PAPER, gitText(PAPER, ["rev-parse", "--git-common-dir"]).trim())),
+    gitText(RUN, ["rev-parse", "--show-toplevel"]).trim(),
+    dirname(resolve(RUN, gitText(RUN, ["rev-parse", "--git-common-dir"]).trim())),
   ];
   return roots.find((root) => {
     const rel = relative(root, resolve(path));
@@ -302,8 +302,8 @@ if (import.meta.main) {
       vault: { type: "string" },
       "private-out": { type: "string" },
       out: { type: "string" },
-      reviews: { type: "string", default: join(PAPER, "haiku-vs-opus", "artifact", "data", "reviews.csv") },
-      labels: { type: "string", default: join(PAPER, "artifact", "data", "labels.csv") },
+      reviews: { type: "string", default: join(RUN, "haiku-vs-opus", "data", "reviews.csv") },
+      labels: { type: "string", default: join(RUN, "data", "labels.csv") },
     },
   });
   if (!values.runs || !values.vault || !values["private-out"] || !values.out) {

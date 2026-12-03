@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { COLUMNS, csvField } from "../../../../harness/results-csv.ts";
+import { COLUMNS, csvField } from "../../../../../harness/results-csv.ts";
 
 export const MAIN_FINAL_BATCHES = [
   "20261102t232020z-a83c3e6-s0of6",

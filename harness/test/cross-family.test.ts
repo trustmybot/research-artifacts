@@ -4,18 +4,19 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 
-import { readCsv } from "../../papers/cr-effort/artifact/analysis/lib.ts";
-import { analyze } from "../../papers/cr-effort/cross-family/artifact/analysis/analyze.ts";
+import { readCsv } from "../../papers/cr-effort/claude/5.5/analysis/lib.ts";
+import { analyze } from "../../papers/cr-effort/cross-family/analysis/analyze.ts";
 import {
   buildReviews,
   outsideKind,
   type Audit,
   type Followup,
   type ReviewResult,
-} from "../../papers/cr-effort/cross-family/artifact/analysis/build-reviews.ts";
+} from "../../papers/cr-effort/cross-family/analysis/build-reviews.ts";
 
 const PAPER = join(import.meta.dirname, "..", "..", "papers", "cr-effort");
-const ARTIFACT = join(PAPER, "cross-family", "artifact");
+const CROSS_FAMILY = join(PAPER, "cross-family");
+const CLAUDE_RUN = join(PAPER, "claude", "5.5");
 const roots: string[] = [];
 after(() => { for (const r of roots) rmSync(r, { recursive: true, force: true }); });
 const tmp = () => { const d = mkdtempSync(join(tmpdir(), "cross-family-")); roots.push(d); return d; };
@@ -94,16 +95,16 @@ describe("buildReviews", () => {
 
 describe("analyze", () => {
   const input = () => ({
-    reviews: readCsv(join(ARTIFACT, "data", "reviews.csv")),
-    discarded: readCsv(join(ARTIFACT, "data", "discarded.csv")),
-    followups: readCsv(join(ARTIFACT, "data", "followups.csv")),
-    labelsPath: join(PAPER, "artifact", "data", "labels.csv"),
-    requires: readCsv(join(PAPER, "artifact", "data", "issue-requires-coding.csv")),
-    mainReviews: readCsv(join(PAPER, "haiku-vs-opus", "artifact", "data", "reviews.csv")),
+    reviews: readCsv(join(CROSS_FAMILY,"data", "reviews.csv")),
+    discarded: readCsv(join(CROSS_FAMILY,"data", "discarded.csv")),
+    followups: readCsv(join(CROSS_FAMILY,"data", "followups.csv")),
+    labelsPath: join(CLAUDE_RUN, "data", "labels.csv"),
+    requires: readCsv(join(CLAUDE_RUN, "data", "issue-requires-coding.csv")),
+    mainReviews: readCsv(join(CLAUDE_RUN, "haiku-vs-opus", "data", "reviews.csv")),
   });
 
   test("recomputes the committed output from the committed data", () => {
-    assert.deepEqual(JSON.parse(JSON.stringify(analyze(input()))), JSON.parse(readFileSync(join(ARTIFACT, "outputs", "cross-family.json"), "utf8")));
+    assert.deepEqual(JSON.parse(JSON.stringify(analyze(input()))), JSON.parse(readFileSync(join(CROSS_FAMILY,"outputs", "cross-family.json"), "utf8")));
   });
 
   test("stops on a follow-up row that is not a review", () => {

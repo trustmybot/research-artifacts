@@ -1,8 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
-import { median, readCsv, readLabels, type Label, type Row } from "../../../artifact/analysis/lib.ts";
-import { mcnemarOneSided, newcombePaired, wilson } from "../../../artifact/analysis/stats.ts";
+import { median, readCsv, readLabels, type Label, type Row } from "../../claude/5.5/analysis/lib.ts";
+import { mcnemarOneSided, newcombePaired, wilson } from "../../claude/5.5/analysis/stats.ts";
 
 const USAGE = "usage: node analysis/analyze.ts --reviews <reviews.csv> --discarded <discarded.csv> --followups <followups.csv> --labels <labels.csv> --requires <issue-requires-coding.csv> --main-reviews <haiku-vs-opus reviews.csv> --out <json>";
 

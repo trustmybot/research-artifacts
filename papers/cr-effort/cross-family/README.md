@@ -46,10 +46,10 @@ Cursor reports no tokens or cost for a subagent, so the tables have no cost fiel
 Run from this directory:
 
 ```sh
-node analysis/analyze.ts --reviews data/reviews.csv --discarded data/discarded.csv --followups data/followups.csv --labels ../../artifact/data/labels.csv --requires ../../artifact/data/issue-requires-coding.csv --main-reviews ../../haiku-vs-opus/artifact/data/reviews.csv --out outputs/cross-family.json
+node analysis/analyze.ts --reviews data/reviews.csv --discarded data/discarded.csv --followups data/followups.csv --labels ../claude/5.5/data/labels.csv --requires ../claude/5.5/data/issue-requires-coding.csv --main-reviews ../claude/5.5/haiku-vs-opus/data/reviews.csv --out outputs/cross-family.json
 ```
 
-A review accepts a patch only with the verdict `pass`; a missing or malformed verdict counts as no acceptance, as in the main study. `analyze.ts` scores each review on the corrected `label` in `../../artifact/data/labels.csv` and stops if a patch has no `main` row there, if its `original_label` differs from `label_stratum`, the SWE-ABS label the patch was drawn with, or if a row of `followups.csv` is not a review in `reviews.csv`. The main-study reviews come from `../../haiku-vs-opus/artifact/data/reviews.csv`.
+A review accepts a patch only with the verdict `pass`; a missing or malformed verdict counts as no acceptance, as in the main study. `analyze.ts` scores each review on the corrected `label` in `../claude/5.5/data/labels.csv` and stops if a patch has no `main` row there, if its `original_label` differs from `label_stratum`, the SWE-ABS label the patch was drawn with, or if a row of `followups.csv` is not a review in `reviews.csv`. The main-study reviews come from `../claude/5.5/haiku-vs-opus/data/reviews.csv`.
 
 | Field | Holds |
 |---|---|

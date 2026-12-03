@@ -5,15 +5,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 
-import { buildGoldPackets, failingTestUnion, type AbsRow } from "../../papers/cr-effort/findings/artifact/analysis/gold-packets.ts";
-import { fillSlots, FINDINGS, mulberry32, promptBlock } from "../../papers/cr-effort/findings/artifact/analysis/packet-lib.ts";
+import { buildGoldPackets, failingTestUnion, type AbsRow } from "../../papers/cr-effort/claude/5.5/findings/analysis/gold-packets.ts";
+import { fillSlots, FINDINGS, mulberry32, promptBlock } from "../../papers/cr-effort/claude/5.5/findings/analysis/packet-lib.ts";
 import {
   blindKey, buildBatches, renderBatch, type PacketSources, type ReviewRecord,
-} from "../../papers/cr-effort/findings/artifact/analysis/packets.ts";
+} from "../../papers/cr-effort/claude/5.5/findings/analysis/packets.ts";
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 const CODEBOOK = readFileSync(join(FINDINGS, "codebook.md"), "utf8");
-const BLIND_KEY = join(FINDINGS, "artifact", "data", "blind-key.json");
+const BLIND_KEY = join(FINDINGS, "data", "blind-key.json");
 
 describe("prompt slots", () => {
   test("fills every slot in one pass, so a value holding {{...}} stays as written", () => {

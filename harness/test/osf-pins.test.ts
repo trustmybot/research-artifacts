@@ -10,12 +10,12 @@ import { REPO_ROOT } from "../sources.ts";
 // filing time; a filed study's analysis must keep running the code it was filed with.
 const FILED_IMPORTS: Record<string, Record<string, string>> = {
   "cr-skill-claude-opus-5.5": {
-    "papers/cr-effort/artifact/analysis/lib.ts": "6e5c602f046d43c7491ff4ef0ded517b707a85c9178d894cd8fb4799af4292c0",
-    "papers/cr-effort/artifact/analysis/stats.ts": "1bc7239780adf28aefd3d0edda56ec2a452c3c789c98523fd8d61b1fb51657b0",
+    "papers/cr-effort/claude/5.5/analysis/lib.ts": "6e5c602f046d43c7491ff4ef0ded517b707a85c9178d894cd8fb4799af4292c0",
+    "papers/cr-effort/claude/5.5/analysis/stats.ts": "1bc7239780adf28aefd3d0edda56ec2a452c3c789c98523fd8d61b1fb51657b0",
   },
   "cr-vote-claude-haiku-5.5": {
-    "papers/cr-effort/artifact/analysis/lib.ts": "6e5c602f046d43c7491ff4ef0ded517b707a85c9178d894cd8fb4799af4292c0",
-    "papers/cr-effort/artifact/analysis/stats.ts": "1bc7239780adf28aefd3d0edda56ec2a452c3c789c98523fd8d61b1fb51657b0",
+    "papers/cr-effort/claude/5.5/analysis/lib.ts": "6e5c602f046d43c7491ff4ef0ded517b707a85c9178d894cd8fb4799af4292c0",
+    "papers/cr-effort/claude/5.5/analysis/stats.ts": "1bc7239780adf28aefd3d0edda56ec2a452c3c789c98523fd8d61b1fb51657b0",
   },
 };
 

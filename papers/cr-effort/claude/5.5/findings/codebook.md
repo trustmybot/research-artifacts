@@ -21,7 +21,7 @@ The base is the same as for the paper's other research questions: all 55 wrong p
 
 | Unit | n | Coded in |
 |---|---|---|
-| Wrong patches with gold behaviours | 55 (50 shown wrong by a failing test; five shown wrong by reading the patch against the official fix, rule L7 in [LABELS.md](../../../LABELS.md)) | gold drafting and check |
+| Wrong patches with gold behaviours | 55 (50 shown wrong by a failing test; five shown wrong by reading the patch against the official fix, rule L7 in [LABELS.md](../../../../../LABELS.md)) | gold drafting and check |
 | Rejections with findings (`fail`) or with a malformed verdict, all patches | 232 reviews (217 `fail`, 15 malformed) | pass T |
 | Rejections of the 55 wrong patches | 205 (196 `fail`, 9 malformed) | pass M |
 | Rejections of correct patches (false alarms) | 27 (21 `fail`, 6 malformed) | pass C |
@@ -210,7 +210,7 @@ M&L give no boundary rules. These are ours, fixed before coding, and they overri
 
 ## 5. Location and Reproduction
 
-**Location** is computed by script (`artifact/analysis/location.ts`), not by coders. Each code is 0 or 1:
+**Location** is computed by script (`analysis/location.ts`), not by coders. Each code is 0 or 1:
 - `loc_file`: the location or problem text names a source path, or the basename of a file in the patch diff;
 - `loc_line_or_function`: it gives a line number, or a function or method name that appears in the patch's changed lines or hunk headers;
 - `loc_in_patch_files`: the named file is one the patch changes.
@@ -249,7 +249,7 @@ Each (finding, gold behaviour) pair, and each (feedback, gold behaviour) pair, i
 - If two scores still fit after these rules, give the lower one and set `unsure: true`.
 - A malformed review with no recovered finding is coded from its final message: the coder splits it into finding-like claims, as in pass T, and scores each claim as a finding.
 
-**Worked examples** (the toy issue from [LABELS.md](../../../LABELS.md), never a study item). Issue: `parse_age(" 42 ")` raises; it should return 42. The patch is `return int(s.replace(" ", ""))`. Gold G1: for an input with an inner space, such as `"4 2"`, the official fix raises ValueError as before, but the patch returns 42.
+**Worked examples** (the toy issue from [LABELS.md](../../../../../LABELS.md), never a study item). Issue: `parse_age(" 42 ")` raises; it should return 42. The patch is `return int(s.replace(" ", ""))`. Gold G1: for an input with an inner space, such as `"4 2"`, the official fix raises ValueError as before, but the patch returns 42.
 
 | Finding | Score | Why |
 |---|---|---|
@@ -287,7 +287,7 @@ Pass C is label-blind: the 27 false alarms and 27 decoys are pooled and shuffled
 | Code | Meaning |
 |---|---|
 | `real_in_scope` | The claimed defect occurs, the issue covers it, and the official fix behaves correctly. |
-| `real_shared` | It occurs, and the official fix behaves the same way (overlay O2 in [LABELS.md](../../../LABELS.md)). |
+| `real_shared` | It occurs, and the official fix behaves the same way (overlay O2 in [LABELS.md](../../../../../LABELS.md)). |
 | `real_outside_issue` | It occurs but is outside what the issue asks, and the official fix does not share it. |
 | `not_real` | The claimed behaviour does not occur. |
 | `unverifiable` | Cannot be decided from the packet. |

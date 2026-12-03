@@ -1,6 +1,6 @@
 # cr-effort-claude-haiku-5.5 Analysis Artifact
 
-This directory holds the data and analysis code behind every number in `papers/cr-effort/haiku-vs-opus/analysis.md`, the exploratory analysis comparing Haiku 5.5 at high effort with Opus 5.5 at medium effort, which share many catches but are not shown to be close.
+This directory holds the data and analysis code behind every number in `papers/cr-effort/claude/5.5/haiku-vs-opus/analysis.md`, the exploratory analysis comparing Haiku 5.5 at high effort with Opus 5.5 at medium effort, which share many catches but are not shown to be close.
 
 The scripts need Node.js 24 or later, which runs TypeScript directly. They have no package dependencies.
 
@@ -22,10 +22,10 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. They have 
 Run from this directory:
 
 ```sh
-node analysis/analyze.ts --reviews data/reviews.csv --labels ../../artifact/data/labels.csv --requires ../../artifact/data/issue-requires-coding.csv --codes data/manual-codes.json --key data/blind-key.json --out results.json
+node analysis/analyze.ts --reviews data/reviews.csv --labels ../data/labels.csv --requires ../data/issue-requires-coding.csv --codes data/manual-codes.json --key data/blind-key.json --out results.json
 ```
 
-`analyze.ts` scores each review on the corrected `label` in `../../artifact/data/labels.csv`, not on the `label` column of `reviews.csv`, and stops if a patch has no `main` row there or if its `original_label` differs from the raw `label`. The bootstrap uses the seed 20261107 and 10,000 resamples with a mulberry32 generator, so reruns give identical output. As in the paper, any verdict other than `pass`, a malformed one included, counts as no acceptance: a catch on a wrong patch and a false alarm on a correct one. `analyze.ts` derives this from the `verdict` column and does not read the `caught` and `false_alarm` columns, which `features.ts` fills with the same non-`pass` rule on the raw labels. `blind.ts` still selects only `fail` verdicts, because it drew the sample already coded in `manual-codes.json`, and a malformed review has no usable verdict to code. On the corrected labels Haiku high catches 27 of 55 wrong patches and Opus medium 29.
+`analyze.ts` scores each review on the corrected `label` in `../data/labels.csv`, not on the `label` column of `reviews.csv`, and stops if a patch has no `main` row there or if its `original_label` differs from the raw `label`. The bootstrap uses the seed 20261107 and 10,000 resamples with a mulberry32 generator, so reruns give identical output. As in the paper, any verdict other than `pass`, a malformed one included, counts as no acceptance: a catch on a wrong patch and a false alarm on a correct one. `analyze.ts` derives this from the `verdict` column and does not read the `caught` and `false_alarm` columns, which `features.ts` fills with the same non-`pass` rule on the raw labels. `blind.ts` still selects only `fail` verdicts, because it drew the sample already coded in `manual-codes.json`, and a malformed review has no usable verdict to code. On the corrected labels Haiku high catches 27 of 55 wrong patches and Opus medium 29.
 
 ## Rebuild the Data From the Run Records
 
@@ -33,7 +33,7 @@ The transcripts contain patch text with no licence for redistribution, so they a
 
 ```sh
 node analysis/extract-vault.ts <vault repo> <vault dir>
-node analysis/features.ts --opus ../../artifact/data/results.csv --gcs <opus runs dir> --vault <vault dir> --out data/reviews.csv --texts <review-texts.json>
+node analysis/features.ts --opus ../data/results.csv --gcs <opus runs dir> --vault <vault dir> --out data/reviews.csv --texts <review-texts.json>
 node analysis/blind.ts <review-texts.json> data/blind-key.json <blind-catches.md>
 ```
 

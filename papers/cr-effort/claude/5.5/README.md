@@ -39,15 +39,15 @@ The patch labels come from `data/labels.csv`, not from the `label` column of `re
 The cross-model comparison also runs from this directory:
 
 ```sh
-node analysis/models.ts --reviews ../haiku-vs-opus/artifact/data/reviews.csv --requires data/issue-requires-coding.csv --labels data/labels.csv --out outputs/models.json
-node analysis/models-figure.ts --models outputs/models.json --reviews ../haiku-vs-opus/artifact/data/reviews.csv --out figures
-node analysis/thinking-figure.ts --reviews ../haiku-vs-opus/artifact/data/reviews.csv --out figures
+node analysis/models.ts --reviews haiku-vs-opus/data/reviews.csv --requires data/issue-requires-coding.csv --labels data/labels.csv --out outputs/models.json
+node analysis/models-figure.ts --models outputs/models.json --reviews haiku-vs-opus/data/reviews.csv --out figures
+node analysis/thinking-figure.ts --reviews haiku-vs-opus/data/reviews.csv --out figures
 ```
 
 `models.ts` compares Opus, Sonnet and Haiku at low, medium and high effort and writes `outputs/models.json`. For each model, `by_model` holds the rates and scores described above, the hypothesis tests and the cost, plus `incremental` (the extra cost per review, wrong patches caught, false alarms and dollars per extra catch for each step up in effort: `low_medium`, `medium_high` and `low_high`), `negative_predictive_value` (the share of accepted patches that are correct when 16.7% or 50% of incoming patches are wrong), `label_error_sensitivity` (the miss rate corrected for 0%, 5%, 10% or 20% of wrong labels being correct patches) and the exploratory `author_split` (the miss and false-alarm rates with Wilson intervals for each effort, split by the model family of the agent that wrote the patch). The family comes from the patch's `agent_id`: `claude_named` when it contains "claude" in any case, `other_named` when it names another model family (gpt, gemini, kimi, doubao, qwen, deepseek, llama or glm, in any case), and `unnamed` otherwise. The top-level `author_split_groups` gives each family's count of wrong and correct patches. `original_labels.by_model` repeats every block on the original labels. The label-check swap (supplement Section D.8) reruns that comparison with the three wrongly excluded patches put back in place of their replacements:
 
 ```sh
-node analysis/swap-sensitivity.ts --reviews ../haiku-vs-opus/artifact/data/reviews.csv --sensitivity data/label-check-sensitivity-reviews.csv --labels data/labels.csv --requires data/issue-requires-coding.csv --draw ../../../harness/checks/main-draw.json --out outputs/models-swap.json
+node analysis/swap-sensitivity.ts --reviews haiku-vs-opus/data/reviews.csv --sensitivity data/label-check-sensitivity-reviews.csv --labels data/labels.csv --requires data/issue-requires-coding.csv --draw ../../../../harness/checks/main-draw.json --out outputs/models-swap.json
 ```
 
 `swap-sensitivity.ts` takes the replacements from the seeded draw `harness/checks/main-draw.json`, keeps those whose excluded patch has reviews in `data/label-check-sensitivity-reviews.csv`, and swaps those reviews in for the replacement's reviews in every model and effort. The excluded patches take their `sensitivity` rows of `data/labels.csv`. It writes `outputs/models-swap.json` in the shape of `models.json`, with `swap` naming each exchanged pair; `by_model` holds every block on the corrected labels and `original_labels.by_model` every block on the original labels, which is the computation Section D.8 reports. The swapped-in patches have no issue-requirement code, so `label_question` is left out. `models-figure.ts` writes the error-rate figure `figures/fig1-error-rates.svg`, the cost strip `figures/fig2-models-cost.svg` (the cost of each review in `reviews.csv` by model and effort, with the geometric means and medium/high cost ratios of `models.json`) and the cost-agreement figure `figures/fig5-models-cost-agreement.svg`. Every figure that shows several models marks Opus as preregistered and Sonnet and Haiku as exploratory. `thinking-figure.ts` plots the thinking tokens of every review by model and effort in `figures/fig6-thinking-tokens.svg`.
@@ -55,7 +55,7 @@ node analysis/swap-sensitivity.ts --reviews ../haiku-vs-opus/artifact/data/revie
 The count of shallow passes (supplement Section H) also runs from this directory:
 
 ```sh
-node analysis/shallow-pass.ts --reviews ../haiku-vs-opus/artifact/data/reviews.csv --results data/results.csv --labels data/labels.csv --out outputs/shallow-pass.json
+node analysis/shallow-pass.ts --reviews haiku-vs-opus/data/reviews.csv --results data/results.csv --labels data/labels.csv --out outputs/shallow-pass.json
 node analysis/flowchart.ts --shallow outputs/shallow-pass.json --models outputs/models.json --out figures
 ```
 
@@ -68,7 +68,7 @@ The run directories hold full transcripts, which contain patch text with no lice
 ```sh
 node analysis/build-results.ts --runs <runs dir> --out data
 node analysis/check-provenance.ts data
-node analysis/derive-data.ts --audit <memory coding dir> --checks <runs dir>/20261102t124549z-5e7b1da --cache <instance cache> --patches ../../../harness/checks/main-patches.json --out data
+node analysis/derive-data.ts --audit <memory coding dir> --checks <runs dir>/20261102t124549z-5e7b1da --cache <instance cache> --patches ../../../../harness/checks/main-patches.json --out data
 ```
 
 - `build-results.ts` follows each final shard's `resumed_from` chain back to the batch that ran each review. It writes `results.csv`, `attempts.csv` and `spend-ledger.csv`.

@@ -20,7 +20,7 @@ const RUN_BATCH = join(REPO_ROOT, "harness", "smoke", "run-batch.ts");
 const FIXTURE = "harness/test/fixtures/analysis/study.json";
 const INVALID = "harness/test/fixtures/analysis/invalid-study.json";
 const NO_ANALYSIS = "harness/test/fixtures/studies/arms-models.json";
-const EFFORT_RESULTS = "papers/cr-effort/artifact/outputs/results.json";
+const EFFORT_RESULTS = "papers/cr-effort/claude/5.5/outputs/results.json";
 const AUTHORNOTE_RESULTS = "papers/cr-authornote/artifact/outputs/results.json";
 const PROBE = "harness/probes/cr-effort-opus-probe.json";
 const PROBE_PATCHES = "harness/probes/cr-effort-opus-probe-patches.json";
@@ -430,8 +430,8 @@ describe("SC4: the cr-effort Opus probe", () => {
   const probe = loadStudy(PROBE);
   const patches = readJson(PROBE_PATCHES) as Json[];
   const mainPatches = readJson("harness/checks/main-patches.json") as Json[];
-  const labels = new Map(readCsv(join(REPO_ROOT, "papers/cr-effort/artifact/data/labels.csv")).rows.map((row) => [patchId(row), row.label]));
-  const effortRows = readCsv(join(REPO_ROOT, "papers/cr-effort/artifact/data/results.csv")).rows.filter((row) => row.study_part === "main");
+  const labels = new Map(readCsv(join(REPO_ROOT, "papers/cr-effort/claude/5.5/data/labels.csv")).rows.map((row) => [patchId(row), row.label]));
+  const effortRows = readCsv(join(REPO_ROOT, "papers/cr-effort/claude/5.5/data/results.csv")).rows.filter((row) => row.study_part === "main");
 
   test("reviews 4 main patches, copied unchanged, 2 labelled wrong and 2 correct, each in cr-effort's results", () => {
     assert.equal(probe.run.patches, PROBE_PATCHES);

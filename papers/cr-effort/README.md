@@ -4,8 +4,19 @@
 
 - Paper: [`paper.md`](paper.md), LaTeX in [`latex/`](latex/)
 - Supplement: [`supplement.md`](supplement.md)
-- Artifact: [`artifact/README.md`](artifact/README.md)
-- Sub-analyses: [`haiku-vs-opus/analysis.md`](haiku-vs-opus/analysis.md) with its [artifact](haiku-vs-opus/artifact/README.md); the findings coding (RQ6), [`findings/artifact/README.md`](findings/artifact/README.md); the cross-family extension, [`cross-family/artifact/README.md`](cross-family/artifact/README.md)
+- Artifact: [`claude/5.5/README.md`](claude/5.5/README.md)
+- Sub-analyses: [`claude/5.5/haiku-vs-opus/analysis.md`](claude/5.5/haiku-vs-opus/analysis.md) with its [artifact](claude/5.5/haiku-vs-opus/README.md); the findings coding (RQ6), [`claude/5.5/findings/README.md`](claude/5.5/findings/README.md); the cross-family extension, [`cross-family/README.md`](cross-family/README.md)
+
+## Layout
+
+Each folder holds one run's data, analysis code and outputs, named after the private vault folder its reviews come from.
+
+| Folder | What it holds | Vault branch and folders |
+|---|---|---|
+| `claude/5.5/` | The Opus, Sonnet and Haiku 5.5 effort studies: data, analysis, outputs and figures | `cr-effort`, `claude/5.5/` |
+| `claude/5.5/haiku-vs-opus/` | The exploratory Haiku high against Opus medium comparison | `cr-effort`, `claude/5.5/` |
+| `claude/5.5/findings/` | The findings coding (RQ6): codebook, prompts, data, analysis and Figure 7 | `cr-effort`, `claude/5.5/` |
+| `cross-family/` | The cross-family extension, study `cr-family` | `cr-effort`, `claude/5.5/`, `gpt/`, `gemini/4/`, `kimi/k3/`, `muse/1.0/` and `composer/2.5/` |
 
 ## Experiments
 

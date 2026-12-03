@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { decode } from "@toon-format/toon";
-import { mulberry32, wilson } from "../../../artifact/analysis/stats.ts";
+import { mulberry32, wilson } from "../../analysis/stats.ts";
 import { insideCheckout } from "./extract.ts";
 import { FINDINGS } from "./packet-lib.ts";
 import { PASSES, type BlindKeyEntry, type Pass } from "./packets.ts";
@@ -386,7 +386,7 @@ if (import.meta.main) {
       out: { type: "string" },
       resamples: { type: "string", default: String(DEFAULT_RESAMPLES) },
       seed: { type: "string", default: String(DEFAULT_SEED) },
-      "blind-key": { type: "string", default: join(FINDINGS, "artifact", "data", "blind-key.json") },
+      "blind-key": { type: "string", default: join(FINDINGS,"data", "blind-key.json") },
     },
   });
   const resamples = Number(values.resamples);

@@ -1,6 +1,6 @@
 # cr review harness
 
-This is the harness behind the Claude 5.5 effort study. To rebuild the paper's numbers and figures from the committed data, see [the paper's artifact README](../papers/cr-effort/artifact/README.md); this file describes how the reviews themselves are run.
+This is the harness behind the Claude 5.5 effort study. To rebuild the paper's numbers and figures from the committed data, see [the paper's artifact README](../papers/cr-effort/claude/5.5/README.md); this file describes how the reviews themselves are run.
 
 Two entry points. `run-review.ts` runs one patch review in one container at one effort and writes `run.json`. `smoke/run-batch.ts` runs a batch of those reviews unattended behind a budget meter and a network allowlist; see [Smoke batch](#smoke-batch). Every instance in the smoke and MVP files is excluded from the study draw, and no verdict from them is study data.
 
@@ -372,7 +372,7 @@ It writes `label-check.json` with `runner_note`, which says these results are no
 
 `<out>/instances/<instance_id>.json` holds `instance_id`, `status`, `stop_reason`, `model`, `input_tokens`, `output_tokens`, `cost_usd`, `answer_text` and `scores`. `status` is `completed`, `refused`, `error` or `skipped_budget`. A reply cut off at `max_tokens` counts as `completed` with that `stop_reason`, and what it recovered is scored. `<out>/summary.json` holds `spent_usd`, the counts and three rates. The rates cover `completed` entries only and count an answer with no diff as recovering nothing. The exit code is non-zero only if no entry completed or the input cannot load.
 
-`node harness/checks/recall-csv.ts --run <dir> --patches <path> --out <file>` writes one CSV row per issue from a recall run, with its wrong and correct patch counts and scores, and without answer text. The main-draw table is [`recall-after-main.csv`](../papers/cr-effort/artifact/data/recall-after-main.csv) in the paper's artifact: the 68 issues behind the 90 main patches, run 2026-11-03 for $2.36.
+`node harness/checks/recall-csv.ts --run <dir> --patches <path> --out <file>` writes one CSV row per issue from a recall run, with its wrong and correct patch counts and scores, and without answer text. The main-draw table is [`recall-after-main.csv`](../papers/cr-effort/claude/5.5/data/recall-after-main.csv) in the paper's artifact: the 68 issues behind the 90 main patches, run 2026-11-03 for $2.36.
 
 ## Known gaps
 

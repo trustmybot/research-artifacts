@@ -11,7 +11,7 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. Apart from
 | `analysis/extract.ts` | Reads every main-run review, checks it against the review list and the patch hash pins, and writes `data/findings.csv` and the private review records |
 | `analysis/location.ts` | Computes the three location codes of each finding |
 | `analysis/redact.ts` | Replaces patch code quoted in a finding with `[patch code elided]` |
-| `analysis/gold-packets.ts` | Writes the private gold-drafting packet of each of the 55 wrong patches (prompt `../prompts/G1-gold-draft.md`) |
+| `analysis/gold-packets.ts` | Writes the private gold-drafting packet of each of the 55 wrong patches (prompt `prompts/G1-gold-draft.md`) |
 | `analysis/packets.ts` | Draws the pass C decoys, shuffles and cuts the private coder batches of passes T, M, C and A, and writes `data/blind-key.json` |
 | `analysis/packet-lib.ts` | Prompt slot filling, the seeded shuffle and the hash-pinned patch and issue inputs shared by the two packet scripts |
 | `analysis/collect.ts` | Parses the two coders' replies, checks them against the batches and the blind key, and writes the joined codes, the inter-coder agreement and the disagreements for the adjudicator |
@@ -29,7 +29,7 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. Apart from
 Rows are ordered by model, effort, instance, submitting agent and finding index, so a rebuild from the same inputs gives a byte-identical file.
 
 - `review_id` names one review as `<model>-<effort>-<instance_id>-<agent_id>`; `finding_id` adds the finding index.
-- `label` and `rule` are the corrected patch label and its rule from `../../artifact/data/labels.csv` (`set = main`).
+- `label` and `rule` are the corrected patch label and its rule from `../data/labels.csv` (`set = main`).
 - `verdict_status` is `fail`, or `malformed` when the review's verdict block did not decode. A malformed review's last fenced block is parsed leniently, as non-strict TOON and then as JSON. When both fail, each top-level key of the block is decoded on its own as non-strict TOON, so one undecodable value, such as a stray `\"` escape in `feedback`, does not hide valid findings; this recovers the findings of 6 of the 15 malformed reviews. When that recovers no finding, the review has one row with `finding_index` 0, `n_findings` 0, empty `location` and `problem`, and all three location codes 0.
 - `location` and `problem` are the reviewer's own text, with every run of 40 or more characters that matches an added line of the reviewed patch replaced by `[patch code elided]`.
 - The location codes are 0 or 1:
@@ -53,21 +53,21 @@ The run records and the agent patches are private. The transcripts contain patch
 With read access to the private inputs, run from the repository root:
 
 ```sh
-node papers/cr-effort/findings/artifact/analysis/extract.ts --runs <runs dir> --vault <vault repo> --private-out <dir outside the repo> --out papers/cr-effort/findings/artifact/data
+node papers/cr-effort/claude/5.5/findings/analysis/extract.ts --runs <runs dir> --vault <vault repo> --private-out <dir outside the repo> --out papers/cr-effort/claude/5.5/findings/data
 ```
 
-`<runs dir>` holds `gcs/` and `cache/`. The script stops with a non-zero exit, and writes nothing, if a review in `../../haiku-vs-opus/artifact/data/reviews.csv` has no run record or transcript, if a patch hash differs from its pin, if a verdict differs from the review list, or if the counts are not 217 `fail` and 15 malformed reviews.
+`<runs dir>` holds `gcs/` and `cache/`. The script stops with a non-zero exit, and writes nothing, if a review in `../haiku-vs-opus/data/reviews.csv` has no run record or transcript, if a patch hash differs from its pin, if a verdict differs from the review list, or if the counts are not 217 `fail` and 15 malformed reviews.
 
 ## Rebuild the Gold and Coder Packets
 
 The packets hold issue text, official fixes, agent patches, test output and the reviewers' full feedback, so they stay private: both scripts write them only under `--private-out`, refuse a `--private-out` inside the repository checkout, and the authors keep them with the other private inputs (the study runs use `runs/findings/`). Only `data/blind-key.json` is committed. With read access to the private inputs, run from the repository root:
 
 ```sh
-node papers/cr-effort/findings/artifact/analysis/gold-packets.ts --runs <runs dir> --private-out <dir outside the repo>
-node papers/cr-effort/findings/artifact/analysis/packets.ts --runs <runs dir> --vault <vault repo> --private-out <dir outside the repo> --out papers/cr-effort/findings/artifact/data
+node papers/cr-effort/claude/5.5/findings/analysis/gold-packets.ts --runs <runs dir> --private-out <dir outside the repo>
+node papers/cr-effort/claude/5.5/findings/analysis/packets.ts --runs <runs dir> --vault <vault repo> --private-out <dir outside the repo> --out papers/cr-effort/claude/5.5/findings/data
 ```
 
-`gold-packets.ts` writes `gold/<instance>.<agent>.md`, the round 1 prompt of `../prompts/G1-gold-draft.md` with its slots filled, and `gold/<instance>.<agent>.json`, the slot values, for each of the 55 wrong patches:
+`gold-packets.ts` writes `gold/<instance>.<agent>.md`, the round 1 prompt of `prompts/G1-gold-draft.md` with its slots filled, and `gold/<instance>.<agent>.json`, the slot values, for each of the 55 wrong patches:
 
 - The 50 patches shown wrong by a failing test have basis `test`. Their packets hold the issue, the official fix, the SWE-ABS test patch, the failing tests as the union over the three label-check runs with the number of runs each failed in, the traceback excerpts of those runs and the wrong patch.
 - The five patches of rule L7 have basis `reading`. Their packets hold the issue, the official fix and the wrong patch, plus the SWE-ABS test patch, failing tests and excerpts only where the label check found a failing test.
@@ -82,14 +82,14 @@ node papers/cr-effort/findings/artifact/analysis/packets.ts --runs <runs dir> --
 | C | the 27 rejections of correct patches and 27 decoys | 9 | 20261120 |
 | A | the 290 accepted reviews of wrong patches | 15 | 20261121 |
 
-The decoys are drawn with seed 20261118 from the 205 rejections of wrong patches, as many from each model and effort cell as that cell has false alarms. Shuffles and draws use mulberry32, as in `../../haiku-vs-opus/artifact/analysis/blind.ts`, so a rebuild from the same inputs gives byte-identical packets and key. Items show no model, effort, run name or review identifier. Each script stops with a non-zero exit, and writes no packet or key, if a hash pin fails or a count differs from the numbers above.
+The decoys are drawn with seed 20261118 from the 205 rejections of wrong patches, as many from each model and effort cell as that cell has false alarms. Shuffles and draws use mulberry32, as in `../haiku-vs-opus/analysis/blind.ts`, so a rebuild from the same inputs gives byte-identical packets and key. Items show no model, effort, run name or review identifier. Each script stops with a non-zero exit, and writes no packet or key, if a hash pin fails or a count differs from the numbers above.
 
 ## Collect the Coder Codes
 
 Coder A (Opus 5.5, high effort) and coder B (Sonnet 5.5, high effort) each answer every batch of passes T, M, C and A. `collect.ts` reads their replies, joins each item to `data/blind-key.json`, and computes agreement before adjudication (codebook Section 10). The replies quote the reviews, so all three outputs are private: the script refuses an `--out` inside the repository checkout, and the authors keep the outputs with the other private inputs. Run from the repository root:
 
 ```sh
-node papers/cr-effort/findings/artifact/analysis/collect.ts --replies <dir> --batches <dir> --out <dir outside the repo> [--resamples 2000] [--seed 20261118]
+node papers/cr-effort/claude/5.5/findings/analysis/collect.ts --replies <dir> --batches <dir> --out <dir outside the repo> [--resamples 2000] [--seed 20261118]
 ```
 
 - `--replies` holds `<pass>/<batch>.A.md` and `<pass>/<batch>.B.md` for each pass T, M, C and A, one reply per coder and batch.
@@ -118,12 +118,12 @@ The script stops with a non-zero exit, names the batch and the item, and writes 
 
 ## Settle, Analyze and Draw Figure 7
 
-The adjudicator (prompt `../prompts/J-adjudicate.md`) answers one disagreement per call. Its prompts and replies are private, kept with the other private inputs. Run from the repository root:
+The adjudicator (prompt `prompts/J-adjudicate.md`) answers one disagreement per call. Its prompts and replies are private, kept with the other private inputs. Run from the repository root:
 
 ```sh
-node papers/cr-effort/findings/artifact/analysis/settle.ts --codes <collect out>/codes.json --j <j-coders dir> --gold <gold-settled.json> --out <dir outside the repo> [--log data/adjudication-log.csv]
-node papers/cr-effort/findings/artifact/analysis/analyze.ts --settled <settle out>/settled.json --agreement <collect out>/agreement.json [--findings data/findings.csv] [--out outputs/findings.json]
-node papers/cr-effort/findings/artifact/analysis/figures.ts [--findings outputs/findings.json] [--out figures]
+node papers/cr-effort/claude/5.5/findings/analysis/settle.ts --codes <collect out>/codes.json --j <j-coders dir> --gold <gold-settled.json> --out <dir outside the repo> [--log data/adjudication-log.csv]
+node papers/cr-effort/claude/5.5/findings/analysis/analyze.ts --settled <settle out>/settled.json --agreement <collect out>/agreement.json [--findings data/findings.csv] [--out outputs/findings.json]
+node papers/cr-effort/claude/5.5/findings/analysis/figures.ts [--findings outputs/findings.json] [--out figures]
 ```
 
 - `--j` holds `prompts/<id>.order.json`, which records the disagreement and which coder was shown as X and which as Y, and `<id>.J.md`, the adjudicator's reply, whose last fenced `toon` block gives `final`, `basis` (X, Y or third) and `rule_cited`.

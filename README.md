@@ -8,7 +8,7 @@ This repository holds the data, analysis code, figures and supplements for Trust
 
 ## Layout
 
-- `papers/<paper>/`: the paper, its supplement and its artifact, whose `artifact/README.md` rebuilds every result, such as [`papers/cr-effort/artifact/README.md`](papers/cr-effort/artifact/README.md).
+- `papers/<paper>/`: the paper, its supplement and one folder per run, whose `README.md` rebuilds that run's results, such as [`papers/cr-effort/claude/5.5/README.md`](papers/cr-effort/claude/5.5/README.md); the paper's `README.md` lists its folders.
 - [`harness/`](harness/): the review harness that ran the studies; see [`harness/README.md`](harness/README.md).
 - [`LABELS.md`](LABELS.md) and [`labels.csv`](labels.csv): the patch labelling rules and the labels.
 - `MANIFEST.json`: each file's SHA-256 and the source commit it was exported from.
@@ -19,7 +19,7 @@ Each release is an immutable tag `<paper>-v<N>`, where `<paper>` is the paper's 
 
 ## Running
 
-Install Node.js 24, run `npm ci` at the repository root, then follow the paper's `artifact/README.md`. The bootstrap is seeded, so reruns give identical output.
+Install Node.js 24, run `npm ci` at the repository root, then follow the `README.md` of the paper's run folder. The bootstrap is seeded, so reruns give identical output.
 
 ## Not included
 
