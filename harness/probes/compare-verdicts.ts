@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { patchId, readCsv } from "../analysis/data.ts";
 import { REPO_ROOT } from "../sources.ts";
 
-const CR_EFFORT_RESULTS = join(REPO_ROOT, "papers", "cr-effort", "artifact", "data", "results.csv");
+const CR_EFFORT_RESULTS = join(REPO_ROOT, "papers", "cr-effort", "claude", "5.5", "data", "results.csv");
 
 // One line per probe review: its verdict beside cr-effort's main-run verdict for the same patch at the same effort.
 export function compareVerdicts(probeResults: string, reference: string = CR_EFFORT_RESULTS): { lines: string[]; differing: number } {

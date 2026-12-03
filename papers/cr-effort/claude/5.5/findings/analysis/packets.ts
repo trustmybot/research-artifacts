@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { extract, insideCheckout, type ExtractOptions, type Finding } from "./extract.ts";
 import {
-  candidatePatch, FINDINGS, fillSlots, mulberry32, officialRow, PAPER, patchKey, PROMPTS, promptBlock, readMainPatches, REPO, shuffle,
+  candidatePatch, FINDINGS, fillSlots, mulberry32, officialRow, patchKey, PROMPTS, promptBlock, readMainPatches, REPO, RUN, shuffle,
   type MainPatchPin, type OfficialRow,
 } from "./packet-lib.ts";
 
@@ -192,8 +192,8 @@ if (import.meta.main) {
       vault: { type: "string" },
       "private-out": { type: "string" },
       out: { type: "string" },
-      reviews: { type: "string", default: join(PAPER, "haiku-vs-opus", "artifact", "data", "reviews.csv") },
-      labels: { type: "string", default: join(PAPER, "artifact", "data", "labels.csv") },
+      reviews: { type: "string", default: join(RUN, "haiku-vs-opus", "data", "reviews.csv") },
+      labels: { type: "string", default: join(RUN, "data", "labels.csv") },
       "main-patches": { type: "string", default: join(REPO, "harness", "checks", "main-patches.json") },
     },
   });

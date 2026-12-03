@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { decode } from "@toon-format/toon";
-import { toCsv } from "../../../artifact/analysis/lib.ts";
+import { toCsv } from "../../analysis/lib.ts";
 import { alignFindings, CODERS, disagreements, lastToonBlock, reviewLevel, type CodedRecord, type CodeRecord, type Coder, type MReviewLevel } from "./collect.ts";
 import { insideCheckout } from "./extract.ts";
 import { FINDINGS, patchKey } from "./packet-lib.ts";
@@ -251,7 +251,7 @@ if (import.meta.main) {
       j: { type: "string" },
       gold: { type: "string" },
       out: { type: "string" },
-      log: { type: "string", default: join(FINDINGS, "artifact", "data", "adjudication-log.csv") },
+      log: { type: "string", default: join(FINDINGS,"data", "adjudication-log.csv") },
     },
   });
   if (!values.codes || !values.j || !values.gold || !values.out) {

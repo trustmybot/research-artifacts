@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { ARMS, GRID, line, MODELS, pct, SERIES, SURFACE, svgDocument, text, TEXT } from "../../../artifact/analysis/svg.ts";
+import { ARMS, GRID, line, MODELS, pct, SERIES, SURFACE, svgDocument, text, TEXT } from "../../analysis/svg.ts";
 import { DEFAULT_OUT, PATCH_OUTCOMES, type PatchOutcome } from "./analyze.ts";
 import { FINDINGS } from "./packet-lib.ts";
 
@@ -67,7 +67,7 @@ if (import.meta.main) {
   const { values } = parseArgs({
     options: {
       findings: { type: "string", default: DEFAULT_OUT },
-      out: { type: "string", default: join(FINDINGS, "artifact", "figures") },
+      out: { type: "string", default: join(FINDINGS,"figures") },
     },
   });
   const findings = JSON.parse(readFileSync(values.findings!, "utf8"));

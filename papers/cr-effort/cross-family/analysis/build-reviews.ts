@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { toCsv } from "../../../artifact/analysis/lib.ts";
+import { toCsv } from "../../claude/5.5/analysis/lib.ts";
 
 const USAGE = "usage: node analysis/build-reviews.ts --batch <vault batch folder> --out <data dir>";
 

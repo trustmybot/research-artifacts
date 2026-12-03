@@ -1,11 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { readCsv } from "../../../artifact/analysis/lib.ts";
-import { excerpt } from "../../../artifact/analysis/requires-packets.ts";
+import { readCsv } from "../../analysis/lib.ts";
+import { excerpt } from "../../analysis/requires-packets.ts";
 import { insideCheckout } from "./extract.ts";
 import {
-  candidatePatch, fillSlots, LABEL_CHECK_BATCH, officialRow, PAPER, patchKey, PROMPTS, promptBlock, readMainPatches, REPO, sha256,
+  candidatePatch, fillSlots, LABEL_CHECK_BATCH, officialRow, patchKey, PROMPTS, promptBlock, readMainPatches, REPO, RUN, sha256,
 } from "./packet-lib.ts";
 
 export const EXPECTED_GOLD = 55;
@@ -191,7 +191,7 @@ if (import.meta.main) {
     options: {
       runs: { type: "string" },
       "private-out": { type: "string" },
-      labels: { type: "string", default: join(PAPER, "artifact", "data", "labels.csv") },
+      labels: { type: "string", default: join(RUN, "data", "labels.csv") },
       "main-patches": { type: "string", default: join(REPO, "harness", "checks", "main-patches.json") },
       inputs: { type: "string", default: join(REPO, "harness", "checks", "label-check-inputs.json") },
       "label-check": { type: "string" },

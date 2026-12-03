@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { countBy, median, readCsv, sum, type Row } from "../../../artifact/analysis/lib.ts";
-import { wilson } from "../../../artifact/analysis/stats.ts";
-import { ARMS, MODELS } from "../../../artifact/analysis/svg.ts";
+import { countBy, median, readCsv, sum, type Row } from "../../analysis/lib.ts";
+import { wilson } from "../../analysis/stats.ts";
+import { ARMS, MODELS } from "../../analysis/svg.ts";
 import { FINDINGS, patchKey } from "./packet-lib.ts";
 import type { Pass } from "./packets.ts";
 import type { GoldSummary, SettledRecord, Source } from "./settle.ts";
@@ -184,14 +184,14 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
   };
 }
 
-export const DEFAULT_OUT = join(FINDINGS, "artifact", "outputs", "findings.json");
+export const DEFAULT_OUT = join(FINDINGS,"outputs", "findings.json");
 
 if (import.meta.main) {
   const { values } = parseArgs({
     options: {
       settled: { type: "string" },
       agreement: { type: "string" },
-      findings: { type: "string", default: join(FINDINGS, "artifact", "data", "findings.csv") },
+      findings: { type: "string", default: join(FINDINGS,"data", "findings.csv") },
       out: { type: "string", default: DEFAULT_OUT },
     },
   });

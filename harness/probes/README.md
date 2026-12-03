@@ -19,7 +19,7 @@ node harness/gcp/launch.ts start --study harness/probes/cr-effort-opus-probe.jso
 node harness/gcp/launch.ts start --study harness/probes/cr-effort-opus-probe.json --yes
 ```
 
-When the batch's `DONE.json` appears, copy its `results.csv` from the run directory named in [Results](../gcp/README.md#results) and compare its verdicts with cr-effort's `papers/cr-effort/artifact/data/results.csv`:
+When the batch's `DONE.json` appears, copy its `results.csv` from the run directory named in [Results](../gcp/README.md#results) and compare its verdicts with cr-effort's `papers/cr-effort/claude/5.5/data/results.csv`:
 
 ```sh
 node harness/probes/compare-verdicts.ts <run dir>/results.csv

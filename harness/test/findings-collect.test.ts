@@ -8,11 +8,11 @@ import { after, describe, test } from "node:test";
 import {
   agreement, clusteredAgreement, collectCodes, disagreements, lastToonBlock, nominalAgreement, normalizeCode, reviewLevel,
   type CodeRecord,
-} from "../../papers/cr-effort/findings/artifact/analysis/collect.ts";
-import { FINDINGS } from "../../papers/cr-effort/findings/artifact/analysis/packet-lib.ts";
-import type { BlindKeyEntry, Pass } from "../../papers/cr-effort/findings/artifact/analysis/packets.ts";
+} from "../../papers/cr-effort/claude/5.5/findings/analysis/collect.ts";
+import { FINDINGS } from "../../papers/cr-effort/claude/5.5/findings/analysis/packet-lib.ts";
+import type { BlindKeyEntry, Pass } from "../../papers/cr-effort/claude/5.5/findings/analysis/packets.ts";
 
-const COLLECT = join(FINDINGS, "artifact", "analysis", "collect.ts");
+const COLLECT = join(FINDINGS, "analysis", "collect.ts");
 const roots: string[] = [];
 after(() => { for (const r of roots) rmSync(r, { recursive: true, force: true }); });
 
@@ -237,8 +237,8 @@ describe("collect.ts CLI", () => {
   });
 
   test("refuses an --out inside the checkout", () => {
-    const res = run(fixture(), join(FINDINGS, "artifact", "collect-out"));
+    const res = run(fixture(), join(FINDINGS, "collect-out"));
     assert.equal(res.status, 2);
-    assert.ok(!existsSync(join(FINDINGS, "artifact", "collect-out")));
+    assert.ok(!existsSync(join(FINDINGS, "collect-out")));
   });
 });

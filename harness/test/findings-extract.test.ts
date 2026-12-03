@@ -6,11 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 
-import { MAIN_FINAL_BATCHES } from "../../papers/cr-effort/artifact/analysis/build-results.ts";
-import { parseCsv } from "../../papers/cr-effort/artifact/analysis/lib.ts";
-import { COLUMNS, extract, finalMessage, recoverFindings } from "../../papers/cr-effort/findings/artifact/analysis/extract.ts";
-import { locationCodes } from "../../papers/cr-effort/findings/artifact/analysis/location.ts";
-import { ELIDED, redact } from "../../papers/cr-effort/findings/artifact/analysis/redact.ts";
+import { MAIN_FINAL_BATCHES } from "../../papers/cr-effort/claude/5.5/analysis/build-results.ts";
+import { parseCsv } from "../../papers/cr-effort/claude/5.5/analysis/lib.ts";
+import { COLUMNS, extract, finalMessage, recoverFindings } from "../../papers/cr-effort/claude/5.5/findings/analysis/extract.ts";
+import { locationCodes } from "../../papers/cr-effort/claude/5.5/findings/analysis/location.ts";
+import { ELIDED, redact } from "../../papers/cr-effort/claude/5.5/findings/analysis/redact.ts";
 
 const DIFF = [
   "diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py",

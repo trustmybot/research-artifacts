@@ -1,6 +1,6 @@
 {
   "generated_from": [
-    "../haiku-vs-opus/artifact/data/reviews.csv",
+    "haiku-vs-opus/data/reviews.csv",
     "data/results.csv",
     "data/labels.csv"
   ],

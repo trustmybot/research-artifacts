@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-export const FINDINGS = resolve(import.meta.dirname, "..", "..");
-export const PAPER = resolve(FINDINGS, "..");
-export const REPO = resolve(PAPER, "..", "..");
+export const FINDINGS = resolve(import.meta.dirname, "..");
+export const RUN = resolve(FINDINGS, "..");
+export const REPO = resolve(RUN, "..", "..", "..", "..");
 export const PROMPTS = join(FINDINGS, "prompts");
 export const LABEL_CHECK_BATCH = "20261102t124549z-5e7b1da";
 

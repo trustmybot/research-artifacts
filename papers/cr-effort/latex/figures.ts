@@ -4,7 +4,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sources = [join(here, "..", "artifact", "figures"), join(here, "..", "findings", "artifact", "figures")];
+const sources = [join(here, "..", "claude", "5.5", "figures"), join(here, "..", "claude", "5.5", "findings", "figures")];
 const target = join(here, "figures");
 mkdirSync(target, { recursive: true });
 
