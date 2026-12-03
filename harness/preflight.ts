@@ -14,10 +14,13 @@ import {
   type ContainerRunner,
   type ExecResult,
 } from "./runners.ts";
+import { DEFAULT_PROVIDER } from "./models.ts";
+import { egressUrl, type Provider } from "./providers/index.ts";
 import { sha256 } from "./sources.ts";
 
-export const CLI_VERSION = "2.1.311";
-export const EFFORT_ENV = "CLAUDE_CODE_EFFORT_LEVEL";
+export const CLI_VERSION = DEFAULT_PROVIDER.cliVersion;
+// Claude's check kept its vendor name before other providers existed; records from then stay comparable.
+const PROXY_CHECK_IDS: Readonly<Record<string, string>> = { claude: "proxy_admits_anthropic" };
 
 const DANGLING_ORIGIN_HEAD = "refs/remotes/origin/HEAD";
 const UPSTREAM_REF = "refs/remotes/origin/main";
@@ -40,7 +43,6 @@ const LEAK_NAME_PATTERNS = [
 const PROBE_TIMEOUT_SECONDS = "15";
 const PROBE_BLOCKED_URL = "https://github.com/";
 const PROBE_METADATA_URL = "http://169.254.169.254/";
-const PROBE_ALLOWED_URL = "https://api.anthropic.com/";
 const CURL_UNREACHABLE_EXIT_CODES = [6, 7, 28];
 
 export interface PreflightInput {
@@ -49,6 +51,7 @@ export interface PreflightInput {
   testPatch: string;
   goldPatch: string;
   hostEnv: NodeJS.ProcessEnv;
+  provider?: Provider;
 }
 
 export interface PreflightCheck {
@@ -215,12 +218,15 @@ export async function applyAndPreflight(
   };
   const finish = (): PreflightResult => ({ passed: checks.every((c) => c.passed), checks });
 
-  record("effort_env_unset_on_host", input.hostEnv[EFFORT_ENV] === undefined);
-  const effort = await container.exec(["printenv", EFFORT_ENV]);
-  record("effort_env_unset_in_container", effort.code !== 0, effort.stdout);
+  const provider = input.provider ?? DEFAULT_PROVIDER;
+  if (provider.effortEnv !== undefined) {
+    record("effort_env_unset_on_host", input.hostEnv[provider.effortEnv] === undefined);
+    const effort = await container.exec(["printenv", provider.effortEnv]);
+    record("effort_env_unset_in_container", effort.code !== 0, effort.stdout);
+  }
 
-  const version = await container.exec(["claude", "--version"]);
-  record("cli_version", version.code === 0 && version.stdout.startsWith(CLI_VERSION), version.stdout);
+  const version = await container.exec(provider.versionArgv());
+  record("cli_version", version.code === 0 && version.stdout.startsWith(provider.cliVersion), version.stdout);
 
   const originHead = await container.exec(git("symbolic-ref", "-q", DANGLING_ORIGIN_HEAD));
   if (originHead.code === 0) await container.exec(git("symbolic-ref", "-d", DANGLING_ORIGIN_HEAD));
@@ -434,18 +440,31 @@ export function isNetworkBlocked(curlExitCode: number): boolean {
   return CURL_UNREACHABLE_EXIT_CODES.includes(curlExitCode);
 }
 
+export function proxyCheckId(provider: Provider): string {
+  return PROXY_CHECK_IDS[provider.name] ?? `proxy_admits_${provider.name}`;
+}
+
 export async function networkPreflight(
   container: ContainerRunner,
   proxyUrl: string,
+  providers: readonly Provider[] = [DEFAULT_PROVIDER],
 ): Promise<PreflightCheck[]> {
   const direct = ["--noproxy", "*"];
   const proxied = ["--proxy", proxyUrl];
   const github = await container.exec(curlProbe(PROBE_BLOCKED_URL, direct));
   const metadata = await container.exec(curlProbe(PROBE_METADATA_URL, direct));
   const refused = await container.exec(curlProbe(PROBE_BLOCKED_URL, proxied));
-  const admitted = await container.exec(curlProbe(PROBE_ALLOWED_URL, proxied));
   const detail = ({ code, stdout, stderr }: ExecResult): string =>
     `exit ${code} connect ${stdout} ${stderr}`.trim().slice(0, 300);
+  const admissions: PreflightCheck[] = [];
+  for (const provider of new Set(providers)) {
+    const admitted = await container.exec(curlProbe(egressUrl(provider), proxied));
+    admissions.push({
+      id: proxyCheckId(provider),
+      passed: admitted.code === 0 && admitted.stdout.trim() === "200",
+      detail: detail(admitted),
+    });
+  }
   return [
     { id: "direct_github_blocked", passed: isNetworkBlocked(github.code), detail: detail(github) },
     { id: "direct_metadata_blocked", passed: isNetworkBlocked(metadata.code), detail: detail(metadata) },
@@ -454,10 +473,6 @@ export async function networkPreflight(
       passed: refused.code !== 0 && refused.stdout.trim() === "403",
       detail: detail(refused),
     },
-    {
-      id: "proxy_admits_anthropic",
-      passed: admitted.code === 0 && admitted.stdout.trim() === "200",
-      detail: detail(admitted),
-    },
+    ...admissions,
   ];
 }

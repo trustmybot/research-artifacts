@@ -1,0 +1,5 @@
+instance_id,agent_id,direction,category,cites_note
+inst-1,agent-x,fail-ward,same_issue,1
+inst-2,agent-x,fail-ward,new_finding,0
+inst-3,agent-y,fail-ward,same_issue,0
+inst-6,agent-z,fail-ward,same_issue,1

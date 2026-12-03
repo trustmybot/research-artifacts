@@ -12,10 +12,12 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 import { ARMS } from "../conditions/authornote/arms.ts";
+import { ALL_PROVIDERS } from "../providers/index.ts";
+import { isStudyArg, readStudy, studyModelList } from "../study/manifest.ts";
 
 import {
+  apiKeySecret,
   armsFlags,
-  API_KEY_SECRET,
   BATCH_ENTRY,
   batchLimitFlags,
   CONDITION_USAGE,
@@ -29,6 +31,7 @@ import {
   isReviewReserveUsd,
   isShard,
   modelsFlags,
+  modelsProviders,
   parseCondition,
   PATCHES_PATTERN,
   patchesFlags,
@@ -43,20 +46,22 @@ import {
   SERVICE_ACCOUNT,
   shardFlags,
   shellQuote,
+  studyFlags,
   UNUSABLE_LIMIT_PATTERN,
   VAULT_REPO,
   type BatchLimits,
   type Condition,
   type Exec,
+  type ExecResult,
 } from "./common.ts";
 
-const API_KEY_ENV = "ANTHROPIC_API_KEY";
 const OWNER_ONLY = 0o600;
 const BYTES_PER_GB = 1e9;
+const VAULT_PUSH_ATTEMPTS = 5;
 const GITHUB_KNOWN_HOST =
   "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n";
 const USAGE =
-  `usage: node harness/gcp/vm-run.ts <run --seed <int> --vm-type <type> [--resume-from <run_id>] [--entry <harness/smoke/run-batch.ts|harness/checks/run-all.ts>] [--pause-after-patches <n>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--unusable-limit <n API or VM failures per cell, per shard>] [--patches <harness/checks/name.json>] [--models <model[:effort],...>] [--arms <${ARMS.join(",")}>] [--repeat <n>] [--shard <k>/<n>] | sync> --run-id <id> ${CONDITION_USAGE} --bucket <name> --work <dir>`;
+  `usage: node harness/gcp/vm-run.ts <run <--seed <int>|--study <id|path.json>> --vm-type <type> [--resume-from <run_id>] [--entry <harness/smoke/run-batch.ts|harness/checks/run-all.ts>] [--pause-after-patches <n>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--unusable-limit <n API or VM failures per cell, per shard>] [--patches <harness/checks/name.json>] [--models <model[:effort],...>] [--arms <${ARMS.join(",")}>] [--repeat <n>] [--shard <k>/<n>] | sync> --run-id <id> ${CONDITION_USAGE} --bucket <name> --work <dir>`;
 
 export const STATS_FILE = "vm-stats.json";
 export const DONE_FILE = "DONE.json";
@@ -88,6 +93,7 @@ export interface RunParams extends SyncParams, BatchLimits {
   arms?: string | null;
   models?: string | null;
   shard?: string | null;
+  study?: string | null;
 }
 
 export interface SyncOutcome {
@@ -105,20 +111,29 @@ function keyPath(params: SyncParams, deps: VmDeps): string {
   return join(deps.shmDir, `cr-vault-key-${params.runId}`);
 }
 
-function accessSecret(deps: VmDeps, secret: string): string {
-  const result = deps.exec([
-    "gcloud",
-    "secrets",
-    "versions",
-    "access",
-    "latest",
-    `--secret=${secret}`,
-    `--project=${PROJECT}`,
-  ]);
+function readSecret(deps: VmDeps, secret: string): ExecResult {
+  return deps.exec(["gcloud", "secrets", "versions", "access", "latest", `--secret=${secret}`, `--project=${PROJECT}`]);
+}
+
+function secretValue(secret: string, result: ExecResult): string {
   if (result.code !== 0 || result.stdout.trim() === "") {
     throw new Error(`cannot read secret ${secret} (exit ${result.code}): ${result.stderr.trim()}`);
   }
   return result.stdout;
+}
+
+function accessSecret(deps: VmDeps, secret: string): string {
+  return secretValue(secret, readSecret(deps, secret));
+}
+
+// gcloud reports a secret that was never created, or that the VM's service account cannot read, as NOT_FOUND or
+// PERMISSION_DENIED; this VM reads keys through the same account, so it never handed such a key to the batch.
+const ABSENT_SECRET = /\b(NOT_FOUND|PERMISSION_DENIED)\b/;
+
+function readableSecret(deps: VmDeps, secret: string): string | null {
+  const result = readSecret(deps, secret);
+  if (result.code !== 0 && ABSENT_SECRET.test(result.stderr)) return null;
+  return secretValue(secret, result);
 }
 
 function writeOwnerOnly(path: string, content: string): void {
@@ -145,11 +160,25 @@ function filesContaining(dir: string, needle: string): string[] {
     .filter((path) => readFileSync(path).includes(needle));
 }
 
-function publishRefusal(params: SyncParams, deps: VmDeps): string | null {
+function providerApiKeys(models: string | null | undefined, deps: VmDeps): Record<string, string> {
+  return Object.fromEntries(
+    modelsProviders(models).map((provider) => [provider.apiKeyEnv, accessSecret(deps, apiKeySecret(provider)).trim()]),
+  );
+}
+
+// A checkpoint sync is not told the run's models, so every provider's key is checked; only the keys of the providers
+// the run is known to use must be readable.
+function leakCheckKeys(models: string | null | undefined, deps: VmDeps): string[] {
+  const required = modelsProviders(models);
+  const others = ALL_PROVIDERS.filter((provider) => !required.includes(provider));
+  const otherKeys = others.map((provider) => readableSecret(deps, apiKeySecret(provider))?.trim() ?? null);
+  return [...Object.values(providerApiKeys(models, deps)), ...otherKeys.filter((key) => key !== null)];
+}
+
+function publishRefusal(params: SyncParams & Pick<RunParams, "models">, deps: VmDeps): string | null {
   try {
-    const apiKey = accessSecret(deps, API_KEY_SECRET).trim();
-    const hits = filesContaining(resultsDir(params), apiKey);
-    return hits.length > 0 ? `API key value found in ${hits.join(", ")}` : null;
+    const hits = leakCheckKeys(params.models, deps).flatMap((apiKey) => filesContaining(resultsDir(params), apiKey));
+    return hits.length > 0 ? `API key value found in ${[...new Set(hits)].join(", ")}` : null;
   } catch (error) {
     return `results could not be checked for the API key: ${errorMessage(error)}`;
   }
@@ -216,29 +245,37 @@ function pushToVault(params: SyncParams, deps: VmDeps): void {
     must("init", "-q");
     must("remote", "add", "origin", `git@github.com:${VAULT_REPO}.git`);
   }
-  if (git("rev-parse", "-q", "--verify", "HEAD").code !== 0) {
-    must("fetch", "-q", "--depth=1", "origin", "refs/heads/main");
-    must("checkout", "-q", "-b", branch, "FETCH_HEAD");
+  // Other batches push to the same study branch, so each attempt rebuilds this run's folder on the branch's latest tip.
+  let lastPushError = "";
+  for (let attempt = 1; attempt <= VAULT_PUSH_ATTEMPTS; attempt++) {
+    if (git("fetch", "-q", "--depth=1", "origin", `refs/heads/${branch}`).code !== 0) {
+      must("fetch", "-q", "--depth=1", "origin", "refs/heads/main");
+    }
+    must("reset", "-q", "--hard", "FETCH_HEAD");
+    const dest = join(vaultDir, relativeDest);
+    rmSync(dest, { recursive: true, force: true });
+    mkdirSync(dest, { recursive: true });
+    cpSync(resultsDir(params), dest, { recursive: true, verbatimSymlinks: true });
+    must("add", "-f", relativeDest);
+    if (git("diff", "--cached", "--quiet").code !== 0) {
+      must(
+        "-c",
+        `user.name=${names.vaultAuthor}`,
+        "-c",
+        `user.email=${SERVICE_ACCOUNT}`,
+        "commit",
+        "-q",
+        "--no-gpg-sign",
+        "-m",
+        names.vaultCommitMessage,
+      );
+    }
+    const push = git("push", "-q", "origin", `HEAD:refs/heads/${branch}`);
+    if (push.code === 0) return;
+    lastPushError = push.stderr.trim();
+    deps.log(`vault push attempt ${attempt} of ${VAULT_PUSH_ATTEMPTS} rejected: ${lastPushError}`);
   }
-  const dest = join(vaultDir, relativeDest);
-  rmSync(dest, { recursive: true, force: true });
-  mkdirSync(dest, { recursive: true });
-  cpSync(resultsDir(params), dest, { recursive: true, verbatimSymlinks: true });
-  must("add", "-f", relativeDest);
-  if (git("diff", "--cached", "--quiet").code !== 0) {
-    must(
-      "-c",
-      `user.name=${names.vaultAuthor}`,
-      "-c",
-      `user.email=${SERVICE_ACCOUNT}`,
-      "commit",
-      "-q",
-      "--no-gpg-sign",
-      "-m",
-      names.vaultCommitMessage,
-    );
-  }
-  must("push", "-q", "origin", `HEAD:refs/heads/${branch}`);
+  throw new Error(`git push to ${branch} failed after ${VAULT_PUSH_ATTEMPTS} attempts: ${lastPushError}`);
 }
 
 function tryPushToVault(params: SyncParams, deps: VmDeps): boolean {
@@ -319,9 +356,24 @@ function seedSourceCache(params: RunParams, deps: VmDeps): void {
   }
 }
 
-function runBatch(params: RunParams, deps: VmDeps): number | null {
+// A study run names no --models; its manifest, in the same code archive the batch reads, says which keys it needs.
+function keyModels(params: RunParams, deps: VmDeps): string | null {
+  if (!params.study) return params.models ?? null;
   try {
-    const apiKey = accessSecret(deps, API_KEY_SECRET).trim();
+    return studyModelList(readStudy(params.study).manifest.run);
+  } catch (error) {
+    deps.log(`cannot read study ${params.study}: ${errorMessage(error)}`);
+    return null;
+  }
+}
+
+function designFlags(params: RunParams): string[] {
+  return params.study ? studyFlags(params.study) : [...conditionFlags(params.condition), "--seed", params.seed];
+}
+
+function runBatch(params: RunParams, models: string | null, deps: VmDeps): number | null {
+  try {
+    const apiKeys = providerApiKeys(models, deps);
     ensureDeployKey(params, deps);
     mkdirSync(resultsDir(params), { recursive: true });
     seedSourceCache(params, deps);
@@ -334,9 +386,7 @@ function runBatch(params: RunParams, deps: VmDeps): number | null {
         params.entry ?? BATCH_ENTRY,
         "--run-id",
         params.runId,
-        ...conditionFlags(params.condition),
-        "--seed",
-        params.seed,
+        ...designFlags(params),
         "--vm-type",
         params.vmType,
         "--out",
@@ -351,7 +401,7 @@ function runBatch(params: RunParams, deps: VmDeps): number | null {
         ...modelsFlags(params.models),
         ...shardFlags(params.shard),
       ],
-      { cwd: deps.codeDir, env: { ...process.env, [API_KEY_ENV]: apiKey }, inheritStdio: true },
+      { cwd: deps.codeDir, env: { ...process.env, ...apiKeys }, inheritStdio: true },
     );
     deps.log(`batch exited with ${result.code}`);
     return result.code;
@@ -380,14 +430,16 @@ function sameFlags(a: SyncOutcome, b: SyncOutcome): boolean {
 
 export function runVm(params: RunParams, deps: VmDeps): number {
   try {
-    const batchExitCode = runBatch(params, deps);
+    const models = keyModels(params, deps);
+    const syncParams = { ...params, models };
+    const batchExitCode = runBatch(params, models, deps);
     const finishedAt = deps.now().toISOString();
-    const beforeDone = trySync(params, deps);
+    const beforeDone = trySync(syncParams, deps);
     writeDone(params, batchExitCode, finishedAt, beforeDone);
-    const finalSync = trySync(params, deps);
+    const finalSync = trySync(syncParams, deps);
     if (!sameFlags(beforeDone, finalSync)) {
       writeDone(params, batchExitCode, finishedAt, finalSync);
-      trySync(params, deps);
+      trySync(syncParams, deps);
     }
     return batchExitCode ?? 1;
   } finally {
@@ -419,6 +471,7 @@ function parseCli(argv: string[]): { command: string; params: RunParams } | null
         arms: { type: "string" },
         models: { type: "string" },
         shard: { type: "string" },
+        study: { type: "string" },
       },
     });
   } catch {
@@ -427,11 +480,17 @@ function parseCli(argv: string[]): { command: string; params: RunParams } | null
   const [command, ...rest] = parsed.positionals;
   const { "run-id": runId, bucket, work, seed, "vm-type": vmType, "resume-from": resumeFrom, entry } = parsed.values;
   const { "pause-after-patches": pauseAfterPatches, "batch-budget-usd": batchBudgetUsd, patches, repeat, arms, shard } = parsed.values;
-  const { "review-reserve-usd": reviewReserveUsd, "unusable-limit": unusableLimit, models, condition } = parsed.values;
+  const { "review-reserve-usd": reviewReserveUsd, "unusable-limit": unusableLimit, models, condition, study } = parsed.values;
   if ((command !== "run" && command !== "sync") || rest.length > 0) return null;
   const parsedCondition = parseCondition(condition);
   if (!RUN_ID_PATTERN.test(runId) || parsedCondition === null || bucket === "" || work === "") return null;
-  if (command === "run" && (!SEED_PATTERN.test(seed) || vmType === "")) return null;
+  const seedIsValid = study === undefined ? SEED_PATTERN.test(seed) : seed === "";
+  if (command === "run" && (!seedIsValid || vmType === "")) return null;
+  if (study !== undefined) {
+    const studyOwned = [patches, repeat, arms, models, batchBudgetUsd, reviewReserveUsd];
+    if (command !== "run" || (entry ?? BATCH_ENTRY) !== BATCH_ENTRY || !isStudyArg(study)) return null;
+    if (studyOwned.some((value) => value !== undefined)) return null;
+  }
   if (resumeFrom !== undefined && (command !== "run" || !RUN_ID_PATTERN.test(resumeFrom))) return null;
   if (entry !== undefined && (command !== "run" || !isAllowedEntry(entry))) return null;
   const limitsAllowed = command === "run" && (entry ?? BATCH_ENTRY) === BATCH_ENTRY;
@@ -464,6 +523,7 @@ function parseCli(argv: string[]): { command: string; params: RunParams } | null
       arms: arms ?? null,
       models: models ?? null,
       shard: shard ?? null,
+      study: study ?? null,
     },
   };
 }

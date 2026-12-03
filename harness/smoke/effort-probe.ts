@@ -3,10 +3,9 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from "node:net";
 import { parseArgs } from "node:util";
 
-import { isModel, MODELS, type Model } from "../models.ts";
-import { claudeArgv, MODEL } from "../run-review.ts";
+import { effortsFor, isModel, MODELS, providerOf, type Model } from "../models.ts";
+import { MODEL, reviewArgv } from "../run-review.ts";
 
-const EFFORTS = ["low", "medium", "high"];
 const LOOPBACK = "127.0.0.1";
 const MESSAGES_PATH_SUFFIX = "/v1/messages";
 const DUMMY_API_KEY = "sk-ant-dummy-probe";
@@ -20,7 +19,7 @@ const REFUSAL_BODY = JSON.stringify({
 });
 const USAGE =
   `usage: node harness/smoke/effort-probe.ts --run [--model ${MODELS.join("|")}]\n` +
-  `Spawns the real claude CLI on the model, ${MODEL} by default, at each effort against a loopback capture server. Nothing runs without --run.`;
+  `Spawns the real reviewer CLI of the model, ${MODEL} by default, at each effort against a loopback capture server. Nothing runs without --run.`;
 
 export interface EffortField {
   path: string;
@@ -129,12 +128,13 @@ function closeServer(server: Server): Promise<void> {
   });
 }
 
-function childEnv(baseUrl: string): Record<string, string> {
+function childEnv(model: Model, baseUrl: string): Record<string, string> {
+  const { baseUrlEnv, apiKeyEnv } = providerOf(model);
   return {
     PATH: process.env.PATH ?? "",
     HOME: process.env.HOME ?? "",
-    ANTHROPIC_BASE_URL: baseUrl,
-    ANTHROPIC_API_KEY: DUMMY_API_KEY,
+    [baseUrlEnv]: baseUrl,
+    [apiKeyEnv]: DUMMY_API_KEY,
   };
 }
 
@@ -175,8 +175,8 @@ export async function probeEffort(effort: string, deps: ProbeDeps, model: Model 
   const { port } = await listenOnLoopback(server);
   let timer: NodeJS.Timeout | undefined;
   try {
-    const child = deps.spawn(claudeArgv(effort, PROBE_BUDGET_USD, model), {
-      env: childEnv(`http://${LOOPBACK}:${port}`),
+    const child = deps.spawn(reviewArgv(effort, PROBE_BUDGET_USD, model), {
+      env: childEnv(model, `http://${LOOPBACK}:${port}`),
       stdin: PROBE_PROMPT,
     });
     const timedOut = new Promise<void>((resolve) => {
@@ -228,7 +228,7 @@ export async function runCli(argv: string[], deps: CliDeps): Promise<number> {
     return 2;
   }
   const results: ProbeResult[] = [];
-  for (const effort of EFFORTS) {
+  for (const effort of effortsFor(model)) {
     const result = await probeEffort(effort, deps, model);
     results.push(result);
     deps.out(JSON.stringify(result));

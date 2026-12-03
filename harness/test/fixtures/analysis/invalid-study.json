@@ -1,0 +1,32 @@
+{
+  "id": "fixture-analysis-invalid",
+  "version": 1,
+  "condition": "cr-authornote-claude-opus-5.5",
+  "run": {
+    "patches": "harness/smoke/smoke-patches.json",
+    "models": [{ "model": "claude-opus-5-5", "efforts": ["medium"] }],
+    "arms": ["e1", "e2g"],
+    "repeats": 1,
+    "seed": 3,
+    "review_budget_usd": 1,
+    "batch_budget_usd": 5
+  },
+  "analysis": {
+    "data": {
+      "results": "harness/test/fixtures/analysis/results.csv",
+      "labels": "harness/test/fixtures/analysis/labels.csv",
+      "join_key": "patch_sha256"
+    },
+    "outcome": { "malformed_as": "reject" },
+    "cells": {
+      "a": { "where": { "study_part": "main", "arm": "a" } },
+      "b": { "where": { "study_part": "main", "arm": "b" } }
+    },
+    "bootstrap": { "resamples": 200, "seed": 11 },
+    "metrics": [{ "id": "catch", "metric": "catch_ratio" }],
+    "hypotheses": [
+      { "id": "H1", "metric": "catch_rate", "test": "mcnemar", "contrast": ["a", "b"], "sided": "greater", "alpha": 0.05 }
+    ],
+    "group_by": ["arm"]
+  }
+}

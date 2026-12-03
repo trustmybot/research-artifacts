@@ -1,0 +1,60 @@
+{
+  "id": "fixture-analysis",
+  "version": 1,
+  "condition": "cr-authornote-claude-opus-5.5",
+  "run": {
+    "patches": "harness/smoke/smoke-patches.json",
+    "models": [{ "model": "claude-opus-5-5", "efforts": ["medium"] }],
+    "arms": ["e1", "e2g"],
+    "repeats": 1,
+    "seed": 3,
+    "review_budget_usd": 1,
+    "batch_budget_usd": 5
+  },
+  "analysis": {
+    "data": {
+      "results": "harness/test/fixtures/analysis/results.csv",
+      "labels": "harness/test/fixtures/analysis/labels.csv",
+      "join_key": "patch_sha256",
+      "tables": {
+        "coding": "harness/test/fixtures/analysis/coding.csv",
+        "runs": "harness/test/fixtures/analysis/results.csv"
+      }
+    },
+    "outcome": { "malformed_as": "reject" },
+    "cells": {
+      "a": { "where": { "study_part": "main", "arm": "a" } },
+      "b": { "source": "results", "where": { "study_part": "main", "arm": "b" } }
+    },
+    "bootstrap": { "resamples": 200, "seed": 11 },
+    "metrics": [
+      { "id": "catch_rate", "metric": "catch_rate" },
+      { "id": "false_alarm_rate", "metric": "false_alarm_rate" },
+      { "id": "cost_usd", "metric": "cost_usd" },
+      { "id": "f1", "metric": "f1", "cells": ["a"] },
+      { "id": "verdicts", "metric": "verdict_counts", "cells": ["a"], "split_by": "label" }
+    ],
+    "hypotheses": [
+      { "id": "H1", "claim": "a catches more wrong patches than b", "metric": "catch_rate", "test": "mcnemar", "contrast": ["a", "b"], "sided": "greater", "alpha": 0.05, "family": "f" },
+      { "id": "H2", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["a", "b"], "sided": "two", "alpha": 0.05, "family": "f" },
+      { "id": "H3", "metric": "reject_rate", "test": "mcnemar", "contrast": ["a", "b"], "sided": "two", "alpha": 0.05 }
+    ],
+    "contrasts": [
+      { "id": "cost_difference", "metric": "cost_usd", "test": "mean_difference", "contrast": ["a", "b"] },
+      { "id": "same_prompt", "test": "column_match", "column": "prompt_sha256", "contrast": ["a", "b"] }
+    ],
+    "reducers": [{ "id": "flips", "reducer": "flip_rate", "cells": ["a", "b"] }],
+    "tallies": [
+      {
+        "id": "coding",
+        "table": "coding",
+        "fields": {
+          "n": {},
+          "by_direction_category": { "by": ["direction", "category"] },
+          "cites_note": { "where": { "cites_note": "1" } },
+          "a_failed": { "matching": { "table": "runs", "where": { "arm": "a", "verdict": "fail" } } }
+        }
+      }
+    ]
+  }
+}

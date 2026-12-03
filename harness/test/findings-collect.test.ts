@@ -8,9 +8,9 @@ import { after, describe, test } from "node:test";
 import {
   agreement, clusteredAgreement, collectCodes, disagreements, lastToonBlock, nominalAgreement, normalizeCode, reviewLevel,
   type CodeRecord,
-} from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/collect.ts";
-import { FINDINGS } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/packet-lib.ts";
-import type { BlindKeyEntry, Pass } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/packets.ts";
+} from "../../papers/cr-effort/findings/artifact/analysis/collect.ts";
+import { FINDINGS } from "../../papers/cr-effort/findings/artifact/analysis/packet-lib.ts";
+import type { BlindKeyEntry, Pass } from "../../papers/cr-effort/findings/artifact/analysis/packets.ts";
 
 const COLLECT = join(FINDINGS, "artifact", "analysis", "collect.ts");
 const roots: string[] = [];

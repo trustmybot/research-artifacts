@@ -1,3 +1,5 @@
+import { isStudyArg } from "../study/manifest.ts";
+
 import {
   armsFlags,
   BATCH_ENTRY,
@@ -30,7 +32,7 @@ import {
 
 export const NODE_VERSION = "v24.22.2";
 export const NODE_LINUX_X64_SHA256 = "361718c444e49af2ca5a110c83ba6a8901143f23ab285ebbef0341f391f482a9";
-export const STARTUP_LOG = "/var/log/c4-startup.log";
+export const STARTUP_LOG = "/var/log/cr-startup.log";
 
 const SAFE_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -47,6 +49,7 @@ export interface StartupParams extends BatchLimits {
   arms?: string | null;
   models?: string | null;
   shard?: string | null;
+  study?: string | null;
 }
 
 function assertSafe(params: StartupParams): void {
@@ -82,6 +85,10 @@ function assertSafe(params: StartupParams): void {
     throw new Error(`invalid models: ${params.models}`);
   }
   if (params.shard && !isShard(params.shard)) throw new Error(`invalid shard: ${params.shard}`);
+  if (params.study) {
+    const studyOwned = [params.patches, params.repeat, params.arms, params.models, params.batchBudgetUsd, params.reviewReserveUsd];
+    if (!isStudyArg(params.study) || studyOwned.some(Boolean)) throw new Error(`invalid study: ${params.study}`);
+  }
 }
 
 export function renderStartupScript(params: StartupParams): string {
@@ -89,6 +96,7 @@ export function renderStartupScript(params: StartupParams): string {
   const { runId, condition, seed, bucket, machineType, resumeFrom, entry = BATCH_ENTRY } = params;
   const resumeFlag = resumeFrom ? ` --resume-from ${resumeFrom}` : "";
   const entryFlag = entry === BATCH_ENTRY ? "" : ` --entry ${entry}`;
+  const designFlag = params.study ? `--study ${params.study}` : `--seed ${seed}`;
   const limitFlags = [
     ...batchLimitFlags(params),
     ...patchesFlags(params.patches),
@@ -130,7 +138,7 @@ export function renderStartupScript(params: StartupParams): string {
     `tar -xzf ${codePath} -C ${codeDir}`,
     `cd ${codeDir}`,
     `PATH=${nodeDir}/bin:"$PATH" ${nodeDir}/bin/npm ci --no-audit --no-fund`,
-    `${nodeDir}/bin/node harness/gcp/vm-run.ts run --run-id ${runId} --condition ${condition} --seed ${seed} --bucket ${bucket} --vm-type ${machineType} --work ${VM_WORK_DIR}${resumeFlag}${entryFlag}${limitFlags}`,
+    `${nodeDir}/bin/node harness/gcp/vm-run.ts run --run-id ${runId} --condition ${condition} ${designFlag} --bucket ${bucket} --vm-type ${machineType} --work ${VM_WORK_DIR}${resumeFlag}${entryFlag}${limitFlags}`,
     "",
   ].join("\n");
 }

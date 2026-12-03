@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    "cr-repo-claude-opus-5.5",
+    "cr-tests-claude-opus-5.5",
+    "cr-tests-claude-haiku-5.5",
+    "cr-tests-claude-sonnet-5.5",
+    "cr-effort-claude-opus-5.5",
+    "cr-effort-claude-sonnet-5.5",
+    "cr-effort-claude-haiku-5.5",
+    "cr-effort-claude-haiku-5.5-equiv",
+    "cr-codegraph",
+    "cr-authornote-claude-opus-5.5",
+    "cr-skilltmb",
+    "cr-spec",
+    "cr-testresults",
+    "cr-vote-claude-haiku-5.5",
+    "cr-vote-claude-opus-5.5",
+    "cr-escalate",
+    "cr-skill",
+    "cr-skill-claude-opus-5.5"
+  ]
+}

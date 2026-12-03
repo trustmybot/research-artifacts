@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 
 import { CONDITION_USAGE, conditionFlags, parseCondition, realExec, type Condition, type Exec } from "../gcp/common.ts";
 import { scrubber } from "../network.ts";
-import { API_KEY_ENV } from "../runners.ts";
+import { ALL_PROVIDERS, withoutApiKeys } from "../providers/index.ts";
 
 export const RUN_ALL_FILE = "run-all.json";
 export const PILOT_BUDGET_CEILING_USD = 10;
@@ -77,10 +77,10 @@ function readRecallSpend(outDir: string): number | null {
 
 function checkpoint(options: RunAllOptions, deps: RunAllDeps): void {
   if (options.checkpointCmd === null) return;
-  const { [API_KEY_ENV]: _key, ...env } = deps.env;
+  const env = withoutApiKeys(deps.env, ALL_PROVIDERS);
   const result = deps.exec(["sh", "-c", options.checkpointCmd], { env, timeoutMs: CHECKPOINT_TIMEOUT_MS });
   if (result.code !== 0) {
-    deps.log(scrubber(deps.env)(`checkpoint exited ${result.code}: ${result.stderr.slice(-STDERR_TAIL_CHARS)}`));
+    deps.log(scrubber(deps.env, ALL_PROVIDERS)(`checkpoint exited ${result.code}: ${result.stderr.slice(-STDERR_TAIL_CHARS)}`));
   }
 }
 

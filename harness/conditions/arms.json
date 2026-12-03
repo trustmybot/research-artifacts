@@ -1,0 +1,13 @@
+{
+  "control_arm": "c",
+  "arms": {
+    "c": { "prompt": "../review-prompt.md", "tools": "Read,Bash,Write", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": false },
+    "e1": { "prompt": "../review-prompt.md", "tools": "Read,Bash,Write", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": false },
+    "e2b": { "prompt": "../review-prompt.md", "tools": "Read,Bash,Write", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": false },
+    "e2g": { "prompt": "../review-prompt.md", "tools": "Read,Bash,Write", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": false },
+    "a": { "prompt": "repo/review-prompt.md", "tools": "Read,Grep,Glob", "include_spec": false, "include_environment": false, "include_diff": true, "upstream_base": false },
+    "b": { "prompt": "tests/review-prompt.md", "tools": "Read,Bash,Write", "include_spec": false, "include_environment": true, "include_diff": false, "upstream_base": false },
+    "skill": { "prompt": "skill/review-prompt.md", "tools": "Read,Bash,Grep,Glob,Agent,Skill,ReportFindings", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": true },
+    "tmbcr": { "prompt": "tmbcr/review-prompt.md", "tools": "Read,Bash,Grep,Glob", "include_spec": true, "include_environment": true, "include_diff": false, "upstream_base": true }
+  }
+}

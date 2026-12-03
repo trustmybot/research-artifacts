@@ -56,7 +56,7 @@ export interface TranscriptSummary extends SkillReview {
   bash_failures: number;
 }
 
-type JsonObject = Record<string, unknown>;
+export type JsonObject = Record<string, unknown>;
 
 interface FencedBlock {
   tag: string;
@@ -88,15 +88,15 @@ const TEE_TARGETS = new RegExp(`${COMMAND_START}tee((?:\\s+[^\\s;&|<>)]+)+)`, "g
 const REVIEW_SKILL = "code-review";
 const SKILL_FINDING_TEXT_FIELDS = ["file", "summary", "failure_scenario"] as const;
 
-function isObject(value: unknown): value is JsonObject {
+export function isObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function asNumber(value: unknown): number | null {
+export function asNumber(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
-function asString(value: unknown): string | null {
+export function asString(value: unknown): string | null {
   return typeof value === "string" ? value : null;
 }
 
@@ -104,7 +104,7 @@ function nonEmpty(value: unknown): string | null {
   return typeof value === "string" && value.trim() !== "" ? value : null;
 }
 
-function parseEvents(stream: string): JsonObject[] {
+export function parseEvents(stream: string): JsonObject[] {
   const events: JsonObject[] = [];
   for (const line of stream.split("\n")) {
     if (line.trim() === "") continue;
@@ -172,8 +172,7 @@ function uniqueToolUses(blocks: JsonObject[], name: string): JsonObject[] {
 function bashCommands(toolUses: JsonObject[]): string[] {
   return toolUses
     .map((block) => (isObject(block.input) ? asString(block.input.command) : null))
-    .filter((command): command is string => command !== null)
-    .map((command) => command.replace(HEREDOC_BODY, "$1$3$4"));
+    .filter((command): command is string => command !== null);
 }
 
 function shellWriteTargets(command: string): string[] {
@@ -203,23 +202,19 @@ function countBashFailures(events: JsonObject[], bashUses: JsonObject[]): number
   return failed.size;
 }
 
-function measureWork(events: JsonObject[]) {
-  const blocks = assistantBlocks(events);
-  const thinking = blocks.filter((block) => block.type === "thinking");
-  const written = uniqueToolUses(blocks, "Write")
-    .map((block) => (isObject(block.input) ? asString(block.input.file_path) : null))
-    .filter((path): path is string => path !== null && TEST_FILE_PATTERN.test(path));
-  const bashUses = uniqueToolUses(blocks, "Bash");
-  const commands = bashCommands(bashUses);
+export function isTestFilePath(path: string): boolean {
+  return TEST_FILE_PATTERN.test(path);
+}
+
+export function measureShellCommands(
+  rawCommands: string[],
+): Pick<TranscriptSummary, "bash_test_runs" | "bash_inline_code_runs" | "bash_test_files_written"> {
+  const commands = rawCommands.map((command) => command.replace(HEREDOC_BODY, "$1$3$4"));
   const isInlineCodeRun = (command: string): boolean =>
     PYTHON_INLINE.test(command) ||
     PYTHON_FROM_HEREDOC.test(command) ||
     shellWriteTargets(command).some((path) => TEMP_SCRIPT_PATTERN.test(path));
   return {
-    thinking_blocks: thinking.length,
-    thinking_chars: thinking.reduce((sum, block) => sum + (asString(block.thinking)?.length ?? 0), 0),
-    test_files_written: new Set(written).size,
-    bash_commands: bashUses.length,
     bash_test_runs: commands.filter((command) => TEST_RUNNER.test(command)).length,
     bash_inline_code_runs: commands.filter(isInlineCodeRun).length,
     bash_test_files_written: new Set(
@@ -227,6 +222,22 @@ function measureWork(events: JsonObject[]) {
         .flatMap(shellWriteTargets)
         .filter((path) => TEST_FILE_PATTERN.test(path) && SOURCE_FILE_PATTERN.test(path)),
     ).size,
+  };
+}
+
+function measureWork(events: JsonObject[]) {
+  const blocks = assistantBlocks(events);
+  const thinking = blocks.filter((block) => block.type === "thinking");
+  const written = uniqueToolUses(blocks, "Write")
+    .map((block) => (isObject(block.input) ? asString(block.input.file_path) : null))
+    .filter((path): path is string => path !== null && isTestFilePath(path));
+  const bashUses = uniqueToolUses(blocks, "Bash");
+  return {
+    thinking_blocks: thinking.length,
+    thinking_chars: thinking.reduce((sum, block) => sum + (asString(block.thinking)?.length ?? 0), 0),
+    test_files_written: new Set(written).size,
+    bash_commands: bashUses.length,
+    ...measureShellCommands(bashCommands(bashUses)),
     bash_failures: countBashFailures(events, bashUses),
   };
 }

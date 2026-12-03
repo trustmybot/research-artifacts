@@ -75,4 +75,4 @@ Overlays describe a review without changing its score. A study reports their cou
 
 ## Source
 
-Agreed in the authors' review of the Opus 5.5 effort study on 2026-11-08 and first applied in the Claude 5.5 effort paper (`papers/cr-effort-claude-5.5/`).
+Agreed in the authors' review of the Opus 5.5 effort study on 2026-11-08 and first applied in the Claude 5.5 effort paper (`papers/cr-effort/`).

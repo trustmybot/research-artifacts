@@ -1,0 +1,18 @@
+{
+  "id": "fixture-models",
+  "version": 1,
+  "condition": "cr-effort-claude-opus-5.5",
+  "run": {
+    "patches": "harness/smoke/smoke-patches.json",
+    "models": [
+      { "model": "claude-haiku-5-5", "efforts": ["high"] },
+      { "model": "claude-opus-5-5", "efforts": ["high", "low", "medium"] }
+    ],
+    "arms": ["c"],
+    "repeats": 1,
+    "seed": 7,
+    "review_budget_usd": 4,
+    "batch_budget_usd": 20
+  },
+  "analysis": {}
+}

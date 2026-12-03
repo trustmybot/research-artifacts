@@ -1,0 +1,7 @@
+set,instance_id,agent_id,patch_sha256,label
+main,inst-1,agent-x,sha-1,wrong
+main,inst-2,agent-x,sha-2,wrong
+main,inst-3,agent-y,sha-3,wrong
+main,inst-4,agent-y,sha-4,wrong
+main,inst-5,agent-z,sha-5,correct
+main,inst-6,agent-z,sha-6,correct

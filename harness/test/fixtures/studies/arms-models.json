@@ -1,0 +1,19 @@
+{
+  "id": "fixture-arms-models",
+  "version": 1,
+  "condition": "cr-skill-claude-opus-5.5",
+  "run": {
+    "patches": "harness/smoke/smoke-patches.json",
+    "models": [
+      { "model": "claude-opus-5-5", "efforts": ["medium"] },
+      { "model": "claude-sonnet-5-5", "efforts": ["low"] }
+    ],
+    "arms": ["c", "skill"],
+    "repeats": 1,
+    "seed": 7,
+    "review_budget_usd": 1,
+    "batch_budget_usd": 5,
+    "unusable_limit": 3
+  },
+  "analysis": {}
+}

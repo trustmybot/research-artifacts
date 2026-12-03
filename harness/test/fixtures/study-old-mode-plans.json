@@ -1,0 +1,86 @@
+{
+  "effort-sweep": [
+    {"instance_id":"django__django-10097","name":"01-django__django-10097-medium","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":1},
+    {"instance_id":"django__django-10097","name":"02-django__django-10097-high","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":2},
+    {"instance_id":"django__django-10097","name":"03-django__django-10097-low","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":3},
+    {"instance_id":"django__django-10973","name":"04-django__django-10973-low","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":4},
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-medium","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-high","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10880","name":"07-django__django-10880-high","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":7},
+    {"instance_id":"django__django-10880","name":"08-django__django-10880-low","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":8},
+    {"instance_id":"django__django-10880","name":"09-django__django-10880-medium","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":9}
+  ],
+  "effort-sweep@1/2": [
+    {"instance_id":"django__django-10973","name":"04-django__django-10973-low","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":4},
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-medium","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-high","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":6}
+  ],
+  "repeat": [
+    {"instance_id":"django__django-10097","name":"01-django__django-10097-high-r2","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":1},
+    {"instance_id":"django__django-10973","name":"02-django__django-10973-high-r2","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":2},
+    {"instance_id":"django__django-10880","name":"03-django__django-10880-high-r2","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":3}
+  ],
+  "repeat@1/2": [
+    {"instance_id":"django__django-10973","name":"02-django__django-10973-high-r2","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":2}
+  ],
+  "arms": [
+    {"instance_id":"django__django-10097","name":"01-django__django-10097-medium-e2b","effort":"medium","arm":"e2b","model":"claude-opus-5-5","run_order":1},
+    {"instance_id":"django__django-10097","name":"02-django__django-10097-medium-e1","effort":"medium","arm":"e1","model":"claude-opus-5-5","run_order":2},
+    {"instance_id":"django__django-10097","name":"03-django__django-10097-medium-e2g","effort":"medium","arm":"e2g","model":"claude-opus-5-5","run_order":3},
+    {"instance_id":"django__django-10097","name":"04-django__django-10097-medium-c","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":4},
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-medium-e2g","effort":"medium","arm":"e2g","model":"claude-opus-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-medium-c","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-medium-e1","effort":"medium","arm":"e1","model":"claude-opus-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-medium-e2b","effort":"medium","arm":"e2b","model":"claude-opus-5-5","run_order":8},
+    {"instance_id":"django__django-10880","name":"09-django__django-10880-medium-e2b","effort":"medium","arm":"e2b","model":"claude-opus-5-5","run_order":9},
+    {"instance_id":"django__django-10880","name":"10-django__django-10880-medium-e2g","effort":"medium","arm":"e2g","model":"claude-opus-5-5","run_order":10},
+    {"instance_id":"django__django-10880","name":"11-django__django-10880-medium-c","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":11},
+    {"instance_id":"django__django-10880","name":"12-django__django-10880-medium-e1","effort":"medium","arm":"e1","model":"claude-opus-5-5","run_order":12}
+  ],
+  "arms@1/2": [
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-medium-e2g","effort":"medium","arm":"e2g","model":"claude-opus-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-medium-c","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-medium-e1","effort":"medium","arm":"e1","model":"claude-opus-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-medium-e2b","effort":"medium","arm":"e2b","model":"claude-opus-5-5","run_order":8}
+  ],
+  "models": [
+    {"instance_id":"django__django-10097","name":"01-django__django-10097-high-opus","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":1},
+    {"instance_id":"django__django-10097","name":"02-django__django-10097-medium-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":2},
+    {"instance_id":"django__django-10097","name":"03-django__django-10097-high-haiku","effort":"high","arm":"c","model":"claude-haiku-5-5","run_order":3},
+    {"instance_id":"django__django-10097","name":"04-django__django-10097-low-opus","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":4},
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-high-haiku","effort":"high","arm":"c","model":"claude-haiku-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-low-opus","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-medium-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-high-opus","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":8},
+    {"instance_id":"django__django-10880","name":"09-django__django-10880-high-opus","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":9},
+    {"instance_id":"django__django-10880","name":"10-django__django-10880-high-haiku","effort":"high","arm":"c","model":"claude-haiku-5-5","run_order":10},
+    {"instance_id":"django__django-10880","name":"11-django__django-10880-low-opus","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":11},
+    {"instance_id":"django__django-10880","name":"12-django__django-10880-medium-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":12}
+  ],
+  "models@1/2": [
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-high-haiku","effort":"high","arm":"c","model":"claude-haiku-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-low-opus","effort":"low","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-medium-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-high-opus","effort":"high","arm":"c","model":"claude-opus-5-5","run_order":8}
+  ],
+  "arms-models": [
+    {"instance_id":"django__django-10097","name":"01-django__django-10097-medium-skill-opus","effort":"medium","arm":"skill","model":"claude-opus-5-5","run_order":1},
+    {"instance_id":"django__django-10097","name":"02-django__django-10097-low-c-sonnet","effort":"low","arm":"c","model":"claude-sonnet-5-5","run_order":2},
+    {"instance_id":"django__django-10097","name":"03-django__django-10097-low-skill-sonnet","effort":"low","arm":"skill","model":"claude-sonnet-5-5","run_order":3},
+    {"instance_id":"django__django-10097","name":"04-django__django-10097-medium-c-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":4},
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-low-skill-sonnet","effort":"low","arm":"skill","model":"claude-sonnet-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-medium-c-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-low-c-sonnet","effort":"low","arm":"c","model":"claude-sonnet-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-medium-skill-opus","effort":"medium","arm":"skill","model":"claude-opus-5-5","run_order":8},
+    {"instance_id":"django__django-10880","name":"09-django__django-10880-medium-skill-opus","effort":"medium","arm":"skill","model":"claude-opus-5-5","run_order":9},
+    {"instance_id":"django__django-10880","name":"10-django__django-10880-low-skill-sonnet","effort":"low","arm":"skill","model":"claude-sonnet-5-5","run_order":10},
+    {"instance_id":"django__django-10880","name":"11-django__django-10880-medium-c-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":11},
+    {"instance_id":"django__django-10880","name":"12-django__django-10880-low-c-sonnet","effort":"low","arm":"c","model":"claude-sonnet-5-5","run_order":12}
+  ],
+  "arms-models@1/2": [
+    {"instance_id":"django__django-10973","name":"05-django__django-10973-low-skill-sonnet","effort":"low","arm":"skill","model":"claude-sonnet-5-5","run_order":5},
+    {"instance_id":"django__django-10973","name":"06-django__django-10973-medium-c-opus","effort":"medium","arm":"c","model":"claude-opus-5-5","run_order":6},
+    {"instance_id":"django__django-10973","name":"07-django__django-10973-low-c-sonnet","effort":"low","arm":"c","model":"claude-sonnet-5-5","run_order":7},
+    {"instance_id":"django__django-10973","name":"08-django__django-10973-medium-skill-opus","effort":"medium","arm":"skill","model":"claude-opus-5-5","run_order":8}
+  ]
+}

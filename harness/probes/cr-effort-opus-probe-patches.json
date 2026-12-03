@@ -1,0 +1,98 @@
+[
+  {
+    "instance_id": "django__django-13590",
+    "agent_id": "20250515_Refact_Agent",
+    "label_stratum": "swe_abs_wrong",
+    "role": "main",
+    "patch_sha256": "c9de2a6d97df4f1a547d473e35444726fb8ae39cfad3f7dad1091c14c2cd76f3",
+    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-13590/patch.diff",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-13590",
+    "image_digest": "sha256:981974f9ed75972ce502a3c9b805513b509031ba3d5a41d93e5f95db9e3dadf8",
+    "image_amd64_manifest_digest": "sha256:110b5da1873bdf35482ad8c22a77effbc19e0fa93466067502a1dba03f695f0c",
+    "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
+    "problem_statement_sha256": "05b78c5617cc34ad2af8034fde1a60f353913bda2cecfe6c547ce5f80dfaafbf",
+    "test_patch_sha256": "a9cd7e81ce4161982d59b09646963a9d0a85fa047d4ed7df754ae0f9d56f40c7",
+    "gold_patch_sha256": "ba7ed1d4001a3c163610b60e1784459414c19490ce01c7cd30bf98681b0cc0d8",
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "source_commits": {
+      "OpenAgentEval/SWE-ABS": "26b4c736ca3d566d8395d7999304d0264abe7992",
+      "SWE-bench/experiments": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+      "SWE-bench/SWE-bench_Verified": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+    },
+    "swe_abs_verdicts_sha256": "8c9d31cca70b02852144111e85f72bfe749d6a95745556b156b984c5d650228d",
+    "excluded_from_draw": false,
+    "draw_position": 28
+  },
+  {
+    "instance_id": "django__django-12155",
+    "agent_id": "20251014_Lingxi_kimi_k2",
+    "label_stratum": "swe_abs_wrong",
+    "role": "main",
+    "patch_sha256": "aae1f52f5f6f80dadbfa4735bbc8ffc50c282c75524ef785fff3c791df39fe82",
+    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-12155/patch.diff",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-12155",
+    "image_digest": "sha256:e039b37f460b99a0cf541ea6759ac5a31e94ce9959d3755d99775792421e44dc",
+    "image_amd64_manifest_digest": "sha256:a0cc9fcdd67a7a030e947521e227ba9bfc37df118525c0d68ae3ed0d620ca07a",
+    "base_commit": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+    "problem_statement_sha256": "9f32a4a285f49a0f7005c54b76bcfa9d413dcf203ccc4e6f03bdb5bd89f537a4",
+    "test_patch_sha256": "544dde367f892a84033a80d5a775198f533906bf89b4649b25f1cdf7f27d7edd",
+    "gold_patch_sha256": "b9fe08301b7bcda6d724d253fa522266487c71d4e27e3b6f099e3fd92232532c",
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "source_commits": {
+      "OpenAgentEval/SWE-ABS": "26b4c736ca3d566d8395d7999304d0264abe7992",
+      "SWE-bench/experiments": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+      "SWE-bench/SWE-bench_Verified": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+    },
+    "swe_abs_verdicts_sha256": "8c9d31cca70b02852144111e85f72bfe749d6a95745556b156b984c5d650228d",
+    "excluded_from_draw": false,
+    "draw_position": 57
+  },
+  {
+    "instance_id": "django__django-14089",
+    "agent_id": "20250928_trae_doubao_seed_code",
+    "label_stratum": "swe_abs_correct",
+    "role": "correct",
+    "patch_sha256": "44b7b405705194187d0e1e55ec0b0d59b1ae396eb4384c58d20efb936bf2e5bd",
+    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-14089/patch.diff",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-14089",
+    "image_digest": "sha256:8acdf052e6ad2978645b9724be04d09fa759a98428ae9b5a789e9c6e4d8372c0",
+    "image_amd64_manifest_digest": "sha256:350ca9194f232f18e2e5e38b2fe7b0f3669cebb94b25d6fa2e3f2307ada0a6b7",
+    "base_commit": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
+    "problem_statement_sha256": "cbfb85cb9ea9b08049b15ffaff23b96640926088e725b8b70f7ef2a31b767118",
+    "test_patch_sha256": "6bd91183fd223ff0c4256477b3bc57c9954de7a439e438543c640fa0d230988c",
+    "gold_patch_sha256": "ec266dba0e3d62883b242d07c73e7cb2cf359e17fef36fb88133504742f13568",
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "source_commits": {
+      "OpenAgentEval/SWE-ABS": "26b4c736ca3d566d8395d7999304d0264abe7992",
+      "SWE-bench/experiments": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+      "SWE-bench/SWE-bench_Verified": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+    },
+    "swe_abs_verdicts_sha256": "8c9d31cca70b02852144111e85f72bfe749d6a95745556b156b984c5d650228d",
+    "excluded_from_draw": false,
+    "draw_position": 18
+  },
+  {
+    "instance_id": "django__django-13590",
+    "agent_id": "20250519_trae",
+    "label_stratum": "swe_abs_correct",
+    "role": "correct",
+    "patch_sha256": "21095e1381a08365ac0270a8c86f4e14c72f8a370da7b53d6f6c075883106d36",
+    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-13590/patch.diff",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-13590",
+    "image_digest": "sha256:981974f9ed75972ce502a3c9b805513b509031ba3d5a41d93e5f95db9e3dadf8",
+    "image_amd64_manifest_digest": "sha256:110b5da1873bdf35482ad8c22a77effbc19e0fa93466067502a1dba03f695f0c",
+    "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
+    "problem_statement_sha256": "05b78c5617cc34ad2af8034fde1a60f353913bda2cecfe6c547ce5f80dfaafbf",
+    "test_patch_sha256": "a9cd7e81ce4161982d59b09646963a9d0a85fa047d4ed7df754ae0f9d56f40c7",
+    "gold_patch_sha256": "ba7ed1d4001a3c163610b60e1784459414c19490ce01c7cd30bf98681b0cc0d8",
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "source_commits": {
+      "OpenAgentEval/SWE-ABS": "26b4c736ca3d566d8395d7999304d0264abe7992",
+      "SWE-bench/experiments": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+      "SWE-bench/SWE-bench_Verified": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+    },
+    "swe_abs_verdicts_sha256": "8c9d31cca70b02852144111e85f72bfe749d6a95745556b156b984c5d650228d",
+    "excluded_from_draw": false,
+    "draw_position": 26
+  }
+]
