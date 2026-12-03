@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { ARMS, parseArms } from "../conditions/authornote/arms.ts";
-import { formatCell, parseModels, shortModel } from "../models.ts";
+import { formatCell, MODEL_REGISTRY, type ModelRegistry } from "../models.ts";
+import type { Provider } from "../providers/index.ts";
 
 export interface Infra {
   project: string;
@@ -73,17 +74,19 @@ export function infraRefusal(infra: Infra): string | null {
 export const INFRA = loadInfra(process.env, INFRA_LOCAL_FILE);
 export const PROJECT = INFRA.project;
 export const ACCOUNT = INFRA.account;
-export const BUCKET_NAME = `${PROJECT}-c4-smoke`;
-export const SERVICE_ACCOUNT_ID = "c4-smoke";
+export const BUCKET_NAME = `${PROJECT}-cr-runs`;
+export const SERVICE_ACCOUNT_ID = "cr-runner";
 export const SERVICE_ACCOUNT = `${SERVICE_ACCOUNT_ID}@${PROJECT}.iam.gserviceaccount.com`;
-export const API_KEY_SECRET = "c4-anthropic-api-key";
-export const DEPLOY_KEY_SECRET = "c4-vault-deploy-key";
-export const LABEL = "purpose=c4-smoke";
+export const API_KEY_SECRET = "cr-anthropic-api-key";
+// Claude's secret is named for its vendor, not its provider.
+const API_KEY_SECRETS: Readonly<Record<string, string>> = { claude: API_KEY_SECRET };
+export const DEPLOY_KEY_SECRET = "cr-vault-deploy-key";
+export const LABEL = "purpose=cr-run";
 export const REGION = "us-central1";
 export const ZONE = `${REGION}-a`;
 export const MACHINE_TYPE = "e2-standard-4";
 export const VAULT_REPO = INFRA.vaultRepo;
-export const VM_WORK_DIR = "/opt/c4";
+export const VM_WORK_DIR = "/opt/cr";
 
 export const DEFAULT_BOOT_DISK_SIZE = "100GB";
 export const CHECKS_BOOT_DISK_SIZE = "200GB";
@@ -91,9 +94,23 @@ export const CHECKS_BOOT_DISK_SIZE = "200GB";
 const ARM_TOKEN = `(?:${ARMS.join("|")})`;
 // The lookahead refuses an arms list that names one arm twice, such as -arms-skill-skill.
 const ARMS_SUFFIX = String.raw`-arms(?!(?:-${ARM_TOKEN})*-(?<repeated>${ARM_TOKEN})(?:-${ARM_TOKEN})*-\k<repeated>(?![^-]))(?:-${ARM_TOKEN}){1,${ARMS.length}}`;
-export const RUN_ID_PATTERN = new RegExp(
-  String.raw`^\d{8}t\d{6}z-[0-9a-f]{7,40}(-r([2-9]|[1-9]\d)|(${ARMS_SUFFIX})?(-models(-(opus|sonnet|haiku)[lmh]?){1,3})?)(-s\d{1,3}of\d{1,3})?$`,
-);
+function alternation(tokens: readonly string[]): string {
+  return `(?:${[...new Set(tokens)].map(RegExp.escape).join("|")})`;
+}
+
+// Each models cell is a short name plus the first letter of one of that model's efforts, as modelsRunIdSuffix writes it.
+function modelCellToken(registry: ModelRegistry, model: string): string {
+  return `${RegExp.escape(registry.shortModel(model))}${alternation(registry.effortsFor(model).map((effort) => effort[0]))}?`;
+}
+
+export function runIdPattern(registry: ModelRegistry): RegExp {
+  const cell = `(?:${registry.models.map((model) => modelCellToken(registry, model)).join("|")})`;
+  return new RegExp(
+    String.raw`^\d{8}t\d{6}z-[0-9a-f]{7,40}(-r([2-9]|[1-9]\d)|(${ARMS_SUFFIX})?(-models(-${cell}){1,${registry.models.length}})?)(-s\d{1,3}of\d{1,3})?$`,
+  );
+}
+
+export const RUN_ID_PATTERN = runIdPattern(MODEL_REGISTRY);
 export const SHARDED_RUN_ID_PATTERN = /-s\d{1,3}of\d{1,3}$/;
 export const SEED_PATTERN = /^\d+$/;
 export const PAUSE_AFTER_PATCHES_PATTERN = /^[1-9]\d{0,5}$/;
@@ -149,16 +166,16 @@ export function armsRunIdSuffix(arms: string): string {
   return `-arms-${arms.replaceAll(",", "-")}`;
 }
 
-export function canonicalModels(value: string): string | null {
-  return parseModels(value)?.map(formatCell).join(",") ?? null;
+export function canonicalModels(value: string, registry: ModelRegistry = MODEL_REGISTRY): string | null {
+  return registry.parseModels(value)?.map(formatCell).join(",") ?? null;
 }
 
 export function isModelList(value: string): boolean {
   return canonicalModels(value) !== null;
 }
 
-export function modelsRunIdSuffix(models: string): string {
-  const tokens = (parseModels(models) ?? []).map(({ model, effort }) => `${shortModel(model)}${effort?.[0] ?? ""}`);
+export function modelsRunIdSuffix(models: string, registry: ModelRegistry = MODEL_REGISTRY): string {
+  const tokens = (registry.parseModels(models) ?? []).map(({ model, effort }) => `${registry.shortModel(model)}${effort?.[0] ?? ""}`);
   return `-models-${tokens.join("-")}`;
 }
 
@@ -188,11 +205,25 @@ export function modelsFlags(models: string | null | undefined): string[] {
   return models ? ["--models", models] : [];
 }
 
+export function studyFlags(study: string | null | undefined): string[] {
+  return study ? ["--study", study] : [];
+}
+
+export function apiKeySecret(provider: Provider): string {
+  return API_KEY_SECRETS[provider.name] ?? `cr-${provider.name}-api-key`;
+}
+
+export function modelsProviders(models: string | null | undefined, registry: ModelRegistry = MODEL_REGISTRY): Provider[] {
+  const cells = models ? (registry.parseModels(models) ?? []) : [];
+  if (cells.length === 0) return [registry.providerOf(registry.defaultModel)];
+  return [...new Set(cells.map(({ model }) => registry.providerOf(model)))];
+}
+
 export function isPositiveUsd(value: string): boolean {
   return /^\d+(\.\d+)?$/.test(value) && Number(value) > 0;
 }
 
-const MAX_REVIEW_RESERVE_USD = 4;
+export const MAX_REVIEW_RESERVE_USD = 4;
 
 export function isReviewReserveUsd(value: string): boolean {
   return isPositiveUsd(value) && Number(value) <= MAX_REVIEW_RESERVE_USD;
@@ -222,47 +253,55 @@ export function isAllowedEntry(entry: string): boolean {
   return ENTRY_ALLOWLIST.includes(entry);
 }
 
-export const CONDITIONS = [
-  "cr-repo-claude-opus-5.5",
-  "cr-tests-claude-opus-5.5",
-  "cr-tests-claude-haiku-5.5",
-  "cr-tests-claude-sonnet-5.5",
-  "cr-effort-claude-opus-5.5",
-  "cr-effort-claude-sonnet-5.5",
-  "cr-effort-claude-haiku-5.5",
-  "cr-effort-claude-haiku-5.5-equiv",
-  "cr-codegraph",
-  "cr-authornote-claude-opus-5.5",
-  "cr-skilltmb",
-  "cr-spec",
-  "cr-testresults",
-  "cr-vote-claude-haiku-5.5",
-  "cr-vote-claude-opus-5.5",
-  "cr-escalate",
-  "cr-skill",
-  "cr-skill-claude-opus-5.5",
-] as const;
-export type Condition = (typeof CONDITIONS)[number];
-export const CONDITION_USAGE = `--condition <${CONDITIONS.join("|")}>`;
-export const CONDITION_REFUSAL = `--condition is required and must be one of ${CONDITIONS.join(", ")}`;
+export const CONDITIONS_CONFIG_PATH = join(import.meta.dirname, "..", "conditions.json");
 
-export const LEGACY_CONDITION: Condition = "cr-effort-claude-opus-5.5";
-export const LEGACY_SMOKE_NAME = "c4-c-smoke";
-export const LEGACY_VAULT_ROOT = "c4-effort";
-const PRE_CONDITION_SMOKE_NAME = "c4-smoke";
+export type Condition = string;
+
+export interface ConditionRegistry {
+  conditions: readonly Condition[];
+  usage: string;
+  refusal: string;
+  parseCondition(value: string | undefined): Condition | null;
+}
+
+// Condition ids become GCP labels, VM, network and vault names once gcpId turns dots into dashes.
+const CONDITION_ID = /^[a-z][-a-z0-9.]*[a-z0-9]$/;
+
+export function loadConditionRegistry(path: string = CONDITIONS_CONFIG_PATH): ConditionRegistry {
+  const { conditions } = JSON.parse(readFileSync(path, "utf8")) as { conditions?: unknown };
+  if (!Array.isArray(conditions) || conditions.length === 0) {
+    throw new Error(`${path}: conditions must be a non-empty list`);
+  }
+  for (const condition of conditions) {
+    if (typeof condition !== "string" || !CONDITION_ID.test(condition)) {
+      throw new Error(`${path}: condition ${String(condition)} must match ${CONDITION_ID}`);
+    }
+  }
+  if (new Set(conditions).size !== conditions.length) throw new Error(`${path}: every condition must be distinct`);
+  const ids = conditions as Condition[];
+  return {
+    conditions: ids,
+    usage: `--condition <${ids.join("|")}>`,
+    refusal: `--condition is required and must be one of ${ids.join(", ")}`,
+    parseCondition: (value) => ids.find((condition) => condition === value) ?? null,
+  };
+}
+
+const conditionRegistry = loadConditionRegistry();
+
+export const CONDITIONS: readonly Condition[] = conditionRegistry.conditions;
+export const CONDITION_USAGE = conditionRegistry.usage;
+export const CONDITION_REFUSAL = conditionRegistry.refusal;
+export const parseCondition = conditionRegistry.parseCondition;
+
 const STUDY_LABEL_KEY = "study";
-const LEGACY_LOCAL_PREFIX = "cr";
 
 export function gcpId(condition: string): string {
   return condition.replaceAll(".", "-");
 }
 
 function vmPrefix(condition: Condition): string {
-  return condition === LEGACY_CONDITION ? LEGACY_SMOKE_NAME : condition.split("-").slice(0, 2).join("-");
-}
-
-export function parseCondition(value: string | undefined): Condition | null {
-  return CONDITIONS.find((condition) => condition === value) ?? null;
+  return condition.split("-").slice(0, 2).join("-");
 }
 
 export function conditionFlags(condition: Condition): string[] {
@@ -311,14 +350,23 @@ export interface ResourceNames {
   reviewImage(instanceId: string, digest: string): string;
 }
 
+// research direction, topic, model family, model name, version, optional variant, as in cr-effort-claude-haiku-5.5-equiv
+const MODEL_CONDITION = /^([a-z]+-[a-z]+)-([a-z]+)-[a-z]+-(\d+(?:\.\d+)*)(?:-.+)?$/;
+
+// The vault branch is the research direction and topic, with the model family and version as folders inside it, so one
+// experiment keeps one branch however many model families it runs.
+function vaultLocation(condition: Condition, runId: string): { vaultBranch: string; vaultPath: string } {
+  const match = MODEL_CONDITION.exec(condition);
+  if (match === null) return { vaultBranch: condition, vaultPath: runId };
+  const [, directionTopic, modelFamily, version] = match;
+  return { vaultBranch: directionTopic, vaultPath: `${modelFamily}/${version}/${runId}` };
+}
+
 export function resourceNames(condition: Condition, runId: string): ResourceNames {
   const gcp = gcpId(condition);
-  const legacy = condition === LEGACY_CONDITION;
-  const local = legacy ? LEGACY_LOCAL_PREFIX : gcp;
-  const smoke = legacy ? LEGACY_SMOKE_NAME : `${gcp}-smoke`;
-  const mvp = `${local}-mvp`;
+  const mvp = `${gcp}-mvp`;
   const fullVm = `${vmPrefix(condition)}-${runId}`;
-  const fullNetwork = `${local}-smoke-${runId}`;
+  const fullNetwork = `${gcp}-smoke-${runId}`;
   const compact = `${vmPrefix(condition)}-${compactRunId(condition, runId)}`;
   const vm = fullVm.length <= DNS_LABEL_MAX_LENGTH ? fullVm : compact;
   const batchNetwork = proxyName(fullNetwork).length <= DNS_LABEL_MAX_LENGTH ? fullNetwork : compact;
@@ -327,10 +375,9 @@ export function resourceNames(condition: Condition, runId: string): ResourceName
     studyLabel: `${STUDY_LABEL_KEY}=${gcp}`,
     batchNetwork,
     batchProxy: proxyName(batchNetwork),
-    vaultBranch: legacy ? `${smoke}/${runId}` : `${condition}/smoke/${runId}`,
-    vaultPath: legacy ? `${LEGACY_VAULT_ROOT}/${smoke}/${runId}` : `${condition}/smoke/${runId}`,
-    vaultAuthor: smoke,
-    vaultCommitMessage: `${legacy ? LEGACY_LOCAL_PREFIX : condition} smoke results for ${runId}`,
+    ...vaultLocation(condition, runId),
+    vaultAuthor: `${gcp}-smoke`,
+    vaultCommitMessage: `${condition} smoke results for ${runId}`,
     reviewOutDir: (mode) => `runs/${mvp}-${mode}-${runId}`,
     reviewContainer: (suffix) => `${mvp}-${suffix}`,
     reviewNetwork: (suffix) => `${mvp}-net-${suffix}`,
@@ -356,12 +403,13 @@ function reviewImageTag(condition: Condition, runId: string, instanceId: string,
   return tag;
 }
 
-const VM_PREFIXES = [...new Set(CONDITIONS.map(vmPrefix)), PRE_CONDITION_SMOKE_NAME];
-const VM_NAME_PATTERN = new RegExp(`^(?:${VM_PREFIXES.join("|")})-(.+)$`);
-
-export function runIdOfVm(name: string): string {
-  return VM_NAME_PATTERN.exec(name)?.[1] ?? name;
+export function vmRunIdReader(conditions: readonly Condition[]): (name: string) => string {
+  const prefixes = [...new Set(conditions.map(vmPrefix))].map(RegExp.escape);
+  const pattern = new RegExp(`^(?:${prefixes.join("|")})-(.+)$`);
+  return (name) => pattern.exec(name)?.[1] ?? name;
 }
+
+export const runIdOfVm = vmRunIdReader(CONDITIONS);
 
 const MAX_CAPTURED_BYTES = 64 * 1024 * 1024;
 const SHELL_SAFE = /^[\w@%+=:,./-]+$/;

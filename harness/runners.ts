@@ -1,8 +1,11 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { join } from "node:path";
 
+import { DEFAULT_PROVIDER } from "./models.ts";
+import type { PreflightCheck } from "./preflight.ts";
+import { apiKeyEnvs, type Provider, type RunFile } from "./providers/index.ts";
+
 export const PLATFORM = "linux/amd64";
-export const API_KEY_ENV = "ANTHROPIC_API_KEY";
 export const FIXED_AUTHOR_NAME = "Candidate Author";
 export const FIXED_AUTHOR_EMAIL = "candidate@example.invalid";
 export const FIXED_EPOCH_SECONDS = 946684800;
@@ -20,6 +23,7 @@ export const REVIEWER_ENV = [
   "LC_ALL=C.UTF-8",
 ];
 
+export const RUN_FILES_CHECK = "provider_files_written";
 const EXEC_TIMEOUT_MS = 30 * 60_000;
 const MODEL_TIMEOUT_MS = 60 * 60_000;
 
@@ -44,8 +48,8 @@ export interface ModelResult {
 }
 
 export interface ModelRunner {
-  command(claudeArgv: string[]): string[];
-  run(claudeArgv: string[], prompt: string): Promise<ModelResult>;
+  command(claudeArgv: string[], runEnv?: Readonly<Record<string, string>>): string[];
+  run(claudeArgv: string[], prompt: string, runEnv?: Readonly<Record<string, string>>): Promise<ModelResult>;
 }
 
 export const STDIO_GRACE_MS = 2_000;
@@ -128,10 +132,27 @@ export function dockerModelExecArgs(
   name: string,
   claudeArgv: string[],
   extraEnv: Record<string, string> = {},
+  providers: readonly Provider[] = [DEFAULT_PROVIDER],
 ): string[] {
   const assignments = [...REVIEWER_ENV, ...Object.entries(extraEnv).map(([key, value]) => `${key}=${value}`)];
-  const envArgs = assignments.flatMap((assignment) => ["--env", assignment]);
-  return ["exec", "-i", "--env", API_KEY_ENV, ...envArgs, "-w", "/testbed", name, ...claudeArgv];
+  const envArgs = [...apiKeyEnvs(providers), ...assignments].flatMap((assignment) => ["--env", assignment]);
+  return ["exec", "-i", ...envArgs, "-w", "/testbed", name, ...claudeArgv];
+}
+
+export function runFileArgv(file: RunFile): string[] {
+  return file.content === undefined
+    ? ["mkdir", "-p", file.path]
+    : ["sh", "-c", 'mkdir -p "$(dirname "$1")" && cat > "$1"', "sh", file.path];
+}
+
+export async function writeRunFiles(container: ContainerRunner, files: readonly RunFile[]): Promise<PreflightCheck> {
+  for (const file of files) {
+    const written = await container.exec(runFileArgv(file), { stdin: file.content });
+    if (written.code !== 0) {
+      return { id: RUN_FILES_CHECK, passed: false, detail: `${file.path}: exit ${written.code} ${written.stderr}`.trim().slice(0, 300) };
+    }
+  }
+  return { id: RUN_FILES_CHECK, passed: true, detail: files.map((file) => file.path).join(", ").slice(0, 300) };
 }
 
 export class DockerContainer implements ContainerRunner {
@@ -180,24 +201,31 @@ export class DockerModel implements ModelRunner {
   private readonly containerName: string;
   private readonly extraEnv: Record<string, string>;
   private readonly timeoutMs: number;
+  private readonly providers: readonly Provider[];
 
   constructor(
     containerName: string,
     extraEnv: Record<string, string> = {},
     timeoutMs = MODEL_TIMEOUT_MS,
+    providers: readonly Provider[] = [DEFAULT_PROVIDER],
   ) {
     this.containerName = containerName;
     this.extraEnv = extraEnv;
     this.timeoutMs = timeoutMs;
+    this.providers = providers;
   }
 
-  command(claudeArgv: string[]): string[] {
-    return ["docker", ...dockerModelExecArgs(this.containerName, claudeArgv, this.extraEnv)];
+  command(claudeArgv: string[], runEnv: Readonly<Record<string, string>> = {}): string[] {
+    return ["docker", ...this.execArgs(claudeArgv, runEnv)];
   }
 
-  async run(claudeArgv: string[], prompt: string): Promise<ModelResult> {
+  private execArgs(claudeArgv: string[], runEnv: Readonly<Record<string, string>>): string[] {
+    return dockerModelExecArgs(this.containerName, claudeArgv, { ...this.extraEnv, ...runEnv }, this.providers);
+  }
+
+  async run(claudeArgv: string[], prompt: string, runEnv: Readonly<Record<string, string>> = {}): Promise<ModelResult> {
     const started = Date.now();
-    const args = dockerModelExecArgs(this.containerName, claudeArgv, this.extraEnv);
+    const args = this.execArgs(claudeArgv, runEnv);
     const result = await spawnCollect("docker", args, {
       stdin: prompt,
       timeoutMs: this.timeoutMs,
@@ -290,7 +318,7 @@ export class StubContainer implements ContainerRunner {
 
   private cleanCurl(command: string): Partial<ExecResult> {
     if (command.includes("--noproxy")) return { code: 7 };
-    return command.includes("api.anthropic.com") ? { stdout: "200" } : { code: 56, stdout: "403" };
+    return command.includes(DEFAULT_PROVIDER.egressHost) ? { stdout: "200" } : { code: 56, stdout: "403" };
   }
 
   private cleanRun(command: string): Partial<ExecResult> {
@@ -298,7 +326,9 @@ export class StubContainer implements ContainerRunner {
     if (command === `cat ${ENVIRONMENT_PATH}`) return { stdout: this.environmentFile };
     const fixed = [FIXED_AUTHOR_NAME, FIXED_AUTHOR_EMAIL, FIXED_EPOCH_SECONDS, FIXED_EPOCH_SECONDS];
     if (command.includes("printenv")) return { code: 1 };
-    if (command.includes("claude --version")) return { stdout: "2.1.311 (Claude Code)\n" };
+    if (command.includes(DEFAULT_PROVIDER.versionArgv().join(" "))) {
+      return { stdout: `${DEFAULT_PROVIDER.cliVersion} (Claude Code)\n` };
+    }
     if (command.includes("import django")) {
       return { stdout: `${REVIEWER_PYTHON} /testbed/django/__init__.py\n` };
     }

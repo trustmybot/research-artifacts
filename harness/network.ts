@@ -4,8 +4,9 @@ import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { proxyName } from "./gcp/common.ts";
-import { API_KEY_ENV, spawnCollect, type ExecResult } from "./runners.ts";
-import { PROXY_PORT, PROXY_READY_LINE } from "./smoke/allowlist-proxy.ts";
+import { apiKeyEnvs, egressTargets, type Provider } from "./providers/index.ts";
+import { spawnCollect, type ExecResult } from "./runners.ts";
+import { PROXY_PORT, PROXY_READY_LINE, PROXY_TARGETS_ENV } from "./smoke/allowlist-proxy.ts";
 
 const DOCKER_TIMEOUT_MS = 5 * 60_000;
 const READY_TIMEOUT_MS = 30_000;
@@ -14,7 +15,6 @@ const PROXY_IMAGE = "cr-allowlist-proxy:local";
 const PROXY_DOCKERFILE = join(import.meta.dirname, "docker", "proxy.Dockerfile");
 const PROXY_CONTEXT = join(import.meta.dirname, "smoke");
 const OWNER_LABEL = "cr.owner-pid";
-const LEGACY_OWNER_LABEL = "c4-c.owner-pid";
 const PROXY_ALIAS = "cr-proxy";
 
 export type DockerCli = (args: string[]) => Promise<ExecResult>;
@@ -31,21 +31,25 @@ export interface ClosedNetworkOptions {
   name: string;
   outDir: string;
   env: NodeJS.ProcessEnv;
+  providers: readonly Provider[];
   readyTimeoutMs?: number;
 }
 
 export interface ClosedNetwork {
   proxyUrl: string;
   modelEnv: Record<string, string>;
+  providers: readonly Provider[];
   close(): Promise<void>;
 }
 
 const dockerCli: DockerCli = (args) =>
   spawnCollect("docker", args, { timeoutMs: DOCKER_TIMEOUT_MS });
 
-export function scrubber(env: NodeJS.ProcessEnv): (text: string) => string {
-  const secret = env[API_KEY_ENV];
-  return (text) => (secret ? text.split(secret).join("[REDACTED]") : text);
+export function scrubber(env: NodeJS.ProcessEnv, providers: readonly Provider[]): (text: string) => string {
+  const secrets = apiKeyEnvs(providers)
+    .flatMap((name) => env[name] || [])
+    .sort((a, b) => b.length - a.length);
+  return (text) => secrets.reduce((scrubbed, secret) => scrubbed.split(secret).join("[REDACTED]"), text);
 }
 
 export function followDockerLogs(
@@ -110,12 +114,15 @@ async function sweepDeadOwners(
     }
   };
 
-  const lines: string[] = [];
-  for (const label of [OWNER_LABEL, LEGACY_OWNER_LABEL]) {
-    const listed = await attempt(["network", "ls", "--filter", `label=${label}`, "--format", `{{.Name}} {{.Label "${label}"}}`]);
-    lines.push(...(listed?.stdout.split("\n") ?? []));
-  }
-  for (const line of lines) {
+  const listed = await attempt([
+    "network",
+    "ls",
+    "--filter",
+    `label=${OWNER_LABEL}`,
+    "--format",
+    `{{.Name}} {{.Label "${OWNER_LABEL}"}}`,
+  ]);
+  for (const line of listed?.stdout.split("\n") ?? []) {
     const owned = /^(\S+) ([1-9]\d*)$/.exec(line.trim());
     if (owned === null || isAlive(Number(owned[2]))) continue;
     const network = owned[1];
@@ -132,11 +139,14 @@ export async function openClosedNetwork(
   options: ClosedNetworkOptions,
   { docker, followLogs, isAlive }: DockerHost = dockerHost,
 ): Promise<ClosedNetwork> {
-  const { name, outDir, env, readyTimeoutMs = READY_TIMEOUT_MS } = options;
+  const { name, outDir, env, providers, readyTimeoutMs = READY_TIMEOUT_MS } = options;
+  const targets = egressTargets(providers);
+  if (targets.length === 0) throw new Error("a closed network needs at least one model provider to reach");
   const proxy = proxyName(name);
   const logsArgs = ["logs", proxy];
   const logPath = join(outDir, "proxy.log");
-  const warn = (message: string): void => console.error(scrubber(env)(message));
+  const scrub = scrubber(env, providers);
+  const warn = (message: string): void => console.error(scrub(message));
 
   const must = async (args: string[]): Promise<ExecResult> => {
     const result = await docker(args);
@@ -151,7 +161,7 @@ export async function openClosedNetwork(
   const scrubLiveLog = (): void => {
     try {
       if (!existsSync(logPath)) return;
-      writeFileSync(logPath, scrubber(env)(withoutReadyLine(readFileSync(logPath, "utf8"))));
+      writeFileSync(logPath, scrub(withoutReadyLine(readFileSync(logPath, "utf8"))));
     } catch (error) {
       warn(`proxy log scrub failed: ${(error as Error).message}`);
     }
@@ -192,7 +202,17 @@ export async function openClosedNetwork(
     await must(["network", "create", "--internal", "--label", `${OWNER_LABEL}=${process.pid}`, name]);
     removals.unshift(["network", "rm", name]);
     removals.unshift(["rm", "-f", proxy]);
-    await must(["run", "-d", "--name", proxy, "--network", "bridge", PROXY_IMAGE]);
+    await must([
+      "run",
+      "-d",
+      "--name",
+      proxy,
+      "--network",
+      "bridge",
+      "--env",
+      `${PROXY_TARGETS_ENV}=${targets.join(",")}`,
+      PROXY_IMAGE,
+    ]);
     stopFollower = followLogs(proxy, logPath, warn);
     await must(["network", "connect", "--alias", PROXY_ALIAS, name, proxy]);
     await waitForReady();
@@ -207,18 +227,15 @@ export async function openClosedNetwork(
   const proxyUrl = `http://${PROXY_ALIAS}:${PROXY_PORT}`;
   return {
     proxyUrl,
-    modelEnv: {
-      HTTPS_PROXY: proxyUrl,
-      DISABLE_TELEMETRY: "1",
-      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
-    },
+    modelEnv: { HTTPS_PROXY: proxyUrl },
+    providers,
     close: async () => {
       const failures: string[] = [];
       await stopFollower();
       try {
         const { stdout, stderr } = await must(logsArgs);
         mkdirSync(outDir, { recursive: true });
-        writeFileSync(logPath, scrubber(env)(`${stdout}${withoutReadyLine(stderr)}`));
+        writeFileSync(logPath, scrub(`${stdout}${withoutReadyLine(stderr)}`));
       } catch (error) {
         failures.push(`proxy log capture failed: ${(error as Error).message}`);
         scrubLiveLog();

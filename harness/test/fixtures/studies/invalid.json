@@ -1,0 +1,18 @@
+{
+  "id": "fixture-invalid",
+  "version": 1,
+  "condition": "cr-not-a-condition",
+  "colour": "blue",
+  "run": {
+    "patches": "harness/test/fixtures/studies/no-such-patches.json",
+    "models": [
+      { "model": "claude-opus-5-5", "efforts": ["max"], "temperature": 0 },
+      { "model": "gpt-unknown", "efforts": ["high"] }
+    ],
+    "arms": ["c", "z9"],
+    "repeats": 1,
+    "review_budget_usd": 4,
+    "batch_budget_usd": 20,
+    "budget": 3
+  }
+}

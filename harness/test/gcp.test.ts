@@ -19,6 +19,7 @@ import "./gcp-test-infra.ts";
 import {
   ACCOUNT,
   API_KEY_SECRET,
+  apiKeySecret,
   BUCKET_NAME,
   canonicalArms,
   CONDITIONS,
@@ -29,20 +30,24 @@ import {
   infraRefusal,
   LABEL,
   loadInfra,
+  modelsRunIdSuffix,
   placeholderFields,
   PROJECT,
   realExec,
   resourceNames,
   RUN_ID_PATTERN,
+  runIdPattern,
   SERVICE_ACCOUNT,
   VAULT_REPO,
   type Exec,
   type ExecOptions,
   type ExecResult,
 } from "../gcp/common.ts";
-import { API_KEY_COMMAND, runLauncher, type LaunchDeps } from "../gcp/launch.ts";
+import { API_KEY_COMMAND, apiKeyCommand, runLauncher, type LaunchDeps } from "../gcp/launch.ts";
 import { NODE_LINUX_X64_SHA256, NODE_VERSION, renderStartupScript, STARTUP_LOG } from "../gcp/startup-script.ts";
 import { DONE_FILE, runVm, STATS_FILE, sync, type RunParams, type VmDeps } from "../gcp/vm-run.ts";
+import { loadModelRegistry, MODEL_REGISTRY, MODELS_CONFIG_PATH } from "../models.ts";
+import { ALL_PROVIDERS } from "../providers/index.ts";
 
 const OK: ExecResult = { code: 0, stdout: "", stderr: "" };
 const FAILED: ExecResult = { code: 1, stdout: "", stderr: "boom" };
@@ -51,8 +56,12 @@ const SHORT_SHA = "34c414f";
 const RUN_ID = `20261031t212238z-${SHORT_SHA}`;
 const FAKE_API_KEY = "fake-key-value-for-tests";
 const FAKE_DEPLOY_KEY = "fake-deploy-key\n";
+const OTHER_PROVIDERS = ALL_PROVIDERS.filter((provider) => apiKeySecret(provider) !== API_KEY_SECRET);
+const FAKE_OTHER_PROVIDER_KEYS = new Map(OTHER_PROVIDERS.map((provider) => [apiKeySecret(provider), `fake-${provider.name}-key-for-tests`]));
 const BUCKET_URL = `gs://${BUCKET_NAME}`;
-const VM_PREFIX = "c4-c-smoke-";
+const VM_PREFIX = "cr-effort-";
+const STUDY_BRANCH = "cr-effort";
+const STUDY_VAULT_PATH = `claude/5.5/${RUN_ID}`;
 
 interface Call {
   argv: string[];
@@ -110,16 +119,16 @@ function setupResponder(existing: boolean): Responder {
 
 describe("project constants", () => {
   test("the bucket and service account follow the project", () => {
-    assert.equal(BUCKET_NAME, `${PROJECT}-c4-smoke`);
-    assert.equal(SERVICE_ACCOUNT, `c4-smoke@${PROJECT}.iam.gserviceaccount.com`);
+    assert.equal(BUCKET_NAME, `${PROJECT}-cr-runs`);
+    assert.equal(SERVICE_ACCOUNT, `cr-runner@${PROJECT}.iam.gserviceaccount.com`);
     assert.deepEqual(placeholderFields(INFRA), []);
   });
 
-  test("the legacy effort study keeps the old VM prefix and shared infrastructure keeps its names", () => {
+  test("cr-effort-claude-opus-5.5 gets the standard VM prefix and shared infrastructure keeps its names", () => {
     assert.equal(resourceNames("cr-effort-claude-opus-5.5", RUN_ID).vm, `${VM_PREFIX}${RUN_ID}`);
-    assert.equal(LABEL, "purpose=c4-smoke");
-    assert.equal(API_KEY_SECRET, "c4-anthropic-api-key");
-    assert.equal(DEPLOY_KEY_SECRET, "c4-vault-deploy-key");
+    assert.equal(LABEL, "purpose=cr-run");
+    assert.equal(API_KEY_SECRET, "cr-anthropic-api-key");
+    assert.equal(DEPLOY_KEY_SECRET, "cr-vault-deploy-key");
   });
 });
 
@@ -227,7 +236,7 @@ describe("launch.ts mutation guard", () => {
     const deps = launcherDeps(exec);
     assert.equal(runLauncher(["start", "--condition", "cr-effort-claude-opus-5.5"], deps), 0);
     assert.deepEqual(calls.map((call) => call.argv), [["git", "-C", "/repo", "rev-parse", "--short=7", "HEAD"]]);
-    assert.match(deps.output.join("\n"), new RegExp(`c4-c-smoke-${RUN_ID}`));
+    assert.match(deps.output.join("\n"), new RegExp(`${VM_PREFIX}${RUN_ID}`));
   });
 
   test("status runs only gcloud reads", () => {
@@ -269,12 +278,12 @@ describe("launch.ts setup --yes", () => {
     const find = (...words: string[]) => argvs.find((argv) => has(argv, ...words));
 
     assert.ok(find("services", "enable", "compute.googleapis.com", "iam.googleapis.com", "secretmanager.googleapis.com", "storage.googleapis.com"));
-    assert.ok(find("buckets", "create", BUCKET_URL, "--uniform-bucket-level-access", "--labels=purpose=c4-smoke"));
-    assert.ok(find("service-accounts", "create", "c4-smoke"));
-    assert.ok(find("secrets", "create", "c4-anthropic-api-key"));
-    assert.ok(find("secrets", "create", "c4-vault-deploy-key"));
+    assert.ok(find("buckets", "create", BUCKET_URL, "--uniform-bucket-level-access", "--labels=purpose=cr-run"));
+    assert.ok(find("service-accounts", "create", "cr-runner"));
+    assert.ok(find("secrets", "create", "cr-anthropic-api-key"));
+    assert.ok(find("secrets", "create", "cr-vault-deploy-key"));
     const member = `--member=serviceAccount:${SERVICE_ACCOUNT}`;
-    for (const secret of ["c4-anthropic-api-key", "c4-vault-deploy-key"]) {
+    for (const secret of ["cr-anthropic-api-key", "cr-vault-deploy-key"]) {
       assert.ok(find("secrets", "add-iam-policy-binding", secret, member, "--role=roles/secretmanager.secretAccessor"));
     }
     assert.ok(find("buckets", "add-iam-policy-binding", BUCKET_URL, member, "--role=roles/storage.objectAdmin"));
@@ -312,10 +321,10 @@ describe("launch.ts setup --yes", () => {
       argvs.some(
         (argv) =>
           argv[0] === "gh" &&
-          has(argv, "repo", "deploy-key", "add", "--allow-write", "--title", "c4-smoke", "--repo", VAULT_REPO),
+          has(argv, "repo", "deploy-key", "add", "--allow-write", "--title", "cr-runner", "--repo", VAULT_REPO),
       ),
     );
-    assert.ok(argvs.some((argv) => has(argv, "versions", "add", "c4-vault-deploy-key")));
+    assert.ok(argvs.some((argv) => has(argv, "versions", "add", "cr-vault-deploy-key")));
     assert.equal(keyDirs.length, 1);
     assert.equal(existsSync(keyDirs[0]), false);
   });
@@ -354,13 +363,13 @@ describe("launch.ts setup --yes", () => {
   test("an existing secret counts as success, also when it cannot be described", () => {
     const base = setupResponder(false);
     const { calls, deps } = fresh((argv, options) => {
-      const isApiKeyCreate = has(argv, "secrets", "create", "c4-anthropic-api-key");
+      const isApiKeyCreate = has(argv, "secrets", "create", "cr-anthropic-api-key");
       if (isApiKeyCreate) return { code: 1, stdout: "", stderr: "ALREADY_EXISTS: Secret [x] already exists." };
       return base(argv, options);
     });
     assert.equal(runLauncher(["setup", "--yes"], deps), 0);
     assert.ok(
-      calls.some(({ argv }) => has(argv, "add-iam-policy-binding", "c4-anthropic-api-key")),
+      calls.some(({ argv }) => has(argv, "add-iam-policy-binding", "cr-anthropic-api-key")),
       "still grants access on the existing secret",
     );
   });
@@ -368,7 +377,7 @@ describe("launch.ts setup --yes", () => {
   test("another create failure stops setup", () => {
     const base = setupResponder(false);
     const { deps } = fresh((argv, options) =>
-      has(argv, "secrets", "create", "c4-anthropic-api-key") ? FAILED : base(argv, options),
+      has(argv, "secrets", "create", "cr-anthropic-api-key") ? FAILED : base(argv, options),
     );
     assert.equal(runLauncher(["setup", "--yes"], deps), 1);
   });
@@ -378,10 +387,10 @@ describe("launch.ts setup --yes", () => {
     assert.equal(runLauncher(["setup", "--yes"], deps), 0);
     const argvs = calls.map((call) => call.argv);
     assert.equal(argvs.filter((argv) => has(argv, "access")).length, 0);
-    assert.equal(argvs.filter((argv) => has(argv, "versions", "add", "c4-anthropic-api-key")).length, 0);
+    assert.equal(argvs.filter((argv) => has(argv, "versions", "add", "cr-anthropic-api-key")).length, 0);
     assert.equal(
       API_KEY_COMMAND,
-      `pbpaste | gcloud secrets versions add c4-anthropic-api-key --data-file=- --project=${PROJECT} --account=${ACCOUNT}`,
+      `pbpaste | gcloud secrets versions add cr-anthropic-api-key --data-file=- --project=${PROJECT} --account=${ACCOUNT}`,
     );
     assert.ok(deps.output.join("\n").includes(API_KEY_COMMAND));
   });
@@ -421,7 +430,7 @@ describe("launch.ts start --yes", () => {
     assert.ok(archive >= 0 && archive < upload && upload < create);
     const flags = argvs[create];
     for (const flag of [
-      `c4-c-smoke-${RUN_ID}`,
+      `${VM_PREFIX}${RUN_ID}`,
       "--zone=us-central1-a",
       "--machine-type=e2-standard-4",
       "--provisioning-model=STANDARD",
@@ -433,7 +442,7 @@ describe("launch.ts start --yes", () => {
       "--image-family=debian-12",
       "--boot-disk-size=100GB",
       "--boot-disk-type=pd-balanced",
-      "--labels=purpose=c4-smoke,study=cr-effort-claude-opus-5-5",
+      "--labels=purpose=cr-run,study=cr-effort-claude-opus-5-5",
       `--metadata=run-id=${RUN_ID},condition=cr-effort-claude-opus-5.5,seed=7,bucket=${BUCKET_NAME},machine-type=e2-standard-4`,
     ]) {
       assert.ok(flags.includes(flag), flag);
@@ -442,11 +451,11 @@ describe("launch.ts start --yes", () => {
     assert.ok(script.includes("--seed 7"));
     const printed = deps.output.join("\n");
     for (const expected of [
-      `c4-c-smoke-${RUN_ID}`,
+      `${VM_PREFIX}${RUN_ID}`,
       RUN_ID,
       "e2-standard-4",
       `${BUCKET_URL}/runs/${RUN_ID}/`,
-      `branch c4-c-smoke/${RUN_ID}, under c4-effort/c4-c-smoke/${RUN_ID}/`,
+      `branch cr-effort, under claude/5.5/${RUN_ID}/`,
       "launch.ts status",
       "launch.ts cleanup --yes",
     ]) {
@@ -460,14 +469,14 @@ describe("launch.ts start --yes", () => {
     ["no batch at HEAD", (argv) => (has(argv, "cat-file") ? FAILED : undefined), /run-batch/],
     [
       "a secret with no enabled version",
-      (argv) => (has(argv, "versions", "list", "c4-anthropic-api-key") ? OK : undefined),
-      /c4-anthropic-api-key/,
+      (argv) => (has(argv, "versions", "list", "cr-anthropic-api-key") ? OK : undefined),
+      /cr-anthropic-api-key/,
     ],
     [
       "a stopped VM",
       (argv) =>
         has(argv, "instances", "list")
-          ? { ...OK, stdout: JSON.stringify([{ name: "c4-c-smoke-x", status: "TERMINATED", zone: "z" }]) }
+          ? { ...OK, stdout: JSON.stringify([{ name: "cr-effort-x", status: "TERMINATED", zone: "z" }]) }
           : undefined,
       /already exists/,
     ],
@@ -475,7 +484,7 @@ describe("launch.ts start --yes", () => {
       "a running VM",
       (argv) =>
         has(argv, "instances", "list")
-          ? { ...OK, stdout: JSON.stringify([{ name: "c4-c-smoke-x", status: "RUNNING", zone: "z" }]) }
+          ? { ...OK, stdout: JSON.stringify([{ name: "cr-effort-x", status: "RUNNING", zone: "z" }]) }
           : undefined,
       /already exists/,
     ],
@@ -493,7 +502,7 @@ describe("launch.ts start --yes", () => {
 });
 
 describe("launch.ts cleanup --yes and status", () => {
-  const LABELS = { purpose: "c4-smoke" };
+  const LABELS = { purpose: "cr-run" };
   const ZONE_URL = "https://www.googleapis.com/compute/v1/projects/p/zones/us-central1-a";
 
   function withVms(vms: object[]) {
@@ -501,34 +510,14 @@ describe("launch.ts cleanup --yes and status", () => {
   }
 
   test("filters on the label and deletes a stopped VM", () => {
-    const { exec, calls } = withVms([{ name: "c4-c-smoke-a", status: "TERMINATED", zone: ZONE_URL, labels: LABELS }]);
+    const { exec, calls } = withVms([{ name: "cr-effort-a", status: "TERMINATED", zone: ZONE_URL, labels: LABELS }]);
     assert.equal(runLauncher(["cleanup", "--yes"], launcherDeps(exec)), 0);
     assertGcloudFlags(calls);
-    assert.ok(calls[0].argv.includes("--filter=labels.purpose=c4-smoke"));
-    assert.ok(has(calls[1].argv, "instances", "delete", "c4-c-smoke-a", "--zone=us-central1-a"));
+    assert.ok(calls[0].argv.includes("--filter=labels.purpose=cr-run"));
+    assert.ok(has(calls[1].argv, "instances", "delete", "cr-effort-a", "--zone=us-central1-a"));
   });
 
-  test("the label finds and deletes a stopped VM with the old name", () => {
-    const { exec, calls } = withVms([{ name: "c4-smoke-a", status: "TERMINATED", zone: ZONE_URL, labels: LABELS }]);
-    assert.equal(runLauncher(["cleanup", "--yes"], launcherDeps(exec)), 0);
-    assert.ok(calls[0].argv.includes("--filter=labels.purpose=c4-smoke"));
-    assert.ok(has(calls[1].argv, "instances", "delete", "c4-smoke-a", "--zone=us-central1-a"));
-  });
-
-  test("status reads the run ID of a VM with the old name", () => {
-    const { exec, calls } = withVms([{ name: `c4-smoke-${RUN_ID}`, status: "TERMINATED", zone: ZONE_URL, labels: LABELS }]);
-    assert.equal(runLauncher(["status"], launcherDeps(exec)), 0);
-    assert.ok(calls.some(({ argv }) => has(argv, "storage", "ls", "--recursive", `${BUCKET_URL}/runs/${RUN_ID}/`)));
-  });
-
-  for (const name of [
-    `cr-repo-${RUN_ID}`,
-    `cr-effort-${RUN_ID}`,
-    `cr-testresults-${RUN_ID}`,
-    `cr-skill-${RUN_ID}`,
-    `c4-c-smoke-${RUN_ID}`,
-    `c4-smoke-${RUN_ID}`,
-  ]) {
+  for (const name of [`cr-repo-${RUN_ID}`, `cr-effort-${RUN_ID}`, `cr-testresults-${RUN_ID}`, `cr-skill-${RUN_ID}`]) {
     test(`cleanup deletes and status reads the run ID of ${name.replace(RUN_ID, "<id>")}`, () => {
       const cleaned = withVms([{ name, status: "TERMINATED", zone: ZONE_URL, labels: LABELS }]);
       assert.equal(runLauncher(["cleanup", "--yes"], launcherDeps(cleaned.exec)), 0);
@@ -548,14 +537,14 @@ describe("launch.ts cleanup --yes and status", () => {
       labels: LABELS,
       metadata: { items: [{ key: "startup-script", value: "#!/bin/bash" }, { key: "run-id", value: runId }] },
     };
-    assert.notEqual(vm.name, `c4-c-smoke-${runId}`);
+    assert.notEqual(vm.name, `${VM_PREFIX}${runId}`);
     const { exec, calls } = withVms([vm]);
     assert.equal(runLauncher(["status"], launcherDeps(exec)), 0);
     assert.ok(calls.some(({ argv }) => has(argv, "storage", "ls", "--recursive", `${BUCKET_URL}/runs/${runId}/`)));
   });
 
   test("refuses a RUNNING VM", () => {
-    const { exec, calls } = withVms([{ name: "c4-c-smoke-a", status: "RUNNING", zone: ZONE_URL, labels: LABELS }]);
+    const { exec, calls } = withVms([{ name: "cr-effort-a", status: "RUNNING", zone: ZONE_URL, labels: LABELS }]);
     const deps = launcherDeps(exec);
     assert.equal(runLauncher(["cleanup", "--yes"], deps), 1);
     assert.match(deps.errors.join("\n"), /RUNNING/);
@@ -573,7 +562,7 @@ describe("launch.ts cleanup --yes and status", () => {
       if (has(argv, "instances", "list")) {
         return {
           ...OK,
-          stdout: JSON.stringify([{ name: `c4-c-smoke-${RUN_ID}`, status: "RUNNING", zone: ZONE_URL, labels: LABELS }]),
+          stdout: JSON.stringify([{ name: `${VM_PREFIX}${RUN_ID}`, status: "RUNNING", zone: ZONE_URL, labels: LABELS }]),
         };
       }
       return has(argv, "storage", "ls", "--recursive", `${BUCKET_URL}/runs/${RUN_ID}/`)
@@ -619,7 +608,7 @@ describe("startup script", () => {
 
   test("never traces and never reads a secret", () => {
     assert.doesNotMatch(script, /set -[a-z]*x|xtrace/);
-    assert.doesNotMatch(script, /secrets|c4-anthropic|c4-vault/);
+    assert.doesNotMatch(script, /secrets|cr-anthropic|cr-vault/);
   });
 
   test("hands the project and vault repo to vm-run.ts through the environment, without the Human's account", () => {
@@ -637,8 +626,8 @@ describe("startup script", () => {
   });
 
   test("installs the locked dependencies with the unpacked node, in the code dir, before the run", () => {
-    const enterCode = script.indexOf("cd /opt/c4/code");
-    const install = script.indexOf('PATH=/opt/c4/node/bin:"$PATH" /opt/c4/node/bin/npm ci');
+    const enterCode = script.indexOf("cd /opt/cr/code");
+    const install = script.indexOf('PATH=/opt/cr/node/bin:"$PATH" /opt/cr/node/bin/npm ci');
     const run = script.indexOf("harness/gcp/vm-run.ts run");
     assert.ok(script.indexOf("--strip-components=1") < enterCode);
     assert.ok(enterCode > 0 && enterCode < install && install < run);
@@ -704,8 +693,10 @@ function vmFixture(respond: Responder = () => undefined) {
   const { exec, calls } = recorder((argv, options) => {
     const override = respond(argv, options);
     if (override) return override;
-    if (has(argv, "access", "--secret=c4-anthropic-api-key")) return { ...OK, stdout: FAKE_API_KEY };
-    if (has(argv, "access", "--secret=c4-vault-deploy-key")) return { ...OK, stdout: FAKE_DEPLOY_KEY };
+    if (has(argv, "access", "--secret=cr-anthropic-api-key")) return { ...OK, stdout: FAKE_API_KEY };
+    if (has(argv, "access", "--secret=cr-vault-deploy-key")) return { ...OK, stdout: FAKE_DEPLOY_KEY };
+    const otherKey = FAKE_OTHER_PROVIDER_KEYS.get(String(argv.find((arg) => arg.startsWith("--secret="))?.slice("--secret=".length)));
+    if (has(argv, "access") && otherKey !== undefined) return { ...OK, stdout: otherKey };
     if (argv[0] === "df") return { ...OK, stdout: "Used\n12500000000\n" };
     return undefined;
   });
@@ -737,8 +728,8 @@ function isPush(argv: string[]): boolean {
 }
 
 describe("vm-run.ts sync", () => {
-  test("copies to GCS, then pushes to a new vault branch", () => {
-    const fixture = vmFixture((argv) => (has(argv, "rev-parse") ? FAILED : undefined));
+  test("copies to GCS, then appends to the existing study vault branch under the model family and version folders", () => {
+    const fixture = vmFixture();
     mkdirSync(fixture.results, { recursive: true });
     writeFileSync(join(fixture.results, "run.json"), "{}");
     const outcome = sync(fixture.params, fixture.deps);
@@ -746,15 +737,54 @@ describe("vm-run.ts sync", () => {
     assert.equal(outcome.vaultPushOk, true);
     const argvs = fixture.calls.map((call) => call.argv);
     const copy = argvs.findIndex(isGcsCopy);
+    const fetch = argvs.findIndex((argv) => has(argv, "fetch", "--depth=1", "origin", `refs/heads/${STUDY_BRANCH}`));
+    const reset = argvs.findIndex((argv) => has(argv, "reset", "--hard", "FETCH_HEAD"));
+    const add = argvs.findIndex((argv) => has(argv, "add", "-f", STUDY_VAULT_PATH));
     const push = argvs.findIndex(isPush);
-    assert.ok(copy >= 0 && copy < push);
+    assert.ok(copy >= 0 && copy < fetch && fetch < reset && reset < add && add < push);
     assert.ok(argvs[copy].includes(`${BUCKET_URL}/runs/${RUN_ID}`));
     assert.ok(argvs.some((argv) => has(argv, "remote", "add", "origin", `git@github.com:${VAULT_REPO}.git`)));
-    assert.ok(argvs.some((argv) => has(argv, "add", "-f", join("c4-effort", "c4-c-smoke", RUN_ID))));
-    assert.ok(argvs.some((argv) => has(argv, "checkout", "-b", `c4-c-smoke/${RUN_ID}`)));
-    assert.ok(argvs[push].includes(`HEAD:refs/heads/c4-c-smoke/${RUN_ID}`));
-    const copied = join(fixture.params.work, "vault", "c4-effort", "c4-c-smoke", RUN_ID, "run.json");
+    assert.ok(!argvs.some((argv) => has(argv, "refs/heads/main")));
+    assert.ok(argvs[push].includes(`HEAD:refs/heads/${STUDY_BRANCH}`));
+    const copied = join(fixture.params.work, "vault", STUDY_VAULT_PATH, "run.json");
     assert.equal(readFileSync(copied, "utf8"), "{}");
+  });
+
+  test("starts the study vault branch from main when it does not exist yet", () => {
+    const fixture = vmFixture((argv) => (has(argv, "fetch", `refs/heads/${STUDY_BRANCH}`) ? FAILED : undefined));
+    mkdirSync(fixture.results, { recursive: true });
+    writeFileSync(join(fixture.results, "run.json"), "{}");
+    assert.equal(sync(fixture.params, fixture.deps).vaultPushOk, true);
+    const argvs = fixture.calls.map((call) => call.argv);
+    const branchFetch = argvs.findIndex((argv) => has(argv, "fetch", `refs/heads/${STUDY_BRANCH}`));
+    const mainFetch = argvs.findIndex((argv) => has(argv, "fetch", "--depth=1", "origin", "refs/heads/main"));
+    const reset = argvs.findIndex((argv) => has(argv, "reset", "--hard", "FETCH_HEAD"));
+    assert.ok(branchFetch >= 0 && branchFetch < mainFetch && mainFetch < reset);
+    assert.ok(argvs.find(isPush)?.includes(`HEAD:refs/heads/${STUDY_BRANCH}`));
+  });
+
+  test("a rejected push refetches the study branch, rebuilds the run folder and pushes again", () => {
+    let pushes = 0;
+    const rejected = { code: 1, stdout: "", stderr: "! [rejected] HEAD -> cr-effort (fetch first)" };
+    const fixture = vmFixture((argv) => (isPush(argv) && ++pushes === 1 ? rejected : undefined));
+    mkdirSync(fixture.results, { recursive: true });
+    writeFileSync(join(fixture.results, "run.json"), "{}");
+    assert.equal(sync(fixture.params, fixture.deps).vaultPushOk, true);
+    const argvs = fixture.calls.map((call) => call.argv);
+    assert.equal(argvs.filter(isPush).length, 2);
+    assert.equal(argvs.filter((argv) => has(argv, "fetch", `refs/heads/${STUDY_BRANCH}`)).length, 2);
+    assert.equal(argvs.filter((argv) => has(argv, "reset", "--hard", "FETCH_HEAD")).length, 2);
+    assert.equal(argvs.filter((argv) => has(argv, "add", "-f", STUDY_VAULT_PATH)).length, 2);
+    assert.ok(fixture.logs.some((line) => line.includes("attempt 1 of 5") && line.includes("[rejected]")), fixture.logs.join("\n"));
+  });
+
+  test("gives up after 5 rejected pushes and reports the last error", () => {
+    const fixture = vmFixture((argv) => (isPush(argv) ? { code: 1, stdout: "", stderr: "! [rejected] (fetch first)" } : undefined));
+    const outcome = sync(fixture.params, fixture.deps);
+    assert.equal(outcome.vaultPushOk, false);
+    assert.equal(outcome.gcsCopyOk, true);
+    assert.equal(fixture.calls.filter((call) => isPush(call.argv)).length, 5);
+    assert.ok(fixture.logs.some((line) => /vault push failed.*after 5 attempts.*\[rejected\]/.test(line)), fixture.logs.join("\n"));
   });
 
   test("never force-pushes and never pushes main", () => {
@@ -804,7 +834,7 @@ describe("vm-run.ts sync", () => {
   });
 
   test("refuses to publish when the key cannot be read for the check", () => {
-    const fixture = vmFixture((argv) => (has(argv, "access", "--secret=c4-anthropic-api-key") ? FAILED : undefined));
+    const fixture = vmFixture((argv) => (has(argv, "access", "--secret=cr-anthropic-api-key") ? FAILED : undefined));
     const outcome = sync(fixture.params, fixture.deps);
     assert.equal(outcome.refused, true);
     assert.equal(fixture.calls.filter(({ argv }) => isGcsCopy(argv) || isPush(argv)).length, 0);
@@ -852,7 +882,7 @@ describe("vm-run.ts sync", () => {
 });
 
 describe("vm-run.ts sync against a real git remote", () => {
-  test("makes a new branch from main, adds a commit per sync and leaves main alone", () => {
+  test("starts the study branch from main, appends each batch's syncs and leaves main and other batches alone", () => {
     const root = mkdtempSync(join(tmpdir(), "cr-vault-"));
     const remote = join(root, "remote.git");
     const seed = join(root, "seed");
@@ -884,33 +914,40 @@ describe("vm-run.ts sync against a real git remote", () => {
     git(seed, "push", "-q", remote, "main");
     const mainBefore = git(remote, "rev-parse", "main");
 
-    const fixture = vmFixture();
-    const stubbed = fixture.deps.exec;
-    const deps: VmDeps = {
+    const againstRemote = (fixture: ReturnType<typeof vmFixture>): VmDeps => ({
       ...fixture.deps,
       exec: (argv, options) => {
-        if (argv[0] !== "git") return stubbed(argv, options);
+        if (argv[0] !== "git") return fixture.deps.exec(argv, options);
         const rewritten = argv.map((arg) => (arg.startsWith("git@github.com:") ? remote : arg));
         const env = { ...vmEnv, GIT_SSH_COMMAND: options?.env?.GIT_SSH_COMMAND };
         return realExec(rewritten, { ...options, env });
       },
-    };
+    });
+    const fixture = vmFixture();
+    const deps = againstRemote(fixture);
     mkdirSync(fixture.results, { recursive: true });
     writeFileSync(join(fixture.results, "one.json"), "1");
     assert.equal(sync(fixture.params, deps).vaultPushOk, true, fixture.logs.join("\n"));
+
+    const otherRunId = `${RUN_ID}-r2`;
+    const other = vmFixture();
+    mkdirSync(other.results, { recursive: true });
+    writeFileSync(join(other.results, "other.json"), "o");
+    assert.equal(sync({ ...other.params, runId: otherRunId }, againstRemote(other)).vaultPushOk, true, other.logs.join("\n"));
+
     writeFileSync(join(fixture.results, "two.json"), "2");
     assert.equal(sync(fixture.params, deps).vaultPushOk, true, fixture.logs.join("\n"));
 
-    const branch = `c4-c-smoke/${RUN_ID}`;
     assert.equal(git(remote, "rev-parse", "main"), mainBefore);
-    assert.equal(git(remote, "merge-base", "main", branch), mainBefore);
-    const files = git(remote, "ls-tree", "-r", "--name-only", branch).split("\n");
+    assert.equal(git(remote, "merge-base", "main", STUDY_BRANCH), mainBefore);
+    const files = git(remote, "ls-tree", "-r", "--name-only", STUDY_BRANCH).split("\n");
     for (const name of ["one.json", "two.json", STATS_FILE]) {
-      assert.ok(files.includes(`c4-effort/c4-c-smoke/${RUN_ID}/${name}`), name);
+      assert.ok(files.includes(`${STUDY_VAULT_PATH}/${name}`), name);
     }
+    assert.ok(files.includes(`claude/5.5/${otherRunId}/other.json`), "another batch's folder stays on the study branch");
     assert.ok(files.includes("README.md"));
-    assert.ok(Number(git(remote, "rev-list", "--count", `main..${branch}`)) >= 2);
-    assert.equal(git(remote, "log", "-1", "--format=%an|%s", branch), `c4-c-smoke|cr smoke results for ${RUN_ID}`);
+    assert.ok(Number(git(remote, "rev-list", "--count", `main..${STUDY_BRANCH}`)) >= 3);
+    assert.equal(git(remote, "log", "-1", "--format=%an|%s", STUDY_BRANCH), `cr-effort-claude-opus-5-5-smoke|cr-effort-claude-opus-5.5 smoke results for ${RUN_ID}`);
   });
 });
 
@@ -952,7 +989,7 @@ describe("vm-run.ts run", () => {
   });
 
   test("writes DONE.json when a secret cannot be read", () => {
-    const fixture = vmFixture((argv) => (has(argv, "access", "--secret=c4-anthropic-api-key") ? FAILED : undefined));
+    const fixture = vmFixture((argv) => (has(argv, "access", "--secret=cr-anthropic-api-key") ? FAILED : undefined));
     assert.equal(runVm(fixture.params, fixture.deps), 1);
     const record = done(fixture.results);
     assert.equal(record.batch_exit_code, null);
@@ -980,8 +1017,8 @@ describe("vm-run.ts run", () => {
       assert.equal(options?.env?.ANTHROPIC_API_KEY === FAKE_API_KEY, isBatch(argv), argv.join(" "));
     }
     assert.ok(!fixture.logs.join("\n").includes(FAKE_API_KEY));
-    assert.ok(fixture.calls.some(({ argv }) => has(argv, "versions", "access", "latest", "--secret=c4-anthropic-api-key")));
-    assert.ok(fixture.calls.some(({ argv }) => has(argv, "versions", "access", "latest", "--secret=c4-vault-deploy-key")));
+    assert.ok(fixture.calls.some(({ argv }) => has(argv, "versions", "access", "latest", "--secret=cr-anthropic-api-key")));
+    assert.ok(fixture.calls.some(({ argv }) => has(argv, "versions", "access", "latest", "--secret=cr-vault-deploy-key")));
   });
 
   test("runs the batch contract with a checkpoint that re-invokes sync", () => {
@@ -1030,7 +1067,7 @@ describe("vm-run.ts source cache seed", () => {
     const seed = argvs.findIndex(isCacheSeed);
     const batch = argvs.findIndex(isBatch);
     assert.ok(seed >= 0 && seed < batch);
-    assert.ok(argvs.findIndex((argv) => has(argv, "access", "--secret=c4-vault-deploy-key")) < seed);
+    assert.ok(argvs.findIndex((argv) => has(argv, "access", "--secret=cr-vault-deploy-key")) < seed);
     const cacheDir = join(fixture.deps.codeDir, "runs", "cache");
     assert.deepEqual(argvs[seed], [
       "gcloud",
@@ -1161,8 +1198,8 @@ describe("resume from an earlier run", () => {
           `--metadata=run-id=${RUN_ID},condition=cr-effort-claude-opus-5.5,seed=7,bucket=${BUCKET_NAME},machine-type=e2-standard-4,resume-from=${PRIOR}`,
         ),
       );
-      assert.ok(create.includes(`c4-c-smoke-${RUN_ID}`), "a resume is a new VM with a new run id");
-      assert.ok(script.includes(`--work /opt/c4 --resume-from ${PRIOR}\n`));
+      assert.ok(create.includes(`${VM_PREFIX}${RUN_ID}`), "a resume is a new VM with a new run id");
+      assert.ok(script.includes(`--work /opt/cr --resume-from ${PRIOR}\n`));
       assert.ok(script.includes(`--run-id ${RUN_ID} `));
     });
 
@@ -1314,7 +1351,7 @@ describe("--pause-after-patches and --batch-budget-usd", () => {
           `--metadata=run-id=${RUN_ID},condition=cr-effort-claude-opus-5.5,seed=7,bucket=${BUCKET_NAME},machine-type=e2-standard-4,pause-after-patches=10,batch-budget-usd=60`,
         ),
       );
-      assert.ok(script.includes(`--work /opt/c4 --pause-after-patches 10 --batch-budget-usd 60\n`));
+      assert.ok(script.includes(`--work /opt/cr --pause-after-patches 10 --batch-budget-usd 60\n`));
     });
 
     test("the dry run prints the metadata", () => {
@@ -1556,7 +1593,7 @@ describe("sharded launch with per-VM zone, machine type and boot disk", () => {
   const SHARD_ARGS = ["--shard", "2/6", "--zone", "us-east1-b", "--machine-type", "e2-standard-2", "--boot-disk-size", "60GB"];
 
   function vmList(names: string[]): Responder {
-    const vms = names.map((name) => ({ name, status: "RUNNING", zone: "zones/us-east1-b", labels: { purpose: "c4-smoke" } }));
+    const vms = names.map((name) => ({ name, status: "RUNNING", zone: "zones/us-east1-b", labels: { purpose: "cr-run" } }));
     return (argv) => (has(argv, "instances", "list") ? { ...OK, stdout: JSON.stringify(vms) } : undefined);
   }
 
@@ -1679,7 +1716,6 @@ describe("sharded launch with per-VM zone, machine type and boot disk", () => {
     const allowed: Array<[string, string[]]> = [
       ["no VM", []],
       ["other sharded VMs", [`${VM_PREFIX}${RUN_ID}-s0of6`, `${VM_PREFIX}20261031t200000z-${SHORT_SHA}-s1of6`]],
-      ["a sharded VM with the old prefix", [`c4-smoke-${RUN_ID}-s3of6`]],
     ];
 
     for (const [name, vms] of allowed) {
@@ -1693,7 +1729,6 @@ describe("sharded launch with per-VM zone, machine type and boot disk", () => {
     const blocked: Array<[string, string[]]> = [
       ["a VM with its own name", [`${VM_PREFIX}${SHARD_RUN_ID}`]],
       ["an unsharded VM", [`${VM_PREFIX}${RUN_ID}`]],
-      ["an unsharded VM with the old prefix", [`c4-smoke-${RUN_ID}`]],
       ["an unsharded VM among sharded ones", [`${VM_PREFIX}${RUN_ID}-s0of6`, `${VM_PREFIX}20261031t200000z-${SHORT_SHA}`]],
     ];
 
@@ -1801,7 +1836,7 @@ describe("repeat launch", () => {
     assert.ok(printed.includes(`Run ID: ${REPEAT_RUN_ID}\n`));
     assert.ok(printed.includes(`VM: ${VM_PREFIX}${REPEAT_RUN_ID}\n`));
     assert.ok(printed.includes(`${BUCKET_URL}/runs/${REPEAT_RUN_ID}/`));
-    assert.ok(printed.includes(`branch c4-c-smoke/${REPEAT_RUN_ID},`));
+    assert.ok(printed.includes(`branch cr-effort, under claude/5.5/${REPEAT_RUN_ID}/`));
     assert.ok(printed.includes("Repeat: 2"));
   });
 
@@ -2194,7 +2229,7 @@ describe("models launch", () => {
     const printed = deps.output.join("\n");
     assert.ok(printed.includes(`VM: ${vm}\n`));
     assert.ok(printed.includes(`Results in GCS: ${BUCKET_URL}/runs/${runId}/`));
-    assert.ok(printed.includes(`branch c4-c-smoke/${runId}, under c4-effort/c4-c-smoke/${runId}/`));
+    assert.ok(printed.includes(`branch cr-effort, under claude/5.5/${runId}/`));
   });
 
   test("--yes refuses a run ID whose proxy name would pass 63 characters, naming the proxy and the limit, and creates nothing", () => {
@@ -2202,7 +2237,7 @@ describe("models launch", () => {
     const { code, calls, deps } = startYes([], longSha);
     assert.equal(code, 1);
     const errors = deps.errors.join("\n");
-    assert.match(errors, new RegExp(`refused: proxy name c4-c-smoke-20261031t212238z-${longSha}-[0-9a-f]{6}-proxy is not a DNS label of at most 63 characters`));
+    assert.match(errors, new RegExp(`refused: proxy name ${VM_PREFIX}20261031t212238z-${longSha}-[0-9a-f]{6}-proxy is not a DNS label of at most 63 characters`));
     assert.match(errors, /refused: VM name .* is not a DNS label of at most 63 characters/);
     assert.match(errors, /refused: batch network name .* is not a DNS label of at most 63 characters/);
     assert.ok(!calls.some((call) => has(call.argv, "instances", "create") || has(call.argv, "storage", "cp")));
@@ -2375,7 +2410,7 @@ describe("--review-reserve-usd", () => {
         `--metadata=run-id=${RUN_ID},condition=cr-effort-claude-opus-5.5,seed=7,bucket=${BUCKET_NAME},machine-type=e2-standard-4,batch-budget-usd=5,review-reserve-usd=1`,
       ),
     );
-    assert.ok(script.includes(`--work /opt/c4 --batch-budget-usd 5 --review-reserve-usd 1\n`));
+    assert.ok(script.includes(`--work /opt/cr --batch-budget-usd 5 --review-reserve-usd 1\n`));
   });
 
   test("without the flag neither metadata nor script carries it", () => {
@@ -2470,7 +2505,7 @@ describe("--review-reserve-usd", () => {
         `--metadata=run-id=${RUN_ID},condition=cr-effort-claude-opus-5.5,seed=7,bucket=${BUCKET_NAME},machine-type=e2-standard-4,review-reserve-usd=1,unusable-limit=3`,
       ),
     );
-    assert.ok(script.includes(`--work /opt/c4 --review-reserve-usd 1 --unusable-limit 3\n`));
+    assert.ok(script.includes(`--work /opt/cr --review-reserve-usd 1 --unusable-limit 3\n`));
     const { exec } = recorder();
     const deps = launcherDeps(exec);
     runLauncher(["nonsense"], deps);
@@ -2620,7 +2655,7 @@ describe("--condition", () => {
     }
   });
 
-  test("the dry run names the VM and the vault branch by the condition and prints it", () => {
+  test("the dry run names the VM by the condition and the vault branch by the study and prints it", () => {
     const { exec } = recorder(launching());
     const deps = launcherDeps(exec);
     assert.equal(runLauncher(["start", "--condition", STUDY], deps), 0);
@@ -2628,17 +2663,18 @@ describe("--condition", () => {
     assert.ok(printed.includes(`Condition: ${STUDY}`), printed);
     assert.ok(printed.includes(`VM: cr-repo-${RUN_ID}`), printed);
     assert.ok(printed.includes(`run-id=${RUN_ID},condition=${STUDY},seed=1,`), printed);
-    assert.ok(printed.includes(`branch ${STUDY}/smoke/${RUN_ID}, under ${STUDY}/smoke/${RUN_ID}/`), printed);
-    assert.ok(!printed.includes("c4-c-smoke"), printed);
+    assert.ok(printed.includes(`branch cr-repo, under claude/5.5/${RUN_ID}/`), printed);
+    assert.doesNotMatch(printed, /\bc4\b/i);
   });
 
-  test("the legacy study keeps the c4-c VM, vault branch and path", () => {
+  test("cr-effort-claude-opus-5.5 gets the standard VM, vault branch and path", () => {
     const { exec } = recorder(launching());
     const deps = launcherDeps(exec);
     assert.equal(runLauncher(["start", "--condition", "cr-effort-claude-opus-5.5"], deps), 0);
     const printed = deps.output.join("\n");
     assert.ok(printed.includes(`VM: ${VM_PREFIX}${RUN_ID}`), printed);
-    assert.ok(printed.includes(`branch c4-c-smoke/${RUN_ID}, under c4-effort/c4-c-smoke/${RUN_ID}/`), printed);
+    assert.ok(printed.includes(`branch cr-effort, under claude/5.5/${RUN_ID}/`), printed);
+    assert.doesNotMatch(printed, /\bc4\b/i);
   });
 
   test("studies sharing a topic share the VM prefix and differ by the study label", () => {
@@ -2648,7 +2684,7 @@ describe("--condition", () => {
       const create = calls.map((call) => call.argv).find((argv) => has(argv, "instances", "create"));
       assert.ok(create);
       assert.equal(create[create.indexOf("create") + 1], `cr-effort-${RUN_ID}`);
-      assert.ok(create.includes(`--labels=purpose=c4-smoke,study=${condition.replaceAll(".", "-")}`));
+      assert.ok(create.includes(`--labels=purpose=cr-run,study=${condition.replaceAll(".", "-")}`));
     }
   });
 
@@ -2680,7 +2716,7 @@ describe("--condition", () => {
     assert.equal(create[create.indexOf("create") + 1], `cr-repo-${RUN_ID}`);
     assert.deepEqual(
       create.filter((arg) => arg.startsWith("--labels=")),
-      [`--labels=purpose=c4-smoke,study=${GCP}`],
+      [`--labels=purpose=cr-run,study=${GCP}`],
     );
     assert.ok(create.includes(`--metadata=run-id=${RUN_ID},condition=${STUDY},seed=1,bucket=${BUCKET_NAME},machine-type=e2-standard-4`));
     assert.ok(script.includes(`vm-run.ts run --run-id ${RUN_ID} --condition ${STUDY} --seed 1 `), script);
@@ -2689,7 +2725,7 @@ describe("--condition", () => {
   test("a running VM of another condition still blocks an unsharded start", () => {
     const { exec, calls } = recorder((argv, options) =>
       has(argv, "instances", "list")
-        ? { ...OK, stdout: JSON.stringify([{ name: `c4-c-smoke-${RUN_ID}`, status: "RUNNING", zone: "z" }]) }
+        ? { ...OK, stdout: JSON.stringify([{ name: `${VM_PREFIX}${RUN_ID}`, status: "RUNNING", zone: "z" }]) }
         : launching()(argv, options),
     );
     const deps = launcherDeps(exec);
@@ -2717,17 +2753,218 @@ describe("--condition", () => {
     assert.ok(value("--checkpoint-cmd").includes(`sync --run-id ${RUN_ID} --condition ${STUDY} --bucket`));
   });
 
-  test("vm-run.ts sync pushes a study to its own vault branch and path", () => {
+  test("vm-run.ts sync appends a study to its study vault branch under the model family and version folders", () => {
     const fixture = vmFixture((argv) => (has(argv, "rev-parse") || has(argv, "diff", "--cached") ? FAILED : undefined));
     mkdirSync(fixture.results, { recursive: true });
     writeFileSync(join(fixture.results, "run.json"), "{}");
     assert.equal(sync({ ...fixture.params, condition: STUDY }, fixture.deps).vaultPushOk, true);
     const argvs = fixture.calls.map((call) => call.argv);
-    assert.ok(argvs.some((argv) => has(argv, "add", "-f", join(STUDY, "smoke", RUN_ID))));
-    assert.ok(argvs.some((argv) => has(argv, "checkout", "-b", `${STUDY}/smoke/${RUN_ID}`)));
-    assert.ok(argvs.find(isPush)?.includes(`HEAD:refs/heads/${STUDY}/smoke/${RUN_ID}`));
+    assert.ok(argvs.some((argv) => has(argv, "add", "-f", `claude/5.5/${RUN_ID}`)));
+    assert.ok(argvs.some((argv) => has(argv, "fetch", "--depth=1", "origin", "refs/heads/cr-repo")));
+    assert.ok(argvs.find(isPush)?.includes("HEAD:refs/heads/cr-repo"));
     assert.ok(argvs.some((argv) => argv.includes(`user.name=${GCP}-smoke`)));
     assert.ok(argvs.some((argv) => argv.includes(`${STUDY} smoke results for ${RUN_ID}`)));
-    assert.ok(!argvs.some((argv) => argv.some((arg) => arg.includes("c4-c-smoke"))));
+    assert.ok(!argvs.some((argv) => argv.some((arg) => /\bc4\b/i.test(arg))));
+  });
+});
+
+describe("non-Claude providers on GCP", () => {
+  const CODEX_MODEL = "gpt-test-codex";
+  const GEMINI_MODEL = "gemini-test-pro";
+  const CONDITION = "cr-effort-claude-opus-5.5";
+
+  function registryPath(extraModels: object[]): string {
+    const config = JSON.parse(readFileSync(MODELS_CONFIG_PATH, "utf8"));
+    config.models.push(...extraModels);
+    const path = join(mkdtempSync(join(tmpdir(), "cr-gcp-models-")), "models.json");
+    writeFileSync(path, JSON.stringify(config));
+    return path;
+  }
+
+  const registry = loadModelRegistry(
+    registryPath([
+      { id: CODEX_MODEL, provider: "codex", short_name: "gpt", efforts: ["low", "high"] },
+      { id: GEMINI_MODEL, provider: "gemini", short_name: "gem", efforts: ["minimal", "high"] },
+    ]),
+  );
+
+  function launch(argv: string[], respond: Responder = setupResponder(false)) {
+    const { exec, calls } = recorder(respond);
+    const deps = { ...launcherDeps(exec), registry };
+    const code = runLauncher(argv, deps);
+    return { code, calls, deps, argvs: calls.map((call) => call.argv), printed: deps.output.join("\n") };
+  }
+
+  describe("launch.ts setup", () => {
+    test("without --models it handles Claude's secret alone and prints its one command", () => {
+      const { code, printed } = launch(["setup"]);
+      assert.equal(code, 0);
+      const created = [...printed.matchAll(/secrets create (\S+)/g)].map((match) => match[1]);
+      assert.deepEqual(created, [API_KEY_SECRET, DEPLOY_KEY_SECRET]);
+      assert.ok(printed.endsWith(`The API key is yours to add. Copy it, then run:\n${API_KEY_COMMAND}`), printed);
+    });
+
+    test("--models of Claude models alone prints the same plan as no --models", () => {
+      assert.equal(launch(["setup", "--models", "claude-opus-5-5,claude-haiku-5-5"]).printed, launch(["setup"]).printed);
+    });
+
+    test("--yes creates and grants each provider's secret once, never adds a key, and prints a command per key", () => {
+      const { code, argvs, printed } = launch(["setup", "--yes", "--models", `${GEMINI_MODEL},claude-opus-5-5,${CODEX_MODEL}`]);
+      assert.equal(code, 0);
+      const secrets = [API_KEY_SECRET, "cr-codex-api-key", "cr-gemini-api-key"];
+      const member = `--member=serviceAccount:${SERVICE_ACCOUNT}`;
+      for (const secret of [...secrets, DEPLOY_KEY_SECRET]) {
+        assert.equal(argvs.filter((argv) => has(argv, "secrets", "create", secret)).length, 1, secret);
+        assert.ok(argvs.some((argv) => has(argv, "secrets", "add-iam-policy-binding", secret, member, "--role=roles/secretmanager.secretAccessor")), secret);
+      }
+      for (const secret of secrets) {
+        assert.ok(!argvs.some((argv) => has(argv, "versions", "add", secret)), secret);
+        assert.ok(printed.split("\n").includes(apiKeyCommand(secret)), secret);
+      }
+      assert.match(printed, /The API keys are yours to add\. Copy each, then run its command:\n/);
+    });
+
+    test("--models of one other provider handles that provider's secret and not Claude's", () => {
+      const { code, printed } = launch(["setup", "--models", GEMINI_MODEL]);
+      assert.equal(code, 0);
+      const created = [...printed.matchAll(/secrets create (\S+)/g)].map((match) => match[1]);
+      assert.deepEqual(created, ["cr-gemini-api-key", DEPLOY_KEY_SECRET]);
+      assert.ok(printed.endsWith(`The API key is yours to add. Copy it, then run:\n${apiKeyCommand("cr-gemini-api-key")}`), printed);
+    });
+
+    for (const [name, models] of [
+      ["an unlisted model", "gpt-unlisted"],
+      ["a duplicated model", `${CODEX_MODEL},${CODEX_MODEL}`],
+      ["an unknown effort", `${GEMINI_MODEL}:low`],
+    ]) {
+      test(`refuses ${name} in --models with the usage error and calls nothing`, () => {
+        const { code, calls, deps } = launch(["setup", "--models", models]);
+        assert.equal(code, 2);
+        assert.deepEqual(calls, []);
+        assert.match(deps.errors.join("\n"), /^usage:/);
+      });
+    }
+  });
+
+  describe("launch.ts start preflight", () => {
+    function passing(missing: string | null) {
+      return (argv: string[]): ExecResult | undefined => {
+        if (has(argv, "rev-parse")) return { ...OK, stdout: `${SHORT_SHA}\n` };
+        if (has(argv, "for-each-ref")) return { ...OK, stdout: "refs/remotes/origin/dev\n" };
+        if (has(argv, "versions", "list")) return has(argv, String(missing)) ? OK : { ...OK, stdout: "1\n" };
+        if (has(argv, "instances", "list")) return { ...OK, stdout: "[]" };
+        return undefined;
+      };
+    }
+
+    test("--yes checks the secret of every provider in --models and refuses one with no enabled version", () => {
+      const { code, argvs, deps } = launch(
+        ["start", "--condition", CONDITION, "--yes", "--models", `claude-opus-5-5,${CODEX_MODEL}`],
+        passing("cr-codex-api-key"),
+      );
+      assert.equal(code, 1);
+      for (const secret of [API_KEY_SECRET, "cr-codex-api-key", DEPLOY_KEY_SECRET]) {
+        assert.ok(argvs.some((argv) => has(argv, "versions", "list", secret)), secret);
+      }
+      assert.deepEqual(deps.errors, ["refused: secret cr-codex-api-key has no enabled version"]);
+      assert.ok(!argvs.some((argv) => has(argv, "instances", "create")));
+    });
+
+    test("--yes does not ask for Claude's secret when no Claude model runs", () => {
+      const { argvs } = launch(["start", "--condition", CONDITION, "--yes", "--models", GEMINI_MODEL], passing("cr-gemini-api-key"));
+      assert.ok(!argvs.some((argv) => has(argv, "versions", "list", API_KEY_SECRET)));
+    });
+
+    test("the dry run names every secret it will require", () => {
+      const { code, printed } = launch(["start", "--condition", CONDITION, "--models", `claude-opus-5-5,${GEMINI_MODEL}`], () => ({ ...OK, stdout: `${SHORT_SHA}\n` }));
+      assert.equal(code, 0);
+      assert.ok(printed.includes(`# ${API_KEY_SECRET}, cr-gemini-api-key, ${DEPLOY_KEY_SECRET} each have an enabled version and no ${LABEL} VM exists`), printed);
+      assert.ok(printed.includes(`Run ID: ${RUN_ID}-models-opus-gem\n`), printed);
+    });
+  });
+
+  describe("RUN_ID_PATTERN", () => {
+    test("accepts every short_name in models.json, bare and with the first letter of each of its efforts", () => {
+      for (const model of MODEL_REGISTRY.models) {
+        const short = MODEL_REGISTRY.shortModel(model);
+        for (const effort of ["", ...MODEL_REGISTRY.effortsFor(model).map((name) => name[0])]) {
+          assert.ok(RUN_ID_PATTERN.test(`${RUN_ID}-models-${short}${effort}`), `${short}${effort}`);
+        }
+      }
+      const allModels = modelsRunIdSuffix(MODEL_REGISTRY.models.join(","));
+      assert.ok(RUN_ID_PATTERN.test(`${RUN_ID}${allModels}-s0of2`), allModels);
+    });
+
+    test("follows the registry: other providers' short names, their own effort letters and up to every model", () => {
+      const pattern = runIdPattern(registry);
+      const everyModel = modelsRunIdSuffix(registry.models.map((model) => `${model}:high`).join(","), registry);
+      for (const good of [`${RUN_ID}-models-gpt`, `${RUN_ID}-models-gemm`, `${RUN_ID}-models-opusm-gpth-gem`, `${RUN_ID}${everyModel}`]) {
+        assert.ok(pattern.test(good), good);
+      }
+      for (const bad of [`${RUN_ID}-models-geml`, `${RUN_ID}-models-gptm`, `${RUN_ID}-models-llama`, `${RUN_ID}${everyModel}-opus`]) {
+        assert.ok(!pattern.test(bad), bad);
+      }
+      assert.ok(!RUN_ID_PATTERN.test(`${RUN_ID}-models-gpt`), "models.json without the model still rejects it");
+    });
+
+    test("matches a short name literally", () => {
+      const pattern = runIdPattern(loadModelRegistry(registryPath([{ id: "dotted-model", provider: "codex", short_name: "g.5", efforts: ["low"] }])));
+      assert.ok(pattern.test(`${RUN_ID}-models-g.5`));
+      assert.ok(!pattern.test(`${RUN_ID}-models-gx5`));
+    });
+  });
+
+  describe("vm-run.ts sync key-leak check", () => {
+    for (const provider of OTHER_PROVIDERS) {
+      test(`a checkpoint sync refuses a result file holding ${provider.name}'s key`, () => {
+        const fixture = vmFixture();
+        const key = String(FAKE_OTHER_PROVIDER_KEYS.get(apiKeySecret(provider)));
+        mkdirSync(fixture.results, { recursive: true });
+        writeFileSync(join(fixture.results, "transcript.jsonl"), `prefix ${key} suffix`);
+        const outcome = sync(fixture.params, fixture.deps);
+        assert.equal(outcome.refused, true);
+        assert.equal(fixture.calls.filter(({ argv }) => isGcsCopy(argv) || isPush(argv)).length, 0);
+        assert.match(fixture.logs.join("\n"), /publish refused: API key value found in .*transcript\.jsonl/);
+        assert.ok(!fixture.logs.join("\n").includes(key));
+      });
+    }
+
+    for (const stderr of [
+      "ERROR: (gcloud.secrets.versions.access) NOT_FOUND: Secret [projects/p/secrets/s] not found or has no versions.",
+      "ERROR: (gcloud.secrets.versions.access) PERMISSION_DENIED: Permission 'secretmanager.versions.access' denied for resource (or it may not exist).",
+    ]) {
+      test(`publishes when another provider's secret is absent: ${stderr.split(" ")[2]}`, () => {
+        const absent = new Set(FAKE_OTHER_PROVIDER_KEYS.keys());
+        const fixture = vmFixture((argv) =>
+          has(argv, "access") && [...absent].some((secret) => has(argv, `--secret=${secret}`)) ? { code: 1, stdout: "", stderr } : undefined,
+        );
+        const outcome = sync(fixture.params, fixture.deps);
+        assert.equal(outcome.refused, false, fixture.logs.join("\n"));
+        assert.equal(outcome.gcsCopyOk, true);
+      });
+    }
+
+    test("refuses when another provider's secret fails for any other reason", () => {
+      const [secret] = FAKE_OTHER_PROVIDER_KEYS.keys();
+      const fixture = vmFixture((argv) => (has(argv, "access", `--secret=${secret}`) ? FAILED : undefined));
+      const outcome = sync(fixture.params, fixture.deps);
+      assert.equal(outcome.refused, true);
+      assert.match(fixture.logs.join("\n"), new RegExp(`could not be checked for the API key: cannot read secret ${secret}`));
+    });
+
+    test("refuses when the run's own provider's secret is absent", () => {
+      const fixture = vmFixture((argv) =>
+        has(argv, "access", `--secret=${API_KEY_SECRET}`) ? { code: 1, stdout: "", stderr: "NOT_FOUND: Secret not found" } : undefined,
+      );
+      assert.equal(sync(fixture.params, fixture.deps).refused, true);
+    });
+
+    test("reads every provider's secret for the check", () => {
+      const fixture = vmFixture();
+      sync(fixture.params, fixture.deps);
+      for (const provider of ALL_PROVIDERS) {
+        assert.ok(fixture.calls.some(({ argv }) => has(argv, "versions", "access", `--secret=${apiKeySecret(provider)}`)), provider.name);
+      }
+    });
   });
 });

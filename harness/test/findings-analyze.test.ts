@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
 
-import { analyze, PATCH_OUTCOMES } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/analyze.ts";
-import { reviewLevel, type CodeRecord } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/collect.ts";
-import { fig7 } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/figures.ts";
-import { FINDINGS } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/packet-lib.ts";
-import type { Pass } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/packets.ts";
-import { coerceFinal, loadVerdicts, settle, type JOrder, type SettledRecord } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/settle.ts";
-import { ARMS, MODELS } from "../../papers/cr-effort-claude-5.5/artifact/analysis/svg.ts";
+import { analyze, PATCH_OUTCOMES } from "../../papers/cr-effort/findings/artifact/analysis/analyze.ts";
+import { reviewLevel, type CodeRecord } from "../../papers/cr-effort/findings/artifact/analysis/collect.ts";
+import { fig7 } from "../../papers/cr-effort/findings/artifact/analysis/figures.ts";
+import { FINDINGS } from "../../papers/cr-effort/findings/artifact/analysis/packet-lib.ts";
+import type { Pass } from "../../papers/cr-effort/findings/artifact/analysis/packets.ts";
+import { coerceFinal, loadVerdicts, settle, type JOrder, type SettledRecord } from "../../papers/cr-effort/findings/artifact/analysis/settle.ts";
+import { ARMS, MODELS } from "../../papers/cr-effort/artifact/analysis/svg.ts";
 
 const SETTLE = join(FINDINGS, "artifact", "analysis", "settle.ts");
 const roots: string[] = [];

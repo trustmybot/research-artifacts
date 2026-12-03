@@ -3,15 +3,17 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { connect, type AddressInfo, type Socket } from "node:net";
 import type { Duplex } from "node:stream";
 
-export const ALLOWED_TARGET = "api.anthropic.com:443";
 export const PROXY_PORT = 3128;
 export const PROXY_READY_LINE = "cr allowlist proxy ready";
+export const PROXY_TARGETS_ENV = "CR_PROXY_TARGETS";
 
 const MAX_LOGGED_TARGET_CHARS = 300;
+const TARGET = /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?:[1-9]\d{0,4}$/;
 
 export interface ProxyOptions {
   host: string;
   port?: number;
+  targets: readonly string[];
   logPath: string;
   scrub?: (text: string) => string;
   dial?: (host: string, port: number) => Socket;
@@ -22,8 +24,20 @@ export interface AllowlistProxy {
   close(): Promise<void>;
 }
 
-export function isAllowedTarget(target: string | undefined): boolean {
-  return target?.toLowerCase() === ALLOWED_TARGET;
+export function parseProxyTargets(value: string | undefined): string[] {
+  const targets = (value ?? "").split(",").map((target) => target.trim().toLowerCase()).filter(Boolean);
+  const malformed = targets.find((target) => !TARGET.test(target));
+  if (malformed !== undefined) throw new Error(`${PROXY_TARGETS_ENV}: ${malformed} is not a host:port target`);
+  return targets;
+}
+
+function matchTarget(target: string | undefined, allowed: readonly string[]): string | undefined {
+  const wanted = target?.toLowerCase();
+  return allowed.find((candidate) => candidate.toLowerCase() === wanted);
+}
+
+export function isAllowedTarget(target: string | undefined, allowed: readonly string[]): boolean {
+  return matchTarget(target, allowed) !== undefined;
 }
 
 function refuse(socket: Duplex, status: string): void {
@@ -65,13 +79,14 @@ export async function startAllowlistProxy(options: ProxyOptions): Promise<Allowl
 
   server.on("connect", (request: IncomingMessage, client: Duplex, head: Buffer) => {
     client.on("error", () => client.destroy());
-    if (!isAllowedTarget(request.url)) {
+    const target = matchTarget(request.url, options.targets);
+    if (target === undefined) {
       log(request, "refused_not_allowlisted", 403);
       refuse(client, "403 Forbidden");
       return;
     }
 
-    const [host, port] = ALLOWED_TARGET.split(":");
+    const [host, port] = target.toLowerCase().split(":");
     const upstream = dial(host, Number(port));
     tunnels.add(client);
     tunnels.add(upstream);

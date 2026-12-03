@@ -18,11 +18,11 @@ import {
   runIdOfVm,
   SHARDED_RUN_ID_PATTERN,
   shardRunIdSuffix,
+  vmRunIdReader,
 } from "../gcp/common.ts";
 
 const HARNESS = join(import.meta.dirname, "..");
-const HARDCODED_CONDITION = /\bc4-c(?![a-z0-9])/i;
-const NAMED_LEGACY_CONSTANT = /^\s*(?:export\s+)?const\s+LEGACY_[A-Z0-9_]+\s*=/;
+const RETIRED_NAME = /\bc4\b/i;
 const RUN_ID = "20261105t120000z-fa7afee";
 const SIXTEEN_CHAR_RUN_ID = "20261105t120000z";
 const GCE_NAME = /^[a-z]([-a-z0-9]*[a-z0-9])?$/;
@@ -41,7 +41,7 @@ interface Hit {
 
 function offendingLines(path: string, source: string): Hit[] {
   return source.split("\n").flatMap((text, index) =>
-    HARDCODED_CONDITION.test(text) && !NAMED_LEGACY_CONSTANT.test(text) ? [{ path, line: index + 1, text }] : [],
+    RETIRED_NAME.test(text) ? [{ path, line: index + 1, text }] : [],
   );
 }
 
@@ -53,24 +53,22 @@ function harnessSources(dir: string): string[] {
   });
 }
 
-describe("no hardcoded c4-c outside named legacy constants", () => {
-  test("no non-test harness source names the legacy prefix by hand", () => {
+describe("no retired c4 name in the harness", () => {
+  test("no non-test harness source names the retired prefix", () => {
     const sources = harnessSources(HARNESS);
     assert.ok(sources.some((path) => path.endsWith(join("gcp", "common.ts"))));
     const hits = sources.flatMap((path) => offendingLines(relative(HARNESS, path), readFileSync(path, "utf8")));
     assert.deepEqual(hits, []);
   });
 
-  test("the checker flags an injected c4-c name and passes legacy constants and longer words", () => {
+  test("the checker flags an injected c4 name and passes hex digests and longer words", () => {
     const injected = [
-      'const VM = "c4-c-smoke-";',
-      "const name = `C4-C smoke results for ${id}`;",
-      'const LEGACY_OWNER_LABEL = "c4-c.owner-pid";',
-      'export const LEGACY_SMOKE_NAME = "c4-c-smoke";',
-      'const dir = "c4-code-";',
-      'const label = "c4-cc";',
-      'const other = "c4-m-smoke-";',
-      'const prefix = "xc4-c-smoke";',
+      'const dir = "/srv/c4";',
+      "const name = `C4 smoke results for ${id}`;",
+      'const sha = "34c414f";',
+      'const commit = "fccdc4da1";',
+      'const label = "c4c";',
+      'const other = "xc4";',
     ].join("\n");
     assert.deepEqual(
       offendingLines("injected.ts", injected).map(({ line }) => line),
@@ -80,21 +78,24 @@ describe("no hardcoded c4-c outside named legacy constants", () => {
 });
 
 describe("resourceNames", () => {
-  test("cr-effort-claude-opus-5.5 keeps the legacy GCP names and dev's cr- local names byte for byte", () => {
+  test("cr-effort-claude-opus-5.5 gets the standard names and none carries c4", () => {
     const names = resourceNames("cr-effort-claude-opus-5.5", RUN_ID);
-    assert.equal(names.vm, `c4-c-smoke-${RUN_ID}`);
-    assert.equal(names.batchNetwork, `cr-smoke-${RUN_ID}`);
-    assert.equal(names.vaultBranch, `c4-c-smoke/${RUN_ID}`);
-    assert.equal(names.vaultPath, `c4-effort/c4-c-smoke/${RUN_ID}`);
-    assert.equal(names.vaultAuthor, "c4-c-smoke");
-    assert.equal(names.vaultCommitMessage, `cr smoke results for ${RUN_ID}`);
-    assert.equal(names.reviewContainer("0a1b2c3d"), "cr-mvp-0a1b2c3d");
-    assert.equal(names.reviewNetwork("0a1b2c3d"), "cr-mvp-net-0a1b2c3d");
+    assert.equal(names.vm, `cr-effort-${RUN_ID}`);
+    assert.equal(names.batchNetwork, `cr-effort-claude-opus-5-5-smoke-${RUN_ID}`);
+    assert.equal(names.vaultBranch, "cr-effort");
+    assert.equal(names.vaultPath, `claude/5.5/${RUN_ID}`);
+    assert.equal(names.vaultAuthor, "cr-effort-claude-opus-5-5-smoke");
+    assert.equal(names.vaultCommitMessage, `cr-effort-claude-opus-5.5 smoke results for ${RUN_ID}`);
+    assert.equal(names.reviewContainer("0a1b2c3d"), "cr-effort-claude-opus-5-5-mvp-0a1b2c3d");
+    assert.equal(names.reviewNetwork("0a1b2c3d"), "cr-effort-claude-opus-5-5-mvp-net-0a1b2c3d");
     assert.equal(
       names.reviewImage("django__django-10097", "9F86D081884C"),
-      `cr-mvp-review:${RUN_ID}-django__django-10097-9f86d081884c`,
+      `cr-effort-claude-opus-5-5-mvp-review:${RUN_ID}-django__django-10097-9f86d081884c`,
     );
-    assert.equal(names.reviewOutDir("fake"), `runs/cr-mvp-fake-${RUN_ID}`);
+    assert.equal(names.reviewOutDir("fake"), `runs/cr-effort-claude-opus-5-5-mvp-fake-${RUN_ID}`);
+    for (const value of [names.vm, names.batchNetwork, names.vaultAuthor, names.vaultCommitMessage, names.reviewOutDir("fake")]) {
+      assert.ok(!value.includes("c4"), value);
+    }
   });
 
   test("two runs of one study tag the same instance and digest's review image apart", () => {
@@ -108,7 +109,7 @@ describe("resourceNames", () => {
   test("a mixed-case run ID gives a lower-cased review image tag", () => {
     assert.equal(
       resourceNames("cr-effort-claude-opus-5.5", "2026-11-11T09-35-45-777Z").reviewImage("Django__django-10097", "9F86"),
-      "cr-mvp-review:2026-11-11t09-35-45-777z-django__django-10097-9f86",
+      "cr-effort-claude-opus-5-5-mvp-review:2026-11-11t09-35-45-777z-django__django-10097-9f86",
     );
   });
 
@@ -181,15 +182,30 @@ describe("resourceNames", () => {
     );
   });
 
-  test("the legacy study VM carries its study label", () => {
+  test("the cr-effort-claude-opus-5.5 VM carries its study label", () => {
     assert.equal(resourceNames("cr-effort-claude-opus-5.5", RUN_ID).studyLabel, "study=cr-effort-claude-opus-5-5");
   });
 
-  for (const [condition, gcp, vmPrefix] of [
-    ["cr-repo-claude-opus-5.5", "cr-repo-claude-opus-5-5", "cr-repo"],
-    ["cr-tests-claude-opus-5.5", "cr-tests-claude-opus-5-5", "cr-tests"],
-    ["cr-tests-claude-haiku-5.5", "cr-tests-claude-haiku-5-5", "cr-tests"],
-    ["cr-tests-claude-sonnet-5.5", "cr-tests-claude-sonnet-5-5", "cr-tests"],
+  for (const [condition, vaultBranch, vaultPath] of [
+    ["cr-effort-claude-opus-5.5", "cr-effort", `claude/5.5/${RUN_ID}`],
+    ["cr-effort-claude-haiku-5.5-equiv", "cr-effort", `claude/5.5/${RUN_ID}`],
+    ["cr-authornote-claude-opus-5.5", "cr-authornote", `claude/5.5/${RUN_ID}`],
+    ["cr-vote-claude-haiku-5.5", "cr-vote", `claude/5.5/${RUN_ID}`],
+    ["cr-spec", "cr-spec", RUN_ID],
+    ["cr-codegraph", "cr-codegraph", RUN_ID],
+  ] as const) {
+    test(`${condition} appends to the study vault branch ${vaultBranch} under ${vaultPath.replace(RUN_ID, "<run>")}`, () => {
+      const names = resourceNames(condition, RUN_ID);
+      assert.equal(names.vaultBranch, vaultBranch);
+      assert.equal(names.vaultPath, vaultPath);
+    });
+  }
+
+  for (const [condition, gcp, vmPrefix, vaultBranch] of [
+    ["cr-repo-claude-opus-5.5", "cr-repo-claude-opus-5-5", "cr-repo", "cr-repo"],
+    ["cr-tests-claude-opus-5.5", "cr-tests-claude-opus-5-5", "cr-tests", "cr-tests"],
+    ["cr-tests-claude-haiku-5.5", "cr-tests-claude-haiku-5-5", "cr-tests", "cr-tests"],
+    ["cr-tests-claude-sonnet-5.5", "cr-tests-claude-sonnet-5-5", "cr-tests", "cr-tests"],
   ] as const) {
     test(`${condition} names its VM by topic, labels it by study ID and names every other resource by study ID`, () => {
       const names = resourceNames(condition, RUN_ID);
@@ -197,8 +213,8 @@ describe("resourceNames", () => {
       assert.equal(names.vm, `${vmPrefix}-${RUN_ID}`);
       assert.equal(names.studyLabel, `study=${gcp}`);
       assert.equal(names.batchNetwork, `${gcp}-smoke-${RUN_ID}`);
-      assert.equal(names.vaultBranch, `${condition}/smoke/${RUN_ID}`);
-      assert.equal(names.vaultPath, `${condition}/smoke/${RUN_ID}`);
+      assert.equal(names.vaultBranch, vaultBranch);
+      assert.equal(names.vaultPath, `claude/5.5/${RUN_ID}`);
       assert.equal(names.vaultAuthor, `${gcp}-smoke`);
       assert.equal(names.vaultCommitMessage, `${condition} smoke results for ${RUN_ID}`);
       assert.equal(names.reviewContainer("0a1b2c3d"), `${gcp}-mvp-0a1b2c3d`);
@@ -208,7 +224,7 @@ describe("resourceNames", () => {
         `${gcp}-mvp-review:${RUN_ID}-django__django-10097-9f86d081884c`,
       );
       assert.equal(names.reviewOutDir("container-only"), `runs/${gcp}-mvp-container-only-${RUN_ID}`);
-      assert.ok(!Object.values(names).some((value) => typeof value === "string" && HARDCODED_CONDITION.test(value)));
+      assert.ok(!Object.values(names).some((value) => typeof value === "string" && RETIRED_NAME.test(value)));
     });
   }
 
@@ -240,8 +256,8 @@ describe("resourceNames", () => {
         }
         assert.equal(names.batchProxy, names.batchNetwork + "-proxy");
         assert.equal(SHARDED_RUN_ID_PATTERN.test(runIdOfVm(names.vm)), SHARDED_RUN_ID_PATTERN.test(runId), names.vm);
-        assert.ok(names.vaultBranch.endsWith(`/${runId}`), names.vaultBranch);
-        assert.ok(names.vaultPath.endsWith(`/${runId}`), names.vaultPath);
+        assert.ok(!names.vaultBranch.includes(runId), names.vaultBranch);
+        assert.ok(names.vaultPath === runId || names.vaultPath.endsWith(`/${runId}`), names.vaultPath);
         assert.ok(names.vaultCommitMessage.endsWith(` ${runId}`), names.vaultCommitMessage);
       }
     }
@@ -260,7 +276,7 @@ describe("resourceNames", () => {
   test("a name that would pass 63 characters keeps the timestamp, commit and shard and hashes the rest", () => {
     const runId = `${RUN_ID}${armsRunIdSuffix("c,e1,e2b,e2g,a,b")}${modelsRunIdSuffix("claude-opus-5-5:high")}${shardRunIdSuffix({ index: 10, count: 12 })}`;
     const names = resourceNames("cr-effort-claude-opus-5.5", runId);
-    assert.match(names.vm, new RegExp(`^c4-c-smoke-${RUN_ID}-[0-9a-f]{6}-s10of12$`));
+    assert.match(names.vm, new RegExp(`^cr-effort-${RUN_ID}-[0-9a-f]{6}-s10of12$`));
     assert.equal(names.batchNetwork, names.vm);
     const otherArms = `${RUN_ID}${armsRunIdSuffix("c,e1,e2b,e2g,a")}${modelsRunIdSuffix("claude-opus-5-5:high")}${shardRunIdSuffix({ index: 10, count: 12 })}`;
     assert.notEqual(resourceNames("cr-effort-claude-opus-5.5", otherArms).vm, names.vm);
@@ -300,6 +316,7 @@ describe("resourceNames", () => {
       byPrefix.set(vm, [...(byPrefix.get(vm) ?? []), studyLabel]);
     }
     assert.deepEqual(byPrefix.get(`cr-effort-${RUN_ID}`), [
+      "study=cr-effort-claude-opus-5-5",
       "study=cr-effort-claude-sonnet-5-5",
       "study=cr-effort-claude-haiku-5-5",
       "study=cr-effort-claude-haiku-5-5-equiv",
@@ -417,14 +434,21 @@ describe("parseCondition", () => {
 });
 
 describe("runIdOfVm", () => {
-  test("reads the run ID from study, legacy and pre-condition VM names", () => {
+  test("reads the run ID from study VM names", () => {
     assert.equal(runIdOfVm(`cr-repo-${RUN_ID}`), RUN_ID);
+    assert.equal(runIdOfVm(resourceNames("cr-effort-claude-opus-5.5", RUN_ID).vm), RUN_ID);
     assert.equal(runIdOfVm(`cr-effort-${RUN_ID}-models-sonnet-s1of3`), `${RUN_ID}-models-sonnet-s1of3`);
     assert.equal(runIdOfVm(`cr-testresults-${RUN_ID}`), RUN_ID);
     assert.equal(runIdOfVm(`cr-skill-${RUN_ID}`), RUN_ID);
     assert.equal(runIdOfVm(`cr-skilltmb-${RUN_ID}`), RUN_ID);
-    assert.equal(runIdOfVm(`c4-c-smoke-${RUN_ID}`), RUN_ID);
-    assert.equal(runIdOfVm(`c4-smoke-${RUN_ID}`), RUN_ID);
+    assert.equal(runIdOfVm(`old-smoke-${RUN_ID}`), `old-smoke-${RUN_ID}`);
     assert.equal(runIdOfVm("other"), "other");
+  });
+
+  test("a dot in a condition's VM prefix matches only a literal dot", () => {
+    const runIdOf = vmRunIdReader(["cr.x-effort-claude-opus-5.5"]);
+    assert.equal(runIdOf(`cr.x-effort-${RUN_ID}`), RUN_ID);
+    assert.equal(runIdOf(`crax-effort-${RUN_ID}`), `crax-effort-${RUN_ID}`);
+    assert.equal(runIdOf(`cr-x-effort-${RUN_ID}`), `cr-x-effort-${RUN_ID}`);
   });
 });

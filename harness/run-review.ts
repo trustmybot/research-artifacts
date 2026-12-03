@@ -6,7 +6,17 @@ import { parseArgs } from "node:util";
 import { buildBrief, fillBriefSlot, type Brief } from "./brief.ts";
 import { ARMS, armProfile, authorsNote, CONTROL_ARM, isArm, type Arm } from "./conditions/arms.ts";
 import { CONDITION_REFUSAL, CONDITION_USAGE, parseCondition, resourceNames, type ResourceNames } from "./gcp/common.ts";
-import { DEFAULT_MODEL, isModel, MODELS, type Model } from "./models.ts";
+import {
+  costUsd,
+  DEFAULT_MODEL,
+  EFFORTS,
+  effortsFor,
+  isModel,
+  MODELS,
+  providerModelIdsOf,
+  providerOf,
+  type Model,
+} from "./models.ts";
 import { openClosedNetwork, scrubber, type ClosedNetwork, type DockerHost } from "./network.ts";
 import {
   applyAndPreflight,
@@ -22,7 +32,6 @@ import {
   type PreflightResult,
 } from "./preflight.ts";
 import {
-  API_KEY_ENV,
   DockerContainer,
   DockerModel,
   ENVIRONMENT_PATH,
@@ -30,6 +39,7 @@ import {
   RequestedModelStub,
   StubContainer,
   STUB_HEAD,
+  writeRunFiles,
   type ContainerRunner,
   type ModelRunner,
 } from "./runners.ts";
@@ -41,10 +51,11 @@ import {
   type Instance,
   type Sources,
 } from "./sources.ts";
-import { summarizeTranscript, type Finding, type SkillFinding, type VerdictValue } from "./transcript.ts";
+import { claude } from "./providers/claude.ts";
+import type { Provider } from "./providers/index.ts";
+import type { Finding, SkillFinding, VerdictValue } from "./transcript.ts";
 
 export const MODEL: Model = DEFAULT_MODEL;
-const EFFORTS = ["low", "medium", "high"];
 const FAKE_EFFORT = "medium";
 const FAKE_BUDGET = "5";
 const REDACTED = "[REDACTED]";
@@ -165,9 +176,11 @@ export function parseCli(args: string[], env: NodeJS.ProcessEnv): CliOptions {
   const mode: Mode = values.fake ? "fake" : values["container-only"] ? "container-only" : "real";
   const effort = values.effort ?? null;
   const budgetUsd = values["budget-usd"] ?? null;
+  const model = values.model;
 
-  if (effort !== null && !EFFORTS.includes(effort)) {
-    throw new UsageError(`--effort must be one of ${EFFORTS.join(", ")}`);
+  const efforts = isModel(model) ? effortsFor(model) : EFFORTS;
+  if (effort !== null && !efforts.includes(effort)) {
+    throw new UsageError(`--effort must be one of ${efforts.join(", ")}`);
   }
   if (budgetUsd !== null && !/^\d+(\.\d+)?$/.test(budgetUsd)) {
     throw new UsageError("--budget-usd must be a positive number");
@@ -182,16 +195,17 @@ export function parseCli(args: string[], env: NodeJS.ProcessEnv): CliOptions {
   if (!isArm(arm)) {
     throw new UsageError(`--arm must be one of ${ARMS.join(", ")}`);
   }
-  const model = values.model;
   if (!isModel(model)) {
     throw new UsageError(`--model must be one of ${MODELS.join(", ")}`);
   }
+  assertProviderRunsArm(providerOf(model), arm);
   if (values["print-prompt"] && mode !== "fake") {
     throw new UsageError("--print-prompt needs --fake");
   }
   if (mode === "real") {
+    const { apiKeyEnv } = providerOf(model);
     const missing = [
-      ...(env[API_KEY_ENV] ? [] : [API_KEY_ENV]),
+      ...(env[apiKeyEnv] ? [] : [apiKeyEnv]),
       ...(effort === null ? ["--effort"] : []),
       ...(budgetUsd === null ? ["--budget-usd"] : []),
     ];
@@ -212,31 +226,38 @@ export function parseCli(args: string[], env: NodeJS.ProcessEnv): CliOptions {
   };
 }
 
+export function assertProviderRunsArm(provider: Provider, arm: Arm): void {
+  try {
+    provider.assertArmTools?.(armProfile(arm).tools);
+  } catch (error) {
+    throw new UsageError(`--arm ${arm}: ${(error as Error).message}`);
+  }
+}
+
 export function claudeArgv(effort: string, budgetUsd: string, model: Model = MODEL, arm: Arm = CONTROL_ARM): string[] {
-  const { tools } = armProfile(arm);
-  return [
-    "claude",
-    "-p",
-    "--model",
-    model,
-    "--effort",
-    effort,
-    "--setting-sources",
-    "",
-    "--strict-mcp-config",
-    "--output-format",
-    "stream-json",
-    "--verbose",
-    "--thinking-display",
-    "summarized",
-    "--no-session-persistence",
-    "--max-budget-usd",
-    budgetUsd,
-    "--tools",
-    tools,
-    "--allowedTools",
-    tools,
-  ];
+  return reviewArgv(effort, budgetUsd, model, arm, claude);
+}
+
+export function reviewArgv(
+  effort: string,
+  budgetUsd: string,
+  model: Model = MODEL,
+  arm: Arm = CONTROL_ARM,
+  provider: Provider = providerOf(model),
+): string[] {
+  const providerModelIds = providerModelIdsOf(model) ?? undefined;
+  return provider.reviewArgv({ model, effort, budgetUsd, tools: armProfile(arm).tools, providerModelIds });
+}
+
+export function promptSizeCheck(prompt: string, provider: Provider): PreflightCheck | null {
+  if (provider.maxPromptBytes === undefined) return null;
+  const bytes = Buffer.byteLength(prompt, "utf8");
+  const passed = bytes <= provider.maxPromptBytes;
+  return {
+    id: "prompt_size",
+    passed,
+    detail: `${provider.name} takes the prompt as one argument: ${bytes} bytes, limit ${provider.maxPromptBytes}`,
+  };
 }
 
 export function renderPrompt(brief: Brief, arm: Arm = CONTROL_ARM): string {
@@ -331,7 +352,9 @@ export async function runReview(
   options: ReviewOptions,
   deps: ReviewDeps,
 ): Promise<{ record: RunRecord; exitCode: number }> {
-  const secret = deps.env[API_KEY_ENV];
+  const requested = options.model ?? MODEL;
+  const provider = providerOf(requested);
+  const secret = deps.env[provider.apiKeyEnv];
   const scrub = (text: string): string => (secret ? text.split(secret).join(REDACTED) : text);
   mkdirSync(options.outDir, { recursive: true });
 
@@ -355,9 +378,10 @@ export async function runReview(
       testPatch: sources.testPatch,
       goldPatch: sources.goldPatch,
       hostEnv: deps.env,
+      provider,
     });
     if (deps.proxyUrl && record.preflight.passed) {
-      const network = await networkPreflight(container, deps.proxyUrl);
+      const network = await networkPreflight(container, deps.proxyUrl, [provider]);
       record.preflight = {
         passed: network.every((check) => check.passed),
         checks: [...record.preflight.checks, ...network],
@@ -389,13 +413,20 @@ export async function runReview(
       record.preflight.passed = fetched.check.passed;
       diff = fetched.diff;
     }
+    const runFiles = provider.runFiles ?? [];
+    if (record.preflight.passed && runFiles.length > 0) {
+      const written = await writeRunFiles(container, runFiles);
+      record.preflight.checks.push(written);
+      record.preflight.passed = written.passed;
+    }
     const version = record.preflight.checks.find((check) => check.id === "cli_version");
     record.cli_version = version?.detail.split(" ")[0] || null;
 
     let prompt = "";
     if (record.preflight.passed && options.mode !== "container-only") {
       prompt = armPrompt(commitSha, sources.problemStatement, record.arm, diff);
-      const checks = promptChecks(prompt, sources.problemStatement, record.arm);
+      const size = promptSizeCheck(prompt, provider);
+      const checks = [...promptChecks(prompt, sources.problemStatement, record.arm), ...(size === null ? [] : [size])];
       record.preflight.checks.push(...checks);
       record.preflight.passed = checks.every((check) => check.passed);
     }
@@ -407,16 +438,15 @@ export async function runReview(
       record.stop_reason = "container_only_stopped_before_model";
       exitCode = 0;
     } else {
-      const requested = options.model ?? MODEL;
-      const argv = claudeArgv(options.effort ?? "", options.budgetUsd ?? "", requested, record.arm);
-      record.command = runners.model.command(argv);
+      const argv = reviewArgv(options.effort ?? "", options.budgetUsd ?? "", requested, record.arm, provider);
+      record.command = runners.model.command(argv, provider.runEnv);
       record.prompt_sha256 = sha256(prompt);
-      const result = await runners.model.run(argv, prompt);
+      const result = await runners.model.run(argv, prompt, provider.runEnv);
       const transcriptPath = join(options.outDir, "transcript.jsonl");
       const transcript = scrub(result.stdout);
       writeFileSync(transcriptPath, transcript);
       writeFileSync(join(options.outDir, "stderr.log"), scrub(result.stderr));
-      const { duration_ms, ...summary } = summarizeTranscript(
+      const { duration_ms, ...summary } = provider.summarizeTranscript(
         transcript,
         result.exitCode,
         result.timedOut,
@@ -424,6 +454,7 @@ export async function runReview(
       Object.assign(record, summary, {
         model: summary.model ?? record.model,
         cli_version: summary.cli_version ?? record.cli_version,
+        cost_usd: summary.cost_usd ?? costUsd(requested, summary),
         wall_ms: duration_ms ?? result.wallMs,
         transcript_path: transcriptPath,
       });
@@ -477,25 +508,26 @@ export function dockerRunners(
   instance: Instance,
   network?: string,
   modelEnv: Record<string, string> = {},
+  providers?: readonly Provider[],
 ): { container: DockerContainer; model: DockerModel } {
   const { tag, baseImage } = reviewImageRefs(names, instance);
   const name = names.reviewContainer(randomBytes(4).toString("hex"));
   const container = new DockerContainer(name, baseImage, tag, network);
-  return { container, model: new DockerModel(container.name, modelEnv) };
+  return { container, model: new DockerModel(container.name, modelEnv, undefined, providers) };
 }
 
 export function dockerDeps(
   env: NodeJS.ProcessEnv,
   names: ResourceNames,
   networkName: string,
-  { proxyUrl, modelEnv }: Pick<ClosedNetwork, "proxyUrl" | "modelEnv">,
+  { proxyUrl, modelEnv, providers }: Pick<ClosedNetwork, "proxyUrl" | "modelEnv" | "providers">,
   loadSources: () => Promise<Sources> = () => loadMvpSources(),
 ): ReviewDeps {
   return {
     env,
     proxyUrl,
     loadSources,
-    createRunners: ({ instance }) => dockerRunners(names, instance, networkName, modelEnv),
+    createRunners: ({ instance }) => dockerRunners(names, instance, networkName, modelEnv, providers),
   };
 }
 
@@ -506,9 +538,10 @@ export async function reviewInClosedNetwork(
   { host, loadSources }: { host?: DockerHost; loadSources?: () => Promise<Sources> } = {},
 ): Promise<{ record: RunRecord; exitCode: number }> {
   const name = names.reviewNetwork(randomBytes(4).toString("hex"));
+  const providers = [providerOf(options.model ?? MODEL)];
   let network: ClosedNetwork;
   try {
-    network = await openClosedNetwork({ name, outDir: options.outDir, env }, host);
+    network = await openClosedNetwork({ name, outDir: options.outDir, env, providers }, host);
   } catch (error) {
     return runReview(options, {
       env,
@@ -524,7 +557,7 @@ export async function reviewInClosedNetwork(
     try {
       await network.close();
     } catch (error) {
-      console.error(scrubber(env)(`network cleanup failed: ${(error as Error).message}`));
+      console.error(scrubber(env, providers)(`network cleanup failed: ${(error as Error).message}`));
     }
   }
 }

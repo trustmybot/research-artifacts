@@ -16,8 +16,9 @@ import {
 } from "../network.ts";
 import { resourceNames } from "../gcp/common.ts";
 import { dockerDeps, parseCli, reviewInClosedNetwork, UsageError } from "../run-review.ts";
-import { API_KEY_ENV, DockerContainer, type ExecResult } from "../runners.ts";
-import { PROXY_PORT, PROXY_READY_LINE, startAllowlistProxy } from "../smoke/allowlist-proxy.ts";
+import { claude } from "../providers/claude.ts";
+import { DockerContainer, type ExecResult } from "../runners.ts";
+import { PROXY_PORT, PROXY_READY_LINE, PROXY_TARGETS_ENV, startAllowlistProxy } from "../smoke/allowlist-proxy.ts";
 import { loadFakeSources, REPO_ROOT } from "../sources.ts";
 
 const NAME = "cr-test-net";
@@ -30,8 +31,9 @@ const REMOVE_PROXY = ["rm", "-f", PROXY];
 const REMOVE_NETWORK = ["network", "rm", NAME];
 const OWNER_LABEL = `cr.owner-pid=${process.pid}`;
 const NETWORK_LS = ["network", "ls", "--filter", "label=cr.owner-pid"];
-const LEGACY_NETWORK_LS = ["network", "ls", "--filter", "label=c4-c.owner-pid"];
 const NAMES = resourceNames("cr-effort-claude-opus-5.5", "test");
+const ANTHROPIC_TARGET = "api.anthropic.com:443";
+const PROVIDERS = [claude];
 
 function tempDir(): string {
   return mkdtempSync(join(tmpdir(), "cr-network-"));
@@ -61,7 +63,10 @@ function open(
   overrides: { outDir?: string; env?: NodeJS.ProcessEnv; host?: Partial<DockerHost> } = {},
 ) {
   const { host, ...options } = overrides;
-  return openClosedNetwork({ name: NAME, outDir: tempDir(), env: {}, ...options }, stubHost(docker, host));
+  return openClosedNetwork(
+    { name: NAME, outDir: tempDir(), env: {}, providers: PROVIDERS, ...options },
+    stubHost(docker, host),
+  );
 }
 
 function captureWarnings(t: TestContext): string[] {
@@ -129,17 +134,26 @@ describe("openClosedNetwork", () => {
   test("starts the proxy on bridge, then joins it to the internal network, then waits for it", async () => {
     const { calls, docker } = stubDocker();
     const network = await open(docker);
-    const [list, legacyList, build, create, run, attach, logs] = calls;
-    assert.equal(calls.length, 7);
+    const [list, build, create, run, attach, logs] = calls;
+    assert.equal(calls.length, 6);
     assert.deepEqual(list.slice(0, 4), NETWORK_LS);
-    assert.deepEqual(legacyList.slice(0, 4), LEGACY_NETWORK_LS);
     assert.equal(build[0], "build");
     assert.equal(build[build.indexOf("-f") + 1], join(REPO_ROOT, "harness", "docker", "proxy.Dockerfile"));
     assert.equal(build.at(-1), join(REPO_ROOT, "harness", "smoke"));
     const image = build[build.indexOf("-t") + 1];
     assert.equal(image, "cr-allowlist-proxy:local");
     assert.deepEqual(create, ["network", "create", "--internal", "--label", OWNER_LABEL, NAME]);
-    assert.deepEqual(run, ["run", "-d", "--name", PROXY, "--network", "bridge", image]);
+    assert.deepEqual(run, [
+      "run",
+      "-d",
+      "--name",
+      PROXY,
+      "--network",
+      "bridge",
+      "--env",
+      `${PROXY_TARGETS_ENV}=${ANTHROPIC_TARGET}`,
+      image,
+    ]);
     assert.deepEqual(attach, ["network", "connect", "--alias", "cr-proxy", NAME, PROXY]);
     assert.deepEqual(logs, ["logs", PROXY]);
     await network.close();
@@ -148,18 +162,17 @@ describe("openClosedNetwork", () => {
   test("returns the proxy's network alias and the model environment", async () => {
     const network = await open(stubDocker().docker);
     assert.equal(network.proxyUrl, PROXY_URL);
-    assert.deepEqual(network.modelEnv, {
-      HTTPS_PROXY: PROXY_URL,
-      DISABLE_TELEMETRY: "1",
-      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
-    });
+    assert.deepEqual(network.modelEnv, { HTTPS_PROXY: PROXY_URL });
     await network.close();
   });
 
   test("a network name past the DNS label limit still yields a resolvable proxy host", async () => {
-    const name = "c4-c-smoke-20261105t173811z-857bff4-models-sonnet-haiku-s0of5-extra-long";
+    const name = "cr-effort-claude-opus-5-5-smoke-20261105t173811z-857bff4-models-sonnet-haiku-s0of5";
     assert.ok(name.length >= 70);
-    const network = await openClosedNetwork({ name, outDir: tempDir(), env: {} }, stubHost(stubDocker().docker));
+    const network = await openClosedNetwork(
+      { name, outDir: tempDir(), env: {}, providers: PROVIDERS },
+      stubHost(stubDocker().docker),
+    );
     assert.ok(new URL(network.proxyUrl).hostname.length <= 63);
     assert.equal(network.proxyUrl, PROXY_URL);
     await network.close();
@@ -223,7 +236,10 @@ describe("openClosedNetwork", () => {
       args[0] === "logs" ? { stderr: "EADDRINUSE 0.0.0.0:3128\n" } : undefined,
     );
     await assert.rejects(
-      openClosedNetwork({ name: NAME, outDir: tempDir(), env: {}, readyTimeoutMs: 300 }, stubHost(docker)),
+      openClosedNetwork(
+        { name: NAME, outDir: tempDir(), env: {}, providers: PROVIDERS, readyTimeoutMs: 300 },
+        stubHost(docker),
+      ),
       new RegExp(`proxy ${PROXY} was not ready after 300 ms; its stderr: EADDRINUSE`),
     );
     assert.deepEqual(calls.slice(-2), [REMOVE_PROXY, REMOVE_NETWORK]);
@@ -352,7 +368,7 @@ describe("openClosedNetwork", () => {
     );
     const network = await open(docker, {
       outDir,
-      env: { [API_KEY_ENV]: SECRET },
+      env: { [claude.apiKeyEnv]: SECRET },
       host: { followLogs: writesRawLog },
     });
     closing = true;
@@ -365,7 +381,7 @@ describe("openClosedNetwork", () => {
     const outDir = tempDir();
     const { calls, docker } = stubDocker(failing("network connect"));
     await assert.rejects(
-      open(docker, { outDir, env: { [API_KEY_ENV]: SECRET }, host: { followLogs: writesRawLog } }),
+      open(docker, { outDir, env: { [claude.apiKeyEnv]: SECRET }, host: { followLogs: writesRawLog } }),
       /boom/,
     );
     assert.equal(readFileSync(join(outDir, "proxy.log"), "utf8"), "attempt [REDACTED]\n");
@@ -453,14 +469,10 @@ describe("the sweep of killed runs", () => {
   const LIVE = 222;
   const isAlive = (pid: number) => pid === LIVE;
 
-  function hostWithNetworks(
-    listing: string,
-    answer: (args: string[]) => Partial<ExecResult> | undefined = () => undefined,
-    legacyListing = "",
-  ) {
+  function hostWithNetworks(listing: string, answer: (args: string[]) => Partial<ExecResult> | undefined = () => undefined) {
     return stubDocker((args) => {
       if (args.slice(0, 2).join(" ") !== "network ls") return answer(args);
-      return { stdout: args.includes("label=c4-c.owner-pid") ? legacyListing : listing };
+      return { stdout: listing };
     });
   }
 
@@ -471,7 +483,7 @@ describe("the sweep of killed runs", () => {
       args[0] === "ps" ? { stdout: "aaa\nbbb\n" } : undefined,
     );
     await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).slice(2), [
+    assert.deepEqual(swept(calls).slice(1), [
       ["ps", "-aq", "--filter", "network=old"],
       ["rm", "-f", "aaa", "bbb"],
       ["rm", "-f", "old-proxy"],
@@ -482,7 +494,7 @@ describe("the sweep of killed runs", () => {
   test("a dead owner's network with no container still loses its proxy and the network", async () => {
     const { calls, docker } = hostWithNetworks(`old ${DEAD}`);
     await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).slice(2), [
+    assert.deepEqual(swept(calls).slice(1), [
       ["ps", "-aq", "--filter", "network=old"],
       ["rm", "-f", "old-proxy"],
       ["network", "rm", "old"],
@@ -492,41 +504,21 @@ describe("the sweep of killed runs", () => {
   test("a live owner's network is untouched", async () => {
     const { calls, docker } = hostWithNetworks(`theirs ${LIVE}\n`);
     await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).map(([command]) => command), ["network", "network"]);
+    assert.deepEqual(swept(calls).map(([command]) => command), ["network"]);
     assert.ok(!calls.flat().some((arg) => arg.includes("theirs")));
   });
 
   test("a network without the label is never touched", async () => {
-    const { calls, docker } = hostWithNetworks("unlabelled \n", undefined, "unlabelled \n");
+    const { calls, docker } = hostWithNetworks("unlabelled \n");
     await (await open(docker, { host: { isAlive: () => false } })).close();
     assert.ok(!calls.flat().some((arg) => arg.includes("unlabelled")));
   });
 
-  test("a dead owner under the legacy c4-c.owner-pid label is swept too", async () => {
-    const { calls, docker } = hostWithNetworks("", undefined, `old ${DEAD}\n`);
+  test("one listing by the owner label finds every network, and only dead owners' go", async () => {
+    const { calls, docker } = hostWithNetworks(`new ${DEAD}\nmine ${LIVE}\nold ${DEAD}\n`);
     await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).slice(0, 2), [
-      [...NETWORK_LS, "--format", '{{.Name}} {{.Label "cr.owner-pid"}}'],
-      [...LEGACY_NETWORK_LS, "--format", '{{.Name}} {{.Label "c4-c.owner-pid"}}'],
-    ]);
-    assert.deepEqual(swept(calls).slice(2), [
-      ["ps", "-aq", "--filter", "network=old"],
-      ["rm", "-f", "old-proxy"],
-      ["network", "rm", "old"],
-    ]);
-  });
-
-  test("a live owner under the legacy label is untouched", async () => {
-    const { calls, docker } = hostWithNetworks("", undefined, `theirs ${LIVE}\n`);
-    await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).map(([command]) => command), ["network", "network"]);
-    assert.ok(!calls.flat().some((arg) => arg.includes("theirs")));
-  });
-
-  test("dead owners under both labels are each swept once, the current label first", async () => {
-    const { calls, docker } = hostWithNetworks(`new ${DEAD}\nmine ${LIVE}\n`, undefined, `old ${DEAD}\n`);
-    await (await open(docker, { host: { isAlive } })).close();
-    assert.deepEqual(swept(calls).slice(2), [
+    assert.deepEqual(swept(calls)[0], [...NETWORK_LS, "--format", '{{.Name}} {{.Label "cr.owner-pid"}}']);
+    assert.deepEqual(swept(calls).slice(1), [
       ["ps", "-aq", "--filter", "network=new"],
       ["rm", "-f", "new-proxy"],
       ["network", "rm", "new"],
@@ -555,8 +547,8 @@ describe("the sweep of killed runs", () => {
     const warnings = captureWarnings(t);
     const { calls, docker } = stubDocker(failing("network ls", `denied ${SECRET}`));
     await (await open(docker, { env: { ANTHROPIC_API_KEY: SECRET } })).close();
-    assert.equal(warnings.length, 2);
-    for (const warning of warnings) assert.match(warning, /closed network sweep failed: .*denied \[REDACTED\]/);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /closed network sweep failed: .*denied \[REDACTED\]/);
     assert.ok(calls.some(([command]) => command === "build"));
   });
 
@@ -575,7 +567,7 @@ describe("the sweep of killed runs", () => {
     const { calls, docker } = hostWithNetworks(`bad ${DEAD}\nnext ${DEAD}\n`, failing("ps -aq --filter network=bad"));
     await (await open(docker, { host: { isAlive } })).close();
     assert.equal(warnings.length, 1);
-    assert.deepEqual(swept(calls).slice(2), [
+    assert.deepEqual(swept(calls).slice(1), [
       ["ps", "-aq", "--filter", "network=bad"],
       ["ps", "-aq", "--filter", "network=next"],
       ["rm", "-f", "next-proxy"],
@@ -591,7 +583,7 @@ describe("the sweep of killed runs", () => {
     });
     await (await open(docker, { host: { isAlive } })).close();
     assert.equal(warnings.length, 1);
-    assert.deepEqual(swept(calls).slice(2), [
+    assert.deepEqual(swept(calls).slice(1), [
       ["ps", "-aq", "--filter", "network=old"],
       ["rm", "-f", "aaa"],
     ]);
@@ -627,7 +619,7 @@ describe("run-review always uses the closed network", () => {
     assert.equal(deps.proxyUrl, PROXY_URL);
     const { container, model } = deps.createRunners(loadFakeSources());
     const runArgs = (container as DockerContainer).runArgs();
-    assert.match((container as DockerContainer).name, /^cr-mvp-[0-9a-f]{8}$/);
+    assert.match((container as DockerContainer).name, /^cr-effort-claude-opus-5-5-mvp-[0-9a-f]{8}$/);
     assert.ok(runArgs.includes((container as DockerContainer).name));
     assert.equal(runArgs.filter((arg) => arg === "--network").length, 1);
     assert.equal(runArgs[runArgs.indexOf("--network") + 1], NAME);
@@ -644,8 +636,8 @@ describe("run-review always uses the closed network", () => {
     });
     assert.equal(record.stop_reason, "setup_failed:offline");
     assert.equal(exitCode, 1);
-    const networkName = calls[3].at(-1) as string;
-    assert.match(networkName, /^cr-mvp-net-[0-9a-f]{8}$/);
+    const networkName = calls[2].at(-1) as string;
+    assert.match(networkName, /^cr-effort-claude-opus-5-5-mvp-net-[0-9a-f]{8}$/);
     assert.deepEqual(calls.at(-2), ["rm", "-f", `${networkName}-proxy`]);
     assert.deepEqual(calls.at(-1), ["network", "rm", networkName]);
     assert.equal(readFileSync(join(outDir, "proxy.log"), "utf8"), LOG_LINE);
@@ -710,8 +702,8 @@ describe("proxy image", () => {
     const { port } = probe.address() as AddressInfo;
     await new Promise((resolve) => probe.close(resolve));
 
-    const fixed = await startAllowlistProxy({ host: "127.0.0.1", port, logPath });
-    const free = await startAllowlistProxy({ host: "127.0.0.1", logPath });
+    const fixed = await startAllowlistProxy({ host: "127.0.0.1", port, targets: [ANTHROPIC_TARGET], logPath });
+    const free = await startAllowlistProxy({ host: "127.0.0.1", targets: [ANTHROPIC_TARGET], logPath });
     assert.equal(fixed.url, `http://127.0.0.1:${port}`);
     assert.notEqual(free.url, fixed.url);
     await fixed.close();
@@ -722,6 +714,7 @@ describe("proxy image", () => {
     const logPath = join(tempDir(), "stdout.log");
     const stdout = openSync(logPath, "a");
     const child = spawn(process.execPath, [join(REPO_ROOT, "harness", "smoke", "proxy-entry.ts")], {
+      env: { ...process.env, [PROXY_TARGETS_ENV]: ANTHROPIC_TARGET },
       stdio: ["ignore", stdout, "pipe"],
     });
     closeSync(stdout);

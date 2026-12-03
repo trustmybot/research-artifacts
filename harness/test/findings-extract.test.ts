@@ -6,11 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 
-import { MAIN_FINAL_BATCHES } from "../../papers/cr-effort-claude-5.5/artifact/analysis/build-results.ts";
-import { parseCsv } from "../../papers/cr-effort-claude-5.5/artifact/analysis/lib.ts";
-import { COLUMNS, extract, finalMessage, recoverFindings } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/extract.ts";
-import { locationCodes } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/location.ts";
-import { ELIDED, redact } from "../../papers/cr-effort-claude-5.5/findings/artifact/analysis/redact.ts";
+import { MAIN_FINAL_BATCHES } from "../../papers/cr-effort/artifact/analysis/build-results.ts";
+import { parseCsv } from "../../papers/cr-effort/artifact/analysis/lib.ts";
+import { COLUMNS, extract, finalMessage, recoverFindings } from "../../papers/cr-effort/findings/artifact/analysis/extract.ts";
+import { locationCodes } from "../../papers/cr-effort/findings/artifact/analysis/location.ts";
+import { ELIDED, redact } from "../../papers/cr-effort/findings/artifact/analysis/redact.ts";
 
 const DIFF = [
   "diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py",
@@ -149,13 +149,13 @@ function fixture() {
 
   mkdirSync(vault);
   git(vault, "init", "-q");
-  const runsDir = join(vault, "c4-effort", "c4-c-smoke", SHARD, "runs");
+  const runsDir = join(vault, "claude", "5.5", SHARD, "runs");
   writeRun(join(runsDir, "01-sonnet"), { ...base, effort: "low", verdict: null, feedback: null, stop_reason: "verdict_malformed:invalid_toon" },
     [{ type: "result", result: `${FEEDBACK}\n\`\`\`toon\nverdict: "fail\n\`\`\`` }]);
   writeRun(join(runsDir, "02-haiku"), { ...base, effort: "low", verdict: "pass", feedback: FEEDBACK, findings: [], stop_reason: "end_turn" }, [{ type: "result", result: FEEDBACK }]);
   git(vault, "add", "-A");
   git(vault, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "runs");
-  git(vault, "update-ref", `refs/remotes/origin/c4-c-smoke/${SHARD}`, "HEAD");
+  git(vault, "update-ref", "refs/remotes/origin/cr-effort", "HEAD");
 
   const header = "model,effort,instance_id,agent_id,patch_sha256,label,verdict,run_name";
   const reviews = join(root, "reviews.csv");

@@ -1,0 +1,15 @@
+{
+  "id": "fixture-arms",
+  "version": 1,
+  "condition": "cr-authornote-claude-opus-5.5",
+  "run": {
+    "patches": "harness/smoke/smoke-patches.json",
+    "models": [{ "model": "claude-opus-5-5", "efforts": ["medium"] }],
+    "arms": ["e2g", "c", "e1", "e2b"],
+    "repeats": 1,
+    "seed": 7,
+    "review_budget_usd": 4,
+    "batch_budget_usd": 20
+  },
+  "analysis": {}
+}

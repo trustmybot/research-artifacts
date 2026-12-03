@@ -14,8 +14,17 @@ import { parseArgs } from "node:util";
 
 import { ARMS, ARMS_USAGE, CONTROL_ARM, parseArms, type Arm } from "../conditions/authornote/arms.ts";
 import { CONDITION_REFUSAL, CONDITION_USAGE, parseCondition, resourceNames, type Condition } from "../gcp/common.ts";
-import { EFFORTS, formatCell, MODELS_USAGE, parseModels, shortModel, type Model, type ModelCell } from "../models.ts";
+import {
+  EFFORTS,
+  effortsFor,
+  formatCell,
+  MODEL_REGISTRY,
+  type Model,
+  type ModelRegistry,
+  type ModelCell,
+} from "../models.ts";
 import { openClosedNetwork, scrubber, type DockerHost } from "../network.ts";
+import { ALL_PROVIDERS, apiKeyEnvs, withoutApiKeys, type Provider } from "../providers/index.ts";
 import {
   CLI_VERSION,
   networkPreflight,
@@ -23,6 +32,7 @@ import {
   type PreflightCheck,
 } from "../preflight.ts";
 import {
+  assertProviderRunsArm,
   dockerRunners,
   MODEL,
   reviewImageRefs,
@@ -31,9 +41,8 @@ import {
   type RunContext,
   type RunRecord,
 } from "../run-review.ts";
-import { LIMIT_RERUN_SUFFIX } from "../results-csv.ts";
+import { LIMIT_RERUN_SUFFIX, ResultsRefusal, resultsCsv } from "../results-csv.ts";
 import {
-  API_KEY_ENV,
   dockerImageRemoveArgs,
   onSettled,
   RequestedModelStub,
@@ -43,6 +52,17 @@ import {
   type ModelRunner,
 } from "../runners.ts";
 import { loadFakeSources, loadSources, REPO_ROOT, sha256, type Instance, type Sources } from "../sources.ts";
+import { expandGrid, planGrid, type GridCell } from "../study/grid.ts";
+import {
+  isStudyPath,
+  readStudy,
+  StudyError,
+  studyConflictMessage,
+  studyFlagConflict,
+  studyModelCells,
+  type NamePart,
+  type StudyFile,
+} from "../study/manifest.ts";
 import { rollUpArms, writeDiscrepancies, type CompletedRun, type LabelStratum } from "./artifacts.ts";
 
 export const REVIEW_BUDGET_USD = 4;
@@ -62,10 +82,12 @@ const FAKE_TRANSCRIPT_PATH = join(import.meta.dirname, "..", "fixtures", "transc
 const STUB_PROXY_URL = "http://stub-proxy.invalid:3128";
 const PREFLIGHT_FILE = "preflight-report.json";
 const SUMMARY_FILE = "summary.json";
+const RESULTS_CSV_FILE = "results.csv";
 const RUN_FILE = "run.json";
 const TRANSCRIPT_FILE = "transcript.jsonl";
 const USAGE =
-  `usage: node harness/smoke/run-batch.ts --run-id <id> ${CONDITION_USAGE} --seed <int> --vm-type <type> --out <dir> [--checkpoint-cmd <cmd>] [--resume-from <dir>] [--patches <path>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--pause-after-patches <n>] [--unusable-limit <n API or VM failures per cell, this shard only>] [--repeat <n>] [--arms <${ARMS.join(",")}>] [--models <model[:effort],...>] [--shard <k>/<n>] [--fake] [--fake-cost-usd <n>]`;
+  `usage: node harness/smoke/run-batch.ts --run-id <id> ${CONDITION_USAGE} --seed <int> --vm-type <type> --out <dir> [--checkpoint-cmd <cmd>] [--resume-from <dir>] [--patches <path>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--pause-after-patches <n>] [--unusable-limit <n API or VM failures per cell, this shard only>] [--repeat <n>] [--arms <${ARMS.join(",")}>] [--models <model[:effort],...>] [--shard <k>/<n>] [--fake] [--fake-cost-usd <n>]; ` +
+  `or --study <id|path.json> in place of --condition, --seed, --patches, --models, --arms, --repeat and the budgets`;
 
 export type SmokePatch = Instance & { label_stratum: LabelStratum };
 
@@ -88,6 +110,7 @@ export interface BatchOptions {
   arms?: Arm[] | null;
   models?: ModelCell[] | null;
   shard: Shard | null;
+  study?: StudyFile | null;
 }
 
 export interface Shard {
@@ -118,6 +141,7 @@ export interface PlannedRun {
   model: Model;
   runOrder: number;
   name: string;
+  repeatNumber?: number;
 }
 
 export interface BatchRunners {
@@ -148,7 +172,11 @@ export interface DispatchResult {
   spentUsd: number;
 }
 
-export function parseBatchCli(args: string[], env: NodeJS.ProcessEnv): BatchOptions {
+export function parseBatchCli(
+  args: string[],
+  env: NodeJS.ProcessEnv,
+  registry: ModelRegistry = MODEL_REGISTRY,
+): BatchOptions {
   let values;
   try {
     ({ values } = parseArgs({
@@ -172,16 +200,25 @@ export function parseBatchCli(args: string[], env: NodeJS.ProcessEnv): BatchOpti
         arms: { type: "string" },
         models: { type: "string" },
         shard: { type: "string" },
+        study: { type: "string" },
       },
     }));
   } catch (error) {
     throw new UsageError((error as Error).message);
   }
-  const { "run-id": runId, seed, "vm-type": vmType, out, "fake-cost-usd": fakeCost } = values;
+  const { "run-id": runId, "vm-type": vmType, out, "fake-cost-usd": fakeCost } = values;
   if (!runId || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(runId)) {
     throw new UsageError("--run-id is required and may hold letters, digits, _, . and -");
   }
-  const condition = parseCondition(values.condition);
+  const study = values.study === undefined ? null : readBatchStudy(values.study);
+  if (study !== null) {
+    const given = Object.entries(values).flatMap(([flag, value]) => (value === undefined ? [] : [flag]));
+    const conflict = studyFlagConflict(given, study.manifest);
+    if (conflict !== null) throw new UsageError(studyConflictMessage(conflict));
+  }
+  const studyRun = study?.manifest.run ?? null;
+  const seed = studyRun === null ? values.seed : String(studyRun.seed);
+  const condition = study === null ? parseCondition(values.condition) : study.manifest.condition;
   if (condition === null) {
     throw new UsageError(CONDITION_REFUSAL);
   }
@@ -196,23 +233,29 @@ export function parseBatchCli(args: string[], env: NodeJS.ProcessEnv): BatchOpti
   if (fakeCost !== undefined && !/^\d+(\.\d+)?$/.test(fakeCost)) {
     throw new UsageError("--fake-cost-usd must be a non-negative number");
   }
-  const batchBudgetUsd = parseBatchBudget(values["batch-budget-usd"]);
-  const reviewReserveUsd = parseReviewReserve(values["review-reserve-usd"]);
+  const batchBudgetUsd = studyRun?.batch_budget_usd ?? parseBatchBudget(values["batch-budget-usd"]);
+  const reviewReserveUsd = studyRun?.review_budget_usd ?? parseReviewReserve(values["review-reserve-usd"]);
   const pauseAfterPatches = parsePauseAfterPatches(values["pause-after-patches"]);
-  const unusableLimit = parseUnusableLimit(values["unusable-limit"]);
+  const unusableLimit = studyRun?.unusable_limit ?? parseUnusableLimit(values["unusable-limit"]);
   const repeat = values.repeat === undefined ? null : parseRepeat(values.repeat);
-  const arms = values.arms === undefined ? null : parseArmList(values.arms);
+  const arms = studyRun?.arms ?? (values.arms === undefined ? null : parseArmList(values.arms));
   if (arms !== null && repeat !== null) throw new UsageError("--arms and --repeat are mutually exclusive");
-  const models = values.models === undefined ? null : parseModelList(values.models);
+  const models = studyRun === null
+    ? (values.models === undefined ? null : parseModelList(values.models, registry))
+    : studyModelCells(studyRun);
   if (models !== null && repeat !== null) throw new UsageError("--models and --repeat are mutually exclusive");
+  assertBatchModelsRunnable(models, arms, registry);
   const givenShard = values.shard === undefined ? null : parseShard(values.shard);
-  const givenPatchesPath = values.patches === undefined ? null : resolve(values.patches);
+  if (givenShard !== null && studyRun?.shards !== undefined && givenShard.count !== studyRun.shards) {
+    throw new UsageError(`--shard ${formatShard(givenShard)} does not match the ${studyRun.shards} shards the study manifest declares`);
+  }
+  const studyPatchesPath = studyRun === null ? null : resolve(REPO_ROOT, studyRun.patches);
+  const givenPatchesPath = studyPatchesPath ?? (values.patches === undefined ? null : resolve(values.patches));
   if (givenPatchesPath !== null && !existsSync(givenPatchesPath)) {
     throw new UsageError(`--patches: ${givenPatchesPath} does not exist`);
   }
-  if (!values.fake && !env[API_KEY_ENV]) {
-    throw new UsageError(`a real run requires ${API_KEY_ENV}`);
-  }
+  const missingKey = values.fake ? undefined : apiKeyEnvs(batchProviders(models, registry)).find((name) => !env[name]);
+  if (missingKey !== undefined) throw new UsageError(`a real run requires ${missingKey}`);
   const outDir = resolve(out);
   if (existsSync(join(outDir, PREFLIGHT_FILE))) {
     throw new UsageError(`${outDir} already holds a batch; the budget meter starts at 0 for each --out`);
@@ -243,7 +286,17 @@ export function parseBatchCli(args: string[], env: NodeJS.ProcessEnv): BatchOpti
     arms,
     models,
     shard,
+    study,
   };
+}
+
+function readBatchStudy(value: string): StudyFile {
+  try {
+    return readStudy(isStudyPath(value) ? resolve(value) : value);
+  } catch (error) {
+    if (error instanceof StudyError) throw new UsageError(`--study: ${error.message}`);
+    throw error;
+  }
 }
 
 export function parseRepeat(value: string): number {
@@ -259,9 +312,33 @@ export function parseArmList(value: string): Arm[] {
   return arms;
 }
 
-export function parseModelList(value: string): ModelCell[] {
-  const models = parseModels(value);
-  if (models === null) throw new UsageError(`--models must be ${MODELS_USAGE}`);
+function batchModels(models: ModelCell[] | null | undefined): Model[] {
+  return (models ?? [{ model: MODEL }]).map(({ model }) => model);
+}
+
+export function batchProviders(models: ModelCell[] | null | undefined, registry: ModelRegistry = MODEL_REGISTRY): Provider[] {
+  return [...new Set(batchModels(models).map((model) => registry.providerOf(model)))];
+}
+
+export function assertBatchModelsRunnable(
+  models: ModelCell[] | null,
+  arms: Arm[] | null,
+  registry: ModelRegistry = MODEL_REGISTRY,
+): void {
+  const unmetered = batchModels(models).filter((model) => !registry.isMetered(model));
+  if (unmetered.length > 0) {
+    throw new UsageError(
+      `${unmetered.join(", ")} has no usd_per_mtok price in models.json and its CLI reports no cost, so the budget meter cannot charge it`,
+    );
+  }
+  for (const model of batchModels(models)) {
+    for (const arm of arms ?? [CONTROL_ARM]) assertProviderRunsArm(registry.providerOf(model), arm);
+  }
+}
+
+export function parseModelList(value: string, registry: ModelRegistry = MODEL_REGISTRY): ModelCell[] {
+  const models = registry.parseModels(value);
+  if (models === null) throw new UsageError(`--models must be ${registry.usage}`);
   return models;
 }
 
@@ -453,23 +530,28 @@ export function readSmokePatches(path = PATCHES_PATH): SmokePatch[] {
   return JSON.parse(readFileSync(path, "utf8")) as SmokePatch[];
 }
 
-function seededRandom(seed: number): () => number {
-  let state = seed | 0;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function shuffled<T>(items: readonly T[], random: () => number): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
+// The flag modes predate study manifests; each maps onto the grid's cells and run-name parts.
+function flagGrid(
+  repeat: number | null,
+  arms: Arm[] | null,
+  models: ModelCell[] | null,
+): { cells: GridCell[]; nameParts: NamePart[] } {
+  const cell = (arm: Arm, model: Model, effort: string): GridCell => ({ arm, model, effort, repeat: REPEAT_NUMBER });
+  if (models !== null && arms !== null) {
+    const cells = arms.flatMap((arm) => models.map(({ model, effort }) => cell(arm, model, effort ?? ARMS_EFFORT)));
+    return { cells, nameParts: ["arm", "model"] };
   }
-  return result;
+  if (models !== null) {
+    const cells = models.flatMap(({ model, effort }) =>
+      (effort === null ? effortsFor(model) : [effort]).map((cellEffort) => cell(CONTROL_ARM, model, cellEffort)),
+    );
+    return { cells, nameParts: ["model"] };
+  }
+  if (arms !== null) return { cells: arms.map((arm) => cell(arm, MODEL, ARMS_EFFORT)), nameParts: ["arm"] };
+  if (repeat !== null) {
+    return { cells: [{ arm: CONTROL_ARM, model: MODEL, effort: REPEAT_EFFORT, repeat }], nameParts: ["repeat"] };
+  }
+  return { cells: EFFORTS.map((effort) => cell(CONTROL_ARM, MODEL, effort)), nameParts: [] };
 }
 
 export function planRuns(
@@ -479,50 +561,21 @@ export function planRuns(
   arms: Arm[] | null = null,
   models: ModelCell[] | null = null,
 ): PlannedRun[] {
-  const random = seededRandom(seed);
-  let runs: Array<{ patch: SmokePatch; effort: string; arm: Arm; model?: Model; suffix: string }>;
-  if (models !== null && arms !== null) {
-    const cells = arms.flatMap((arm) =>
-      models.map(({ model, effort }) => ({ arm, model, effort: effort ?? ARMS_EFFORT })),
-    );
-    runs = patches.flatMap((patch) =>
-      shuffled(cells, random).map(({ arm, model, effort }) => ({
-        patch,
-        effort,
-        arm,
-        model,
-        suffix: `-${arm}-${shortModel(model)}`,
-      })),
-    );
-  } else if (models !== null) {
-    const cells = models.flatMap(({ model, effort }) =>
-      (effort === null ? EFFORTS : [effort]).map((cellEffort) => ({ model, effort: cellEffort })),
-    );
-    runs = patches.flatMap((patch) =>
-      shuffled(cells, random).map(({ model, effort }) => ({
-        patch,
-        effort,
-        arm: CONTROL_ARM,
-        model,
-        suffix: `-${shortModel(model)}`,
-      })),
-    );
-  } else if (arms !== null) {
-    runs = patches.flatMap((patch) =>
-      shuffled(arms, random).map((arm) => ({ patch, effort: ARMS_EFFORT, arm, suffix: `-${arm}` })),
-    );
-  } else if (repeat !== null) {
-    runs = patches.map((patch) => ({ patch, effort: REPEAT_EFFORT, arm: CONTROL_ARM, suffix: `-r${repeat}` }));
-  } else {
-    runs = patches.flatMap((patch) =>
-      shuffled(EFFORTS, random).map((effort) => ({ patch, effort, arm: CONTROL_ARM, suffix: "" })),
-    );
-  }
-  return runs.map(({ patch, effort, arm, model = MODEL, suffix }, index) => {
-    const runOrder = index + 1;
-    const number = String(runOrder).padStart(2, "0");
-    return { patch, effort, arm, model, runOrder, name: `${number}-${patch.instance_id}-${effort}${suffix}` };
-  });
+  const { cells, nameParts } = flagGrid(repeat, arms, models);
+  // A flag run's repeat number lives in BatchOptions.repeat, so its planned runs carry none.
+  return planGrid(patches, cells, seed, nameParts).map(({ patch, effort, arm, model, runOrder, name }) => ({
+    patch,
+    effort,
+    arm,
+    model,
+    runOrder,
+    name,
+  }));
+}
+
+export function planBatch(patches: SmokePatch[], options: Pick<BatchOptions, "seed" | "shard" | "repeat" | "arms" | "models" | "study">): PlannedRun[] {
+  if (options.study) return expandGrid(options.study.manifest, patches, options.shard);
+  return planShard(patches, options.seed, options.shard, options.repeat ?? null, options.arms ?? null, options.models ?? null);
 }
 
 export function limitRerun(run: PlannedRun): PlannedRun {
@@ -577,8 +630,8 @@ function stoppedRunFailure(stopReason: string): string | null {
   return reportsApiError ? "api_error" : "run_error";
 }
 
-function captureFailure(run: PlannedRun, record: RunRecord, expected: Instance): string | null {
-  return stoppedRunFailure(record.stop_reason) ?? recordFailure(run, record, expected);
+function captureFailure(run: PlannedRun, record: RunRecord, expected: Instance, registry: ModelRegistry): string | null {
+  return stoppedRunFailure(record.stop_reason) ?? recordFailure(run, record, expected, registry);
 }
 
 function isModelSide(record: RunRecord): boolean {
@@ -589,16 +642,18 @@ function isLimitHit(record: RunRecord): boolean {
   return LIMIT_HIT_STOPS.has(record.stop_reason);
 }
 
-function isApiOrVmFailure(run: PlannedRun, record: RunRecord, expected: Instance): boolean {
+function isApiOrVmFailure(run: PlannedRun, record: RunRecord, expected: Instance, registry: ModelRegistry): boolean {
   if (isModelSide(record) || isLimitHit(record)) return false;
-  return captureFailure(run, record, expected) !== null;
+  return captureFailure(run, record, expected, registry) !== null;
 }
 
-function harnessFailure(run: PlannedRun, record: RunRecord, expected: Instance): string | null {
-  return isModelSide(record) ? recordFailure(run, record, expected) : captureFailure(run, record, expected);
+function harnessFailure(run: PlannedRun, record: RunRecord, expected: Instance, registry: ModelRegistry): string | null {
+  return isModelSide(record)
+    ? recordFailure(run, record, expected, registry)
+    : captureFailure(run, record, expected, registry);
 }
 
-function recordFailure(run: PlannedRun, record: RunRecord, expected: Instance): string | null {
+function recordFailure(run: PlannedRun, record: RunRecord, expected: Instance, registry: ModelRegistry): string | null {
   const limitHit = isLimitHit(record);
   const matches = (actual: unknown, pinned: unknown): boolean => actual === pinned || (limitHit && actual === null);
   if (!limitHit && (record.transcript_path === null || record.turns === null || record.model === null)) {
@@ -616,10 +671,14 @@ function recordFailure(run: PlannedRun, record: RunRecord, expected: Instance): 
     if (tokens.includes(null)) return "tokens_null";
     if (record.cost_usd === null) return "cost_null";
   }
-  const commandEffort = record.command === null ? null : record.command[record.command.indexOf("--effort") + 1];
+  const providerModelIds = registry.providerModelIdsOf(run.model) ?? undefined;
+  const commandEffort =
+    record.command === null ? null : registry.providerOf(run.model).commandEffort(record.command, providerModelIds);
+  // A recorded command must state its effort, even on a limit hit; only a limit hit that recorded no command passes.
+  const commandEffortMatches = record.command === null ? limitHit : commandEffort === run.effort;
   const effortMatches =
     matches(record.effort, run.effort) &&
-    matches(commandEffort, run.effort) &&
+    commandEffortMatches &&
     (record.effective_effort === null || record.effective_effort === run.effort);
   return effortMatches ? null : "effort_mismatch";
 }
@@ -638,9 +697,11 @@ export function reuseRejection(
   record: unknown,
   expected: Instance,
   options: Pick<BatchOptions, "seed"> & Partial<Pick<BatchOptions, "repeat">>,
+  registry: ModelRegistry = MODEL_REGISTRY,
 ): string | null {
   if (!isIntactRecord(record)) return "record_malformed";
-  const failure = harnessFailure(run, record, expected);
+  const provider = registry.providerOf(run.model);
+  const failure = harnessFailure(run, record, expected, registry);
   if (failure !== null) return failure;
   const finalWithoutVerdict = isModelSide(record) || isLimitHit(record);
   if (!finalWithoutVerdict && record.verdict !== "pass" && record.verdict !== "fail") return "verdict_not_parsed";
@@ -648,10 +709,10 @@ export function reuseRejection(
     ["label_stratum", record.label_stratum, run.patch.label_stratum],
     ["run_order", record.run_order, run.runOrder],
     ["seed", record.seed, options.seed],
-    ["repeat_number", record.repeat_number ?? REPEAT_NUMBER, options.repeat ?? REPEAT_NUMBER],
+    ["repeat_number", record.repeat_number ?? REPEAT_NUMBER, run.repeatNumber ?? options.repeat ?? REPEAT_NUMBER],
     ["arm", record.arm ?? CONTROL_ARM, run.arm],
     ["model", record.model, run.model],
-    ["cli_version", record.cli_version, CLI_VERSION],
+    ["cli_version", record.cli_version, provider.cliVersion],
     ["image_digest", record.image_digest, expected.image_digest],
   ];
   const mismatch = pins.find(([, actual, pinned]) => actual !== pinned);
@@ -702,7 +763,7 @@ export function patchOneGate(
   expected: Instance,
 ): string | null {
   for (const [index, run] of runs.entries()) {
-    const failure = harnessFailure(run, records[index], expected);
+    const failure = harnessFailure(run, records[index], expected, MODEL_REGISTRY);
     if (failure !== null) return `gate_patch1_failed:harness:${run.name}:${failure}`;
   }
   return null;
@@ -765,7 +826,7 @@ export async function dispatchRuns(
       const gate = patchOneGate(firstPatchRuns, records, expected(plan[0].patch));
       if (gate !== null) return stop(gate);
     }
-    if (isApiOrVmFailure(run, record, expected(run.patch))) {
+    if (isApiOrVmFailure(run, record, expected(run.patch), MODEL_REGISTRY)) {
       const cell = cellName(run);
       const failures = (apiOrVmFailuresByCell.get(cell) ?? 0) + 1;
       apiOrVmFailuresByCell.set(cell, failures);
@@ -827,7 +888,7 @@ function runContext(run: PlannedRun, options: Pick<BatchOptions, "vmType" | "see
   return {
     label_stratum: run.patch.label_stratum,
     run_order: run.runOrder,
-    repeat_number: options.repeat ?? REPEAT_NUMBER,
+    repeat_number: run.repeatNumber ?? options.repeat ?? REPEAT_NUMBER,
     vm_type: options.vmType,
     seed: options.seed,
   };
@@ -884,14 +945,14 @@ export async function simulateBudgetStop(
 }
 
 export async function openDockerNetwork(
-  options: Pick<BatchOptions, "runId" | "condition" | "outDir">,
+  options: Pick<BatchOptions, "runId" | "condition" | "outDir" | "models">,
   env: NodeJS.ProcessEnv,
   host?: DockerHost,
 ): Promise<BatchNetwork> {
   const names = resourceNames(options.condition, options.runId);
   const name = names.batchNetwork;
-  const { proxyUrl, modelEnv, close } = await openClosedNetwork(
-    { name, outDir: options.outDir, env },
+  const { proxyUrl, modelEnv, providers, close } = await openClosedNetwork(
+    { name, outDir: options.outDir, env, providers: batchProviders(options.models) },
     host,
   );
   const docker = host?.docker ?? ((args: string[]) => spawnCollect("docker", args, { timeoutMs: IMAGE_REMOVE_TIMEOUT_MS }));
@@ -901,19 +962,21 @@ export async function openDockerNetwork(
       const result = await docker(dockerImageRemoveArgs(tag, baseImage));
       if (result.code !== 0) throw new Error(`docker image rm exited ${result.code}: ${result.stderr.slice(-500)}`);
     } catch (error) {
-      console.error(scrubber(env)(`review image removal for ${instance.instance_id} failed: ${(error as Error).message}`));
+      console.error(
+        scrubber(env, providers)(`review image removal for ${instance.instance_id} failed: ${(error as Error).message}`),
+      );
     }
   };
   return {
     proxyUrl,
-    createRunners: ({ instance }) => dockerRunners(names, instance, name, modelEnv),
+    createRunners: ({ instance }) => dockerRunners(names, instance, name, modelEnv, providers),
     removeImage,
     close,
   };
 }
 
 export function runCheckpoint(command: string, scrub: (text: string) => string): Promise<void> {
-  const { [API_KEY_ENV]: _key, ...env } = process.env;
+  const env = withoutApiKeys(process.env, ALL_PROVIDERS);
   return new Promise((done) => {
     const child = spawn("sh", ["-c", command], {
       env,
@@ -939,17 +1002,18 @@ export function runCheckpoint(command: string, scrub: (text: string) => string):
 async function probeNetwork(
   network: BatchNetwork,
   sources: Sources,
-  env: NodeJS.ProcessEnv,
+  providers: readonly Provider[],
+  scrub: (text: string) => string,
 ): Promise<PreflightCheck[]> {
   const { container } = network.createRunners(sources);
   try {
     await container.start();
-    return await networkPreflight(container, network.proxyUrl);
+    return await networkPreflight(container, network.proxyUrl, providers);
   } finally {
     try {
       await container.stop();
     } catch (error) {
-      console.error(scrubber(env)(`probe container cleanup failed: ${(error as Error).message}`));
+      console.error(scrub(`probe container cleanup failed: ${(error as Error).message}`));
     }
   }
 }
@@ -974,7 +1038,7 @@ export async function runBatch(
     );
   }
   if (prior !== null) verifyResumePlan(prior, options, patches);
-  const scrub = scrubber(deps.env);
+  const scrub = scrubber(deps.env, batchProviders(options.models));
   const checkpoint = async (): Promise<void> => {
     if (options.checkpointCmd !== null) await runCheckpoint(options.checkpointCmd, scrub);
   };
@@ -986,7 +1050,7 @@ export async function runBatch(
   const arms = options.arms ?? null;
   const cells = options.models ?? null;
   const models = cells?.map(formatCell) ?? null;
-  const plan = planShard(deps.patches, options.seed, options.shard, repeat, arms, cells);
+  const plan = planBatch(deps.patches, options);
   const sources = new Map<SmokePatch, Sources>();
   const completed = new Map<string, CompletedRun>();
   const expected = (patch: SmokePatch): Instance => (sources.get(patch) as Sources).instance;
@@ -1007,7 +1071,7 @@ export async function runBatch(
     );
     for (const patch of patches) sources.set(patch, await deps.loadSources(patch));
     network = await deps.openNetwork();
-    probes = await probeNetwork(network, sources.get(patches[0]) as Sources, deps.env);
+    probes = await probeNetwork(network, sources.get(patches[0]) as Sources, batchProviders(options.models), scrub);
     const failedProbe = probes.find((check) => !check.passed);
     if (simulated.stop_reason !== "budget_stop") {
       stopReason = `simulated_budget_stop_failed:${simulated.stop_reason}`;
@@ -1030,6 +1094,7 @@ export async function runBatch(
   writeJson(join(outDir, PREFLIGHT_FILE), {
     run_id: options.runId,
     mode: options.fake ? "fake" : "real",
+    ...studyIdentity(options.study),
     seed: options.seed,
     vm_type: options.vmType,
     model: MODEL,
@@ -1130,6 +1195,7 @@ export async function runBatch(
   writeJson(join(outDir, SUMMARY_FILE), {
     run_id: options.runId,
     mode: options.fake ? "fake" : "real",
+    ...studyIdentity(options.study),
     seed: options.seed,
     vm_type: options.vmType,
     stop_reason: scrub(stopReason),
@@ -1168,9 +1234,27 @@ export async function runBatch(
       reused: selection.reused.has(run),
     })),
   });
+  writeResultsCsv(outDir, scrub);
   await checkpoint();
 
   return { stopReason: scrub(stopReason), exitCode: stopReason === "completed" ? 0 : 1 };
+}
+
+function studyIdentity(study: StudyFile | null | undefined) {
+  return {
+    study_id: study?.manifest.id ?? null,
+    study_version: study?.manifest.version ?? null,
+    study_sha256: study?.sha256 ?? null,
+  };
+}
+
+function writeResultsCsv(outDir: string, scrub: (text: string) => string): void {
+  try {
+    writeFileSync(join(outDir, RESULTS_CSV_FILE), resultsCsv(join(outDir, "runs")));
+  } catch (error) {
+    if (!(error instanceof ResultsRefusal)) throw error;
+    console.error(scrub(`${RESULTS_CSV_FILE} not written: ${error.message}`));
+  }
 }
 
 function batchDeps(options: BatchOptions, env: NodeJS.ProcessEnv): BatchDeps {

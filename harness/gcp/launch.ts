@@ -1,14 +1,26 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 import { ARMS } from "../conditions/authornote/arms.ts";
+import { MODEL_REGISTRY, type ModelRegistry } from "../models.ts";
 import { BATCH_BUDGET_USD, REVIEW_BUDGET_USD } from "../smoke/run-batch.ts";
+import { REPO_ROOT } from "../sources.ts";
+import {
+  isStudyArg,
+  readStudy,
+  StudyError,
+  studyConflictMessage,
+  studyFlagConflict,
+  studyModelList,
+  type StudyFile,
+} from "../study/manifest.ts";
 
 import {
   ACCOUNT,
   API_KEY_SECRET,
+  apiKeySecret,
   armsRunIdSuffix,
   BATCH_ENTRY,
   BUCKET_NAME,
@@ -33,6 +45,7 @@ import {
   LABEL,
   MACHINE_TYPE,
   MACHINE_TYPE_PATTERN,
+  modelsProviders,
   modelsRunIdSuffix,
   parseCondition,
   parseShard,
@@ -72,10 +85,14 @@ const DEFAULT_SEED = "1";
 const DELETABLE_STATES = new Set(["TERMINATED", "SUSPENDED"]);
 const SHORT_SHA_PLACEHOLDER = "0000000";
 const RUN_ID_METADATA_KEY = "run-id";
-const USAGE = `usage: node harness/gcp/launch.ts <setup|status|cleanup|start ${CONDITION_USAGE}> [--yes] [--seed <int>] [--run-id <id>] [--resume-from <run_id>] [--entry <harness/smoke/run-batch.ts|harness/checks/run-all.ts>] [--pause-after-patches <n>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--unusable-limit <n API or VM failures per cell, per shard>] [--patches <harness/checks/name.json>] [--models <model[:effort],...>] [--arms <${ARMS.join(",")}>] [--repeat <n>] [--shard <k>/<n>] [--zone <zone>] [--machine-type <e2-standard-n>] [--boot-disk-size <nGB>]`;
+const USAGE = `usage: node harness/gcp/launch.ts <setup|status|cleanup|start <${CONDITION_USAGE}|--study <id|path.json>>> [--yes] [--seed <int>] [--run-id <id>] [--resume-from <run_id>] [--entry <harness/smoke/run-batch.ts|harness/checks/run-all.ts>] [--pause-after-patches <n>] [--batch-budget-usd <n>] [--review-reserve-usd <n>] [--unusable-limit <n API or VM failures per cell, per shard>] [--patches <harness/checks/name.json>] [--models <model[:effort],...>] [--arms <${ARMS.join(",")}>] [--repeat <n>] [--shard <k>/<n>] [--zone <zone>] [--machine-type <e2-standard-n>] [--boot-disk-size <nGB>]`;
 const PLAN_HEADER = "Plan only, nothing was run. Pass --yes to apply.";
 
-export const API_KEY_COMMAND = `pbpaste | gcloud secrets versions add ${API_KEY_SECRET} --data-file=- --project=${PROJECT} --account=${ACCOUNT}`;
+export function apiKeyCommand(secret: string): string {
+  return `pbpaste | gcloud secrets versions add ${secret} --data-file=- --project=${PROJECT} --account=${ACCOUNT}`;
+}
+
+export const API_KEY_COMMAND = apiKeyCommand(API_KEY_SECRET);
 
 export interface LaunchDeps {
   exec: Exec;
@@ -84,6 +101,7 @@ export interface LaunchDeps {
   now(): Date;
   repoRoot: string;
   infra: Infra;
+  registry?: ModelRegistry;
 }
 
 interface LaunchOptions {
@@ -101,10 +119,18 @@ interface LaunchOptions {
   repeat: string | null;
   arms: string | null;
   models: string | null;
+  apiKeySecrets: string[];
   shard: Shard | null;
   zone: string;
   machineType: string;
   bootDiskSize: string;
+  study: LaunchStudy | null;
+}
+
+interface LaunchStudy {
+  arg: string;
+  file: StudyFile;
+  models: string;
 }
 
 interface Step {
@@ -143,8 +169,8 @@ function allowlistedExec(exec: Exec, allowed: (argv: string[]) => boolean): Exec
   };
 }
 
-function setupSteps(): Step[] {
-  const secretSteps = [API_KEY_SECRET, DEPLOY_KEY_SECRET].flatMap((secret): Step[] => [
+function setupSteps(options: LaunchOptions): Step[] {
+  const secretSteps = [...options.apiKeySecrets, DEPLOY_KEY_SECRET].flatMap((secret): Step[] => [
     {
       unless: gcloud("secrets", "describe", secret),
       run: gcloud("secrets", "create", secret, "--replication-policy=automatic", `--labels=${LABEL}`),
@@ -186,7 +212,7 @@ function setupSteps(): Step[] {
     },
     {
       unless: gcloud("iam", "service-accounts", "describe", SERVICE_ACCOUNT),
-      run: gcloud("iam", "service-accounts", "create", SERVICE_ACCOUNT_ID, "--display-name=C4 smoke test runner"),
+      run: gcloud("iam", "service-accounts", "create", SERVICE_ACCOUNT_ID, "--display-name=cr runner"),
     },
     ...secretSteps,
     ...BUCKET_ROLES.map((role): Step => ({
@@ -198,7 +224,7 @@ function setupSteps(): Step[] {
 function deployKeySteps(tempDir: string): Step[] {
   const keyPath = join(tempDir, "key");
   return [
-    { run: ["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "c4-smoke", "-f", keyPath] },
+    { run: ["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "cr-runner", "-f", keyPath] },
     {
       run: [
         "gh",
@@ -208,7 +234,7 @@ function deployKeySteps(tempDir: string): Step[] {
         `${keyPath}.pub`,
         "--allow-write",
         "--title",
-        "c4-smoke",
+        "cr-runner",
         "--repo",
         VAULT_REPO,
       ],
@@ -249,6 +275,7 @@ function createVmCommand(runId: string, condition: Condition, scriptPath: string
     ...(arms ? [`arms=${arms}`] : []),
     ...(models ? [`models=${models}`] : []),
     ...(shard ? [`shard=${formatShard(shard)}`] : []),
+    ...(options.study ? [`study=${options.study.arg}`] : []),
   ];
   // gcloud's `^;^` prefix switches the list delimiter so a value can hold commas (see `gcloud topic escaping`).
   const metadataFlag = metadata.some((item) => item.includes(","))
@@ -321,22 +348,24 @@ function listVms(deps: LaunchDeps): Vm[] {
   return vms.map((vm) => ({ ...vm, zone: vm.zone.split("/").at(-1) ?? vm.zone }));
 }
 
-function printApiKeyHandoff(deps: LaunchDeps): void {
-  deps.out(`The API key is yours to add. Copy it, then run:\n${API_KEY_COMMAND}`);
+function printApiKeyHandoff(deps: LaunchDeps, options: LaunchOptions): void {
+  const commands = options.apiKeySecrets.map(apiKeyCommand);
+  const handoff = commands.length === 1 ? "The API key is yours to add. Copy it, then run:" : "The API keys are yours to add. Copy each, then run its command:";
+  deps.out(`${handoff}\n${commands.join("\n")}`);
 }
 
 function setup(options: LaunchOptions, deps: LaunchDeps): number {
   if (!options.yes) {
     deps.out(PLAN_HEADER);
-    planSteps(deps, setupSteps());
+    planSteps(deps, setupSteps(options));
     deps.out(
       `# skipped when ${DEPLOY_KEY_SECRET} has an enabled version: ${formatCommand(enabledVersionsCommand(DEPLOY_KEY_SECRET))}`,
     );
     planSteps(deps, deployKeySteps("<temp-dir>"));
-    printApiKeyHandoff(deps);
+    printApiKeyHandoff(deps, options);
     return 0;
   }
-  runSteps(deps, setupSteps());
+  runSteps(deps, setupSteps(options));
   if (hasEnabledVersion(deps, DEPLOY_KEY_SECRET)) {
     deps.out(`${DEPLOY_KEY_SECRET} already has an enabled version, keeping it`);
   } else {
@@ -347,7 +376,7 @@ function setup(options: LaunchOptions, deps: LaunchDeps): number {
       rmSync(tempDir, { recursive: true, force: true });
     }
   }
-  printApiKeyHandoff(deps);
+  printApiKeyHandoff(deps, options);
   return 0;
 }
 
@@ -360,7 +389,8 @@ function runIdFor(options: LaunchOptions, deps: LaunchDeps): string {
   const shortSha = sha.code === 0 ? sha.stdout.trim() : SHORT_SHA_PLACEHOLDER;
   const repeatSuffix = options.repeat === null ? "" : repeatRunIdSuffix(options.repeat);
   const armsSuffix = options.arms === null ? "" : armsRunIdSuffix(options.arms);
-  const modelsSuffix = options.models === null ? "" : modelsRunIdSuffix(options.models);
+  const models = options.models ?? options.study?.models ?? null;
+  const modelsSuffix = models === null ? "" : modelsRunIdSuffix(models, deps.registry);
   const shardSuffix = options.shard === null ? "" : shardRunIdSuffix(options.shard);
   return `${utcStamp(deps.now())}-${shortSha}${repeatSuffix}${armsSuffix}${modelsSuffix}${shardSuffix}`;
 }
@@ -390,6 +420,13 @@ function dnsNameRefusals(names: ResourceNames): string[] {
     .map(([kind, name]) => `${kind} ${name} is not a DNS label of at most ${DNS_LABEL_MAX_LENGTH} characters`);
 }
 
+// The VM runs the code archive of HEAD, so the manifest and its patches file must be committed there.
+function studyPaths(options: LaunchOptions): string[] {
+  if (options.study === null) return [];
+  const { path, manifest } = options.study.file;
+  return [relative(REPO_ROOT, path), manifest.run.patches];
+}
+
 function startRefusals(runId: string, condition: Condition, options: LaunchOptions, deps: LaunchDeps): string[] {
   const names = resourceNames(condition, runId);
   const vmName = names.vm;
@@ -404,7 +441,10 @@ function startRefusals(runId: string, condition: Condition, options: LaunchOptio
   if (options.patches !== null && git(deps, "cat-file", "-e", `HEAD:${options.patches}`).code !== 0) {
     refusals.push(`${options.patches} does not exist at HEAD`);
   }
-  for (const secret of [API_KEY_SECRET, DEPLOY_KEY_SECRET]) {
+  for (const path of studyPaths(options)) {
+    if (git(deps, "cat-file", "-e", `HEAD:${path}`).code !== 0) refusals.push(`${path} does not exist at HEAD`);
+  }
+  for (const secret of [...options.apiKeySecrets, DEPLOY_KEY_SECRET]) {
     if (!hasEnabledVersion(deps, secret)) refusals.push(`secret ${secret} has no enabled version`);
   }
   const vms = blockingVms(listVms(deps), vmName, options.shard !== null);
@@ -428,6 +468,12 @@ function printRunDetails(deps: LaunchDeps, runId: string, condition: Condition, 
   deps.out(`Zone: ${options.zone}`);
   deps.out(`Boot disk: ${options.bootDiskSize}`);
   deps.out(`Entry: ${options.entry}`);
+  if (options.study !== null) {
+    const { manifest, sha256 } = options.study.file;
+    deps.out(`Study: ${options.study.arg}, version ${manifest.version}, sha256 ${sha256}`);
+    deps.out(`Seed: ${options.seed}`);
+    deps.out(`Models: ${options.study.models}`);
+  }
   if (options.repeat !== null) deps.out(`Repeat: ${options.repeat}`);
   if (options.arms !== null) deps.out(`Arms: ${options.arms}`);
   if (options.models !== null) deps.out(`Models: ${options.models}`);
@@ -461,6 +507,11 @@ function reserveAboveBudgetRefusal(options: LaunchOptions): string | null {
   );
 }
 
+function enabledSecretsRule(options: LaunchOptions): string {
+  const secrets = [...options.apiKeySecrets, DEPLOY_KEY_SECRET];
+  return secrets.length === 2 ? "both secrets have an enabled version" : `${secrets.join(", ")} each have an enabled version`;
+}
+
 function start(options: LaunchOptions, deps: LaunchDeps): number {
   const { condition } = options;
   if (condition === null) throw new StepError(`start requires ${CONDITION_USAGE}`);
@@ -473,16 +524,20 @@ function start(options: LaunchOptions, deps: LaunchDeps): number {
   if (!options.yes) {
     deps.out(PLAN_HEADER);
     deps.out(`# refuses unless the tree is clean, HEAD is on origin, ${options.entry} exists at HEAD,`);
+    const secretsRule = enabledSecretsRule(options);
     if (options.shard === null) {
-      deps.out(`# both secrets have an enabled version and no ${LABEL} VM exists`);
+      deps.out(`# ${secretsRule} and no ${LABEL} VM exists`);
     } else {
-      deps.out(`# both secrets have an enabled version, no VM named ${resourceNames(condition, runId).vm} exists`);
+      deps.out(`# ${secretsRule}, no VM named ${resourceNames(condition, runId).vm} exists`);
       deps.out(`# and every existing ${LABEL} VM belongs to a sharded run`);
     }
     if (options.resumeFrom !== null) {
       deps.out(`# --resume-from ${options.resumeFrom} also refuses unless ${priorRunMarkerUrl(options.resumeFrom, options.entry)} exists`);
     }
     if (options.patches !== null) deps.out(`# --patches ${options.patches} also refuses unless it exists at HEAD`);
+    if (options.study !== null) {
+      deps.out(`# --study ${options.study.arg} also refuses unless ${studyPaths(options).join(" and ")} exist at HEAD`);
+    }
     deps.out(formatCommand(archiveCommand(deps, "<temp-dir>/code.tar.gz")));
     deps.out(formatCommand(uploadCommand("<temp-dir>/code.tar.gz", runId)));
     deps.out(formatCommand(createVmCommand(runId, condition, "<temp-dir>/startup.sh", options)));
@@ -517,6 +572,7 @@ function start(options: LaunchOptions, deps: LaunchDeps): number {
         arms: options.arms,
         models: options.models,
         shard: options.shard === null ? null : formatShard(options.shard),
+        study: options.study?.arg ?? null,
       }),
     );
     must(deps, archiveCommand(deps, archivePath));
@@ -572,7 +628,23 @@ const COMMANDS: Record<string, (options: LaunchOptions, deps: LaunchDeps) => num
   cleanup,
 };
 
-function parseCli(argv: string[]): { command: string; options: LaunchOptions } | null {
+function readLaunchStudy(arg: string, given: string[], registry: ModelRegistry): LaunchStudy | string {
+  let file: StudyFile;
+  try {
+    file = readStudy(arg, { registry });
+  } catch (error) {
+    if (error instanceof StudyError) return `--study: ${error.message}`;
+    throw error;
+  }
+  const conflict = studyFlagConflict(given, file.manifest);
+  if (conflict !== null) return studyConflictMessage(conflict);
+  const models = canonicalModels(studyModelList(file.manifest.run), registry);
+  if (models === null) return `--study: ${file.path} names models the registry cannot list`;
+  return { arg, file, models };
+}
+
+// A string is a refusal to print as is; null prints the usage.
+function parseCli(argv: string[], registry: ModelRegistry): { command: string; options: LaunchOptions } | string | null {
   let parsed;
   try {
     parsed = parseArgs({
@@ -581,7 +653,8 @@ function parseCli(argv: string[]): { command: string; options: LaunchOptions } |
       options: {
         yes: { type: "boolean", default: false },
         condition: { type: "string" },
-        seed: { type: "string", default: DEFAULT_SEED },
+        study: { type: "string" },
+        seed: { type: "string" },
         "run-id": { type: "string" },
         "resume-from": { type: "string" },
         entry: { type: "string" },
@@ -603,14 +676,21 @@ function parseCli(argv: string[]): { command: string; options: LaunchOptions } |
     return null;
   }
   const [command, ...rest] = parsed.positionals;
-  const { yes, condition, seed, "run-id": runId, "resume-from": resumeFrom, entry } = parsed.values;
+  const { yes, condition, study, "run-id": runId, "resume-from": resumeFrom, entry } = parsed.values;
   const { "pause-after-patches": pauseAfterPatches, "batch-budget-usd": batchBudgetUsd, patches } = parsed.values;
   const { "review-reserve-usd": reviewReserveUsd, "unusable-limit": unusableLimit, models } = parsed.values;
   const { repeat, arms, shard, zone, "machine-type": machineType, "boot-disk-size": bootDiskSize } = parsed.values;
   const known = command !== undefined && Object.hasOwn(COMMANDS, command);
-  if (!known || rest.length > 0 || !SEED_PATTERN.test(seed)) return null;
-  const parsedCondition = condition === undefined ? null : parseCondition(condition);
+  const givenSeed = parsed.values.seed ?? DEFAULT_SEED;
+  if (!known || rest.length > 0 || !SEED_PATTERN.test(givenSeed)) return null;
+  const studyAllowed = command === "start" && (entry ?? BATCH_ENTRY) === BATCH_ENTRY;
+  if (study !== undefined && (!studyAllowed || !isStudyArg(study))) return null;
+  const given = Object.entries(parsed.values).flatMap(([flag, value]) => (value === undefined ? [] : [flag]));
+  const launchStudy = study === undefined ? null : readLaunchStudy(study, given, registry);
+  if (typeof launchStudy === "string") return launchStudy;
+  const parsedCondition = launchStudy?.file.manifest.condition ?? (condition === undefined ? null : parseCondition(condition));
   if (command === "start" ? parsedCondition === null : condition !== undefined) return null;
+  const seed = launchStudy === null ? givenSeed : String(launchStudy.file.manifest.run.seed);
   if (runId !== undefined && !RUN_ID_PATTERN.test(runId)) return null;
   if (resumeFrom !== undefined && (command !== "start" || !RUN_ID_PATTERN.test(resumeFrom))) return null;
   if (entry !== undefined && (command !== "start" || !isAllowedEntry(entry))) return null;
@@ -623,10 +703,15 @@ function parseCli(argv: string[]): { command: string; options: LaunchOptions } |
   if (repeat !== undefined && (!limitsAllowed || !REPEAT_PATTERN.test(repeat))) return null;
   const parsedArms = arms === undefined ? null : canonicalArms(arms);
   if (arms !== undefined && (!limitsAllowed || parsedArms === null || repeat !== undefined)) return null;
-  const parsedModels = models === undefined ? null : canonicalModels(models);
-  if (models !== undefined && (!limitsAllowed || parsedModels === null || repeat !== undefined)) return null;
+  const parsedModels = models === undefined ? null : canonicalModels(models, registry);
+  const modelsAllowed = limitsAllowed || command === "setup";
+  if (models !== undefined && (!modelsAllowed || parsedModels === null || repeat !== undefined)) return null;
   const parsedShard = shard === undefined ? null : parseShard(shard);
   if (shard !== undefined && (!limitsAllowed || parsedShard === null)) return null;
+  const studyShards = launchStudy?.file.manifest.run.shards;
+  if (parsedShard !== null && studyShards !== undefined && parsedShard.count !== studyShards) {
+    return `--shard ${formatShard(parsedShard)} does not match the ${studyShards} shards the study manifest declares`;
+  }
   if (zone !== undefined && (command !== "start" || !ZONE_PATTERN.test(zone))) return null;
   if (machineType !== undefined && (command !== "start" || !MACHINE_TYPE_PATTERN.test(machineType))) return null;
   if (bootDiskSize !== undefined && (command !== "start" || !isBootDiskSize(bootDiskSize))) return null;
@@ -648,10 +733,12 @@ function parseCli(argv: string[]): { command: string; options: LaunchOptions } |
       repeat: repeat ?? null,
       arms: parsedArms,
       models: parsedModels,
+      apiKeySecrets: modelsProviders(parsedModels ?? launchStudy?.models, registry).map(apiKeySecret),
       shard: parsedShard,
       zone: zone ?? ZONE,
       machineType: machineType ?? MACHINE_TYPE,
       bootDiskSize: bootDiskSize ?? (resolvedEntry === CHECKS_ENTRY ? CHECKS_BOOT_DISK_SIZE : DEFAULT_BOOT_DISK_SIZE),
+      study: launchStudy,
     },
   };
 }
@@ -666,7 +753,11 @@ function callsExternalTools(command: string, yes: boolean): boolean {
 }
 
 export function runLauncher(argv: string[], deps: LaunchDeps): number {
-  const cli = parseCli(argv);
+  const cli = parseCli(argv, deps.registry ?? MODEL_REGISTRY);
+  if (typeof cli === "string") {
+    deps.err(`refused: ${cli}`);
+    return 2;
+  }
   if (!cli) {
     deps.err(USAGE);
     return 2;

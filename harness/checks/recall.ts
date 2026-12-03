@@ -2,10 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
+import { providerOf } from "../models.ts";
 import { scrubber } from "../network.ts";
 import { loadSources as loadHashCheckedSources, type Instance } from "../sources.ts";
 
 export const MODEL = "claude-opus-5-5";
+const MODEL_PROVIDERS = [providerOf(MODEL)];
 export const MAX_OUTPUT_TOKENS = 12000;
 export const BUDGET_USD = 5;
 export const PROMPT =
@@ -281,7 +283,7 @@ export async function runRecall(
   patchesPath: string,
   deps: RecallDeps,
 ): Promise<RecallSummary> {
-  const scrub = scrubber(deps.env);
+  const scrub = scrubber(deps.env, MODEL_PROVIDERS);
   const entries = readEntries(patchesPath);
   const sources = [];
   for (const entry of entries) sources.push(await deps.loadSources(entry));
@@ -353,7 +355,7 @@ export async function main(args: string[], deps: RecallDeps = REAL_DEPS): Promis
     deps.log(`${join(out, "summary.json")} completed=${summary.completed}`);
     return summary.completed > 0 ? 0 : 1;
   } catch (error) {
-    deps.log(scrubber(deps.env)(`recall failed: ${(error as Error).message}`));
+    deps.log(scrubber(deps.env, MODEL_PROVIDERS)(`recall failed: ${(error as Error).message}`));
     return 1;
   }
 }

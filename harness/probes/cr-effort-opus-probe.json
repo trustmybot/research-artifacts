@@ -1,0 +1,15 @@
+{
+  "id": "cr-effort-opus-probe",
+  "version": 1,
+  "condition": "cr-effort-claude-opus-5.5",
+  "run": {
+    "patches": "harness/probes/cr-effort-opus-probe-patches.json",
+    "models": [{ "model": "claude-opus-5-5", "efforts": ["high"] }],
+    "arms": ["c"],
+    "repeats": 1,
+    "seed": 20261102,
+    "review_budget_usd": 4,
+    "batch_budget_usd": 15
+  },
+  "analysis": {}
+}

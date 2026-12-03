@@ -1,0 +1,14 @@
+run,instance_id,agent_id,patch_sha256,arm,study_part,verdict,cost_usd,wall_ms,bash_test_runs,prompt_sha256
+01-p1-a,inst-1,agent-x,sha-1,a,main,fail,0.10,60000,1,prompt-1
+02-p1-b,inst-1,agent-x,sha-1,b,main,pass,0.20,120000,0,prompt-1
+03-p2-a,inst-2,agent-x,sha-2,a,main,fail,0.30,30000,2,prompt-2
+04-p2-b,inst-2,agent-x,sha-2,b,main,pass,0.10,90000,0,prompt-2
+05-p3-a,inst-3,agent-y,sha-3,a,main,malformed,0.40,60000,0,prompt-3
+06-p3-b,inst-3,agent-y,sha-3,b,main,pass,0.20,60000,1,prompt-3
+07-p4-a,inst-4,agent-y,sha-4,a,main,fail,0.20,45000,1,prompt-4
+08-p4-b,inst-4,agent-y,sha-4,b,main,fail,0.30,45000,1,prompt-4
+09-p5-a,inst-5,agent-z,sha-5,a,main,pass,0.10,30000,0,prompt-5
+10-p5-b,inst-5,agent-z,sha-5,b,main,pass,0.10,30000,0,prompt-5
+11-p6-a,inst-6,agent-z,sha-6,a,main,fail,0.50,60000,1,prompt-6
+12-p6-b,inst-6,agent-z,sha-6,b,main,pass,0.40,60000,1,prompt-6b
+13-p7-a,inst-7,agent-z,sha-7,a,pilot,fail,0.10,60000,1,prompt-7
