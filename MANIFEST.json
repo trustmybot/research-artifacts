@@ -3,11 +3,15 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "b59dc8e06ae926f6ff3f28d1c780930326bfcd0f",
+  "sourceCommit": "fe7063cf37f879d3d7aa22dab7d5d806cf4f78ac",
   "files": [
     {
+      "path": "GROUND-TRUTH.md",
+      "sha256": "a7b7ff8f5b3a4c8351d219b146f6c92949582889f16d45cf8f11219b1a47440c"
+    },
+    {
       "path": "LABELS.md",
-      "sha256": "6505dffda284edfa31b60e2c37be77c560b9088107a673d986320851e90ab9cd"
+      "sha256": "21861b549ea7cb75698ae882405f08c3f0ec39a1b308d72781c605b53bebd139"
     },
     {
       "path": "LICENSE",
@@ -21,7 +25,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "85867e8106b76271df2159e4cdf5c2d33e4963d6837af6355dbcc168022b63c1",
+      "sha256": "65e6c47b600a6acbca2ea671b0d772bb81889ba41b1187df9e159e016fe96594",
       "source": "public-export/README.md"
     },
     {

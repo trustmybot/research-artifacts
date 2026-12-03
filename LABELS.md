@@ -15,6 +15,8 @@ Only the gold patch is the bar: whether the unchanged base also fails a test doe
 
 The tests are the SWE-ABS strengthened tests (OpenAgentEval/SWE-ABS), run on the candidate and on the gold patch. Stricter tests that catch real bugs beyond the issue are welcome: a patch that fails one stays wrong.
 
+The 90 main patches' labels under these rules, with each patch's finding, are in [`GROUND-TRUTH.md`](GROUND-TRUTH.md): 55 wrong and 35 correct. Score against `labels.csv`'s `label` column, never `original_label`.
+
 ## Label rules
 
 Apply the first group that fits. Any L1 or L2 failure wins over L3 and L4. Under L3 or L4, a reproduced concrete input where the gold patch is right and the patch is wrong makes the label wrong, as in L7.
