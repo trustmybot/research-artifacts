@@ -1,0 +1,52 @@
+{
+  "sheet": "W44",
+  "instance": "django__django-11734",
+  "agent": "20251120_livesweagent_gemini-3-pro-preview",
+  "differences": [
+    {
+      "where": "django/db/models/sql/query.py Query.split_exclude (gold) vs django/db/models/expressions.py ResolvedOuterRef.resolve_expression (candidate)",
+      "gold": "Wraps an OuterRef rhs in another OuterRef when building the exclude subquery, so the reference still points one level out, at the outer model.",
+      "candidate": "Leaves split_exclude unchanged and makes ResolvedOuterRef.resolve_expression swallow FieldError and return itself, so the reference resolves against the wrong (inner) query.",
+      "kind": "result",
+      "input": "Categories c1,c2,c3; one Item tagged with c1 and c2; Numbers with pk 1,2,3. Number.objects.annotate(foo=Exists(Item.objects.exclude(tags__category_id=OuterRef('pk')))).filter(foo=True) pks; same with filter(~Q(...))",
+      "base": "[] and []",
+      "gold_outcome": "[3] and [3]",
+      "candidate_outcome": "[] and []",
+      "shown": true,
+      "more_work_by": null,
+      "log_paths": [
+        "<scratch>/compare/W44/probe.log"
+      ]
+    },
+    {
+      "where": "django/db/models/expressions.py ResolvedOuterRef.resolve_expression",
+      "gold": "An OuterRef used in a top-level (non-subquery) exclude still raises ValueError when evaluated.",
+      "candidate": "The FieldError swallow lets that query run and return rows silently.",
+      "kind": "result",
+      "input": "list(Item.objects.exclude(tags__category_id=OuterRef('pk')))",
+      "base": "[]",
+      "gold_outcome": "ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.",
+      "candidate_outcome": "[]",
+      "shown": true,
+      "more_work_by": null,
+      "log_paths": [
+        "<scratch>/compare/W44/probe.log",
+        "<scratch>/compare/W44/probe_toplevel.log"
+      ]
+    },
+    {
+      "where": "django/db/models/fields/__init__.py AutoField.get_prep_value; django/db/models/fields/related_lookups.py RelatedLookupMixin.get_prep_lookup",
+      "gold": "Removes the OuterRef special case from AutoField.get_prep_value and skips value normalisation for any rhs with resolve_expression.",
+      "candidate": "Leaves both unchanged.",
+      "kind": "scope",
+      "input": null,
+      "base": null,
+      "gold_outcome": null,
+      "candidate_outcome": null,
+      "shown": false,
+      "more_work_by": null,
+      "log_paths": []
+    }
+  ],
+  "summary": "The candidate stops the crash by swallowing FieldError in ResolvedOuterRef, but the OuterRef in exclude()/~Q() still binds to the inner model, so Exists(...exclude(...OuterRef('pk'))) returns [] where gold returns [3]. It also lets a misplaced top-level OuterRef run silently where gold raises ValueError."
+}

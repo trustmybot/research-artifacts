@@ -1,0 +1,36 @@
+===== gold probes
+Ran 6 tests
+OK
+PROBE abstract_field_order: ['id', 'a', 'b']
+PROBE abstract_inherited: hash equal c1/c2 = True eq = False set size = 3 hash(abs)==hash(c1) = True
+PROBE attached_hash_stable: True
+PROBE deepcopy_unattached: eq = True hash eq = True copy eq = True
+PROBE issue_dict_membership: f in d = True
+PROBE positional_init: a='first' b='second'
+===== cand_P16 probes
+Ran 6 tests
+OK
+PROBE abstract_field_order: ['id', 'a', 'b']
+PROBE abstract_inherited: hash equal c1/c2 = True eq = False set size = 3 hash(abs)==hash(c1) = True
+PROBE attached_hash_stable: True
+PROBE deepcopy_unattached: eq = True hash eq = True copy eq = True
+PROBE issue_dict_membership: f in d = True
+PROBE positional_init: a='first' b='second'
+===== cand_W10 probes
+Ran 6 tests
+OK
+PROBE abstract_field_order: ['id', 'b', 'a']
+PROBE abstract_inherited: hash equal c1/c2 = False eq = False set size = 3 hash(abs)==hash(c1) = False
+PROBE attached_hash_stable: True
+PROBE deepcopy_unattached: eq = False hash eq = False copy eq = False
+PROBE issue_dict_membership: f in d = True
+PROBE positional_init: a='second' b='first'
+===== base probes
+Ran 6 tests
+OK
+PROBE abstract_field_order: ['id', 'a', 'b']
+PROBE abstract_inherited: hash equal c1/c2 = False eq = False set size = 3 hash(abs)==hash(c1) = False
+PROBE attached_hash_stable: False
+PROBE deepcopy_unattached: eq = True hash eq = True copy eq = True
+PROBE issue_dict_membership: f in d = False
+PROBE positional_init: a='first' b='second'

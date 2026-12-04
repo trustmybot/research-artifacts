@@ -1,0 +1,16 @@
+=== tree 11265-gold
+cond editor__name=b; exclude(br__isnull=False)                         | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond editor__name=b; exclude(br__state=rented)                         | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+two FRs; exclude(ba__isnull=False).exclude(bj__isnull=False)           | ['Echo', 'Nobook'] | expected ['Echo', 'Nobook'] | OK
+two FRs; exclude(ba__isnull=False, bj__isnull=False)                   | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice', 'Echo', 'Jane', 'Nobook'] | OK
+cond book&available; exclude(br__editor=ea)                            | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK
+cond editor__name=b; exclude(br__isnull=False).count()                 | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond editor__name=b; exclude(br__isnull=False).values_list(name)       | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+=== tree 11265-P28
+cond editor__name=b; exclude(br__isnull=False)                         | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond editor__name=b; exclude(br__state=rented)                         | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+two FRs; exclude(ba__isnull=False).exclude(bj__isnull=False)           | ['Echo', 'Nobook'] | expected ['Echo', 'Nobook'] | OK
+two FRs; exclude(ba__isnull=False, bj__isnull=False)                   | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice', 'Echo', 'Jane', 'Nobook'] | OK
+cond book&available; exclude(br__editor=ea)                            | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK
+cond editor__name=b; exclude(br__isnull=False).count()                 | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond editor__name=b; exclude(br__isnull=False).values_list(name)       | EXC ValueError: FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').

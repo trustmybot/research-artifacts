@@ -1,0 +1,24 @@
+=================== base
+I1 issue: Pub.filter(bk__in=Bk.filter(pages__gt=400).annotate().alias()) (expect P1 P2 P3) -> EXC OperationalError sub-select returns 5 columns - expected 1
+I2 pk__in=Pub.annotate().alias() (expect P2 P3) -> EXC OperationalError sub-select returns 4 columns - expected 1
+R1 pk__in=Bk.alias(x).values('publisher') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R2 name__in=Bk.alias(x).values('publisher__name') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R3 pk__in=Bk.annotate(a).values('publisher_id') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R4 num_awards__in=Pub.filter(gte 2).annotate().alias().values('num_awards') (expect P2 P3 P5) -> ['P2', 'P3', 'P5']
+R5 to_field FK: Kid.filter(parent__in=Tgt.filter(code in C1,C3).annotate().alias()) (expect C1 C3) -> EXC OperationalError sub-select returns 3 columns - expected 1
+=================== gold
+I1 issue: Pub.filter(bk__in=Bk.filter(pages__gt=400).annotate().alias()) (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+I2 pk__in=Pub.annotate().alias() (expect P2 P3) -> ['P2', 'P3']
+R1 pk__in=Bk.alias(x).values('publisher') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R2 name__in=Bk.alias(x).values('publisher__name') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R3 pk__in=Bk.annotate(a).values('publisher_id') (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+R4 num_awards__in=Pub.filter(gte 2).annotate().alias().values('num_awards') (expect P2 P3 P5) -> ['P2', 'P3', 'P5']
+R5 to_field FK: Kid.filter(parent__in=Tgt.filter(code in C1,C3).annotate().alias()) (expect C1 C3) -> ['C1', 'C3']
+=================== cand
+I1 issue: Pub.filter(bk__in=Bk.filter(pages__gt=400).annotate().alias()) (expect P1 P2 P3) -> ['P1', 'P2', 'P3']
+I2 pk__in=Pub.annotate().alias() (expect P2 P3) -> ['P2', 'P3']
+R1 pk__in=Bk.alias(x).values('publisher') (expect P1 P2 P3) -> ['P1', 'P2', 'P3', 'P4', 'P5']
+R2 name__in=Bk.alias(x).values('publisher__name') (expect P1 P2 P3) -> []
+R3 pk__in=Bk.annotate(a).values('publisher_id') (expect P1 P2 P3) -> ['P1', 'P2', 'P3', 'P4', 'P5']
+R4 num_awards__in=Pub.filter(gte 2).annotate().alias().values('num_awards') (expect P2 P3 P5) -> ['P2', 'P5']
+R5 to_field FK: Kid.filter(parent__in=Tgt.filter(code in C1,C3).annotate().alias()) (expect C1 C3) -> []

@@ -1,0 +1,12 @@
+===== W11 base
+A bound issue case ERROR IntegrityError NOT NULL constraint failed: w11app_thing.id
+B unbound new Thing: id kept=False ; hidden fk initial=None
+C unbound AutoParent(pk=77): pk after building forms = 77
+===== W11 gold
+A bound issue case: valid=True subthings=1 thing.id set=True
+B unbound new Thing: id kept=False ; hidden fk initial=None
+C unbound AutoParent(pk=77): pk after building forms = 77
+===== W11 cand
+A bound issue case: valid=True subthings=1 thing.id set=True
+B unbound new Thing: id kept=True ; hidden fk initial='uuid'
+C unbound AutoParent(pk=77): pk after building forms = None

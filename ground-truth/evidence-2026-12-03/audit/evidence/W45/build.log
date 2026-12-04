@@ -1,0 +1,3 @@
+built <tmp>/audit/b6/13315-gold from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/gold_patch.txt <tmp>/audit/b6/pk/W45/abs_test_patch.txt
+built <tmp>/audit/b6/13315-W45 from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/candidate_patch.txt <tmp>/audit/b6/pk/W45/abs_test_patch.txt
+built <tmp>/audit/b6/13315-base from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/abs_test_patch.txt

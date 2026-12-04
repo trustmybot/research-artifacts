@@ -1,0 +1,6 @@
+== base (<tmp>/audit/b9/trees/13837-base)
+python manage.py runserver: django.__main__ imported before=False after=True
+== gold (<tmp>/audit/b9/trees/13837-gold)
+python manage.py runserver: django.__main__ imported before=False after=False
+== W53 (<tmp>/audit/b9/trees/13837-W53)
+python manage.py runserver: django.__main__ imported before=False after=True

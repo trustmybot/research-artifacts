@@ -1,0 +1,22 @@
+{"sheet": "W32", "instance": "django__django-15572", "agent": "20250603_Refact_Agent_claude-4-sonnet",
+"differences": [
+{"where": "django/template/autoreload.py get_template_directories (engine.dirs and loader.get_dirs())",
+ "gold": "Drops only falsy entries (''), so a whitespace-only entry like '  ' still becomes cwd/'  '.",
+ "candidate": "Also drops entries whose str() is whitespace-only, so '  ' is not watched.",
+ "kind": "result",
+ "input": "TEMPLATES DIRS=['', '  ', 'valid_dir']; autoreload.get_template_directories()",
+ "base": "{cwd, cwd/'  ', cwd/'valid_dir'}",
+ "gold_outcome": "{cwd/'  ', cwd/'valid_dir'}",
+ "candidate_outcome": "{cwd/'valid_dir'}",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W32/probe.log"]},
+{"where": "django/template/autoreload.py get_template_directories",
+ "gold": "Filters inline in the generator.",
+ "candidate": "Builds an intermediate filtered_dirs list and reorders the loader condition (is_django_path first); negligible.",
+ "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []},
+{"where": "tests/template_tests/test_autoreloader.py",
+ "gold": "No test in the gold source diff.",
+ "candidate": "Adds test_empty_dirs_filtered_out.",
+ "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+],
+"summary": "Both drop '' from the watched template directories so cwd is no longer watched. The candidate additionally drops whitespace-only entries, which gold keeps as cwd/'  '."}

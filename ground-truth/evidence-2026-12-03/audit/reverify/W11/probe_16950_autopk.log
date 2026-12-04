@@ -1,0 +1,15 @@
+===== W11 gold
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [42] child parent_ids: [42]
+unbound explicit-pk parent: initial = 7 instance.pk = 7
+===== W11 candidate
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [1] child parent_ids: [1]
+unbound explicit-pk parent: initial = None instance.pk = None
+===== W11 base
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [42] child parent_ids: [42]
+unbound explicit-pk parent: initial = 7 instance.pk = 7

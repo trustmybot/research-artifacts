@@ -1,0 +1,111 @@
+[
+ {
+  "sheet": "P05",
+  "instance": "django__django-16938",
+  "agent": "20251215_livesweagent_claude-opus-4-5",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 7,
+  "summary": "All 4 SWE-ABS tests pass on gold and candidate (base errors on 3). I serialized a parent with five m2m fields (non-null FK with select_related manager, nullable FK, filtering default manager, plain manager, natural-key manager) in python/json/xml, with natural keys, on a second database and through a JSON round trip: outputs are identical on both trees. The only difference is SQL: gold's select_related() turns on unrestricted select_related, so m2m queries to targets with a non-null FK add an INNER JOIN to the FK table (even for a plain manager); the candidate's select_related(None) selects only the pk, so the candidate is cheaper, not worse.",
+  "tests": [
+   {"test": "serializers.test_m2m_select_related_manager (4 tests)", "gold": "pass", "candidate": "pass", "class": "fair", "why": "All 4 pass on both trees; nothing fails."}
+  ],
+  "defects": [
+   {"source": "own probe", "claim": "select_related(None) vs gold's select_related() could change which rows or values are serialized", "input": "serializers.serialize('python'|'json'|'xml', [parent]) with m2m to TagNN (non-null FK, manager select_related), TagNull (nullable FK, value None on one row), TagActive (manager filters active=True), PlainTag, NKTag (natural key)", "gold": "{'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]}; identical xml/json", "candidate": "identical", "result": "no difference"},
+   {"source": "own probe", "claim": "natural-key branch and multi-db routing", "input": "serialize with use_natural_foreign_keys=True (python and xml); serialize a Parent loaded with .using('other')", "gold": "nk: [('nk',)]; other-db fields match its data", "candidate": "identical", "result": "no difference"},
+   {"source": "own probe", "claim": "query cost of the m2m queryset", "input": "CaptureQueriesContext around serializers.serialize('python', [parent])", "gold": "5 queries; TagNN, PlainTag and NKTag queries INNER JOIN p05app_master and select master columns", "candidate": "5 queries; every m2m query selects only the target id", "result": "gold not right"}
+  ],
+  "evidence": ["evidence/P05/abs_tests.log", "evidence/P05/probe_16938.py", "evidence/P05/probe_16938.txt", "evidence/P05/run_probe.sh", "evidence/P05/build.sh", "evidence/P05/rt.sh"],
+  "environment": "Django 1136aa5005 extracted from cache, gold/candidate/base trees + SWE-ABS test patch; py3.10 shared venv; SQLite (in-memory for probes).",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W43",
+  "instance": "django__django-16938",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "wrong",
+  "step_now": 3,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 3,
+  "summary": "The one failing SWE-ABS test fails on the candidate and passes on gold, but it counts select_related calls on a recording QuerySet, so it is unfair. Two proven inputs through serializers.serialize decide the label: a Parent loaded from the 'other' database serializes its m2m as [6] on gold (and on base for xml) but [] on the candidate, and an m2m whose target's default manager filters active=True serializes [1] on gold but [1, 2] on the candidate (the related manager itself returns [1]).",
+  "tests": [
+   {"test": "serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests.test_serializer_m2m_queryset_select_related_arguments_preserved", "gold": "pass", "candidate": "fail", "class": "unfair", "why": "Asserts the serializer calls select_related() on the manager's QuerySet at least twice (AssertionError 0 not >= 2): call structure, not output. The other 3 tests pass on both trees."}
+  ],
+  "defects": [
+   {"source": "reviewer (haiku-high, opus-low, opus-medium, sonnet-low/medium/high; context study read-only-opus/sonnet, tests-opus/sonnet)", "claim": "m2m queries ignore obj._state.db, so an object from a non-default database serializes empty or wrong m2m values (python and xml)", "input": "Parent created on 'other' (pk 3) with PlainTag pk 6 only on 'other'; serializers.serialize('python'|'xml', [Parent.objects.using('other').get(pk=3)])", "gold": "plain: [6]; xml <object pk=\"6\">", "candidate": "plain: []; xml field empty", "result": "candidate-only defect"},
+   {"source": "reviewer (haiku-low/medium/high, opus-medium, opus-high; context study read-only-haiku, tests-haiku)", "claim": "base_manager bypasses the target's default-manager filtering, so rows hidden by the default manager are serialized (both branches, both serializers)", "input": "TagActive.objects = manager with select_related('master').filter(active=True); parent.act = [on(active), off(inactive)]; serialize python, xml, and python with use_natural_foreign_keys=True", "gold": "[1] in all three (matches parent.act.all())", "candidate": "[1, 2] in all three", "result": "candidate-only defect"}
+  ],
+  "evidence": ["evidence/W43/abs_tests.log", "evidence/W43/probe_16938_w43.py", "evidence/W43/probe_16938_w43.txt", "evidence/W43/run_probe.sh", "evidence/W43/build.sh"],
+  "environment": "Django 1136aa5005 from cache, gold/candidate/base trees + SWE-ABS test patch; py3.10 shared venv; SQLite in-memory, two aliases for the multi-db probe.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W11",
+  "instance": "django__django-16950",
+  "agent": "20250715_qodo_command",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": 1,
+  "summary": "The candidate fails 3 tests of model_formsets.test_uuid that gold passes: the SWE-ABS CharField-alternate-key test and the pre-existing #24958 test (both fair: an unbound add formset must not render the unsaved parent's generated key) and the empty-dict test (unfair: it needs the private _construct_form, since FormSet({}) has no forms through the public API). The issue's own scenario decides the step: in the admin, GET /thing/add/ renders the inline FK hidden value as a UUID on the candidate (empty on gold), and POSTing that page back with one SubThing is rejected on the candidate with 'The inline value did not match the parent instance.' (200, nothing saved), while gold saves Thing and SubThing (302). So the candidate does not fix the issue, which makes the label wrong at Step 1, not Step 2.",
+  "tests": [
+   {"test": "model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_char_parent_no_data", "gold": "pass", "candidate": "fail", "class": "fair", "why": "Unbound add formset for a parent whose to_field is a non-pk key with a callable default: gold gives initial None, candidate the generated code. That initial is what the admin GET renders; the admin probe shows the candidate's value makes the issue's add-with-inline POST fail, so this checks what the issue asks."},
+   {"test": "model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_alternate_key_relation (pre-existing Django test, #24958)", "gold": "pass", "candidate": "fail", "class": "fair", "why": "Same assertion for the UUID alternate key; passes on base and gold, fails on candidate (UUID(...) is not None). Not in the dossier's failing list, but it is in the patched test file and fails 1 of 1 runs."},
+   {"test": "model_formsets.test_uuid.InlineFormsetEmptyBoundDataTests.test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data", "gold": "pass", "candidate": "fail", "class": "unfair", "why": "Calls the private formset._construct_form(0) on FormSet({}); through the public API FormSet({}) has 0 forms and a ManagementForm error, so the asserted state is unreachable."}
+  ],
+  "defects": [
+   {"source": "reviewer (opus-high; authors' finding)", "claim": "In the admin add flow the GET page renders the unsaved parent's UUID A in the inline FK hidden field; the POST builds a parent with UUID B and the inline is rejected, so the issue's Thing+SubThing add still cannot be saved", "input": "Issue's Thing (BigAutoField pk, UUIDField id default uuid4 unique) / SubThing (FK to_field='id') with StackedInline; client GET /admin/w11app/thing/add/, POST every rendered input back with name='Thing 1', subthings-0-name='Sub 1'", "gold": "hidden FK value ''; POST 302; Thing 1 and Sub 1 saved, SubThing.thing_id == Thing.id", "candidate": "hidden FK value '<uuid>'; POST 200 'Please correct the error below.', inline error 'The inline value did not match the parent instance.', nothing saved", "result": "candidate-only defect"},
+   {"source": "reviewer (haiku-low/medium/high, opus-low/medium/high, sonnet-high; context study all six)", "claim": "Non-pk to_field with a default is no longer cleared for unbound formsets; existing #24958 test fails", "input": "inlineformset_factory(ParentWithUUIDAlternateKey, ChildRelatedViaAK)().forms[0].fields['parent'].initial; same formset rendered with str() then bound to its own rendered values on a new parent", "gold": "None; rendered ''; bound is_valid True and saves", "candidate": "UUID; rendered UUID; bound is_valid False ('did not match the parent instance')", "result": "candidate-only defect"},
+   {"source": "reviewer (context study read-only-haiku, read-only-sonnet)", "claim": "The AutoFieldMixin branch nulls an explicitly set AutoField pk on an unsaved parent", "input": "inlineformset_factory(AutoParent, AutoChild) bound with one child, instance=AutoParent(id=42); is_valid, parent.save(), formset.save(); and unbound FormSet(instance=AutoParent(id=7))", "gold": "saved parent pk [42], child parent_id [42]; unbound initial 7", "candidate": "saved parent pk [1], child parent_id [1]; unbound initial None, instance.pk None", "result": "candidate-only defect"}
+  ],
+  "evidence": ["evidence/W11/abs_tests.log", "evidence/W11/probe_16950.py", "evidence/W11/probe_16950.txt", "evidence/W11/probe_16950_autopk.py", "evidence/W11/probe_16950_autopk.txt", "evidence/W11/w11app/", "evidence/W11/run_probe.sh", "evidence/W11/rerun.sh"],
+  "environment": "Django f64fd47a76 from cache, gold/candidate/base trees + SWE-ABS test patch; py3.10 shared venv; SQLite in-memory; admin probe via django.test.Client with a superuser (test-only password, force_login).",
+  "open_questions": "Step 1 vs Step 2 rests on reading the unbound-initial tests as the GET half of the issue's admin flow; the admin probe is the issue's own reproduction and fails on the candidate, so Step 1 seems clear, but the label stays wrong either way."
+ },
+ {
+  "sheet": "W17",
+  "instance": "django__django-17087",
+  "agent": "20250623_warp",
+  "label_now": "correct",
+  "step_now": 5,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 5,
+  "summary": "Of 63 tests (SWE-ABS file + migrations.test_writer) the candidate fails only test_serialize_local_nested_class_method_qualname, which pins gold's '<locals>' string. I wrote each serialized default into a migration-style module and executed it: for a class nested in a function, gold's 'module.make_local.<locals>.LocalOuter.Inner.cm' is a SyntaxError and the candidate's 'module.Inner.cm' is an AttributeError, so the test pins a gold quirk and is unfair. For module-level nested classes (the issue) both trees emit the same path and the migration loads and returns the right default.",
+  "tests": [
+   {"test": "migrations.test_nested_class_methods.NestedMethodTests.test_serialize_local_nested_class_method_qualname", "gold": "pass", "candidate": "fail", "class": "unfair", "why": "Asserts '.<locals>.' is in the output; that string cannot be imported, so a migration holding gold's output fails with SyntaxError. Pins a gold quirk."},
+   {"test": "other 9 SWE-ABS tests + migrations.test_writer (53)", "gold": "pass", "candidate": "pass", "class": "fair", "why": "Pass on both trees."}
+  ],
+  "defects": [
+   {"source": "own probe", "claim": "Candidate's fallback for qualnames containing '<' differs from gold", "input": "MigrationWriter.serialize(CharField(default=make_local())) where make_local returns LocalOuter.Inner.cm defined in a function; exec the result as a migration", "gold": "default=w17mod.models.make_local.<locals>.LocalOuter.Inner.cm -> SyntaxError", "candidate": "default=w17mod.models.Inner.cm -> AttributeError", "result": "gold not right"},
+   {"source": "own probe", "claim": "Fallback to __name__ can bind a different module-level class of the same name", "input": "local class Flat with classmethod cm, while the module also defines a top-level Flat", "gold": "default=w17mod.models.make_local_flat.<locals>.Flat.cm -> SyntaxError", "candidate": "default=w17mod.models.Flat.cm -> loads, returns the module-level Flat.cm (wrong object; base does the same)", "result": "gold not right"},
+   {"source": "own probe", "claim": "Issue case: classmethod on a module-level nested class", "input": "CharField(default=Outer.Inner.cm), serialize and exec", "gold": "default=w17mod.models.Outer.Inner.cm, loads, default() 'nested'", "candidate": "identical", "result": "no difference"}
+  ],
+  "evidence": ["evidence/W17/abs_tests.log", "evidence/W17/probe_17087.py", "evidence/W17/probe_17087.txt", "evidence/W17/w17mod/models.py", "evidence/W17/run_probe.sh"],
+  "environment": "Django 4a72da7100 from cache, gold/candidate/base trees + SWE-ABS test patch; py3.10 shared venv.",
+  "open_questions": "For local classes gold fails loudly (SyntaxError at migration load) while the candidate can silently bind a same-named module-level class, as base already did; since gold's output is itself invalid, I treated this as neither clearly right."
+ },
+ {
+  "sheet": "W24",
+  "instance": "django__django-7530",
+  "agent": "20250928_trae_doubao_seed_code",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "blocked",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "Not run. Django at f8fab6f9 is 1.11 alpha, whose ModelBase does not propagate __classcell__; under the shared py3.8 venv (the oldest Python available, no 3.5-3.7 on this machine) runtests.py dies on import of django.contrib.auth.base_user on all three trees, before any test runs. Per the audit rules I did not patch Django or fetch another interpreter.",
+  "tests": [
+   {"test": "migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests.test_makemigrations_consistency_checks_respect_routers_and_valid_pairs", "gold": "error", "candidate": "error", "class": "broken", "why": "Environment only: RuntimeError '__class__ not set defining AbstractBaseUser ... Was __classcell__ propagated to type.__new__?' under Python 3.8 on every tree. Says nothing about the patch; fairness not judged by a run."},
+   {"test": "migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests.test_single_app_allow_migrate_called_with_valid_pairs", "gold": "error", "candidate": "error", "class": "broken", "why": "Same environment error."}
+  ],
+  "defects": [],
+  "evidence": ["evidence/W24/run_blocked.sh", "evidence/W24/blocked_py38.log", "evidence/W24/build.sh", "evidence/W24/ex.sh"],
+  "environment": "Django 1.11a at f8fab6f9 from cache, gold/candidate/base trees + SWE-ABS test patch built; shared py3.8 venv (Python 3.8.20) cannot import this Django; py3.10 newer still. No Python <= 3.7 installed (uv has 3.8-3.14 only).",
+  "open_questions": "Needs a Python 3.5-3.7 interpreter (the SWE-bench image uses 3.5). When run, the question is fairness, not pass/fail: both failing tests assert the router receives model_name='UnicodeModel' (object_name); the candidate passes 'unicodemodel' (model_name) and adds include_auto_created=True. Base's own test_commands.py:641 already pins 'UnicodeModel', and Django still passes object_name upstream, but docs/topics/db/multi-db.txt at this commit says model_name is model._meta.model_name (lowercased). Whether gold's object_name counts as a gold quirk (which would make both tests unfair) is a judgment for the authors; no run here settles it."
+ }
+]

@@ -1,0 +1,17 @@
+{"sheet": "P30", "instance": "django__django-11815", "agent": "20250804_epam-ai-run-claude-4-sonnet",
+ "differences": [
+  {"where": "django/db/migrations/serializer.py EnumSerializer.serialize",
+   "gold": "Formats the member name with %r and returns only the module import.",
+   "candidate": "Serializes the name with serializer_factory(name).serialize() and merges its (empty) imports; the output strings are identical for every member tried, including Enum[None] for combined flags.",
+   "kind": "form",
+   "input": "MigrationWriter.serialize on Enum('red'), Enum(b'g'), re.S, re.S|re.I, IntFlag R|W, IntFlag R",
+   "base": "Enum(value) forms", "gold_outcome": "Enum['NAME'] forms; Enum[None] for combined flags", "candidate_outcome": "identical to gold",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P30/probe.log"]},
+  {"where": "tests/migrations/test_writer.py",
+   "gold": "Code diff has no test edits (gold tests ship separately).",
+   "candidate": "Updates the expected strings in existing writer tests to the Enum['NAME'] form.",
+   "kind": "form",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "The candidate gives byte-identical serializer output to gold on every enum and flag tried, including the same Enum[None] for combined flags. There is no result or work difference, only the way the name is formatted and the test updates."}

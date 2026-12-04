@@ -1,0 +1,16 @@
+=== base
+{'database': 'db', 'sslmode': 'verify-ca', 'sslrootcert': 'root.crt', 'sslcert': 'c.crt', 'sslkey': 'c.key'} -> {}
+{'database': 'db', 'sslmode': None, 'sslcert': ''} -> {}
+{'database': 'db', 'sslmode': '', 'sslrootcert': None, 'sslkey': ''} -> {}
+=== gold
+{'database': 'db', 'sslmode': 'verify-ca', 'sslrootcert': 'root.crt', 'sslcert': 'c.crt', 'sslkey': 'c.key'} -> {'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key', 'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'root.crt'}
+{'database': 'db', 'sslmode': None, 'sslcert': ''} -> {}
+{'database': 'db', 'sslmode': '', 'sslrootcert': None, 'sslkey': ''} -> {}
+=== P15
+{'database': 'db', 'sslmode': 'verify-ca', 'sslrootcert': 'root.crt', 'sslcert': 'c.crt', 'sslkey': 'c.key'} -> {'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key', 'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'root.crt'}
+{'database': 'db', 'sslmode': None, 'sslcert': ''} -> {}
+{'database': 'db', 'sslmode': '', 'sslrootcert': None, 'sslkey': ''} -> {}
+=== W46
+{'database': 'db', 'sslmode': 'verify-ca', 'sslrootcert': 'root.crt', 'sslcert': 'c.crt', 'sslkey': 'c.key'} -> {'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key', 'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'root.crt'}
+{'database': 'db', 'sslmode': None, 'sslcert': ''} -> {'PGSSLCERT': '', 'PGSSLMODE': 'None'}
+{'database': 'db', 'sslmode': '', 'sslrootcert': None, 'sslkey': ''} -> {'PGSSLKEY': '', 'PGSSLMODE': '', 'PGSSLROOTCERT': 'None'}

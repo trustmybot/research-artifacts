@@ -1,0 +1,40 @@
+===== gold SWE-ABS + model_forms.test_modelchoicefield
+Ran 38 tests in 0.043s
+OK
+===== gold probes
+Ran 13 tests in 0.012s
+OK
+PROBE 01 issue example, unevaluated SimpleLazyObject(User) (expect [] without error) => []
+PROBE 02 issue shape, matching unevaluated lazy User (expect [True]) => [True]
+PROBE 03 FK to CharField pk, lazy instance (expect [True]) => [True]
+PROBE 04 FK to CharField pk, plain instance (expect [True]) => [True]
+PROBE 05 FK with to_field=num (pk 1, num 50), filter subquery by instance (expect [ref pk]) => ([1], 'target pk', 1, 'num', 50, 'ref pk', 1)
+PROBE 06 Employee.objects.filter(salary=<Employee instance>) (base/gold: TypeError) => TypeError: Field 'salary' expected a number but got <Employee: Max M>.
+PROBE 07 User.objects.filter(id=<Group instance>) (base/gold: TypeError) => TypeError: Field 'id' expected a number but got <Group: g>.
+PROBE 08 PFloat.objects.filter(val=<Employee instance>) (base/gold: TypeError) => TypeError: Field 'val' expected a number but got <Employee: Max M>.
+PROBE 09 Employee.objects.create(salary=<Employee instance>) (base/gold: TypeError) => TypeError: Field 'salary' expected a number but got <Employee: Max M>.
+PROBE 10 ModelChoiceField(Group).clean(<User instance>) (base/gold: ValidationError) => ValidationError: ['Select a valid choice. That choice is not one of the available choices.']
+PROBE 11 filter(salary=SimpleLazyObject(lambda: 3)) => TypeError: Field 'salary' expected a number but got <SimpleLazyObject: 3>.
+PROBE 12 PC.objects.filter(owner=SimpleLazyObject(User)) (direct FK, no subquery) => 1
+PROBE 13 subquery over values('owner_id') filtered by User instance => 1
+===== cand_P12 SWE-ABS + model_forms.test_modelchoicefield
+test_clean_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... FAIL
+FAIL: test_clean_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests)
+Ran 38 tests in 0.045s
+FAILED (failures=1)
+===== cand_P12 probes
+Ran 13 tests in 0.011s
+OK
+PROBE 01 issue example, unevaluated SimpleLazyObject(User) (expect [] without error) => []
+PROBE 02 issue shape, matching unevaluated lazy User (expect [True]) => [True]
+PROBE 03 FK to CharField pk, lazy instance (expect [True]) => []
+PROBE 04 FK to CharField pk, plain instance (expect [True]) => []
+PROBE 05 FK with to_field=num (pk 1, num 50), filter subquery by instance (expect [ref pk]) => ([], 'target pk', 1, 'num', 50, 'ref pk', 1)
+PROBE 06 Employee.objects.filter(salary=<Employee instance>) (base/gold: TypeError) => ['Max']
+PROBE 07 User.objects.filter(id=<Group instance>) (base/gold: TypeError) => ['u1', 'group pk 1 user pk 1']
+PROBE 08 PFloat.objects.filter(val=<Employee instance>) (base/gold: TypeError) => [1.0]
+PROBE 09 Employee.objects.create(salary=<Employee instance>) (base/gold: TypeError) => saved salary=1
+PROBE 10 ModelChoiceField(Group).clean(<User instance>) (base/gold: ValidationError) => clean returned <Group: g> (user pk 1, group pk 1)
+PROBE 11 filter(salary=SimpleLazyObject(lambda: 3)) => [3]
+PROBE 12 PC.objects.filter(owner=SimpleLazyObject(User)) (direct FK, no subquery) => 1
+PROBE 13 subquery over values('owner_id') filtered by User instance => 1

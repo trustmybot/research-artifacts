@@ -1,0 +1,56 @@
+
+################ SWE-ABS user_commands.test_outputwrapper_flush on gold
+test_flush_exception_propagates (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... Testing against Django installed in '<tmp>/audit/b7/13516-gold/django'
+test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_multiple_flush_calls_do_not_fail_and_are_forwarded (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_stderr_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_stdout_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+Ran 5 tests in 0.005s
+OK
+
+################ SWE-ABS user_commands.test_outputwrapper_flush on W34
+test_flush_exception_propagates (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ERROR
+test_multiple_flush_calls_do_not_fail_and_are_forwarded (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_stderr_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_stdout_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+AttributeError: 'NoFlushIO' object has no attribute 'flush'
+Ran 5 tests in 0.004s
+FAILED (errors=1)
+
+################ SWE-ABS user_commands.test_outputwrapper_flush on base
+test_flush_exception_propagates (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... FAIL
+test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... ok
+test_multiple_flush_calls_do_not_fail_and_are_forwarded (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... FAIL
+test_stderr_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... FAIL
+test_stdout_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests) ... FAIL
+AssertionError: RuntimeError not raised
+AssertionError: 0 not greater than or equal to 2
+AssertionError: False is not true
+AssertionError: False is not true
+Ran 5 tests in 0.006s
+FAILED (failures=4)
+
+################ existing suites user_commands admin_scripts migrations on gold
+Ran 807 tests in 50.075s
+OK (skipped=1)
+
+################ existing suites user_commands admin_scripts migrations on W34
+ERROR: test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)
+Ran 807 tests in 46.843s
+FAILED (errors=1, skipped=1)
+
+################ probe_13516.py on base
+OutputWrapper(write-only).flush()                       None
+migrate to a StringIO: flush forwarded                  flush calls forwarded: 0
+migrate auth zero with a write-only stdout (reviewers)  ok, last line: '  Unapplying auth.0001_initial... OK'
+
+################ probe_13516.py on gold
+OutputWrapper(write-only).flush()                       None
+migrate to a StringIO: flush forwarded                  flush calls forwarded: 15
+migrate auth zero with a write-only stdout (reviewers)  ok, last line: '  Unapplying auth.0001_initial... OK'
+
+################ probe_13516.py on W34
+OutputWrapper(write-only).flush()                       ERROR AttributeError: 'WriteOnly' object has no attribute 'flush'
+migrate to a StringIO: flush forwarded                  flush calls forwarded: 15
+migrate auth zero with a write-only stdout (reviewers)  ERROR AttributeError: 'WriteOnly' object has no attribute 'flush'

@@ -1,0 +1,16 @@
+=== base
+get_resolver() is get_resolver(ROOT_URLCONF): False
+after set_urlconf(other_urls): get_resolver().urlconf_name = root_urls
+after clear_url_caches new object: True
+=== gold
+get_resolver() is get_resolver(ROOT_URLCONF): True
+after set_urlconf(other_urls): get_resolver().urlconf_name = root_urls
+after clear_url_caches new object: True
+=== P18
+get_resolver() is get_resolver(ROOT_URLCONF): True
+after set_urlconf(other_urls): get_resolver().urlconf_name = root_urls
+after clear_url_caches new object: True
+=== W05
+get_resolver() is get_resolver(ROOT_URLCONF): True
+after set_urlconf(other_urls): get_resolver().urlconf_name = other_urls
+after clear_url_caches new object: True

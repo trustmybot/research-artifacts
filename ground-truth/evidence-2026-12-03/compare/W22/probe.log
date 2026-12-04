@@ -1,0 +1,20 @@
+===== base (<tmp>/audit/b11/t14787/base)
+call: AttributeError 'functools.partial' object has no attribute '__name__'
+===== gold (<tmp>/audit/b11/t14787/gold)
+call: hello 2
+  name: 'hello_world'
+  qualname: 'Test.hello_world'
+  doc: 'doc'
+  annotations: {'x': <class 'int'>, 'return': <class 'str'>}
+  has __wrapped__: True
+  custom attr: True
+  signature: '(self, x: int = 1) -> str'
+===== cand (<tmp>/audit/b11/t14787/W22)
+call: hello 2
+  name: 'hello_world'
+  qualname: 'Test.hello_world'
+  doc: 'doc'
+  annotations: {'x': <class 'int'>, 'return': <class 'str'>}
+  has __wrapped__: False
+  custom attr: '<missing>'
+  signature: '(x: int = 1) -> str'

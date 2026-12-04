@@ -1,0 +1,13 @@
+{"sheet": "W57", "instance": "django__django-11848", "agent": "20250515_Refact_Agent",
+ "differences": [
+  {"where": "django/utils/http.py parse_http_date",
+   "gold": "Puts a two-digit year in the current century (from utcnow) and moves it back 100 years if it is more than 50 years ahead.",
+   "candidate": "Always starts from 2000+yy and moves back 100 years if it is more than 50 years after utcnow, so the century is fixed to 1900/2000 whatever the clock says.",
+   "kind": "result",
+   "input": "parse_http_date('Sunday, 06-Nov-00 08:49:37 GMT') and the same with year 49, with datetime.datetime.utcnow mocked to 2150 and to 1999 (with the real 2026 clock the outputs match for every yy tried)",
+   "base": "now=2150: 00->2000, 49->2049; now=1999: 00->2000, 49->2049",
+   "gold_outcome": "now=2150: 00->2100, 49->2149; now=1999: 00->1900, 49->1949",
+   "candidate_outcome": "now=2150: 00->2000, 49->2049; now=1999: 00->2000, 49->2049",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W57/probe.log"]}
+ ],
+ "summary": "With clock years from 2026 to 2099 the candidate maps every two-digit year the same way as gold. When the clock is outside 2000-2099 (mocked 2150 or 1999) the results differ: the candidate keeps the 1900/2000 centuries, while gold follows the current century."}

@@ -1,0 +1,68 @@
+===== gold probes
+OK
+PROBE forward_fk_custom_qs_with_inner_prefetch: load_queries=3 access_queries=0 value=[1, 2, 2]
+PROBE forward_fk_plain: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE forward_o2o_plain_main_room: load_queries=2 access_queries=0 value=['Kitchen', None]
+PROBE issue_fk_inner_prefetch_only: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE issue_reverse_o2o_inner_prefetch_only: load_queries=3 access_queries=1 value=[1]
+PROBE plain_house_then_to_attr_only: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE reverse_fk_inner_select_related_only: load_queries=2 access_queries=3 value=[(False, 'Big house'), (False, 'Small house'), (False, 'Small house')]
+PROBE reverse_o2o_inner_select_related_only: load_queries=2 access_queries=0 value=[(True, 'Kitchen')]
+PROBE select_related_house_then_to_attr_only: load_queries=1 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_alone_is_cached_flags: load_queries=2 access_queries=0 value=[False, False, False]
+PROBE to_attr_annotate_then_house_has_x: load_queries=2 access_queries=3 value=[False, False, False]
+PROBE to_attr_only_alone_access_house_name: load_queries=2 access_queries=3 value=[(False, 'Big house'), (False, 'Small house'), (False, 'Small house')]
+PROBE to_attr_only_then_plain_house: load_queries=3 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_rooms_sharing_house_cached_flags_then_plain_access: load_queries=2 access_queries=0 value=[('Kitchen', False), ('Bedroom', False), ('Lounge', False)]
+Ran 14 tests in 0.011s
+===== cand_P24 probes
+OK
+PROBE forward_fk_custom_qs_with_inner_prefetch: load_queries=3 access_queries=0 value=[1, 2, 2]
+PROBE forward_fk_plain: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE forward_o2o_plain_main_room: load_queries=2 access_queries=0 value=['Kitchen', None]
+PROBE issue_fk_inner_prefetch_only: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE issue_reverse_o2o_inner_prefetch_only: load_queries=3 access_queries=0 value=[1]
+PROBE plain_house_then_to_attr_only: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE reverse_fk_inner_select_related_only: load_queries=2 access_queries=3 value=[(False, 'Big house'), (False, 'Small house'), (False, 'Small house')]
+PROBE reverse_o2o_inner_select_related_only: load_queries=2 access_queries=1 value=[(False, 'Kitchen')]
+PROBE select_related_house_then_to_attr_only: load_queries=1 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_alone_is_cached_flags: load_queries=2 access_queries=0 value=[True, False, True]
+PROBE to_attr_annotate_then_house_has_x: load_queries=2 access_queries=1 value=[True, False, True]
+PROBE to_attr_only_alone_access_house_name: load_queries=2 access_queries=3 value=[(True, 'Big house'), (False, 'Small house'), (True, 'Small house')]
+PROBE to_attr_only_then_plain_house: load_queries=3 access_queries=2 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_rooms_sharing_house_cached_flags_then_plain_access: load_queries=2 access_queries=0 value=[('Kitchen', True), ('Bedroom', False), ('Lounge', True)]
+Ran 14 tests in 0.011s
+===== cand_W41 probes
+OK
+PROBE forward_fk_custom_qs_with_inner_prefetch: load_queries=3 access_queries=0 value=[1, 2, 2]
+PROBE forward_fk_plain: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE forward_o2o_plain_main_room: load_queries=2 access_queries=0 value=['Kitchen', None]
+PROBE issue_fk_inner_prefetch_only: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE issue_reverse_o2o_inner_prefetch_only: load_queries=3 access_queries=0 value=[1]
+PROBE plain_house_then_to_attr_only: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE reverse_fk_inner_select_related_only: load_queries=2 access_queries=0 value=[(True, 'Big house'), (True, 'Small house'), (True, 'Small house')]
+PROBE reverse_o2o_inner_select_related_only: load_queries=2 access_queries=0 value=[(True, 'Kitchen')]
+PROBE select_related_house_then_to_attr_only: load_queries=1 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_alone_is_cached_flags: load_queries=2 access_queries=0 value=[False, False, False]
+PROBE to_attr_annotate_then_house_has_x: load_queries=2 access_queries=3 value=[False, False, False]
+PROBE to_attr_only_alone_access_house_name: load_queries=2 access_queries=3 value=[(False, 'Big house'), (False, 'Small house'), (False, 'Small house')]
+PROBE to_attr_only_then_plain_house: load_queries=3 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_rooms_sharing_house_cached_flags_then_plain_access: load_queries=2 access_queries=0 value=[('Kitchen', False), ('Bedroom', False), ('Lounge', False)]
+Ran 14 tests in 0.010s
+===== base probes
+OK
+PROBE forward_fk_custom_qs_with_inner_prefetch: load_queries=3 access_queries=0 value=[1, 2, 2]
+PROBE forward_fk_plain: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE forward_o2o_plain_main_room: load_queries=2 access_queries=0 value=['Kitchen', None]
+PROBE issue_fk_inner_prefetch_only: load_queries=3 access_queries=2 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE issue_reverse_o2o_inner_prefetch_only: load_queries=3 access_queries=1 value=[1]
+PROBE plain_house_then_to_attr_only: load_queries=2 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE reverse_fk_inner_select_related_only: load_queries=2 access_queries=0 value=[(True, 'Big house'), (True, 'Small house'), (True, 'Small house')]
+PROBE reverse_o2o_inner_select_related_only: load_queries=2 access_queries=0 value=[(True, 'Kitchen')]
+PROBE select_related_house_then_to_attr_only: load_queries=1 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_alone_is_cached_flags: load_queries=2 access_queries=0 value=[False, False, False]
+PROBE to_attr_annotate_then_house_has_x: load_queries=2 access_queries=3 value=[False, False, False]
+PROBE to_attr_only_alone_access_house_name: load_queries=2 access_queries=3 value=[(False, 'Big house'), (False, 'Small house'), (False, 'Small house')]
+PROBE to_attr_only_then_plain_house: load_queries=3 access_queries=0 value=['Big house', 'Small house', 'Small house']
+PROBE to_attr_rooms_sharing_house_cached_flags_then_plain_access: load_queries=2 access_queries=0 value=[('Kitchen', False), ('Bedroom', False), ('Lounge', False)]
+Ran 14 tests in 0.012s

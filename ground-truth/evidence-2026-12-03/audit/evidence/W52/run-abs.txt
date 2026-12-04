@@ -1,0 +1,52 @@
+=================== py3.8 gold
+test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_bad_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_baseform_with_widgets_in_meta (model_forms.tests.FormFieldCallbackTests)
+test_custom_callback (model_forms.tests.FormFieldCallbackTests)
+test_factory_with_widget_argument (model_forms.tests.FormFieldCallbackTests)
+test_inherit_after_custom_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_modelform_factory_with_all_fields (model_forms.tests.FormFieldCallbackTests)
+test_modelform_factory_without_fields (model_forms.tests.FormFieldCallbackTests)
+Ran 9 tests in 0.001s
+OK
+=================== py3.8 cand
+test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ERROR
+test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ERROR
+test_bad_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_baseform_with_widgets_in_meta (model_forms.tests.FormFieldCallbackTests)
+test_custom_callback (model_forms.tests.FormFieldCallbackTests)
+test_factory_with_widget_argument (model_forms.tests.FormFieldCallbackTests)
+test_inherit_after_custom_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_modelform_factory_with_all_fields (model_forms.tests.FormFieldCallbackTests)
+test_modelform_factory_without_fields (model_forms.tests.FormFieldCallbackTests)
+ERROR: test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)
+TypeError: formfield_callback must be a function or callable
+ERROR: test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)
+TypeError: formfield_callback must be a function or callable
+Ran 9 tests in 0.001s
+FAILED (errors=2)
+=================== py3.10 gold
+test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_bad_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_baseform_with_widgets_in_meta (model_forms.tests.FormFieldCallbackTests)
+test_custom_callback (model_forms.tests.FormFieldCallbackTests)
+test_factory_with_widget_argument (model_forms.tests.FormFieldCallbackTests)
+test_inherit_after_custom_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_modelform_factory_with_all_fields (model_forms.tests.FormFieldCallbackTests)
+test_modelform_factory_without_fields (model_forms.tests.FormFieldCallbackTests)
+Ran 9 tests in 0.001s
+OK
+=================== py3.10 cand
+test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests) ... ok
+test_bad_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_baseform_with_widgets_in_meta (model_forms.tests.FormFieldCallbackTests)
+test_custom_callback (model_forms.tests.FormFieldCallbackTests)
+test_factory_with_widget_argument (model_forms.tests.FormFieldCallbackTests)
+test_inherit_after_custom_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_modelform_factory_with_all_fields (model_forms.tests.FormFieldCallbackTests)
+test_modelform_factory_without_fields (model_forms.tests.FormFieldCallbackTests)
+Ran 9 tests in 0.001s
+OK

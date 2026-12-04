@@ -1,0 +1,24 @@
+=== base
+Own(foo='a').get_foo_display() -> 'Label A'
+WithMixin(foo='a').get_foo_display() -> 'Label A'
+ChildOfCustom(foo='a').get_foo_display() -> 'Label A'
+ChildMoreChoices(foo='b').get_foo_display() -> 'Label B'
+NoneAttr.get_foo_display -> <function partialmethod._make_unbound_method.<locals>._method at 0x10865c430>
+=== gold
+Own(foo='a').get_foo_display() -> 'custom'
+WithMixin(foo='a').get_foo_display() -> 'mixin custom'
+ChildOfCustom(foo='a').get_foo_display() -> 'abstract custom'
+ChildMoreChoices(foo='b').get_foo_display() -> 'b'
+NoneAttr.get_foo_display -> None
+=== P06
+Own(foo='a').get_foo_display() -> 'custom'
+WithMixin(foo='a').get_foo_display() -> 'mixin custom'
+ChildOfCustom(foo='a').get_foo_display() -> 'abstract custom'
+ChildMoreChoices(foo='b').get_foo_display() -> 'b'
+NoneAttr.get_foo_display -> <function partialmethod._make_unbound_method.<locals>._method at 0x10aa72ca0>
+=== W15
+Own(foo='a').get_foo_display() -> 'custom'
+WithMixin(foo='a').get_foo_display() -> 'Label A'
+ChildOfCustom(foo='a').get_foo_display() -> 'Label A'
+ChildMoreChoices(foo='b').get_foo_display() -> 'Label B'
+NoneAttr.get_foo_display -> None

@@ -1,0 +1,40 @@
+built <tmp>/audit/b11/t14787/base from 004b4620f6f4ad87261e149898940f2dcd5757ef + 
+built <tmp>/audit/b11/t14787/gold from 004b4620f6f4ad87261e149898940f2dcd5757ef + <tmp>/audit/b11/pk/W22/gold_patch.txt <tmp>/audit/b11/pk/W22/abs_test_patch.txt
+built <tmp>/audit/b11/t14787/W22 from 004b4620f6f4ad87261e149898940f2dcd5757ef + <tmp>/audit/b11/pk/W22/candidate_patch.txt
+===== SWE-ABS decorators.test_method_decorator_wrapper_assignments + decorators on gold
+  test_preserves_basic_wrapper_assignments_single_decorator (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  test_preserves_wrapper_assignments_with_multiple_decorators (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  test_wrapper_assignments_available_in_exception_handling (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  Ran 24 tests in 0.002s
+  OK
+===== SWE-ABS decorators.test_method_decorator_wrapper_assignments + decorators on W22
+  test_preserves_basic_wrapper_assignments_single_decorator (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  test_preserves_wrapper_assignments_with_multiple_decorators (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... FAIL
+  test_wrapper_assignments_available_in_exception_handling (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... ok
+  FAIL: test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)
+    File "<tmp>/audit/b11/t14787/W22/tests/decorators/test_method_decorator_wrapper_assignments.py", line 116, in test_wrapped_attribute_points_to_original_method
+  AssertionError: None != 'method'
+  Ran 24 tests in 0.002s
+  FAILED (failures=1)
+===== probe on gold
+reference: same decorator on a plain marked function sees is_marked = True
+method_decorator(reads_marker) over @mark: decorator sees is_marked = True
+result 3
+introspect type = partial
+introspect signature = (self, a, b=2)
+introspect unwrap_name = method
+introspect __wrapped__ = method
+issue example log: hello_world called with args: () and kwargs: {} resulting: hello
+multi decorators: outer sees dict keys ['is_marked'] ; inner sees is_marked = True
+===== probe on W22
+reference: same decorator on a plain marked function sees is_marked = True
+method_decorator(reads_marker) over @mark: decorator sees is_marked = MISSING
+result 3
+introspect type = partial
+introspect signature = (a, b=2)
+introspect unwrap_name = method
+introspect __wrapped__ = None
+issue example log: hello_world called with args: () and kwargs: {} resulting: hello
+multi decorators: outer sees dict keys [] ; inner sees is_marked = MISSING

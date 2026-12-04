@@ -1,0 +1,77 @@
+=================== tests gold
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_imports_and_site (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewIsolationTest) ... ok
+test_save_as_new_hidden_in_popup (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_hidden_when_save_as_disabled (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_not_shown_on_add_form (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_requires_add_permission (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_with_add_and_view_only (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+Ran 6 tests in 0.303s
+OK
+=================== tests cand
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_imports_and_site (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewIsolationTest) ... ok
+test_save_as_new_hidden_in_popup (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_hidden_when_save_as_disabled (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_not_shown_on_add_form (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_requires_add_permission (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... ok
+test_save_as_new_with_add_and_view_only (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests) ... FAIL
+AssertionError: False is not True
+Ran 6 tests in 0.283s
+FAILED (failures=1)
+=================== probe base
+== add+view: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=200, new objects=0, errors=['This field is required.'], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== add+change: GET change page status=200, 'Save as new' button shown=True
+   browser-style POST of the page's own inputs + _saveasnew: status=302, new objects=1, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== change only: GET change page status=200, 'Save as new' button shown=True
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=403, created=[]
+== view only: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=403, created=[]
+== Memo (all fields optional), add+view user: 'Save as new' shown=False
+   browser-style POST: status=302, memos now=['original title', '']
+python 3.10.18
+=================== probe gold
+== add+view: GET change page status=200, 'Save as new' button shown=True
+   browser-style POST of the page's own inputs + _saveasnew: status=200, new objects=0, errors=['This field is required.'], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== add+change: GET change page status=200, 'Save as new' button shown=True
+   browser-style POST of the page's own inputs + _saveasnew: status=302, new objects=1, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== change only: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=403, created=[]
+== view only: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=403, created=[]
+== Memo (all fields optional), add+view user: 'Save as new' shown=True
+   browser-style POST: status=302, memos now=['original title', '']
+python 3.10.18
+=================== probe cand
+== add+view: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=200, new objects=0, errors=['This field is required.'], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== add+change: GET change page status=200, 'Save as new' button shown=True
+   browser-style POST of the page's own inputs + _saveasnew: status=302, new objects=1, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=302, created=['copy']
+== change only: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew', 'name', 'note']
+   POST with full field data + _saveasnew: status=403, created=[]
+== view only: GET change page status=200, 'Save as new' button shown=False
+   browser-style POST of the page's own inputs + _saveasnew: status=403, new objects=0, errors=[], posted field keys=['_saveasnew']
+   POST with full field data + _saveasnew: status=403, created=[]
+== Memo (all fields optional), add+view user: 'Save as new' shown=False
+   browser-style POST: status=302, memos now=['original title', '']
+python 3.10.18

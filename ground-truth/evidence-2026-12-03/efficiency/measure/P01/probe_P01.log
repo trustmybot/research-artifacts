@@ -1,0 +1,4 @@
+('5', None)
+'5'
+7
+RESULT {"plain_shop_id": {"value": "('5', None)", "parse_args_argv": ["--shop-id=5", "--shop-id=5"], "converter_calls": 0, "queries": 0}, "converter_shop_id": {"value": "'5'", "parse_args_argv": ["--shop-id=5", "--shop-id=5"], "converter_calls": 2, "queries": 0}, "db_converter_user_id": {"value": "7", "parse_args_argv": ["--user-id=7", "--user-id=7"], "converter_calls": 0, "queries": 2}}

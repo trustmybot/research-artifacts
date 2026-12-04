@@ -1,0 +1,9 @@
+===== W17 base
+nested -> ('__main__.Capability.default', {'import __main__'})
+local -> ('__main__.Local.default', {'import __main__'})
+===== W17 gold
+nested -> ('__main__.Profile.Capability.default', {'import __main__'})
+local -> ('__main__.make_local.<locals>.Local.default', {'import __main__'})
+===== W17 cand
+nested -> ('__main__.Profile.Capability.default', {'import __main__'})
+local -> ('__main__.Local.default', {'import __main__'})

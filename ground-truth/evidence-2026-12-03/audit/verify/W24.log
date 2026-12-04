@@ -1,0 +1,38 @@
+Python 3.7.9
+===== W24 gold tests
+test_files_content (migrations.test_commands.MakeMigrationsTests) ... ERROR
+makemigrations --check should exit with a non-zero status when ... ERROR
+The history consistency checks in makemigrations respect ... ERROR
+makemigrations --exit should exit with sys.exit(1) when there are no ... FAIL
+makemigrations should print the relative paths to the migrations unless ... ERROR
+Makes sure that makemigrations exits when there are no changes to an app. ... FAIL
+AssertionError: SystemExit not raised
+AssertionError: "No changes detected in app 'migrations'" not found in "Migrations for 'migrations':\n  <tmp>/django_vm2w1b15/tmp3dyh4d2d/tmp8osd79kc/migrations/0004_unicodemodel.py:\n    - Create model UnicodeModel\n"
+Ran 65 tests in 0.492s
+FAILED (failures=2, errors=4)
+===== W24 candidate tests
+The history consistency checks in makemigrations respect settings.DATABASE_ROUTERS ... FAIL
+For a single app, allow_migrate() should be called only with that app's models. ... FAIL
+test_files_content (migrations.test_commands.MakeMigrationsTests) ... ERROR
+makemigrations --check should exit with a non-zero status when ... ERROR
+The history consistency checks in makemigrations respect ... ERROR
+makemigrations --exit should exit with sys.exit(1) when there are no ... FAIL
+makemigrations should print the relative paths to the migrations unless ... ERROR
+Makes sure that makemigrations exits when there are no changes to an app. ... FAIL
+AssertionError: allow_migrate('other', 'migrations', model_name='UnicodeModel') call not found
+AssertionError: allow_migrate('other', 'migrations', model_name='UnicodeModel') call not found
+AssertionError: SystemExit not raised
+AssertionError: "No changes detected in app 'migrations'" not found in "Migrations for 'migrations':\n  <tmp>/django_ytpxyief/tmpgigxuc9r/tmp02j_231_/migrations/0004_unicodemodel.py:\n    - Create model UnicodeModel\n"
+Ran 65 tests in 0.493s
+FAILED (failures=4, errors=4)
+===== W24 base tests
+test_files_content (migrations.test_commands.MakeMigrationsTests) ... ERROR
+makemigrations --check should exit with a non-zero status when ... ERROR
+The history consistency checks in makemigrations respect ... ERROR
+makemigrations --exit should exit with sys.exit(1) when there are no ... FAIL
+makemigrations should print the relative paths to the migrations unless ... ERROR
+Makes sure that makemigrations exits when there are no changes to an app. ... FAIL
+AssertionError: SystemExit not raised
+AssertionError: "No changes detected in app 'migrations'" not found in "Migrations for 'migrations':\n  <tmp>/django_nu13hy0t/tmpi7f8rtn4/tmpww599x5f/migrations/0004_unicodemodel.py:\n    - Create model UnicodeModel\n"
+Ran 65 tests in 0.499s
+FAILED (failures=2, errors=4)

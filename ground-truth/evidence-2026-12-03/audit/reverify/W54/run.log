@@ -1,0 +1,165 @@
+===== gold tests
+ok
+test_views_index_authenticated (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocIntegration) ... ok
+test_callable_object_view (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_no_auth_middleware (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_xview_class (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_xview_func (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_bookmarklets (admin_docs.test_views.AdminDocViewTests) ... ok
+test_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_missing_docutils (admin_docs.test_views.AdminDocViewTests) ... ok
+test_model_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_namespaced_view_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+Without the sites framework, should not access SITE_ID or Site ... ok
+test_template_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+test_templatefilter_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_templatetag_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_view_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+Views that are methods can be displayed. ... ok
+test_view_detail_illegal_import (admin_docs.test_views.AdminDocViewTests) ... ok
+test_view_index (admin_docs.test_views.AdminDocViewTests) ... ok
+Views that are methods are listed correctly. ... ok
+test_bookmarklets (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_missing_docutils (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_model_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_namespaced_view_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Without the sites framework, should not access SITE_ID or Site ... ok
+test_template_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_templatefilter_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_templatetag_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_view_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Views that are methods can be displayed. ... ok
+test_view_detail_illegal_import (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_view_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Views that are methods are listed correctly. ... ok
+test_app_not_found (admin_docs.test_views.TestModelDetailView) ... ok
+The ``description`` field should render correctly for each field type. ... ok
+Model properties are displayed as fields. ... ok
+test_method_data_types (admin_docs.test_views.TestModelDetailView) ... ok
+Methods that begin with strings defined in ... ok
+Methods that take arguments should also displayed. ... ok
+Methods with arguments should have their arguments displayed. ... ok
+Methods with keyword arguments should have their arguments displayed. ... ok
+Methods with multiple arguments should have all their arguments ... ok
+test_model_detail_title (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_docstring_renders_correctly (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_not_found (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_with_many_to_one (admin_docs.test_views.TestModelDetailView) ... ok
+A model with ``related_name`` of `+` shouldn't show backward ... ok
+test_admindocs_model_detail_renders (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_admindocs_model_detail_renders_and_methods_docstrings_cleandoc (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_admindocs_views_index_renders (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_empty_and_whitespace_and_none (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_headerparseerror_treated_as_body (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_invalid_metadata_block_treated_as_body (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_multiline_without_blank_line_is_cleandoc_dedented (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_multiple_metadata_headers (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_no_leading_blank_single_line (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_no_leading_blank_with_body_and_metadata (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_parse_rst_with_docstring_no_leading_line_feed (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_spaces_indentation_is_cleaned_and_blank_lines_preserved (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_tabs_indentation_is_cleaned (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_unicode_content (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_simplify_regex (admin_docs.test_views.AdminDocViewFunctionsTests) ... ok
+admin_docs.test_utils (unittest.loader._FailedTest) ... ERROR
+test_builtin_fields (admin_docs.test_views.TestFieldType) ... ok
+test_custom_fields (admin_docs.test_views.TestFieldType) ... ok
+test_field_name (admin_docs.test_views.TestFieldType) ... ok
+ImportError: Failed to import test module: admin_docs.test_utils
+ImportError: cannot import name 'trim_docstring' from 'django.contrib.admindocs.utils' (<tmp>/audit/b4/W54/gold/django/contrib/admindocs/utils.py)
+Ran 67 tests in 1.267s
+FAILED (errors=1)
+===== gold probe
+'A simple one-line docstring.' -> ('A simple one-line docstring.', '', {}) | parse_rst(title): '<p>A simple one-line docstring.</p>\n' | stderr: ''
+'test tests something.\n\t' -> ('test tests something.\n        ', '', {}) | parse_rst(title): '<p>test tests something.</p>\n' | stderr: ''
+'Summary.\n\n' -> ('Summary.', '', {}) | parse_rst(title): '<p>Summary.</p>\n' | stderr: ''
+'test tests something.\n    more text\n' -> ('test tests something.\nmore text', '', {}) | parse_rst(title): '<p>test tests something.\nmore text</p>\n' | stderr: ''
+===== cand tests
+ok
+test_views_index_authenticated (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocIntegration) ... ok
+test_callable_object_view (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_no_auth_middleware (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_xview_class (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_xview_func (admin_docs.test_middleware.XViewMiddlewareTest) ... ok
+test_bookmarklets (admin_docs.test_views.AdminDocViewTests) ... ok
+test_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_missing_docutils (admin_docs.test_views.AdminDocViewTests) ... ok
+test_model_index (admin_docs.test_views.AdminDocViewTests) ... ok
+test_namespaced_view_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+Without the sites framework, should not access SITE_ID or Site ... ok
+test_template_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+test_templatefilter_index (admin_docs.test_views.AdminDocViewTests) ... ERROR
+test_templatetag_index (admin_docs.test_views.AdminDocViewTests) ... ERROR
+test_view_detail (admin_docs.test_views.AdminDocViewTests) ... ok
+Views that are methods can be displayed. ... ok
+test_view_detail_illegal_import (admin_docs.test_views.AdminDocViewTests) ... ok
+test_view_index (admin_docs.test_views.AdminDocViewTests) ... ok
+Views that are methods are listed correctly. ... ok
+test_bookmarklets (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_missing_docutils (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_model_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_namespaced_view_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Without the sites framework, should not access SITE_ID or Site ... ok
+test_template_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_templatefilter_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ERROR
+test_templatetag_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ERROR
+test_view_detail (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Views that are methods can be displayed. ... ok
+test_view_detail_illegal_import (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+test_view_index (admin_docs.test_views.AdminDocViewWithMultipleEngines) ... ok
+Views that are methods are listed correctly. ... ok
+test_app_not_found (admin_docs.test_views.TestModelDetailView) ... ok
+The ``description`` field should render correctly for each field type. ... ok
+Model properties are displayed as fields. ... ok
+test_method_data_types (admin_docs.test_views.TestModelDetailView) ... ok
+Methods that begin with strings defined in ... ok
+Methods that take arguments should also displayed. ... ok
+Methods with arguments should have their arguments displayed. ... ok
+Methods with keyword arguments should have their arguments displayed. ... ok
+Methods with multiple arguments should have all their arguments ... ok
+test_model_detail_title (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_docstring_renders_correctly (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_not_found (admin_docs.test_views.TestModelDetailView) ... ok
+test_model_with_many_to_one (admin_docs.test_views.TestModelDetailView) ... ERROR
+A model with ``related_name`` of `+` shouldn't show backward ... ERROR
+test_admindocs_model_detail_renders (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_admindocs_model_detail_renders_and_methods_docstrings_cleandoc (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_admindocs_views_index_renders (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_empty_and_whitespace_and_none (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_headerparseerror_treated_as_body (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_invalid_metadata_block_treated_as_body (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_multiline_without_blank_line_is_cleandoc_dedented (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_multiple_metadata_headers (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_no_leading_blank_single_line (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ERROR
+test_no_leading_blank_with_body_and_metadata (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_parse_rst_with_docstring_no_leading_line_feed (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_spaces_indentation_is_cleaned_and_blank_lines_preserved (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_tabs_indentation_is_cleaned (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_unicode_content (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases) ... ok
+test_description_output (admin_docs.test_utils.TestUtils) ... ok
+test_initial_header_level (admin_docs.test_utils.TestUtils) ... ok
+test_parse_docstring (admin_docs.test_utils.TestUtils) ... ok
+parse_rst() should use `cmsreference` as the default role. ... ok
+Django shouldn't break the default role for interpreted text ... ok
+test_title_output (admin_docs.test_utils.TestUtils) ... ok
+test_trim_docstring (admin_docs.test_utils.TestUtils) ... ok
+test_simplify_regex (admin_docs.test_views.AdminDocViewFunctionsTests) ... ok
+test_builtin_fields (admin_docs.test_views.TestFieldType) ... ok
+test_custom_fields (admin_docs.test_views.TestFieldType) ... ok
+test_field_name (admin_docs.test_views.TestFieldType) ... ok
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+ValueError: min() arg is an empty sequence
+Ran 73 tests in 0.895s
+FAILED (errors=7)
+===== cand probe
+'A simple one-line docstring.' -> ValueError: min() arg is an empty sequence
+'test tests something.\n\t' -> ValueError: min() arg is an empty sequence
+'Summary.\n\n' -> ValueError: min() arg is an empty sequence
+'test tests something.\n    more text\n' -> ('test tests something.\nmore text', '', {}) | parse_rst(title): '<p>test tests something.\nmore text</p>\n' | stderr: ''

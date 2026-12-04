@@ -1,0 +1,283 @@
+W57 test {'instance_id': ('str', 20), 'agent_id': ('str', 21), 'basis': ('str', 4), 'problem_statement': ('str', 626), 'gold_patch': ('str', 869), 'abs_test_patch': ('str', 6143), 'tests_with_counts': ('str', 138), 'excerpts': ('str', 646), 'candidate_patch': ('str', 887)}
+W14 test {'instance_id': ('str', 20), 'agent_id': ('str', 30), 'basis': ('str', 4), 'problem_statement': ('str', 1296), 'gold_patch': ('str', 10818), 'abs_test_patch': ('str', 11815), 'tests_with_counts': ('str', 136), 'excerpts': ('str', 608), 'candidate_patch': ('str', 3267)}
+W15 test {'instance_id': ('str', 20), 'agent_id': ('str', 29), 'basis': ('str', 4), 'problem_statement': ('str', 512), 'gold_patch': ('str', 870), 'abs_test_patch': ('str', 3871), 'tests_with_counts': ('str', 152), 'excerpts': ('str', 437), 'candidate_patch': ('str', 1435)}
+P30 gold_patch 739
+P30 abs_test_patch 16256
+P30 candidate_patch 4410
+W18 gold_patch 739
+W18 abs_test_patch 16256
+W18 candidate_patch 1178
+P06 gold_patch 870
+P06 abs_test_patch 3871
+P06 candidate_patch 892
+exists <tmp>/verify/b3/trees/11815/base
+exists <tmp>/verify/b3/trees/11815/gold
+exists <tmp>/verify/b3/trees/11815/P30
+exists <tmp>/verify/b3/trees/11815/W18
+exists <tmp>/verify/b3/trees/11848/base
+exists <tmp>/verify/b3/trees/11848/gold
+exists <tmp>/verify/b3/trees/11848/W57
+exists <tmp>/verify/b3/trees/11885/base
+exists <tmp>/verify/b3/trees/11885/gold
+exists <tmp>/verify/b3/trees/11885/W14
+exists <tmp>/verify/b3/trees/11999/base
+exists <tmp>/verify/b3/trees/11999/gold
+exists <tmp>/verify/b3/trees/11999/P06
+exists <tmp>/verify/b3/trees/11999/W15
+=== probe tree base
+django from <tmp>/verify/b3/trees/11885/base/django
+-- different parent models with equal pks (Owner -> A, B -> Entry.a / Entry.b)
+   delete(): ok (6, {'probeapp.Entry': 3, 'probeapp.A': 1, 'probeapp.B': 1, 'probeapp.Owner': 1})
+   after: {'owner': 0, 'a': 0, 'b': 0, 'entry': 0}
+   DELETE queries (5):
+      DELETE FROM "probeapp_entry" WHERE "probeapp_entry"."a_id" IN (1)
+      DELETE FROM "probeapp_entry" WHERE "probeapp_entry"."b_id" IN (1)
+      DELETE FROM "probeapp_a" WHERE "probeapp_a"."id" IN (1)
+      DELETE FROM "probeapp_b" WHERE "probeapp_b"."id" IN (1)
+      DELETE FROM "probeapp_owner" WHERE "probeapp_owner"."id" IN (1)
+-- Parent(pk=1) and Child(pk=1), Grand FKs to both
+   delete(): ok (4, {'probeapp.Grand': 2, 'probeapp.Child': 1, 'probeapp.Parent': 1})
+   after: {'parent': [2], 'child': [2], 'grand': [2]}
+   DELETE queries (4):
+      DELETE FROM "probeapp_grand" WHERE "probeapp_grand"."child_id" IN (1)
+      DELETE FROM "probeapp_grand" WHERE "probeapp_grand"."parent_id" IN (1)
+      DELETE FROM "probeapp_child" WHERE "probeapp_child"."id" IN (1)
+      DELETE FROM "probeapp_parent" WHERE "probeapp_parent"."id" IN (1)
+-- GenericRelation on parent + fast-deletable reverse FK child
+   delete(): ok (3, {'probeapp.TaggedChild': 1, 'probeapp.Tag': 1, 'probeapp.Tagged': 1})
+   after: {'tagged': 0, 'tag': 0, 'tagged_child': 0}
+   DELETE queries (3):
+      DELETE FROM "probeapp_taggedchild" WHERE "probeapp_taggedchild"."tagged_id" IN (1)
+      DELETE FROM "probeapp_tag" WHERE ("probeapp_tag"."content_type_id" = 10 AND "probeapp_tag"."object_id" IN (1))
+      DELETE FROM "probeapp_tagged" WHERE "probeapp_tagged"."id" IN (1)
+-- issue example: User with Post.created_by / updated_by / by_name(to_field=username)
+   delete(): ok (4, {'probeapp.Post': 3, 'probeapp.User': 1})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (4):
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."created_by_id" IN (1)
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."updated_by_id" IN (1)
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."by_name_id" IN ('u1')
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (1)
+-- queryset delete of 3 Users
+   delete(): ok (9, {'probeapp.Post': 6, 'probeapp.User': 3})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (4):
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."created_by_id" IN (1, 2, 3)
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."updated_by_id" IN (1, 2, 3)
+      DELETE FROM "probeapp_post" WHERE "probeapp_post"."by_name_id" IN ('q0', 'q1', 'q2')
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (3, 2, 1)
+-- issue example: Person with symmetrical M2M friends
+   delete(): ok (3, {'probeapp.Person_friends': 2, 'probeapp.Person': 1})
+   after: {'person': 1, 'through': 0}
+   DELETE queries (3):
+      DELETE FROM "probeapp_person_friends" WHERE "probeapp_person_friends"."from_person_id" IN (1)
+      DELETE FROM "probeapp_person_friends" WHERE "probeapp_person_friends"."to_person_id" IN (1)
+      DELETE FROM "probeapp_person" WHERE "probeapp_person"."id" IN (1)
+=== probe tree gold
+django from <tmp>/verify/b3/trees/11885/gold/django
+-- different parent models with equal pks (Owner -> A, B -> Entry.a / Entry.b)
+   delete(): ok (6, {'probeapp.Entry': 3, 'probeapp.A': 1, 'probeapp.B': 1, 'probeapp.Owner': 1})
+   after: {'owner': 0, 'a': 0, 'b': 0, 'entry': 0}
+   DELETE queries (5):
+      DELETE FROM "probeapp_entry" WHERE "probeapp_entry"."a_id" IN (1)
+      DELETE FROM "probeapp_entry" WHERE "probeapp_entry"."b_id" IN (1)
+      DELETE FROM "probeapp_a" WHERE "probeapp_a"."id" IN (1)
+      DELETE FROM "probeapp_b" WHERE "probeapp_b"."id" IN (1)
+      DELETE FROM "probeapp_owner" WHERE "probeapp_owner"."id" IN (1)
+-- Parent(pk=1) and Child(pk=1), Grand FKs to both
+   delete(): ok (4, {'probeapp.Grand': 2, 'probeapp.Child': 1, 'probeapp.Parent': 1})
+   after: {'parent': [2], 'child': [2], 'grand': [2]}
+   DELETE queries (4):
+      DELETE FROM "probeapp_grand" WHERE "probeapp_grand"."child_id" IN (1)
+      DELETE FROM "probeapp_grand" WHERE "probeapp_grand"."parent_id" IN (1)
+      DELETE FROM "probeapp_child" WHERE "probeapp_child"."id" IN (1)
+      DELETE FROM "probeapp_parent" WHERE "probeapp_parent"."id" IN (1)
+-- GenericRelation on parent + fast-deletable reverse FK child
+   delete(): ok (3, {'probeapp.TaggedChild': 1, 'probeapp.Tag': 1, 'probeapp.Tagged': 1})
+   after: {'tagged': 0, 'tag': 0, 'tagged_child': 0}
+   DELETE queries (3):
+      DELETE FROM "probeapp_taggedchild" WHERE "probeapp_taggedchild"."tagged_id" IN (1)
+      DELETE FROM "probeapp_tag" WHERE ("probeapp_tag"."content_type_id" = 10 AND "probeapp_tag"."object_id" IN (1))
+      DELETE FROM "probeapp_tagged" WHERE "probeapp_tagged"."id" IN (1)
+-- issue example: User with Post.created_by / updated_by / by_name(to_field=username)
+   delete(): ok (4, {'probeapp.Post': 3, 'probeapp.User': 1})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (2):
+      DELETE FROM "probeapp_post" WHERE ("probeapp_post"."created_by_id" IN (1) OR "probeapp_post"."updated_by_id" IN (1) OR "probeapp_post"."by_name_id" IN ('u1'))
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (1)
+-- queryset delete of 3 Users
+   delete(): ok (9, {'probeapp.Post': 6, 'probeapp.User': 3})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (2):
+      DELETE FROM "probeapp_post" WHERE ("probeapp_post"."created_by_id" IN (1, 2, 3) OR "probeapp_post"."updated_by_id" IN (1, 2, 3) OR "probeapp_post"."by_name_id" IN ('q0', 'q1', 'q2'))
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (3, 2, 1)
+-- issue example: Person with symmetrical M2M friends
+   delete(): ok (3, {'probeapp.Person_friends': 2, 'probeapp.Person': 1})
+   after: {'person': 1, 'through': 0}
+   DELETE queries (2):
+      DELETE FROM "probeapp_person_friends" WHERE ("probeapp_person_friends"."from_person_id" IN (1) OR "probeapp_person_friends"."to_person_id" IN (1))
+      DELETE FROM "probeapp_person" WHERE "probeapp_person"."id" IN (1)
+=== probe tree W14
+django from <tmp>/verify/b3/trees/11885/W14/django
+-- different parent models with equal pks (Owner -> A, B -> Entry.a / Entry.b)
+   delete(): ERROR ValueError: Cannot query "A object (1)": Must be "B" instance.
+   after: {'owner': 1, 'a': 1, 'b': 1, 'entry': 3}
+-- Parent(pk=1) and Child(pk=1), Grand FKs to both
+   delete(): ERROR ValueError: Cannot query "Child object (1)": Must be "Parent" instance.
+   after: {'parent': [1, 2], 'child': [1, 2], 'grand': [1, 2, 3]}
+-- GenericRelation on parent + fast-deletable reverse FK child
+   delete(): ok (2, {'probeapp.TaggedChild': 1, 'probeapp.Tagged': 1})
+   after: {'tagged': 0, 'tag': 1, 'tagged_child': 0}
+   DELETE queries (2):
+      DELETE FROM "probeapp_taggedchild" WHERE "probeapp_taggedchild"."tagged_id" IN (1)
+      DELETE FROM "probeapp_tagged" WHERE "probeapp_tagged"."id" IN (1)
+-- issue example: User with Post.created_by / updated_by / by_name(to_field=username)
+   delete(): ok (4, {'probeapp.Post': 3, 'probeapp.User': 1})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (2):
+      DELETE FROM "probeapp_post" WHERE ("probeapp_post"."created_by_id" IN (1) OR "probeapp_post"."updated_by_id" IN (1) OR "probeapp_post"."by_name_id" IN ('u1'))
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (1)
+-- queryset delete of 3 Users
+   delete(): ok (9, {'probeapp.Post': 6, 'probeapp.User': 3})
+   after: {'user': 1, 'post': 1}
+   DELETE queries (2):
+      DELETE FROM "probeapp_post" WHERE ("probeapp_post"."created_by_id" IN (1, 2, 3) OR "probeapp_post"."updated_by_id" IN (1, 2, 3) OR "probeapp_post"."by_name_id" IN ('q0', 'q1', 'q2'))
+      DELETE FROM "probeapp_user" WHERE "probeapp_user"."id" IN (3, 2, 1)
+-- issue example: Person with symmetrical M2M friends
+   delete(): ok (3, {'probeapp.Person_friends': 2, 'probeapp.Person': 1})
+   after: {'person': 1, 'through': 0}
+   DELETE queries (2):
+      DELETE FROM "probeapp_person_friends" WHERE ("probeapp_person_friends"."from_person_id" IN (1) OR "probeapp_person_friends"."to_person_id" IN (1))
+      DELETE FROM "probeapp_person" WHERE "probeapp_person"."id" IN (1)
+=== SWE-ABS tests tree gold
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_collect_related_false_prevents_traversal (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_collector_add_reverse_dependency_and_parents (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_collector_field_updates_and_only_defer (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_keep_parents_true_path (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_private_fields_bulk_related_objects_called (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_fast_delete_combined_relationships (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_queryset_batched (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_queryset_small (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_original (delete.test_combined_fast_delete.RegressionOriginalTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.092s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/verify/b3/trees/11885/gold/django'
+Importing application delete
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, delete, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table delete_r
+    Creating table delete_s
+    Creating table delete_t
+    Creating table delete_u
+    Creating table delete_rchild
+    Creating table delete_rchildchild
+    Creating table delete_a
+    Creating table delete_m
+    Creating table delete_mr
+    Creating table delete_mrnull
+    Creating table delete_avatar
+    Creating table delete_user
+    Creating table delete_hiddenuser
+    Creating table delete_hiddenuserprofile
+    Creating table delete_m2mto
+    Creating table delete_m2mfrom
+    Creating table delete_parent
+    Creating table delete_child
+    Creating table delete_base
+    Creating table delete_reltobase
+    Creating table delete_origin
+    Creating table delete_referrer
+    Creating table delete_secondreferrer
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+=== SWE-ABS tests tree W14
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_collect_related_false_prevents_traversal (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_collector_add_reverse_dependency_and_parents (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_collector_field_updates_and_only_defer (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_keep_parents_true_path (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ERROR
+test_private_fields_bulk_related_objects_called (delete.test_combined_fast_delete.CollectorBehaviorTests) ... ok
+test_fast_delete_combined_relationships (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_queryset_batched (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_queryset_small (delete.test_combined_fast_delete.CombinedFastDeleteTests) ... ok
+test_fast_delete_combined_relationships_original (delete.test_combined_fast_delete.RegressionOriginalTest) ... ok
+
+======================================================================
+ERROR: test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/verify/b3/trees/11885/W14/tests/delete/test_combined_fast_delete.py", line 120, in test_nestedobjects_related_objects_selects_all_fields
+    qs = nested.related_objects(SecondReferrer, related_fields, [ref])
+TypeError: related_objects() takes 3 positional arguments but 4 were given
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.102s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/verify/b3/trees/11885/W14/django'
+Importing application delete
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, delete, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table delete_r
+    Creating table delete_s
+    Creating table delete_t
+    Creating table delete_u
+    Creating table delete_rchild
+    Creating table delete_rchildchild
+    Creating table delete_a
+    Creating table delete_m
+    Creating table delete_mr
+    Creating table delete_mrnull
+    Creating table delete_avatar
+    Creating table delete_user
+    Creating table delete_hiddenuser
+    Creating table delete_hiddenuserprofile
+    Creating table delete_m2mto
+    Creating table delete_m2mfrom
+    Creating table delete_parent
+    Creating table delete_child
+    Creating table delete_base
+    Creating table delete_reltobase
+    Creating table delete_origin
+    Creating table delete_referrer
+    Creating table delete_secondreferrer
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).

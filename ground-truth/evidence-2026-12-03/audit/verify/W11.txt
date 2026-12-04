@@ -1,0 +1,232 @@
+===== W11 gold
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... ok
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... ok
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+If form data is provided, a parent's auto-generated alternate key is ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+Ran 14 tests in 0.015s
+OK
+===== W11 candidate
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... FAIL
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... ok
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... FAIL
+If form data is provided, a parent's auto-generated alternate key is ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... FAIL
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data (model_formsets.test_uuid.InlineFormsetEmptyBoundDataTests)
+AssertionError: UUID('<id>') is not None
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: UUID('<id>') is not None
+FAIL: test_inlineformset_factory_nulls_default_pks_char_parent_no_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: 'a6353ac20c604cedb59580a54235affd' is not None
+Ran 14 tests in 0.018s
+FAILED (failures=3)
+===== W11 base
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... ok
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... FAIL
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+If form data is provided, a parent's auto-generated alternate key is ... FAIL
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+FAIL: test_inlineformset_factory_materializes_char_alternate_key_with_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: unexpectedly None
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_relation_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: unexpectedly None
+Ran 14 tests in 0.011s
+FAILED (failures=2)
+===== W11 gold
+## A. Admin add view: GET the add page, POST its form back with a parent name and one inline
+GET status 200 hidden inline fk value: ''
+POST status 302
+'did not match the parent instance' in page: False | IntegrityError in page: False
+errornote: []
+Things saved: ['Thing 1'] SubThings saved: [('Sub 1', UUID('<id>'))]
+subthing fk equals thing uuid: [True]
+## B. Same flow without admin: render unbound formset, bind its rendered values
+unbound initial: None rendered value: ''
+bound is_valid: True errors: [{}]
+saved SubThing B fk: [True]
+## C. FormSet({}) (bound, empty data) through the public API
+is_bound: True len(forms): 0 is_valid: False non_form_errors: ['ManagementForm data is missing or has been tampered with. Missing fields: subthings-TOTAL_FORMS, subthings-INITIAL_FORMS. You may need to file a bug report if the issue persists.']
+===== W11 candidate
+## A. Admin add view: GET the add page, POST its form back with a parent name and one inline
+GET status 200 hidden inline fk value: '<id>'
+POST status 200
+'did not match the parent instance' in page: False | IntegrityError in page: False
+errornote: ['Please correct the error below.']
+inline formset errors: [{'thing': ['The inline value did not match the parent instance.']}, {}, {}] 
+Things saved: [] SubThings saved: []
+subthing fk equals thing uuid: []
+## B. Same flow without admin: render unbound formset, bind its rendered values
+unbound initial: UUID('<id>') rendered value: '<id>'
+bound is_valid: False errors: [{'thing': ['The inline value did not match the parent instance.']}]
+## C. FormSet({}) (bound, empty data) through the public API
+is_bound: True len(forms): 0 is_valid: False non_form_errors: ['ManagementForm data is missing or has been tampered with. Missing fields: subthings-TOTAL_FORMS, subthings-INITIAL_FORMS. You may need to file a bug report if the issue persists.']
+===== W11 base
+Internal Server Error: /admin/w11app/thing/add/
+Traceback (most recent call last):
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+sqlite3.IntegrityError: NOT NULL constraint failed: w11app_thing.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b16/W11/base/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "<tmp>/audit/b16/W11/base/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/options.py", line 716, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/utils/decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/views/decorators/cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/sites.py", line 247, in inner
+    return view(request, *args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/options.py", line 1918, in add_view
+    return self.changeform_view(request, None, form_url, extra_context)
+  File "<tmp>/audit/b16/W11/base/django/utils/decorators.py", line 46, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/utils/decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/options.py", line 1779, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/options.py", line 1830, in _changeform_view
+    self.save_model(request, new_object, form, not add)
+  File "<tmp>/audit/b16/W11/base/django/contrib/admin/options.py", line 1259, in save_model
+    obj.save()
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 901, in save_base
+    updated = self._save_table(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 1058, in _save_table
+    results = self._do_insert(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 1099, in _do_insert
+    return manager._insert(
+  File "<tmp>/audit/b16/W11/base/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/db/models/query.py", line 1816, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+  File "<tmp>/audit/b16/W11/base/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+  File "<tmp>/audit/b16/W11/base/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+django.db.utils.IntegrityError: NOT NULL constraint failed: w11app_thing.id
+## A. Admin add view: GET the add page, POST its form back with a parent name and one inline
+GET status 200 hidden inline fk value: ''
+POST status 500
+'did not match the parent instance' in page: False | IntegrityError in page: True
+errornote: []
+Things saved: [] SubThings saved: []
+subthing fk equals thing uuid: []
+## B. Same flow without admin: render unbound formset, bind its rendered values
+unbound initial: None rendered value: ''
+bound is_valid: True errors: [{}]
+Traceback (most recent call last):
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+sqlite3.IntegrityError: NOT NULL constraint failed: w11app_thing.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<scratch>/audit/evidence/W11/probe_16950.py", line 96, in <module>
+    parent.save()
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 814, in save
+    self.save_base(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 901, in save_base
+    updated = self._save_table(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 1058, in _save_table
+    results = self._do_insert(
+  File "<tmp>/audit/b16/W11/base/django/db/models/base.py", line 1099, in _do_insert
+    return manager._insert(
+  File "<tmp>/audit/b16/W11/base/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "<tmp>/audit/b16/W11/base/django/db/models/query.py", line 1816, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+  File "<tmp>/audit/b16/W11/base/django/db/models/sql/compiler.py", line 1822, in execute_sql
+    cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 102, in execute
+    return super().execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 80, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 84, in _execute
+    with self.db.wrap_database_errors:
+  File "<tmp>/audit/b16/W11/base/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "<tmp>/audit/b16/W11/base/django/db/backends/utils.py", line 89, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/audit/b16/W11/base/django/db/backends/sqlite3/base.py", line 328, in execute
+    return super().execute(query, params)
+django.db.utils.IntegrityError: NOT NULL constraint failed: w11app_thing.id
+===== W11 gold
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [42] child parent_ids: [42]
+unbound explicit-pk parent: initial = 7 instance.pk = 7
+===== W11 candidate
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [1] child parent_ids: [1]
+unbound explicit-pk parent: initial = None instance.pk = None
+===== W11 base
+parent.pk after building bound formset: 42
+is_valid: True [{}]
+saved parent pks: [42] child parent_ids: [42]
+unbound explicit-pk parent: initial = 7 instance.pk = 7

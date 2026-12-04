@@ -1,0 +1,14 @@
+{"sheet": "W17", "instance": "django__django-17087", "agent": "20250623_warp",
+"differences": [
+{"where": "django/db/migrations/serializer.py FunctionTypeSerializer.serialize",
+ "gold": "Always uses klass.__qualname__ for a bound classmethod, including '<locals>' paths for classes defined in functions.",
+ "candidate": "Uses __qualname__ only when it has no '<'; for a class defined inside a function it falls back to klass.__name__ (base behaviour).",
+ "kind": "result",
+ "input": "def make_local(): class Local: @classmethod def default(cls): ...; MigrationWriter.serialize(make_local().default)",
+ "base": "('__main__.Local.default', {'import __main__'})",
+ "gold_outcome": "('__main__.make_local.<locals>.Local.default', {'import __main__'})",
+ "candidate_outcome": "('__main__.Local.default', {'import __main__'})",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W17/probe.log"]}
+],
+"summary": "Both serialize a nested class's classmethod with the full qualified path (Profile.Capability.default), which is the issue. For a class defined inside a function the candidate keeps base's short __name__ path, while gold emits the '<locals>' qualname; neither is importable."}

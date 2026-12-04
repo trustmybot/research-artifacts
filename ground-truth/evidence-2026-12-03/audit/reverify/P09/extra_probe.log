@@ -1,0 +1,58 @@
+=== tree 13158-gold
+union.none().union(C)                                [0, 5]
+C.intersection(union.none())                         []
+union.none().intersection(C)                         []
+C.difference(union.none())                           [0, 5]
+union.none().difference(C)                           []
+len(union.none())                                    0
+bool(union.none())                                   False
+union.none().get(id=0)                               EXC DoesNotExist: Group matching query does not exist.
+union.none().values('name')                          []
+union.none()[0:5]                                    []
+union.none().order_by('name')[:1]                    []
+union.none() iterator()                              []
+union.none().in_bulk()                               {}
+ModelChoiceField(union.none()).choices               [('', '---------')]
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 53, in <module>
+    show("ModelChoiceField(union).clean('0')", lambda: forms.ModelChoiceField(U()).clean("0").id)
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 31, in show
+    v = fn()
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 53, in <lambda>
+    show("ModelChoiceField(union).clean('0')", lambda: forms.ModelChoiceField(U()).clean("0").id)
+  File "<tmp>/audit/b6/13158-gold/django/forms/fields.py", line 149, in clean
+    value = self.to_python(value)
+  File "<tmp>/audit/b6/13158-gold/django/forms/models.py", line 1279, in to_python
+    value = self.queryset.get(**{key: value})
+  File "<tmp>/audit/b6/13158-gold/django/db/models/query.py", line 433, in get
+    raise self.model.MultipleObjectsReturned(
+django.contrib.auth.models.MultipleObjectsReturned: get() returned more than one Group -- it returned 4!
+=== tree 13158-P09
+union.none().union(C)                                [0, 5]
+C.intersection(union.none())                         []
+union.none().intersection(C)                         []
+C.difference(union.none())                           [0, 5]
+union.none().difference(C)                           []
+len(union.none())                                    0
+bool(union.none())                                   False
+union.none().get(id=0)                               EXC DoesNotExist: Group matching query does not exist.
+union.none().values('name')                          []
+union.none()[0:5]                                    []
+union.none().order_by('name')[:1]                    []
+union.none() iterator()                              []
+union.none().in_bulk()                               {}
+ModelChoiceField(union.none()).choices               [('', '---------')]
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 53, in <module>
+    show("ModelChoiceField(union).clean('0')", lambda: forms.ModelChoiceField(U()).clean("0").id)
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 31, in show
+    v = fn()
+  File "<scratch>/audit/reverify/P09/extra_probe.py", line 53, in <lambda>
+    show("ModelChoiceField(union).clean('0')", lambda: forms.ModelChoiceField(U()).clean("0").id)
+  File "<tmp>/audit/b6/13158-P09/django/forms/fields.py", line 149, in clean
+    value = self.to_python(value)
+  File "<tmp>/audit/b6/13158-P09/django/forms/models.py", line 1279, in to_python
+    value = self.queryset.get(**{key: value})
+  File "<tmp>/audit/b6/13158-P09/django/db/models/query.py", line 433, in get
+    raise self.model.MultipleObjectsReturned(
+django.contrib.auth.models.MultipleObjectsReturned: get() returned more than one Group -- it returned 4!

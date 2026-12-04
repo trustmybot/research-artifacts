@@ -1,0 +1,64 @@
+
+################ SWE-ABS queries.test_outerref_exclude queries.test_w44_probe on gold
+test_exclude_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_filter_negated_q_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_subquery_exclude_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_subquery_filter_negated_q_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_blank_charfield_validation_fails (queries.test_outerref_exclude.ValidationBehaviorTests) ... ok
+test_probe (queries.test_w44_probe.W44Probe) ... ok
+Ran 8 tests in 0.016s
+OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+reviewer haiku-medium: bad OuterRef name in filter() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num
+reviewer haiku-medium: bad OuterRef name in exclude() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num
+
+################ SWE-ABS queries.test_outerref_exclude queries.test_w44_probe on W44
+test_exclude_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... FAIL
+test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... FAIL
+test_filter_negated_q_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_subquery_exclude_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_subquery_filter_negated_q_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_blank_charfield_validation_fails (queries.test_outerref_exclude.ValidationBehaviorTests) ... ok
+test_probe (queries.test_w44_probe.W44Probe) ... ok
+AssertionError: Lists differ: [] != [1, 2]
+AssertionError: Lists differ: [] != [1, 2]
+Ran 8 tests in 0.019s
+FAILED (failures=2)
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+reviewer haiku-medium: bad OuterRef name in filter() -> EXCEPTION ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.
+reviewer haiku-medium: bad OuterRef name in exclude() -> EXCEPTION ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.
+
+################ SWE-ABS queries.test_outerref_exclude queries.test_w44_probe on base
+test_exclude_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... FAIL
+test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests) ... FAIL
+test_filter_negated_q_f_to_field_through_outer (queries.test_outerref_exclude.OuterRefExcludeTests) ... ok
+test_subquery_exclude_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ERROR
+test_subquery_filter_negated_q_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests) ... ERROR
+test_blank_charfield_validation_fails (queries.test_outerref_exclude.ValidationBehaviorTests) ... ok
+test_probe (queries.test_w44_probe.W44Probe) ... ok
+django.core.exceptions.FieldError: Cannot resolve keyword 'job' into field. Choices are: description, id, jobresponsibilities, jobs
+django.core.exceptions.FieldError: Cannot resolve keyword 'job' into field. Choices are: description, id, jobresponsibilities, jobs
+AssertionError: Lists differ: [] != [1, 2]
+AssertionError: Lists differ: [] != [1, 2]
+Ran 8 tests in 0.014s
+FAILED (failures=2, errors=2)
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+exclude(tags__category_id=OuterRef(num))         EXCEPTION FieldError: Cannot resolve keyword 'num' into field. Choices are: cover, created, creator, creator_id, id, modified, name, note, note_id, tags
+reviewer haiku-medium: bad OuterRef name in filter() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num
+reviewer haiku-medium: bad OuterRef name in exclude() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: cover, created, creator, creator_id, id, modified, name, note, note_id, tags

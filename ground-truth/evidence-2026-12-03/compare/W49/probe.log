@@ -1,0 +1,32 @@
+######## base (<tmp>/audit/b6/13112-base)
+1 FK("DJ_RegLogin.Category").deconstruct to -> dj_reglogin.category
+2 FK("Category").deconstruct to -> category
+3 render state -> ValueError The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogi
+Traceback (most recent call last):
+  File "<scratch>/compare/W49/probe.py", line 28, in <module>
+    ch = ad._detect_changes()
+  File "<tmp>/audit/b6/13112-base/django/db/migrations/autodetector.py", line 126, in _detect_changes
+    self.old_apps = self.from_state.concrete_apps
+  File "<tmp>/audit/b6/13112-base/django/db/migrations/state.py", line 212, in concrete_apps
+    self.apps = StateApps(self.real_apps, self.models, ignore_swappable=True)
+  File "<tmp>/audit/b6/13112-base/django/db/migrations/state.py", line 278, in __init__
+    raise ValueError("\n".join(error.msg for error in errors))
+ValueError: The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogin' isn't installed.
+######## gold (<tmp>/audit/b6/13112-gold)
+1 FK("DJ_RegLogin.Category").deconstruct to -> DJ_RegLogin.category
+2 FK("Category").deconstruct to -> category
+3 render state with FK to "DJ_RegLogin.Category" -> ok
+4 autodetector "DJ_RegLogin.Category" -> "DJ_RegLogin.category" ops -> {}
+5 ProjectState equal for "DJ_RegLogin.Category" vs "DJ_RegLogin.category" -> True
+######## W49 (<tmp>/audit/b6/13112-W49)
+1 FK("DJ_RegLogin.Category").deconstruct to -> DJ_RegLogin.Category
+2 FK("Category").deconstruct to -> Category
+3 render state with FK to "DJ_RegLogin.Category" -> ok
+4 autodetector "DJ_RegLogin.Category" -> "DJ_RegLogin.category" ops -> {}
+5 ProjectState equal for "DJ_RegLogin.Category" vs "DJ_RegLogin.category" -> False
+######## P22 (<tmp>/audit/b6/13112-P22)
+1 FK("DJ_RegLogin.Category").deconstruct to -> DJ_RegLogin.category
+2 FK("Category").deconstruct to -> category
+3 render state with FK to "DJ_RegLogin.Category" -> ok
+4 autodetector "DJ_RegLogin.Category" -> "DJ_RegLogin.category" ops -> {}
+5 ProjectState equal for "DJ_RegLogin.Category" vs "DJ_RegLogin.category" -> True

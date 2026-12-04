@@ -1,0 +1,31 @@
+=================== gold
+test_aggregate_with_full_when_condition (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_full_when_and_extra_predicate (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_full_when_match_all_negated_in (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_multiple_when_first_is_full_match (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_multiple_when_second_is_full_match (expressions_case.tests.CaseExpressionTests) ... ok
+test_boolean_output_field_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_case_in_subquery_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_full_when_combined_with_empty_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_negated_empty_q_in_when_without_other_lookups (expressions_case.tests.CaseExpressionTests) ... ok
+test_order_by_case_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests) ... ok
+Ran 99 tests in 0.092s
+OK
+=================== cand
+test_aggregate_with_full_when_condition (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_full_when_and_extra_predicate (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_full_when_match_all_negated_in (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_multiple_when_first_is_full_match (expressions_case.tests.CaseExpressionTests) ... ok
+test_annotate_with_multiple_when_second_is_full_match (expressions_case.tests.CaseExpressionTests) ... ok
+test_boolean_output_field_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_case_in_subquery_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_full_when_combined_with_empty_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_negated_empty_q_in_when_without_other_lookups (expressions_case.tests.CaseExpressionTests) ... ok
+test_order_by_case_with_full_when (expressions_case.tests.CaseExpressionTests) ... ok
+test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests) ... FAIL
+FAIL: test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests)
+  File "<tmp>/audit/b15/W60/cand/tests/expressions_case/tests.py", line 578, in test_when_sql_uses_boolean_predicate_for_full_match
+AssertionError: 'CASE WHEN' not found in 'SELECT "expressions_case_casetestmodel"."id", "expressions_case_casetestmodel"."integer", "expressions_case_casetestmodel"."integer2", "expressions_case_casetestmodel"."string", "expressions_case_casetestmodel"."big_integer", "expressions_case_casetestmodel"."binary", "expressions_case_casetestmodel"."boolean", "expressions_case_casetestmodel"."date_field", "expressions_case_casetestmodel"."date_time", "expressions_case_casetestmodel"."decimal_field", "expressions_case_casetestmodel"."duration", "expressions_case_casetestmodel"."email", "expressions_case_casetestmodel"."file_field", "expressions_case_casetestmodel"."file_path", "expressions_case_casetestmodel"."float_field", "expressions_case_casetestmodel"."image", "expressions_case_casetestmodel"."generic_ip_address", "expressions_case_casetestmodel"."null_boolean", "expressions_case_casetestmodel"."positive_integer", "expressions_case_casetestmodel"."positive_small_integer", "expressions_case_casetestmodel"."positive_big_integer", "expressions_case_casetestmodel"."slug", "expressions_case_casetestmodel"."small_integer", "expressions_case_casetestmodel"."text", "expressions_case_casetestmodel"."time_field", "expressions_case_casetestmodel"."url", "expressions_case_casetestmodel"."uuid", "expressions_case_casetestmodel"."fk_id", True AS "flag" FROM "expressions_case_casetestmodel" ORDER BY "flag" DESC, "expressions_case_casetestmodel"."id" ASC'
+Ran 99 tests in 0.132s
+FAILED (failures=1)

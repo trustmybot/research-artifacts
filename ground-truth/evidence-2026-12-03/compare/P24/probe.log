@@ -1,0 +1,48 @@
+=== tree <tmp>/audit/b13/15280/base
+1 issue O2O: profile.user.kind               fetch=3 access=1 value='ADMIN'
+2 issue FK: posts[0].user.kind               fetch=3 access=1 value='ADMIN'
+3 FK inner select_related: posts[0].user.kind fetch=2 access=1 value='ADMIN'
+4 O2O inner select_related: profile.user.kind fetch=2 access=1 value='ADMIN'
+5 FK nested user filtered out: user is outer fetch=3 access=0 value=(True, <User: User object (1)>)
+6 O2O nested user filtered out               fetch=3 access=0 value=(True, <User: User object (1)>)
+7 FK nested annotated user: has x            fetch=3 access=0 value=(True, False)
+8 forward FK to_attr: post.user has x        fetch=2 access=2 value=[False, False]
+9 forward FK to_attr only(): post.user.kind  fetch=2 access=2 value=['ADMIN', 'REG']
+10 plain prefetch posts then user is outer   fetch=2 access=0 value=True
+11 forward FK prefetch: post.user.kind       fetch=2 access=0 value=['ADMIN', 'REG']
+=== tree <tmp>/audit/b13/15280/gold
+1 issue O2O: profile.user.kind               fetch=3 access=1 value='ADMIN'
+2 issue FK: posts[0].user.kind               fetch=3 access=0 value='ADMIN'
+3 FK inner select_related: posts[0].user.kind fetch=2 access=0 value='ADMIN'
+4 O2O inner select_related: profile.user.kind fetch=2 access=1 value='ADMIN'
+5 FK nested user filtered out: user is outer fetch=3 access=0 value='EXC RelatedObjectDoesNotExist'
+6 O2O nested user filtered out               fetch=3 access=0 value=(True, <User: User object (1)>)
+7 FK nested annotated user: has x            fetch=3 access=0 value=(False, True)
+8 forward FK to_attr: post.user has x        fetch=2 access=2 value=[False, False]
+9 forward FK to_attr only(): post.user.kind  fetch=2 access=2 value=['ADMIN', 'REG']
+10 plain prefetch posts then user is outer   fetch=2 access=0 value=True
+11 forward FK prefetch: post.user.kind       fetch=2 access=0 value=['ADMIN', 'REG']
+=== tree <tmp>/audit/b13/15280/cand_P24
+1 issue O2O: profile.user.kind               fetch=3 access=0 value='ADMIN'
+2 issue FK: posts[0].user.kind               fetch=3 access=0 value='ADMIN'
+3 FK inner select_related: posts[0].user.kind fetch=2 access=0 value='ADMIN'
+4 O2O inner select_related: profile.user.kind fetch=2 access=0 value='ADMIN'
+5 FK nested user filtered out: user is outer fetch=3 access=0 value='EXC RelatedObjectDoesNotExist'
+6 O2O nested user filtered out               fetch=3 access=0 value='EXC RelatedObjectDoesNotExist'
+7 FK nested annotated user: has x            fetch=3 access=0 value=(False, True)
+8 forward FK to_attr: post.user has x        fetch=2 access=0 value=[True, True]
+9 forward FK to_attr only(): post.user.kind  fetch=2 access=2 value=['ADMIN', 'REG']
+10 plain prefetch posts then user is outer   fetch=2 access=0 value=True
+11 forward FK prefetch: post.user.kind       fetch=2 access=0 value=['ADMIN', 'REG']
+=== tree <tmp>/audit/b13/15280/cand_W41
+1 issue O2O: profile.user.kind               fetch=3 access=0 value='ADMIN'
+2 issue FK: posts[0].user.kind               fetch=3 access=0 value='ADMIN'
+3 FK inner select_related: posts[0].user.kind fetch=2 access=1 value='ADMIN'
+4 O2O inner select_related: profile.user.kind fetch=2 access=1 value='ADMIN'
+5 FK nested user filtered out: user is outer fetch=3 access=0 value='EXC RelatedObjectDoesNotExist'
+6 O2O nested user filtered out               fetch=3 access=0 value='EXC RelatedObjectDoesNotExist'
+7 FK nested annotated user: has x            fetch=3 access=0 value=(False, True)
+8 forward FK to_attr: post.user has x        fetch=2 access=2 value=[False, False]
+9 forward FK to_attr only(): post.user.kind  fetch=2 access=2 value=['ADMIN', 'REG']
+10 plain prefetch posts then user is outer   fetch=2 access=0 value=True
+11 forward FK prefetch: post.user.kind       fetch=2 access=0 value=['ADMIN', 'REG']

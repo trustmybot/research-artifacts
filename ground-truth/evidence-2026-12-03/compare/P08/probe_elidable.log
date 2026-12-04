@@ -1,0 +1,6 @@
+=== tree <tmp>/audit/b12/trees/15268-base
+elidable U.reduce(I) -> [<AlterIndexTogether 'm', {('a',)}>]
+=== tree <tmp>/audit/b12/trees/15268-gold
+elidable U.reduce(I) -> [<AlterIndexTogether 'm', {('a',)}>]
+=== tree <tmp>/audit/b12/trees/15268-P08
+elidable U.reduce(I) -> True

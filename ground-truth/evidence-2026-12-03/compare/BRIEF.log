@@ -1,0 +1,21 @@
+Compare candidate patches with their gold patch.
+
+Setting. Each of 90 candidate patches fixes one SWE-bench Django issue. For each there are three built source trees: base (the commit before any fix), gold (the fix Django merged) and candidate. Trees are under <tmp>/audit/b<N>/ (layouts differ per batch: look for folders named base, gold, candidate, cand_<sheet>, <sheet>, or trees/<issue number>/...). A batch folder may hold patches/<sheet>.cand.diff, <sheet>.gold.diff and <sheet>.issue.txt; where it does not, get the diffs with `diff -ru` of the django/ folder between base and gold, and base and candidate. AUDIT=<scratch>/audit : AUDIT/out/b<N>.json lists the sheets of batch N with their instance and agent ids (use only those three fields; ignore every other field and do not read AUDIT/dossiers, AUDIT/evidence logs or AUDIT/reverify, so that your comparison is your own). AUDIT/evidence/<sheet>/*.sh may be read only to learn how to run a tree (which Python, which command). Python environments are in AUDIT/cache/venv. Scripts that read $TMPDIR need TMPDIR=<tmp>.
+
+Task, per sheet. Read the issue, the gold diff and the candidate diff, and the code around them. Write down every way the candidate differs from gold. For each difference give:
+- where: file and function;
+- what gold does and what the candidate does, one sentence each;
+- kind: one of
+  result (some input gives a different return value, output, state or error),
+  work (same result, but a different amount of work to get it: database queries, file or network access, passes over data, copies, allocations, repeated calls, complexity),
+  scope (the candidate changes code or files gold does not touch, or leaves out a part gold changes, with no effect you can show),
+  form (naming, structure, comments, tests, docs);
+- for result and work differences: one concrete input through Django's public API that shows it, run on base, gold and candidate, with the three outcomes in numbers or text (query counts with CaptureQueriesContext, call counts, timing at two sizes for a complexity difference). If you cannot build an input that shows it, say so and mark it unshown.
+- who does more work, gold or candidate, for work differences.
+A sheet with no difference of kind result or work is a valid answer; say so.
+
+Rules. Never run build.sh or anything that deletes, rebuilds or edits a tree. Put your scripts and logs only under OUT=<scratch>/compare/<sheet>/ (logs end in .log) and pass the tree on PYTHONPATH; if a probe must live inside a tree's tests folder to run, copy it in under a name starting with cmp_ and delete it afterwards. Do not touch any git repository. No network.
+
+Output. Write <scratch>/compare/group<G>.json: one object per sheet with sheet, instance, agent, differences[] (where, gold, candidate, kind, input, base, gold_outcome, candidate_outcome, shown true or false, more_work_by, log_paths), and summary (two sentences).
+
+Report back under 250 words: number of sheets done; then one line per result or work difference that you showed by running, with sheet, input and the three outcomes; then the sheets you could not run and why.

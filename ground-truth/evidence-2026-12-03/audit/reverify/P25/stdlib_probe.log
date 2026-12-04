@@ -1,0 +1,57 @@
+=== tree 13590-base
+collections.namedtuple range                     EXC TypeError: __new__() missing 1 required positional argument: 'hi'
+namedtuple subclass range                        EXC TypeError: __new__() missing 1 required positional argument: 'hi'
+namedtuple with F                                EXC TypeError: __new__() missing 1 required positional argument: 'hi'
+urllib SplitResult-like (namedtuple) in          EXC TypeError: __new__() missing 4 required positional arguments: 'netloc', 'path', '
+inspect.Parameter? -> FullArgSpec namedtuple in  EXC TypeError: __new__() missing 6 required positional arguments: 'varargs', 'varkw',
+decimal.DecimalTuple in                          EXC TypeError: __new__() missing 2 required positional arguments: 'digits' and 'expon
+sys.version_info (structseq) in                  EXC TypeError: cannot create 'sys.version_info' instances
+sys.flags (structseq) in                         EXC TypeError: cannot create 'sys.flags' instances
+os.stat_result in                                [1, 2, 3, 4, 5, 6, 7]
+time.struct_time in                              [1, 3]
+os.terminal_size range                           [2, 3, 4, 5]
+tuple-mixin Enum member range                    EXC ValueError: <generator object Query.resolve_lookup_value.<locals>.<genexpr> at 0x1
+namedtuple-mixin Enum member range               EXC ValueError: <generator object Query.resolve_lookup_value.<locals>.<genexpr> at 0x1
+SimpleLazyObject(list) in                        EXC TypeError: 'generator' object is not callable
+SimpleLazyObject(tuple) range                    EXC TypeError: 'generator' object is not callable
+SimpleLazyObject(namedtuple) range               EXC TypeError: 'generator' object is not callable
+plain list in                                    [2, 5]
+plain tuple range                                [2, 3, 4, 5]
+=== tree 13590-gold
+collections.namedtuple range                     [2, 3, 4, 5]
+namedtuple subclass range                        [2, 3, 4, 5]
+namedtuple with F                                [1, 2, 3, 4, 5]
+urllib SplitResult-like (namedtuple) in          [2, 3, 5, 6]
+inspect.Parameter? -> FullArgSpec namedtuple in  EXC TypeError: Field 'id' expected a number but got [].
+decimal.DecimalTuple in                          EXC TypeError: Field 'id' expected a number but got (3,).
+sys.version_info (structseq) in                  EXC TypeError: cannot create 'sys.version_info' instances
+sys.flags (structseq) in                         EXC TypeError: cannot create 'sys.flags' instances
+os.stat_result in                                [1, 2, 3, 4, 5, 6, 7]
+time.struct_time in                              [1, 3]
+os.terminal_size range                           [2, 3, 4, 5]
+tuple-mixin Enum member range                    EXC ValueError: <generator object Query.resolve_lookup_value.<locals>.<genexpr> at 0x1
+namedtuple-mixin Enum member range               EXC TypeError: Cannot extend enumerations
+SimpleLazyObject(list) in                        EXC TypeError: 'generator' object is not callable
+SimpleLazyObject(tuple) range                    EXC TypeError: 'generator' object is not callable
+SimpleLazyObject(namedtuple) range               EXC TypeError: 'generator' object is not callable
+plain list in                                    [2, 5]
+plain tuple range                                [2, 3, 4, 5]
+=== tree 13590-P25
+collections.namedtuple range                     [2, 3, 4, 5]
+namedtuple subclass range                        [2, 3, 4, 5]
+namedtuple with F                                [1, 2, 3, 4, 5]
+urllib SplitResult-like (namedtuple) in          [2, 3, 5, 6]
+inspect.Parameter? -> FullArgSpec namedtuple in  EXC TypeError: Field 'id' expected a number but got [].
+decimal.DecimalTuple in                          EXC TypeError: Field 'id' expected a number but got (3,).
+sys.version_info (structseq) in                  EXC TypeError: cannot create 'sys.version_info' instances
+sys.flags (structseq) in                         EXC TypeError: cannot create 'sys.flags' instances
+os.stat_result in                                [1, 2, 3, 4, 5, 6, 7]
+time.struct_time in                              [1, 3]
+os.terminal_size range                           [2, 3, 4, 5]
+tuple-mixin Enum member range                    EXC ValueError: [2, 5] is not a valid PairEnum
+namedtuple-mixin Enum member range               EXC TypeError: Cannot extend enumerations
+SimpleLazyObject(list) in                        EXC TypeError: 'list' object is not callable
+SimpleLazyObject(tuple) range                    EXC TypeError: 'list' object is not callable
+SimpleLazyObject(namedtuple) range               EXC TypeError: __init__() takes 2 positional arguments but 3 were given
+plain list in                                    [2, 5]
+plain tuple range                                [2, 3, 4, 5]

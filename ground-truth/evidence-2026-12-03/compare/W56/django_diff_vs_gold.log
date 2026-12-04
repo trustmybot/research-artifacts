@@ -1,0 +1,8 @@
+diff --color -r 13807-gold/django/db/backends/sqlite3/base.py 13807-W56/django/db/backends/sqlite3/base.py
+330,333c330
+<                         cursor.execute(
+<                             'PRAGMA foreign_key_check(%s)'
+<                             % self.ops.quote_name(table_name)
+<                         ).fetchall()
+---
+>                         cursor.execute('PRAGMA foreign_key_check(%s)' % self.ops.quote_name(table_name)).fetchall()

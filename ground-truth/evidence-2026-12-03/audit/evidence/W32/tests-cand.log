@@ -1,0 +1,54 @@
+### W32-cand: template_tests.test_autoreloader
+test_get_template_directories (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_reset_all_loaders (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_watch_for_template_changes (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_dirs_with_single_dot_includes_cwd (template_tests.test_autoreloader.TemplateDotDirectoryTests) ... ok
+test_filesystem_loader_with_single_dot_includes_cwd (template_tests.test_autoreloader.TemplateDotDirectoryTests) ... ok
+test_app_directories_loader_with_empty_dirs_entry (template_tests.test_autoreloader.TemplateReloadTests)
+When using APP_DIR loader, an empty DIRS entry should still be ignored ... ok
+test_filesystem_loader_ignores_empty_directory (template_tests.test_autoreloader.TemplateReloadTests)
+Filesystem loader returning an empty directory entry should have that ... ok
+test_get_template_directories (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_non_template_changed (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_non_template_changed_in_template_directory (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_reset_all_loaders (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_template_changed (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)
+An explicit empty string in DIRS should be ignored and must not be ... ok
+test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)
+Mixed invalid/empty entries and valid directories should result in only ... ERROR
+test_template_dirs_normalized_to_paths (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_watch_for_template_changes (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+
+======================================================================
+ERROR: test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)
+Mixed invalid/empty entries and valid directories should result in only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W32-cand/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/audit/b14/trees/W32-cand/tests/template_tests/test_autoreloader.py", line 135, in test_template_dirs_mixed_empty_and_valid
+    dirs = autoreload.get_template_directories()
+  File "<tmp>/audit/b14/trees/W32-cand/django/template/autoreload.py", line 29, in get_template_directories
+    items.update(
+  File "<tmp>/audit/b14/trees/W32-cand/django/template/autoreload.py", line 32, in <genexpr>
+    if not is_django_path(directory) and directory and str(directory).strip()
+  File "<tmp>/audit/b14/trees/W32-cand/django/utils/autoreload.py", line 56, in is_django_path
+    return Path(django.__file__).parent in Path(path).parents
+  File "<home>/.local/share/uv/python/cpython-3.8-macos-aarch64-none/lib/python3.8/pathlib.py", line 1042, in __new__
+    self = cls._from_parts(args, init=False)
+  File "<home>/.local/share/uv/python/cpython-3.8-macos-aarch64-none/lib/python3.8/pathlib.py", line 683, in _from_parts
+    drv, root, parts = self._parse_args(args)
+  File "<home>/.local/share/uv/python/cpython-3.8-macos-aarch64-none/lib/python3.8/pathlib.py", line 667, in _parse_args
+    a = os.fspath(a)
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+FAILED (errors=1)
+Testing against Django installed in '<tmp>/audit/b14/trees/W32-cand/django'
+Importing application template_tests
+Found 16 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).

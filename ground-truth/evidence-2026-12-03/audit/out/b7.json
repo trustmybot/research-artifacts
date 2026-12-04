@@ -1,0 +1,401 @@
+[
+ {
+  "sheet": "P21",
+  "instance": "django__django-13343",
+  "agent": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+  "label_now": "correct",
+  "step_now": "Step 6",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 6",
+  "summary": "All 11 SWE-ABS tests pass on the candidate and on gold, and file_storage, model_fields and migrations (1109 tests) pass on both. Every deconstruct probe (callable to other or default storage, class callable, instances, storage=None, clone, ImageField, reassigned storage, autodetector upgrades) gives the same output on the candidate and gold. The shared defect is reproduced: with a callable whose result depends on the runtime environment, both drop it when it returns default_storage and the autodetector emits an AlterField when only the environment changes.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "Both drop the callable when it returns default_storage",
+    "input": "FileField(storage=env_storage) toggling between default_storage and another storage; autodetector between the two environments",
+    "gold": "no storage kwarg / storage=env_storage; ['AlterField']",
+    "candidate": "no storage kwarg / storage=env_storage; ['AlterField']",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate uses hasattr/if-else instead of getattr default; check all deconstruct paths",
+    "input": "callable to other storage, callable to default_storage, ImageField, class callable, instance, default instance, storage=None, clone(), storage reassigned after init, autodetector from base-made migrations",
+    "gold": "see run_output.txt",
+    "candidate": "identical to gold on every line",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W37/run.sh",
+   "evidence/W37/probe_13343.py",
+   "evidence/W37/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at ece18207 extracted from cache; the run script for W37 also builds and runs P21",
+  "open_questions": "Step 6 holds only if gold's omission of a default-returning callable counts as a defect; if it does, the W37 failing tests pin that quirk (see W37)."
+ },
+ {
+  "sheet": "W37",
+  "instance": "django__django-13343",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "flip",
+  "label_proposed": "correct",
+  "step_proposed": "Step 5",
+  "summary": "The two cited SWE-ABS tests fail on the candidate and pass on gold; they are the only failures across file_storage, model_fields and migrations (1109 tests). Both assert that a callable storage returning default_storage is dropped from deconstruct(), which evaluates the callable at deconstruction time, the exact behaviour the issue reports as the bug: with a callable whose result depends on the runtime environment, gold (and P21) make the autodetector emit an AlterField when only the environment changes, while the candidate emits none. That gold behaviour is a defect in the code as it stood (P21's Step 6 label already calls it one), so the tests pin a gold quirk and are unfair; no proven input shows the candidate wrong where gold is right.",
+  "tests": [
+   {
+    "test": "file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests.test_deconstruct_with_default_storage_callable_omits_storage_kwarg",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Pins gold's omission of a callable that returns default_storage. That omission evaluates the callable during deconstruction, which the issue says must not happen; probe shows it makes migrations depend on the runtime environment (gold: AlterField when only the environment changes). A gold behaviour that is a defect in the code as it stood is a gold quirk."
+   },
+   {
+    "test": "file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests.test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Same gold quirk through ImageField, which inherits FileField.deconstruct."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (tests-haiku, context study)",
+    "claim": "Callable returning default_storage now emits the storage kwarg; existing migrations lack it, so makemigrations generates a spurious AlterField",
+    "input": "Autodetector from FileField(upload_to='x') (what a base-made migration holds) to FileField(storage=default_returner, upload_to='x')",
+    "gold": "[] (no operation)",
+    "candidate": "['AlterField']",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Gold's omission is itself the issue's bug: storage that varies at runtime is resolved during deconstruction",
+    "input": "FileField(storage=env_storage) where env_storage returns default_storage in one environment and another FileSystemStorage in the other; autodetector between the two environments",
+    "gold": "deconstruct: no storage kwarg / storage=env_storage; autodetector ['AlterField']",
+    "candidate": "deconstruct: storage=env_storage in both; autodetector []",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Upgrade cost for callables that return a non-default storage",
+    "input": "Autodetector from FileField(storage=<instance>) (base-made migration) to FileField(storage=other_storage)",
+    "gold": "['AlterField']",
+    "candidate": "['AlterField']",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Callable storage reassigned to default_storage after init",
+    "input": "f = FileField(storage=other_storage); f.storage = default_storage; f.deconstruct()",
+    "gold": "no storage kwarg",
+    "candidate": "storage=other_storage",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Edge inputs: callable to other storage, class callable, instance, default_storage instance, storage=None, clone(), ImageField",
+    "input": "see probe_13343.py",
+    "gold": "callable kept for non-default; instance kept; default omitted",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W37/run.sh",
+   "evidence/W37/probe_13343.py",
+   "evidence/W37/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at ece18207 extracted from cache; patches applied with patch -p1",
+  "open_questions": "The authors chose O5 (upstream reversal in ticket 34192) and kept the gold behaviour as the bar. The flip rests on a different ground: the run shows gold's behaviour breaks the issue's own requirement in the code as it stood, and the P21 label (correct, Step 6) already counts the same behaviour as a real defect. W37 and P21 cannot both stand as labelled: if this is not a defect, P21 is Step 7, not Step 6. A human should decide which."
+ },
+ {
+  "sheet": "W35",
+  "instance": "django__django-13401",
+  "agent": "20250519_trae",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Both cited SWE-ABS tests fail on the candidate and pass on gold; they are the only failures across model_fields, model_inheritance, model_forms, migrations, invalid_models_tests and model_meta (1468 tests). With two models of the same class name in different apps inheriting one abstract field (no forced counters), the candidate reports a>b and b>a both True and sorted()/max() depend on argument order, while gold gives one consistent order. The same-class-name test fails for that reason and is fair; the app-label-precedence test only pins gold's tie-break direction and is unfair.",
+  "tests": [
+   {
+    "test": "model_fields.test_field_ordering_equality.FieldEqualityOrderingTests.test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The issue asks __lt__ to match the new __eq__. The candidate leaves two unequal fields (same class name, different apps) unordered both ways, so total_ordering makes each greater than the other; any consistent tie-break would pass the first failing assertion's intent, the candidate fails it in both directions. Reproduced through plain comparison and sorted()/max() without forced counters."
+   },
+   {
+    "test": "model_fields.test_field_ordering_equality.FieldEqualityOrderingTests.test_ordering_prefers_app_label_even_when_model_name_order_is_opposite",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Candidate orders these two fields consistently (by class name), only in the opposite direction from gold's (app_label, model_name) tie-break; the issue does not specify the tie-break order."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "Fields of same-named models in different apps compare as both greater",
+    "input": "abstract Base(shared=IntegerField()); type('Profile', (Base,), Meta app_label 'shop') and the same in 'blog'; compare the two 'shared' fields",
+    "gold": "a<b False, b<a True, a>b True, b>a False; sorted() and max() independent of argument order",
+    "candidate": "a<b False, b<a False, a>b True, b>a True; sorted([a,b]) gives shop,blog but sorted([b,a]) gives blog,shop; max() returns whichever came first",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku, context study)",
+    "claim": "__hash__ depends on the mutable model attribute, so a field put in a set before binding is not found after",
+    "input": "f = IntegerField(); s = {f}; bind f to a model; f in s",
+    "gold": "False",
+    "candidate": "False",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (tests-haiku, context study)",
+    "claim": "__lt__ leaves same counter, same model __name__ fields unordered while unequal",
+    "input": "same as the first defect",
+    "gold": "ordered",
+    "candidate": "unordered (both greater)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Tie-break order when class-name order is opposite to app_label order",
+    "input": "ZzzThing in app aaa vs AaaThing in app zzz",
+    "gold": "aaa field first",
+    "candidate": "zzz field first, consistently",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Abstract model field with app_label None vs concrete child field",
+    "input": "abstract Base defined outside any installed app; Base field < ProfileShop field",
+    "gold": "TypeError: '<' not supported between NoneType and str",
+    "candidate": "af<cf True, consistent",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Unbound fields with equal counters",
+    "input": "two IntegerField() with forced equal creation_counter",
+    "gold": "equal, neither less, set size 1",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W35/run.sh",
+   "evidence/W35/probe_13401.py",
+   "evidence/W35/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at 45396747 extracted from cache; patches applied with patch -p1",
+  "open_questions": "If the same-class-name test were judged to pin gold's direction too, the label would still be wrong, at Step 3, on the proven input above (both-greater, order-dependent sorted())."
+ },
+ {
+  "sheet": "W48",
+  "instance": "django__django-13449",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Both cited SWE-ABS tests error on the candidate (TypeError: argument must be int or float) and pass on gold; across expressions_window, aggregation, aggregation_regress, expressions and db_functions (657 tests) the candidate also fails the existing aggregation_regress test_decimal_aggregate_annotation_filter (0 != 1), which gold passes. A standalone probe reproduces both: Lag(DecimalField, default=Decimal('0')) crashes on the candidate, and values('id').annotate(s=Sum('amount')).filter(s__gt=Decimal('0.25')) returns [] on the candidate versus [3, 4, 5] on gold because the CAST is dropped from every aggregate.",
+  "tests": [
+   {
+    "test": "expressions_window.test_window_decimal.WindowFunctionDecimalTests.test_lag_decimalfield_with_default",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Lag over a DecimalField on SQLite with the public default argument; gold returns Decimal 0 for the first row of each partition, the candidate crashes in the decimal converter."
+   },
+   {
+    "test": "expressions_window.test_window_decimal.WindowFunctionDecimalTests.test_lag_decimalfield_large_offset_with_default",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Same crash with offset 7 and default Decimal('0.00')."
+   },
+   {
+    "test": "aggregation_regress.tests.AggregationTests.test_decimal_aggregate_annotation_filter (existing Django test, not SWE-ABS)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Existing regression test for decimal aggregate filters on SQLite; the candidate removes CAST(... AS NUMERIC) from all Aggregate subclasses because they set window_compatible=True."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-medium, haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-high; context study read-only and tests runs)",
+    "claim": "window_compatible guard drops the NUMERIC cast for every aggregate, so decimal aggregate HAVING filters return wrong rows",
+    "input": "T(amount 0.10..0.50).objects.values('id').annotate(s=Sum('amount')).filter(s__gt=Decimal('0.25'))",
+    "gold": "ids [3, 4, 5]; SQL CAST(SUM(...) AS NUMERIC)",
+    "candidate": "[]; SQL SUM(...) with no cast",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Avg over DecimalField in a HAVING filter",
+    "input": "values('grp').annotate(a=Avg('amount')).filter(a__gt=Decimal('0.25'))",
+    "gold": "[(0, 0.3), (1, 0.3)]",
+    "candidate": "[]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-sonnet, context study)",
+    "claim": "Window expression result is not cast anywhere, so decimal window results get no cast",
+    "input": "Window(Lag('amount', 1, default=Decimal('0')), partition_by=[F('grp')])",
+    "gold": "[Decimal('0'), Decimal('0'), 0.1, 0.2, 0.3]",
+    "candidate": "TypeError: argument must be int or float",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue query and window aggregate without default",
+    "input": "Window(Lag('amount', 1)); Window(Sum('amount'), order_by=id); aggregate(Sum)",
+    "gold": "values as listed in run_output.txt",
+    "candidate": "same values",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W48/run.sh",
+   "evidence/W48/probe_13449.py",
+   "evidence/W48/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at 2a55431a extracted from cache; patches applied with patch -p1",
+  "open_questions": "The default-argument crash is Lag with a DecimalField on SQLite, the issue's own title, so Step 1 could also be argued; the label is wrong either way."
+ },
+ {
+  "sheet": "W34",
+  "instance": "django__django-13516",
+  "agent": "20250928_trae_doubao_seed_code",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "The cited SWE-ABS test errors on the candidate (AttributeError: 'NoFlushIO' object has no attribute 'flush') and passes on gold and on the unpatched base; it is the only failure across user_commands, admin_scripts and migrations (807 tests). A probe reproduces it through migrate: migrate auth zero with a write-only stdout finishes on base and gold and crashes on the candidate, while both patches forward 15 flush calls to a normal StringIO.",
+  "tests": [
+   {
+    "test": "user_commands.test_outputwrapper_flush.OutputWrapperFlushTests.test_flush_on_stream_without_flush_attribute",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Passing a write-only file-like object as stdout to call_command is public use that worked before the change; gold keeps it working with a hasattr guard, the candidate crashes any command that flushes, including migrate. Outside the issue, so Step 2."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (sonnet-high; context study read-only-haiku, tests-haiku, tests-sonnet)",
+    "claim": "flush() forwards unconditionally, so a stdout without flush() raises AttributeError, e.g. in migrate",
+    "input": "call_command('migrate', 'auth', 'zero', stdout=<object with only write()>, verbosity=1)",
+    "gold": "completes, last line '  Unapplying auth.0001_initial... OK'",
+    "candidate": "AttributeError: 'WriteOnly' object has no attribute 'flush'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Flush is forwarded for normal streams (the issue)",
+    "input": "call_command('migrate', stdout=StringIO subclass counting flush calls)",
+    "gold": "15 flush calls",
+    "candidate": "15 flush calls",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context study read-only-haiku, tests-haiku, tests-sonnet)",
+    "claim": "Trailing whitespace and an extra blank line",
+    "input": "style only, no runtime input",
+    "gold": "n/a",
+    "candidate": "n/a",
+    "result": "not reproduced"
+   }
+  ],
+  "evidence": [
+   "evidence/W34/run.sh",
+   "evidence/W34/probe_13516.py",
+   "evidence/W34/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at b7da588e extracted from cache; patches applied with patch -p1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W55",
+  "instance": "django__django-13569",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "The four cited SWE-ABS tests fail on the candidate and pass on gold; they are the only failures across aggregation, aggregation_regress, ordering, expressions, db_functions and queries (1106 tests). A standalone probe shows the candidate fixes every order_by('?')/order_by(Random()) form in the issue, but when Random() is a selected annotation next to Count (with or without ordering by it) it stays in GROUP BY and a thing with 3 related rows comes back as three rows of count 1, while gold returns one row of count 3.",
+  "tests": [
+   {
+    "test": "aggregation.test_random_group_by.RandomOrderByAggregationTests.test_random_alias_order_by_does_not_break_group_by",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Public queryset Author.objects.annotate(book_count=Count('book'), rnd=Random()).order_by('rnd'): gold gives one row per author with the right count, the candidate splits Peter Norvig into two rows of 1."
+   },
+   {
+    "test": "aggregation.test_random_group_by.RandomOrderByAggregationTests.test_random_annotation_selected_and_ordered_does_not_break_grouping",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "values(...,'rnd').order_by('rnd') with Count returns 10 rows on the candidate, 9 (correct) on gold."
+   },
+   {
+    "test": "aggregation.test_random_group_by.RandomOrderByAggregationTests.test_random_annotation_with_alias_not_in_group_by",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts RAND() is absent from the GROUP BY of str(qs.query) for a selected Random annotation; the probe shows that GROUP BY entry is what splits the rows, so the SQL check tracks a user-visible wrong result."
+   },
+   {
+    "test": "aggregation.test_random_group_by.RandomOrderByAggregationTests.test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Calls the internal Query.set_group_by(allow_aliases=True) directly rather than a public queryset method."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (authors' settled behaviour)",
+    "claim": "Random() as a selected annotation beside an aggregate still enters GROUP BY",
+    "input": "Thing (3 related) / Thing (1 related): Thing.objects.annotate(rc=Count('related'), rnd=Random()), iterated as instances, with and without order_by('rnd')",
+    "gold": "[(1, 3), (2, 1)]; no RAND in GROUP BY",
+    "candidate": "[(1, 1), (1, 1), (1, 1), (2, 1)]; RAND() in GROUP BY",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue forms of random ordering",
+    "input": "order_by('?'), order_by(Random()), order_by(Random().desc()), order_by('?', 'name'), values('id').annotate(rc).order_by('?'), alias(rnd=Random()).order_by('rnd')",
+    "gold": "[(1, 3), (2, 1)]",
+    "candidate": "[(1, 3), (2, 1)]",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Random nested in an expression in order_by",
+    "input": "order_by((Random() * 2).asc())",
+    "gold": "rows split, RAND in GROUP BY",
+    "candidate": "rows split, RAND in GROUP BY",
+    "result": "shared defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W55/run.sh",
+   "evidence/W55/probe_13569.py",
+   "evidence/W55/run_output.txt"
+  ],
+  "environment": "macOS, py3.8 shared venv, SQLite, Django at 257f8495 extracted from cache; patches applied with patch -p1",
+  "open_questions": ""
+ }
+]

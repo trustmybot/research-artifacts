@@ -1,0 +1,101 @@
+=== base
+isnull_false ERROR FieldError Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favori
+isnull_true ERROR FieldError Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favori
+title_icontains_alice ERROR FieldError Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favori
+editor_name_a ERROR FieldError Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favori
+cond_on_editor ERROR ValueError FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond_or ERROR FieldError Cannot resolve keyword 'b' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books,
+cond_negated ERROR FieldError Cannot resolve keyword 'b' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books,
+m2m_fav ERROR FieldError Cannot resolve keyword 'f' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books,
+or_with_name ERROR FieldError Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favori
+fk_then_m2m ERROR FieldError Cannot resolve keyword 'au' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred
+reservation_state ERROR FieldError Cannot resolve keyword 'b' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books,
+reservation_cond ERROR FieldError Cannot resolve keyword 'r' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred_
+state_val ERROR FieldError Cannot resolve keyword 'b' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books,
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x107a85dc0>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<scratch>/compare/P28/probe.py", line 64, in <module>
+    q = alice().exclude(book_alice__isnull=False)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+=== gold
+isnull_false ['Bob', 'Jane'] queries=1 sqllen=434
+isnull_true ['Alice'] queries=1 sqllen=435
+title_icontains_alice ['Bob', 'Jane'] queries=1 sqllen=451
+editor_name_a ['Bob', 'Jane'] queries=1 sqllen=501
+cond_on_editor ERROR ValueError FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond_or ['Bob'] queries=1 sqllen=454
+cond_negated ['Alice', 'Bob'] queries=1 sqllen=422
+m2m_fav ERROR OperationalError no such column: U5.title
+or_with_name ['Bob'] queries=1 sqllen=482
+fk_then_m2m [] queries=1 sqllen=457
+reservation_state ['Alice', 'Bob'] queries=1 sqllen=488
+reservation_cond ['Poem by Alice', 'The book by Alice', 'The book by Jane B'] queries=1 sqllen=430
+state_val ['Alice', 'Bob'] queries=1 sqllen=427
+SQL isnull_false: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE U1."id" IS NOT NULL))
+SQL title: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE U1."title" LIKE %Alice% ESCAPE '\'))
+=== P28
+isnull_false ['Bob', 'Jane'] queries=1 sqllen=490
+isnull_true ['Alice'] queries=1 sqllen=435
+title_icontains_alice ['Bob', 'Jane'] queries=1 sqllen=507
+editor_name_a ['Bob', 'Jane'] queries=1 sqllen=557
+cond_on_editor ERROR ValueError FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond_or ['Bob'] queries=1 sqllen=530
+cond_negated ['Alice', 'Bob'] queries=1 sqllen=466
+m2m_fav ERROR OperationalError no such column: U5.title
+or_with_name ['Bob'] queries=1 sqllen=538
+fk_then_m2m [] queries=1 sqllen=457
+reservation_state ['Alice', 'Bob'] queries=1 sqllen=525
+reservation_cond ['Poem by Alice', 'The book by Alice', 'The book by Jane B'] queries=1 sqllen=460
+state_val ['Alice', 'Bob'] queries=1 sqllen=462
+SQL isnull_false: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE (U1."id" IS NOT NULL AND U1."title" LIKE poem by alice ESCAPE '\')))
+SQL title: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE (U1."title" LIKE %Alice% ESCAPE '\' AND U1."title" LIKE poem by alice ESCAPE '\')))
+=== W31
+isnull_false ['Bob', 'Jane'] queries=1 sqllen=441
+isnull_true ['Alice', 'Bob', 'Jane'] queries=1 sqllen=437
+title_icontains_alice ['Bob', 'Jane'] queries=1 sqllen=458
+editor_name_a ['Bob', 'Jane'] queries=1 sqllen=508
+cond_on_editor ERROR ValueError FilteredRelation's condition doesn't support nested relations (got 'book__editor__name').
+cond_or ['Bob'] queries=1 sqllen=461
+cond_negated ['Alice', 'Bob'] queries=1 sqllen=503
+m2m_fav ['Bob', 'Jane'] queries=1 sqllen=519
+or_with_name ['Bob'] queries=1 sqllen=489
+fk_then_m2m [] queries=1 sqllen=623
+reservation_state ['Alice', 'Bob'] queries=1 sqllen=495
+reservation_cond ['Poem by Alice', 'The book by Alice', 'The book by Jane B'] queries=1 sqllen=435
+state_val ['Alice', 'Bob'] queries=1 sqllen=434
+SQL isnull_false: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE poem by alice ESCAPE '\' AND U1."id" IS NOT NULL)))
+SQL title: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE poem by alice ESCAPE '\' AND U1."title" LIKE %Alice% ESCAPE '\')))

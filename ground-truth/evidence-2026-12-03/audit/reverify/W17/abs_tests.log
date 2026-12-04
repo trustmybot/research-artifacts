@@ -1,0 +1,183 @@
+===== W17 gold
+test_serialize_nested_class_method (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_dunder_classmethod (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_enum_member (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_intflag_or (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_static_method (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_args_kwargs_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_empty_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_expand_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_kwargs_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_multiline_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_nested_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_nested_operation_expand_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_custom_operation (migrations.test_writer.WriterTests) ... ok
+test_deconstruct_class_arguments (migrations.test_writer.WriterTests) ... ok
+Test comments at top of file. ... ok
+test_migration_path (migrations.test_writer.WriterTests) ... ok
+django.db.models shouldn't be imported if unused. ... ok
+test_register_non_serializer (migrations.test_writer.WriterTests) ... ok
+test_register_serializer (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtin_types (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtins (migrations.test_writer.WriterTests) ... ok
+test_serialize_choices (migrations.test_writer.WriterTests) ... ok
+Ticket #22943: Test serialization of class-based validators, including ... ok
+test_serialize_collections (migrations.test_writer.WriterTests) ... ok
+Make sure compiled regex can be serialized. ... ok
+test_serialize_complex_func_index (migrations.test_writer.WriterTests) ... ok
+test_serialize_constants (migrations.test_writer.WriterTests) ... ok
+test_serialize_datetime (migrations.test_writer.WriterTests) ... ok
+Ticket #22679: makemigrations generates invalid code for (an empty ... ok
+test_serialize_enum_flags (migrations.test_writer.WriterTests) ... ok
+test_serialize_enums (migrations.test_writer.WriterTests) ... ok
+test_serialize_fields (migrations.test_writer.WriterTests) ... ok
+test_serialize_frozensets (migrations.test_writer.WriterTests) ... ok
+test_serialize_functions (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partial (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partialmethod (migrations.test_writer.WriterTests) ... ok
+test_serialize_iterators (migrations.test_writer.WriterTests) ... ok
+test_serialize_lazy_objects (migrations.test_writer.WriterTests) ... ok
+A reference in a local scope can't be serialized. ... ok
+test_serialize_managers (migrations.test_writer.WriterTests) ... ok
+test_serialize_multiline_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_nested_class (migrations.test_writer.WriterTests) ... ok
+test_serialize_numbers (migrations.test_writer.WriterTests) ... ok
+test_serialize_path_like (migrations.test_writer.WriterTests) ... ok
+test_serialize_pathlib (migrations.test_writer.WriterTests) ... ok
+test_serialize_range (migrations.test_writer.WriterTests) ... ok
+test_serialize_set (migrations.test_writer.WriterTests) ... ok
+test_serialize_settings (migrations.test_writer.WriterTests) ... ok
+test_serialize_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_timedelta (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_model (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_none (migrations.test_writer.WriterTests) ... ok
+An unbound method used within a class body can be serialized. ... ok
+test_serialize_uuid (migrations.test_writer.WriterTests) ... ok
+Tests serializing a simple migration. ... ok
+test_sorted_dependencies (migrations.test_writer.WriterTests) ... ok
+#24155 - Tests ordering of imports. ... ok
+Ran 63 tests in 0.010s
+OK
+===== W17 candidate
+test_serialize_nested_enum_member (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_intflag_or (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_serialize_nested_static_method (migrations.test_nested_class_methods.NestedMethodTests) ... ok
+test_args_kwargs_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_empty_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_expand_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_kwargs_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_multiline_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_nested_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_nested_operation_expand_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_custom_operation (migrations.test_writer.WriterTests) ... ok
+test_deconstruct_class_arguments (migrations.test_writer.WriterTests) ... ok
+Test comments at top of file. ... ok
+test_migration_path (migrations.test_writer.WriterTests) ... ok
+django.db.models shouldn't be imported if unused. ... ok
+test_register_non_serializer (migrations.test_writer.WriterTests) ... ok
+test_register_serializer (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtin_types (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtins (migrations.test_writer.WriterTests) ... ok
+test_serialize_choices (migrations.test_writer.WriterTests) ... ok
+Ticket #22943: Test serialization of class-based validators, including ... ok
+test_serialize_collections (migrations.test_writer.WriterTests) ... ok
+Make sure compiled regex can be serialized. ... ok
+test_serialize_complex_func_index (migrations.test_writer.WriterTests) ... ok
+test_serialize_constants (migrations.test_writer.WriterTests) ... ok
+test_serialize_datetime (migrations.test_writer.WriterTests) ... ok
+Ticket #22679: makemigrations generates invalid code for (an empty ... ok
+test_serialize_enum_flags (migrations.test_writer.WriterTests) ... ok
+test_serialize_enums (migrations.test_writer.WriterTests) ... ok
+test_serialize_fields (migrations.test_writer.WriterTests) ... ok
+test_serialize_frozensets (migrations.test_writer.WriterTests) ... ok
+test_serialize_functions (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partial (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partialmethod (migrations.test_writer.WriterTests) ... ok
+test_serialize_iterators (migrations.test_writer.WriterTests) ... ok
+test_serialize_lazy_objects (migrations.test_writer.WriterTests) ... ok
+A reference in a local scope can't be serialized. ... ok
+test_serialize_managers (migrations.test_writer.WriterTests) ... ok
+test_serialize_multiline_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_nested_class (migrations.test_writer.WriterTests) ... ok
+test_serialize_numbers (migrations.test_writer.WriterTests) ... ok
+test_serialize_path_like (migrations.test_writer.WriterTests) ... ok
+test_serialize_pathlib (migrations.test_writer.WriterTests) ... ok
+test_serialize_range (migrations.test_writer.WriterTests) ... ok
+test_serialize_set (migrations.test_writer.WriterTests) ... ok
+test_serialize_settings (migrations.test_writer.WriterTests) ... ok
+test_serialize_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_timedelta (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_model (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_none (migrations.test_writer.WriterTests) ... ok
+An unbound method used within a class body can be serialized. ... ok
+test_serialize_uuid (migrations.test_writer.WriterTests) ... ok
+Tests serializing a simple migration. ... ok
+test_sorted_dependencies (migrations.test_writer.WriterTests) ... ok
+#24155 - Tests ordering of imports. ... ok
+FAIL: test_serialize_local_nested_class_method_qualname (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: '.<locals>.' not found in 'migrations.test_nested_class_methods.Inner.cm'
+Ran 63 tests in 0.011s
+FAILED (failures=1)
+===== W17 base
+test_nested_operation_expand_args_signature (migrations.test_writer.OperationWriterTests) ... ok
+test_custom_operation (migrations.test_writer.WriterTests) ... ok
+test_deconstruct_class_arguments (migrations.test_writer.WriterTests) ... ok
+Test comments at top of file. ... ok
+test_migration_path (migrations.test_writer.WriterTests) ... ok
+django.db.models shouldn't be imported if unused. ... ok
+test_register_non_serializer (migrations.test_writer.WriterTests) ... ok
+test_register_serializer (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtin_types (migrations.test_writer.WriterTests) ... ok
+test_serialize_builtins (migrations.test_writer.WriterTests) ... ok
+test_serialize_choices (migrations.test_writer.WriterTests) ... ok
+Ticket #22943: Test serialization of class-based validators, including ... ok
+test_serialize_collections (migrations.test_writer.WriterTests) ... ok
+Make sure compiled regex can be serialized. ... ok
+test_serialize_complex_func_index (migrations.test_writer.WriterTests) ... ok
+test_serialize_constants (migrations.test_writer.WriterTests) ... ok
+test_serialize_datetime (migrations.test_writer.WriterTests) ... ok
+Ticket #22679: makemigrations generates invalid code for (an empty ... ok
+test_serialize_enum_flags (migrations.test_writer.WriterTests) ... ok
+test_serialize_enums (migrations.test_writer.WriterTests) ... ok
+test_serialize_fields (migrations.test_writer.WriterTests) ... ok
+test_serialize_frozensets (migrations.test_writer.WriterTests) ... ok
+test_serialize_functions (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partial (migrations.test_writer.WriterTests) ... ok
+test_serialize_functools_partialmethod (migrations.test_writer.WriterTests) ... ok
+test_serialize_iterators (migrations.test_writer.WriterTests) ... ok
+test_serialize_lazy_objects (migrations.test_writer.WriterTests) ... ok
+A reference in a local scope can't be serialized. ... ok
+test_serialize_managers (migrations.test_writer.WriterTests) ... ok
+test_serialize_multiline_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_nested_class (migrations.test_writer.WriterTests) ... ok
+test_serialize_numbers (migrations.test_writer.WriterTests) ... ok
+test_serialize_path_like (migrations.test_writer.WriterTests) ... ok
+test_serialize_pathlib (migrations.test_writer.WriterTests) ... ok
+test_serialize_range (migrations.test_writer.WriterTests) ... ok
+test_serialize_set (migrations.test_writer.WriterTests) ... ok
+test_serialize_settings (migrations.test_writer.WriterTests) ... ok
+test_serialize_strings (migrations.test_writer.WriterTests) ... ok
+test_serialize_timedelta (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_model (migrations.test_writer.WriterTests) ... ok
+test_serialize_type_none (migrations.test_writer.WriterTests) ... ok
+An unbound method used within a class body can be serialized. ... ok
+test_serialize_uuid (migrations.test_writer.WriterTests) ... ok
+Tests serializing a simple migration. ... ok
+test_sorted_dependencies (migrations.test_writer.WriterTests) ... ok
+#24155 - Tests ordering of imports. ... ok
+FAIL: test_field_default_uses_nested_class_method (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: 'default=migrations.test_nested_class_methods.NestedMethodTests.ModelLike.Capability.default' not found in 'models.CharField(default=migrations.test_nested_class_methods.Capability.default, max_length=10)'
+FAIL: test_field_default_with_choices_from_nested_class (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: 'default=migrations.test_nested_class_methods.NestedMethodTests.ModelLike.Capability.default' not found in "models.CharField(choices=[('BASIC', 'Basic'), ('PROFESSIONAL', 'Professional')], default=migrations.test_nested_class_methods.Capability.default, max_length=30)"
+FAIL: test_serialize_deeply_nested_methods (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: 'migrations.test_nested_class_methods.B.cm' != 'migrations.test_nested_class_methods.NestedMethodTests.Deep.A.B.cm'
+FAIL: test_serialize_local_nested_class_method_qualname (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: '.<locals>.' not found in 'migrations.test_nested_class_methods.Inner.cm'
+FAIL: test_serialize_nested_class_method (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: Tuples differ: ('mig[29 chars]hods.Capability.default', {'import migrations.[23 chars]ds'}) != ('mig[29 chars]hods.NestedMethodTests.ModelLike.Capability.de[51 chars]ds'})
+FAIL: test_serialize_nested_dunder_classmethod (migrations.test_nested_class_methods.NestedMethodTests)
+AssertionError: Tuples differ: ('mig[29 chars]hods.Inside.__dunder__', {'import migrations.t[22 chars]ds'}) != ('mig[29 chars]hods.NestedMethodTests.Dunder.Inside.__dunder_[47 chars]ds'})
+Ran 63 tests in 0.011s
+FAILED (failures=6)

@@ -1,0 +1,20 @@
+### W47-gold: admin_widgets.test_b14_probe
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+OK
+PROBE empty_label='Pick one' -> choices=['Pick one', 'A'] radio_inputs=2
+PROBE empty_label='' -> choices=['', 'A'] radio_inputs=2
+PROBE empty_label=None -> choices=['A'] radio_inputs=1
+### W47-cand: admin_widgets.test_b14_probe
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+OK
+PROBE empty_label='Pick one' -> choices=['Pick one', 'A'] radio_inputs=2
+PROBE empty_label='' -> choices=['None', 'A'] radio_inputs=2
+PROBE empty_label=None -> choices=['None', 'A'] radio_inputs=2

@@ -1,0 +1,22 @@
+{"sheet": "W01", "instance": "django__django-15814", "agent": "20250901_warp",
+"differences": [
+{"where": "django/db/models/sql/query.py Query.deferred_to_data",
+ "gold": "Replaces cur_model by its concrete model on every hop, so must_include, seen and opts are all keyed by the concrete model.",
+ "candidate": "Leaves cur_model as the proxy and only keys the pk entry by opts.concrete_model, so a later hop through the proxy does must_include[proxy] on a key that was never created.",
+ "kind": "result",
+ "input": "AnotherModel(custom=FK to ProxyCustomModel); CustomModel has FK other->Other; list(AnotherModel.objects.select_related('custom__other').only('custom__other__name')) and .only('custom__name','custom__other__name')",
+ "base": "only('custom__other__name'): OK, 1 query; only('custom__name','custom__other__name'): FieldError 'cannot be both deferred and traversed'",
+ "gold_outcome": "both OK (values ('c', 1))",
+ "candidate_outcome": "both raise KeyError: <class 'ProxyCustomModel'>",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W01/probe.log"]},
+{"where": "tests/requirements/py3.txt",
+ "gold": "Not touched.",
+ "candidate": "Bumps several test requirement pins (asgiref, argon2-cffi, jinja2, redis, sqlparse, python_version markers).",
+ "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []},
+{"where": "django/db/models/sql/query.py Query.deferred_to_data",
+ "gold": "No comment.",
+ "candidate": "Adds a two-line comment.",
+ "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+],
+"summary": "The candidate fixes the issue's single-hop only('custom__name') case, but it crashes with KeyError on any only() path that goes through the proxy to a further relation, which gold handles (and base handled for one such case). It also edits unrelated test requirement pins."}

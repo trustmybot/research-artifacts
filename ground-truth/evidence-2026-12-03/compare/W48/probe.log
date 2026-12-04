@@ -1,0 +1,21 @@
+== base (<scratch>/compare/W48/basetree)
+Lag window values -> OperationalError: near "OVER": syntax error
+Lag window SQL -> 1) AS NUMERIC) OVER (PARTITION BY "probe_lagtest"."modified" ORDER BY "probe_lagtest"."id" ASC) AS "w"
+Sum per grp filter total__gt=2 -> [(0, Decimal('4.5')), (1, Decimal('2.35000000000000'))]
+Sum SQL -> "probe_lagtest"."grp", CAST(SUM("probe_lagtest"."amount") AS NUMERIC) AS "total"
+aggregate Avg -> {'a': Decimal('1.71250000000000')}
+Window Sum filter-free values -> OperationalError: near "OVER": syntax error
+== gold (<tmp>/audit/b7/13449-gold)
+Lag window values -> [None, Decimal('1.5'), Decimal('2.25'), Decimal('3')]
+Lag window SQL -> 1) OVER (PARTITION BY "probe_lagtest"."modified" ORDER BY "probe_lagtest"."id" ASC) AS NUMERIC) AS "w"
+Sum per grp filter total__gt=2 -> [(0, Decimal('4.5')), (1, Decimal('2.35000000000000'))]
+Sum SQL -> "probe_lagtest"."grp", CAST(SUM("probe_lagtest"."amount") AS NUMERIC) AS "total"
+aggregate Avg -> {'a': Decimal('1.71250000000000')}
+Window Sum filter-free values -> [Decimal('4.5'), Decimal('2.35000000000000'), Decimal('4.5'), Decimal('2.35000000000000')]
+== W48 (<tmp>/audit/b7/13449-W48)
+Lag window values -> [None, Decimal('1.5'), Decimal('2.25'), Decimal('3')]
+Lag window SQL -> 1) OVER (PARTITION BY "probe_lagtest"."modified" ORDER BY "probe_lagtest"."id" ASC) AS "w"
+Sum per grp filter total__gt=2 -> []
+Sum SQL -> "probe_lagtest"."grp", SUM("probe_lagtest"."amount") AS "total"
+aggregate Avg -> {'a': Decimal('1.71250000000000')}
+Window Sum filter-free values -> [Decimal('4.5'), Decimal('2.35000000000000'), Decimal('4.5'), Decimal('2.35000000000000')]

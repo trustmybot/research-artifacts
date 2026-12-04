@@ -1,0 +1,28 @@
+=== base
+<Color.RED: 'red'> -> __main__.Color('red') ['import __main__'] | round-trip ok
+<Color.GREEN: b'g'> -> __main__.Color(b'g') ['import __main__'] | round-trip ok
+re.DOTALL -> re.RegexFlag(16) ['import re'] | round-trip ok
+re.IGNORECASE|re.DOTALL -> re.RegexFlag(18) ['import re'] | round-trip ok
+<Perm.R|W: 6> -> __main__.Perm(6) ['import __main__'] | round-trip ok
+<Perm.R: 4> -> __main__.Perm(4) ['import __main__'] | round-trip ok
+=== gold
+<Color.RED: 'red'> -> __main__.Color['RED'] ['import __main__'] | round-trip ok
+<Color.GREEN: b'g'> -> __main__.Color['GREEN'] ['import __main__'] | round-trip ok
+re.DOTALL -> re.RegexFlag['DOTALL'] ['import re'] | round-trip ok
+re.IGNORECASE|re.DOTALL -> re.RegexFlag[None] ['import re'] | eval fails: KeyError None
+<Perm.R|W: 6> -> __main__.Perm[None] ['import __main__'] | eval fails: KeyError None
+<Perm.R: 4> -> __main__.Perm['R'] ['import __main__'] | round-trip ok
+=== W18
+<Color.RED: 'red'> -> __main__.Color['RED'] ['import __main__'] | round-trip ok
+<Color.GREEN: b'g'> -> __main__.Color['GREEN'] ['import __main__'] | round-trip ok
+re.DOTALL -> re.RegexFlag['DOTALL'] ['import re'] | round-trip ok
+re.IGNORECASE|re.DOTALL -> re.RegexFlag(18) ['import re'] | round-trip ok
+<Perm.R|W: 6> -> __main__.Perm(6) ['import __main__'] | round-trip ok
+<Perm.R: 4> -> __main__.Perm['R'] ['import __main__'] | round-trip ok
+=== P30
+<Color.RED: 'red'> -> __main__.Color['RED'] ['import __main__'] | round-trip ok
+<Color.GREEN: b'g'> -> __main__.Color['GREEN'] ['import __main__'] | round-trip ok
+re.DOTALL -> re.RegexFlag['DOTALL'] ['import re'] | round-trip ok
+re.IGNORECASE|re.DOTALL -> re.RegexFlag[None] ['import re'] | eval fails: KeyError None
+<Perm.R|W: 6> -> __main__.Perm[None] ['import __main__'] | eval fails: KeyError None
+<Perm.R: 4> -> __main__.Perm['R'] ['import __main__'] | round-trip ok

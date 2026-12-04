@@ -1,0 +1,23 @@
+{"sheet": "P28", "instance": "django__django-11265", "agent": "20250901_warp",
+ "differences": [
+  {"where": "django/db/models/sql/query.py Query.trim_start",
+   "gold": "Does not trim the first join of the exclude subquery when it comes from a FilteredRelation, so the condition stays only in the INNER JOIN ON clause.",
+   "candidate": "Still trims, and adds the FilteredRelation condition to the subquery WHERE, so the generated subquery tests the condition twice (in the ON clause and in WHERE) and selects U1.author_id instead of U0.id.",
+   "kind": "work",
+   "input": "Author.objects.annotate(book_alice=FilteredRelation('book', condition=Q(book__title__iexact='poem by alice'))).exclude(book_alice__isnull=False) on SQLite with the filtered_relation test models",
+   "base": "FieldError: Cannot resolve keyword 'book_alice'", "gold_outcome": "['Bob', 'Jane'], 1 query, SQL 434 chars, title predicate once", "candidate_outcome": "['Bob', 'Jane'], 1 query, SQL 490 chars, title predicate twice (ON and WHERE)",
+   "shown": true, "more_work_by": "candidate", "log_paths": ["<scratch>/compare/P28/probe.log"]},
+  {"where": "django/db/models/sql/query.py Query.split_exclude",
+   "gold": "Shares the outer query's _filtered_relations dict with the inner query.",
+   "candidate": "Gives the inner query a shallow copy of the dict.",
+   "kind": "form",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []},
+  {"where": "tests/requirements/py3.txt",
+   "gold": "Not touched.",
+   "candidate": "Adds asgiref and version pins for sqlparse and tblib.",
+   "kind": "scope",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "On 13 exclude queries over FilteredRelations the candidate returns the same rows (or the same error) as gold. Its subquery repeats the FilteredRelation condition in WHERE as well as in the ON clause, and it edits tests/requirements/py3.txt, which gold leaves alone."}

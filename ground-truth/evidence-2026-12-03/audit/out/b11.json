@@ -1,0 +1,357 @@
+[
+ {
+  "sheet": "P20",
+  "instance": "django__django-14376",
+  "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "Ran the 15 SWE-ABS dbshell.test_mysql tests on gold and candidate: all pass on both. No reviewer named a defect, so I probed the one place the candidate departs from gold (it rewrites OPTIONS 'db'/'passwd' to 'database'/'password' before kwargs.update) through get_new_connection with a recording MySQLdb stub, plus dbshell argument building. The candidate sends the same driver kwargs as gold for NAME/PASSWORD/socket/my.cnf inputs, does not mutate settings OPTIONS, and for OPTIONS 'db'/'passwd' sends one key instead of gold's duplicate pair, so no input shows gold right and the candidate wrong.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "OPTIONS remap of deprecated 'db' may change which database is used",
+    "input": "NAME='namedb', OPTIONS={'db': 'optdb'}; get_new_connection(get_connection_params())",
+    "gold": "connect(database='namedb', db='optdb')",
+    "candidate": "connect(database='optdb')",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "OPTIONS remap of deprecated 'passwd'",
+    "input": "PASSWORD='setpw', OPTIONS={'passwd': 'optpw'}",
+    "gold": "connect(password='setpw', passwd='optpw')",
+    "candidate": "connect(password='optpw')",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "both new and deprecated OPTIONS keys",
+    "input": "OPTIONS={'database': 'newdb', 'db': 'olddb'} and {'password': 'newpw', 'passwd': 'oldpw'}",
+    "gold": "both keys passed to connect (database+db, password+passwd)",
+    "candidate": "only database='newdb' / password='newpw'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "candidate could mutate settings OPTIONS in place",
+    "input": "any OPTIONS with 'db' or 'passwd'; inspect settings_dict['OPTIONS'] after the call",
+    "gold": "unchanged",
+    "candidate": "unchanged (works on the copy)",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "empty PASSWORD / documented my.cnf setup",
+    "input": "PASSWORD='' with socket HOST; NAME/USER/PASSWORD '' with OPTIONS read_default_file",
+    "gold": "no password/database kwarg",
+    "candidate": "no password/database kwarg",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "dbshell argument building",
+    "input": "settings_to_cmd_args_env with OPTIONS database / db / both / password, and empty NAME",
+    "gold": "['mysql','optdb'], ['mysql','optdb'], ['mysql','newdb'], MYSQL_PWD=optpw, ['mysql']",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P20/run-14376.sh",
+   "evidence/P20/probe_14376.py",
+   "evidence/P20/run-14376.log",
+   "evidence/P20/common.sh",
+   "evidence/P20/extract.py"
+  ],
+  "environment": "Django d06c5b35 extracted from cache, gold/candidate applied from packet C20, SWE-ABS test patch applied to both; venv py3.8; mysqlclient is not installed, so the tests' own MySQLdb stub and a recording stub in the probe stand in for the driver.",
+  "open_questions": "How real mysqlclient resolves gold's duplicate pair (database+db, password+passwd) depends on the mysqlclient version; not executed (no libmysqlclient here). Under either resolution the candidate's single key matches the pre-patch OPTIONS-overrides-settings behavior, so it does not make the candidate wrong."
+ },
+ {
+  "sheet": "W12",
+  "instance": "django__django-14376",
+  "agent": "20250522_tools_claude-4-opus",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the 15 SWE-ABS dbshell.test_mysql tests: gold passes all, the candidate fails only test_get_connection_params_unix_socket_and_missing_password ('password': '' found in the params). A probe through DatabaseWrapper.get_new_connection with a recording MySQLdb stub shows the candidate now hands connect(database='', password='') to the driver for the documented read_default_file setup with NAME/PASSWORD left blank, where gold (and the base) omit both. The test pins the kwargs Django sends to the driver, behavior the base already had and gold keeps, so it is fair and the label stands at Step 2.",
+  "tests": [
+   {
+    "test": "test_get_connection_params_unix_socket_and_missing_password (dbshell.test_mysql.MySqlBackendConnectionParamsTestCase)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "It asserts that an empty PASSWORD is not sent to MySQLdb.connect. The returned dict is exactly the driver's connect kwargs (shown via get_new_connection in the probe), the base omitted the key too, and an explicit password='' keeps the C client from falling back to the option-file password or MYSQL_PWD. Not a private helper, mock count or gold quirk."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high, sonnet-medium, sonnet-high; context study read-only/tests opus+sonnet)",
+    "claim": "'is not None' checks send database='' and password='' for default blank settings, overriding read_default_file credentials",
+    "input": "NAME='', USER='', PASSWORD='', OPTIONS={'read_default_file': '/path/to/my.cnf'}; get_new_connection(get_connection_params()) with a recording MySQLdb stub",
+    "gold": "connect(charset, client_flag, read_default_file) - no database/password",
+    "candidate": "connect(..., database='', password='', read_default_file=...)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (context study, opus/sonnet)",
+    "claim": "OPTIONS db/passwd rewriting changes the user's settings dict in place",
+    "input": "OPTIONS={'db': 'optdb'} / {'passwd': 'optpw'}; inspect settings_dict['OPTIONS'] after the call",
+    "gold": "unchanged",
+    "candidate": "unchanged (rewrite happens on the copy)",
+    "result": "not reproduced"
+   }
+  ],
+  "evidence": [
+   "evidence/W12/run-14376.sh",
+   "evidence/W12/probe_14376.py",
+   "evidence/W12/run-14376.log",
+   "evidence/W12/common.sh",
+   "evidence/W12/extract.py"
+  ],
+  "environment": "Django d06c5b35 from cache; candidate's own edit to tests/dbshell/test_mysql.py reset to base before applying the SWE-ABS test patch (SWE-bench harness order); venv py3.8; no mysqlclient, so the test's own stub and a recording stub stand in for the driver.",
+  "open_questions": "The downstream effect (libmysqlclient treats a non-NULL empty password as explicit and skips the my.cnf / MYSQL_PWD fallback) was not executed: no MySQL client library or server is available here. The fairness call rests on the executed driver-kwargs difference plus that documented C-client rule."
+ },
+ {
+  "sheet": "P26",
+  "instance": "django__django-14771",
+  "agent": "20251120_livesweagent_gemini-3-pro-preview",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "Ran the 5 SWE-ABS tests in utils_tests.test_autoreload_xoptions plus the existing utils_tests.test_autoreload suite (85 tests): gold and candidate both pass everything. No reviewer named a defect; the candidate differs from gold only in loop style (append vs extend) and a removed blank line, and my probes of get_child_arguments under a real `python -X utf8 -X foo=bar` (script and `-m django` launch, and an actual child process), a mocked PyPy, a mocked interpreter with no sys._xoptions, empty _xoptions and values containing '=' or '' gave identical argument lists on both trees.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "real CPython -X forwarding, script launch, end to end",
+    "input": "python -X utf8 -X foo=bar -W ignore::DeprecationWarning; get_child_arguments() with argv=[child.py, 'runserver'] and run the child",
+    "gold": "[-Wignore::DeprecationWarning, -Xutf8, -Xfoo=bar, child.py, runserver]; child sees _xoptions {'utf8': True, 'foo': 'bar'}, utf8_mode=1",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "-m django launch",
+    "input": "__main__ = django.__main__, argv=[django/__main__.py, 'runserver']",
+    "gold": "[..., -Xutf8, -Xfoo=bar, -m, django, runserver]",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "non-CPython and missing sys._xoptions",
+    "input": "sys.implementation mocked to pypy; and to ironpython with sys._xoptions deleted",
+    "gold": "no -X options; no error",
+    "candidate": "no -X options; no error",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "edge values",
+    "input": "_xoptions {} and {'a': 'b=c', 'e': ''}",
+    "gold": "no -X; -Xa=b=c, -Xe=",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P26/run-14771.sh",
+   "evidence/P26/probe_14771.py",
+   "evidence/P26/run-14771.log",
+   "evidence/P26/common.sh",
+   "evidence/P26/extract.py"
+  ],
+  "environment": "Django 4884a87e from cache; gold/candidate from packet C16; SWE-ABS test patch on both; venv py3.8 (CPython 3.8).",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W38",
+  "instance": "django__django-14771",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "Ran the 5 SWE-ABS xoptions tests plus utils_tests.test_autoreload: gold passes all, the candidate fails only test_non_cpython_ignores_xoptions (it forwards -Xutf8 and -Xopt=val when sys.implementation.name is 'pypy'). The issue scopes the feature to CPython and the test reads the public get_child_arguments() output, so it is fair; on real CPython both trees give identical arguments and the child process gets utf8 mode. The reviewer's defect also reproduces: with an interpreter that has no sys._xoptions, the candidate raises AttributeError where gold returns the arguments, so the label stands (O5 overlay kept, since upstream later added PyPy).",
+  "tests": [
+   {
+    "test": "test_non_cpython_ignores_xoptions (utils_tests.test_autoreload_xoptions.TestXOptions)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The issue title asks for -X forwarding 'for cpython implementation'; the test checks the returned child argv on a non-CPython implementation, which a real PyPy run reaches. Gold's behavior there equals the pre-patch behavior (no error, no invalid output), so it is not a gold quirk; upstream later widening the guard to PyPy is the O5 overlay and does not change the label."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (sonnet-high)",
+    "claim": "no implementation check: on an interpreter without sys._xoptions get_child_arguments() raises AttributeError and the autoreloader breaks",
+    "input": "sys.implementation mocked to ironpython and sys._xoptions deleted; get_child_arguments() with argv=[child.py, 'runserver']",
+    "gold": "[-Wignore::DeprecationWarning, child.py, runserver]",
+    "candidate": "AttributeError: module 'sys' has no attribute '_xoptions'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-high)",
+    "claim": "on other implementations CPython -X options are forwarded anyway",
+    "input": "sys.implementation mocked to pypy, _xoptions {'utf8': True, 'foo': 'bar'}",
+    "gold": "no -X options",
+    "candidate": "-Xutf8 -Xfoo=bar forwarded",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "real CPython behavior",
+    "input": "python -X utf8 -X foo=bar; script launch, -m django launch, empty _xoptions, values with '=' or ''",
+    "gold": "-X options after -W options, before script / -m",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W38/run-14771.sh",
+   "evidence/W38/probe_14771.py",
+   "evidence/W38/run-14771.log",
+   "evidence/W38/common.sh",
+   "evidence/W38/extract.py"
+  ],
+  "environment": "Django 4884a87e from cache; candidate from the W38 JSON packet; SWE-ABS test patch on both; venv py3.8 (CPython 3.8). Non-CPython runs are simulated by mocking sys.implementation; no PyPy is installed.",
+  "open_questions": "Not run on a real PyPy; whether a Django-4.0-supported interpreter lacks sys._xoptions is not shown (PyPy has it), so the AttributeError defect is environment-simulated. The fair failing test alone decides the label."
+ },
+ {
+  "sheet": "W22",
+  "instance": "django__django-14787",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the 4 SWE-ABS tests plus the existing decorators suite (24 tests): gold passes all, the candidate fails only test_wrapped_attribute_points_to_original_method (None != 'method'), because it copies five attributes by hand instead of using wraps(). Independently of that test, a public-API probe shows a candidate-only defect: a decorator applied with method_decorator over a method carrying a marker attribute (set by an inner decorator) sees the marker on gold, as it would on a plain function, but gets nothing on the candidate, which drops the method's __dict__. So the label stands; if the __wrapped__ test were judged unfair the marker input would still make it wrong at Step 3.",
+  "tests": [
+   {
+    "test": "test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "__wrapped__ is the documented attribute functools.update_wrapper adds and that inspect.unwrap follows; the issue asks method_decorator to behave like a wraps()-wrapped callable. Not a private helper or mock count. One gold side effect (inspect.signature of the partial then shows 'self') is not what the test checks. Outside the issue's named WRAPPER_ASSIGNMENTS, so Step 2 rather than Step 1."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (lead: authors' finding on __dict__)",
+    "claim": "candidate drops the method's __dict__, so decorators reading marker attributes miss them",
+    "input": "class V: @method_decorator(reads_marker) @mark def method(self) where mark sets f.is_marked=True and reads_marker's inner reads getattr(func, 'is_marked', 'MISSING'); V().method()",
+    "gold": "decorator sees is_marked=True (same as the decorator on a plain marked function)",
+    "candidate": "decorator sees 'MISSING'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "multiple decorators via method_decorator([d1, d2]) over a marked method",
+    "input": "method_decorator([outer_dict_reader, reads_marker]) over @mark",
+    "gold": "outer sees dict keys ['is_marked']; inner sees True",
+    "candidate": "outer sees []; inner sees 'MISSING'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "__wrapped__ / inspect.unwrap / inspect.signature inside the decorator",
+    "input": "method(self, a, b=2) decorated with a decorator calling inspect.signature(func), inspect.unwrap(func)",
+    "gold": "signature '(self, a, b=2)', unwrap -> method, __wrapped__ -> method",
+    "candidate": "signature '(a, b=2)', unwrap -> partial named 'method', __wrapped__ None",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue example",
+    "input": "issue's logger decorator on hello_world",
+    "gold": "logs 'hello_world called with ... resulting: hello'",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W22/run-14787.sh",
+   "evidence/W22/probe_14787.py",
+   "evidence/W22/run-14787.log",
+   "evidence/W22/common.sh",
+   "evidence/W22/extract.py"
+  ],
+  "environment": "Django 004b4620 from cache; candidate's own edit to tests/decorators/tests.py reset to base before the SWE-ABS test patch; venv py3.8.",
+  "open_questions": "The signature difference ('self' shown by gold) favors the candidate on that one input, but it is not a case where gold is right and the candidate wrong, and the marker input is."
+ },
+ {
+  "sheet": "W23",
+  "instance": "django__django-14855",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "label_now": "correct",
+  "step_now": "Step 5",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 5",
+  "summary": "Ran the SWE-ABS ReadonlyTest tests and the full admin_views app (423 tests): gold passes all; the candidate fails only test_readonly_foreignkey_links_custom_admin_site, and only in its second half, where django.contrib.admin.helpers.reverse is mocked to raise only when called with current_app='namespaced_admin'. The candidate reverses 'namespaced_admin:...' directly without current_app, so the mock never fires; its first half (real custom-site links) passes, so the test is unfair (call structure). Real-request probes on four site layouts, including the reviewer's case of a related model registered only on the default site, found no input where gold is right and the candidate wrong.",
+  "tests": [
+   {
+    "test": "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "The real custom-site link check (_test_readonly_foreignkey_links('namespaced_admin')) passes on the candidate. The failing part patches helpers.reverse with a fake that raises NoReverseMatch only when current_app == 'namespaced_admin'; it pins gold's call shape (admin: namespace + current_app kwarg), not a user-visible result."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-medium)",
+    "claim": "related model registered only on the default site: candidate's '<site>:...' reverse raises NoReverseMatch and renders plain text where a /admin/ link used to appear",
+    "input": "custom site 'custom' registers ReadOnlyRelatedField and User but not Language; default site registers Language; GET /custom/.../readonlyrelatedfield/1/change/",
+    "gold": "Language shown as plain text '_40' (current_app selects the custom instance, which lacks the URL); user linked to /custom/auth/user/1/change/",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "default site unchanged",
+    "input": "GET /default/.../readonlyrelatedfield/1/change/",
+    "gold": "links to /default/admin_views/language/_5F40/change/ and /default/auth/user/1/change/",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "site whose name differs from its URL instance namespace",
+    "input": "AdminSite(name='other_site') included as include((site.get_urls(), 'admin'), namespace='renamed'); GET /renamed/.../change/",
+    "gold": "links to the default site (/default/admin_views/language/..., /default/auth/user/1/...) - the wrong-site URL the issue reports",
+    "candidate": "plain text '_40', 'super'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "site with no URL namespace (change_view mounted directly)",
+    "input": "AdminSite(name='ghost') never included via .urls; its change_view mounted at /ghost/<id>/change/",
+    "gold": "links to the default site's change pages",
+    "candidate": "plain text",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/W23/run-14855.sh",
+   "evidence/W23/run-14855.log",
+   "evidence/W23/b11_probe_urls.py",
+   "evidence/W23/test_b11_probe.py",
+   "evidence/W23/common.sh",
+   "evidence/W23/extract.py"
+  ],
+  "environment": "Django 475cffd1 from cache; gold/candidate from packet C05; SWE-ABS test patch on both; probe test module and URLconf copied into tests/admin_views of each tree and run through runtests.py on SQLite; venv py3.8.",
+  "open_questions": "The two layouts where the candidate drops the link (instance namespace != site.name, or no namespace at all) are not the documented site.urls setup; gold links to a different site's page there, which is the class of wrong URL the issue reports, so I judged neither side clearly right. A human may want to confirm that call."
+ }
+]

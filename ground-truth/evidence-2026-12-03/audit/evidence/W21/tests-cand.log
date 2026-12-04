@@ -1,0 +1,262 @@
+### W21-cand: model_inheritance_regress model_inheritance update
+Testing against Django installed in '<tmp>/audit/b14/trees/W21-cand/django'
+Importing application update
+Importing application model_inheritance
+Importing application model_inheritance_regress
+Found 112 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, model_inheritance, model_inheritance_regress, sessions, staticfiles, update
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table update_datapoint
+    Creating table update_relatedpoint
+    Creating table update_a
+    Creating table update_b
+    Creating table update_c
+    Creating table update_d
+    Creating table update_foo
+    Creating table update_bar
+    Creating table update_uniquenumber
+    Creating table update_uniquenumberchild
+    Creating table model_inheritance_worker
+    Creating table model_inheritance_student
+    Creating table model_inheritance_post
+    Creating table model_inheritance_comment
+    Creating table model_inheritance_link
+    Creating table model_inheritance_chef
+    Creating table model_inheritance_place
+    Creating table my_restaurant
+    Creating table model_inheritance_italianrestaurant
+    Creating table model_inheritance_supplier
+    Creating table model_inheritance_parkinglot
+    Creating table model_inheritance_title
+    Creating table model_inheritance_mixinmodel
+    Creating table model_inheritance_base
+    Creating table model_inheritance_subbase
+    Creating table model_inheritance_grandparent
+    Creating table model_inheritance_parent
+    Creating table model_inheritance_child
+    Creating table model_inheritance_grandchild
+    Creating table model_inheritance_regress_place
+    Creating table model_inheritance_regress_restaurant
+    Creating table model_inheritance_regress_italianrestaurant
+    Creating table model_inheritance_regress_parkinglot
+    Creating table model_inheritance_regress_parkinglot3
+    Creating table model_inheritance_regress_parkinglot4a
+    Creating table model_inheritance_regress_parkinglot4b
+    Creating table model_inheritance_regress_supplier
+    Creating table model_inheritance_regress_wholesaler
+    Creating table model_inheritance_regress_parent
+    Creating table model_inheritance_regress_child
+    Creating table model_inheritance_regress_selfrefparent
+    Creating table model_inheritance_regress_selfrefchild
+    Creating table model_inheritance_regress_article
+    Creating table model_inheritance_regress_articlewithauthor
+    Creating table model_inheritance_regress_m2mbase
+    Creating table model_inheritance_regress_m2mchild
+    Creating table model_inheritance_regress_qualitycontrol
+    Creating table model_inheritance_regress_basem
+    Creating table model_inheritance_regress_derivedm
+    Creating table model_inheritance_regress_internalcertificationaudit
+    Creating table model_inheritance_regress_person
+    Creating table model_inheritance_regress_birthdayparty
+    Creating table model_inheritance_regress_bachelorparty
+    Creating table model_inheritance_regress_messybachelorparty
+    Creating table model_inheritance_regress_searchablelocation
+    Creating table model_inheritance_regress_busstation
+    Creating table model_inheritance_regress_trainstation
+    Creating table model_inheritance_regress_user
+    Creating table model_inheritance_regress_profile
+    Creating table model_inheritance_regress_politician
+    Creating table model_inheritance_regress_congressman
+    Creating table model_inheritance_regress_senator
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_abstract_base_class_m2m_relation_inheritance (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_abstract_base_class_m2m_relation_inheritance_manager_reused (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_abstract_verbose_name_plural_inheritance (model_inheritance_regress.tests.ModelInheritanceTest)
+verbose_name_plural correctly inherited from ABC if inheritance chain ... ok
+test_all_fields_from_abstract_base_class (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression tests for #7588 ... ok
+test_concrete_abstract_concrete_pk (model_inheritance_regress.tests.ModelInheritanceTest)
+Primary key set correctly with concrete->abstract->concrete inheritance. ... ok
+test_create_new_instance_with_pk_equals_none (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_create_new_instance_with_pk_equals_none_multi_inheritance (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_filter_with_parent_fk (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_get_next_previous_by_date (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression tests for #8076 ... ok
+test_id_field_update_on_ancestor_change (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_inheritance_joins (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_inheritance_resolve_columns (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_inheritance_select_related (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_inheritance_values_joins (model_inheritance_regress.tests.ModelInheritanceTest) ... expected failure
+test_inherited_fields (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression test for #8825 and #9390 ... ok
+test_inherited_nullable_exclude (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_inherited_unique_field_with_form (model_inheritance_regress.tests.ModelInheritanceTest)
+A model which has different primary key for the parent model passes ... ok
+test_issue_11764 (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression test for #11764 ... ok
+test_issue_21554 (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_issue_6755 (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression test for #6755 ... ok
+test_issue_7105 (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_issue_7276 (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_issue_7853 (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression test for #7853 ... ok
+test_model_inheritance (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_mti_update_does_not_touch_other_mti_tree (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest) ... FAIL
+test_mti_update_grand_parent_through_child_filtered (model_inheritance_regress.tests.ModelInheritanceTest) ... FAIL
+test_mti_update_multiple_levels_and_unrelated_rows (model_inheritance_regress.tests.ModelInheritanceTest) ... FAIL
+test_mti_update_parent_and_child_fields_together (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_mti_update_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_mti_update_parent_through_child_filtered (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_mti_update_two_parents_fields_together (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_ptr_accessor_assigns_state (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_queries_on_parent_access (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_queryset_update_on_parent_model (model_inheritance_regress.tests.ModelInheritanceTest)
+Regression test for #10362 ... ok
+test_related_filtering_query_efficiency_ticket_15844 (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_use_explicit_o2o_to_parent_as_pk (model_inheritance_regress.tests.ModelInheritanceTest)
+The connector from child to parent need not be the pk on the child. ... ok
+test_use_explicit_o2o_to_parent_from_abstract_model (model_inheritance_regress.tests.ModelInheritanceTest) ... ok
+test_unique (model_inheritance.tests.InheritanceUniqueTests) ... ok
+test_unique_together (model_inheritance.tests.InheritanceUniqueTests) ... ok
+test_exclude_inherited_on_null (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_filter_inherited_model (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_filter_inherited_on_null (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_filter_on_parent_returns_object_of_parent_type (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_inherited_does_not_exist_exception (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_inherited_multiple_objects_returned_exception (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_parent_cache_reuse (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_parent_child_one_to_one_link (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_parent_child_one_to_one_link_on_nonrelated_objects (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_parent_fields_available_for_filtering_in_child_model (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_related_objects_for_inherited_models (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_select_related_defer (model_inheritance.tests.ModelInheritanceDataTests)
+#23370 - Should be able to defer child fields when using ... ok
+test_select_related_works_on_parent_model_fields (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_update_inherited_model (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_update_query_counts (model_inheritance.tests.ModelInheritanceDataTests)
+Update queries do not generate unnecessary queries (#18304). ... ok
+test_update_works_on_parent_and_child_models_at_once (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_values_works_on_parent_model_fields (model_inheritance.tests.ModelInheritanceDataTests) ... ok
+test_abstract (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_abstract_parent_link (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_create_child_no_update (model_inheritance.tests.ModelInheritanceTests)
+Creating a child with non-abstract parents only issues INSERTs. ... ok
+test_custompk_m2m (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_eq (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_inherited_ordering_pk_desc (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_init_subclass (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_meta_fields_and_ordering (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_mixin_init (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_model_with_distinct_accessors (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_model_with_distinct_related_query_name (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_queryset_class_getitem (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_reverse_relation_for_different_hierarchy_tree (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_set_name (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_shadow_parent_attribute_with_field (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_shadow_parent_method_with_field (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_shadow_parent_property_with_field (model_inheritance.tests.ModelInheritanceTests) ... ok
+test_update_parent_filtering (model_inheritance.tests.ModelInheritanceTests)
+Updating a field of a model subclass doesn't issue an UPDATE ... ok
+test_update (update.tests.AdvancedTests)
+Objects are updated by first filtering the candidates into a queryset ... ok
+test_update_all (update.tests.AdvancedTests)
+In the rare case you want to update every instance of a model, update() ... ok
+test_update_annotated_multi_table_queryset (update.tests.AdvancedTests)
+Update of a queryset that's been annotated and involves multiple tables. ... ok
+test_update_annotated_queryset (update.tests.AdvancedTests)
+Update of a queryset that's been annotated. ... ok
+test_update_fk (update.tests.AdvancedTests)
+Foreign key fields can also be updated, although you can only update ... ok
+test_update_m2m_field (update.tests.AdvancedTests) ... ok
+test_update_multiple_fields (update.tests.AdvancedTests)
+Multiple fields can be updated at once ... ok
+test_update_multiple_objects (update.tests.AdvancedTests)
+We can update multiple objects at once. ... ok
+test_update_respects_to_field (update.tests.AdvancedTests)
+Update of an FK field which specifies a to_field works. ... ok
+test_update_slice_fail (update.tests.AdvancedTests)
+We do not support update on already sliced query sets. ... ok
+test_update_transformed_field (update.tests.AdvancedTests) ... ok
+test_update_with_joined_field_annotation (update.tests.AdvancedTests) ... ok
+test_order_by_update_on_parent_unique_constraint (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_related_field (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_unique_constraint (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_unique_constraint_annotation (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_empty_update (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_empty_update_with_inheritance (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_foreign_key_update_with_id (update.tests.SimpleTest)
+Update works using <field>_id for foreign keys ... ok
+test_nonempty_update (update.tests.SimpleTest)
+Update changes the right number of rows for a nonempty queryset ... ok
+test_nonempty_update_with_inheritance (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_abstract_model_with_regular_python_mixin_mro (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_cannot_override_indirect_abstract_field (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_diamond_shaped_multiple_inheritance_is_depth_first (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests)
+In contrast to standard Python MRO, resolution of inherited fields is ... ok
+test_multi_inheritance_field_clashes (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_multiple_inheritance_allows_inherited_field (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests)
+Single layer multiple inheritance is as expected, deriving the ... ok
+test_multiple_inheritance_cannot_shadow_concrete_inherited_field (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_override_field_with_attr (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_override_one2one_relation_auto_field_clashes (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_overriding_field_removed_by_concrete_model (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_reverse_foreign_key (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_shadow_related_name_when_set_to_none (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_shadowed_fkey_id (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_single_parent (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_target_field_may_be_pushed_down (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests)
+Where the Child model needs to inherit a field from a different base ... ok
+test_virtual_field (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests) ... ok
+test_abstract_fk_related_name (model_inheritance.tests.InheritanceSameModelNameTests) ... ok
+
+======================================================================
+FAIL: test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W21-cand/tests/model_inheritance_regress/tests.py", line 721, in test_mti_update_grand_parent_through_child
+    self.assertEqual(updated, 2)
+AssertionError: 3 != 2
+
+======================================================================
+FAIL: test_mti_update_grand_parent_through_child_filtered (model_inheritance_regress.tests.ModelInheritanceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W21-cand/tests/model_inheritance_regress/tests.py", line 738, in test_mti_update_grand_parent_through_child_filtered
+    self.assertEqual(updated, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_mti_update_multiple_levels_and_unrelated_rows (model_inheritance_regress.tests.ModelInheritanceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W21-cand/tests/model_inheritance_regress/tests.py", line 754, in test_mti_update_multiple_levels_and_unrelated_rows
+    self.assertEqual(updated, 1)
+AssertionError: 4 != 1
+
+----------------------------------------------------------------------
+Ran 112 tests in 0.108s
+
+FAILED (failures=3, skipped=4, expected failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

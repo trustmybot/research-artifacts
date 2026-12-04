@@ -1,0 +1,173 @@
+=== tree 14053-base
+--- A: collectstatic with contrib.admin static files (the issue example)
+  post-processed lines: 142  distinct files: 128  max per file: 2
+  lines whose hashed name differs from the final manifest entry: 0
+  summary: 128 static files copied to '<tmp>/p14053_tm2fjoxo/static', 142 post-processed.
+   ["Post-processed 'admin/css/base.css' as 'admin/css/base.ef5bee008b2c.css'", "Post-processed 'admin/css/base.css' as 'admin/css/base.ef5bee008b2c.css'"]
+   ["Post-processed 'admin/css/dashboard.css' as 'admin/css/dashboard.be83f13e4369.css'", "Post-processed 'admin/css/dashboard.css' as 'admin/css/dashboard.be83f13e4369.css'"]
+--- B: post_process() yield sequence on the documents dir (direct call, as a subclass/consumer sees it)
+    ('cached/css/img/window.png', 'cached/css/img/window.acae32e4532b.png', True)
+    ('cached/css/fonts/font.eot', 'cached/css/fonts/font.b9b105392eb8.eot', True)
+    ('cached/css/fonts/font.svg', 'cached/css/fonts/font.b8d603e42714.svg', True)
+    ('cached/css/fragments.css', 'cached/css/fragments.a60c0e74834f.css', True)
+    ('cached/css/window.css', 'cached/css/window.5d5c10836967.css', True)
+    ('cached/css/ignored.css', 'cached/css/ignored.554da52152af.css', True)
+    ('cached/img/relative.png', 'cached/img/relative.acae32e4532b.png', True)
+    ('nested/css/base.css', 'nested/css/base.b595a74e1f56.css', True)
+    ('test/file.txt', 'test/file.dad0999e4f8f.txt', True)
+    ('test/camelCase.txt', 'test/camelCase.dcc960fbf12d.txt', True)
+    ('test/backup~', 'test/backup~.061cbf4138f7', True)
+    ('subdir/test.txt', 'subdir/test.b3eff404e5bb.txt', True)
+    ('cached/test.js', 'cached/test.62789ffcd280.js', True)
+    ('cached/styles.css', 'cached/styles.5e0040571e1a.css', True)
+    ('cached/import.css', 'cached/import.f53576679e5a.css', True)
+    ('cached/relative.css', 'cached/relative.ccc37118948a.css', True)
+    ('cached/url.css', 'cached/url.902310b73412.css', True)
+    ('cached/other.css', 'cached/other.d41d8cd98f00.css', True)
+    ('cached/styles_insensitive.css', 'cached/styles_insensitive.3fa427592a53.css', True)
+    ('cached/absolute.css', 'cached/absolute.eb04def9f9a4.css', True)
+    ('styles_root.css', 'styles_root.401f2509a628.css', True)
+    ('test.txt', 'test.b3eff404e5bb.txt', True)
+    ('absolute_root.css', 'absolute_root.f821df1b64f7.css', True)
+    ('cached/css/fragments.css', 'cached/css/fragments.a60c0e74834f.css', True)
+    ('cached/css/window.css', 'cached/css/window.5d5c10836967.css', True)
+    ('cached/css/ignored.css', 'cached/css/ignored.554da52152af.css', True)
+    ('nested/css/base.css', 'nested/css/base.b595a74e1f56.css', True)
+    ('cached/styles.css', 'cached/styles.5e0040571e1a.css', True)
+    ('cached/import.css', 'cached/import.f53576679e5a.css', True)
+    ('cached/relative.css', 'cached/relative.c3e9e1ea6f2e.css', True)
+    ('cached/url.css', 'cached/url.902310b73412.css', True)
+    ('cached/other.css', 'cached/other.d41d8cd98f00.css', True)
+    ('cached/styles_insensitive.css', 'cached/styles_insensitive.3fa427592a53.css', True)
+    ('cached/absolute.css', 'cached/absolute.eb04def9f9a4.css', True)
+    ('styles_root.css', 'styles_root.401f2509a628.css', True)
+    ('absolute_root.css', 'absolute_root.f821df1b64f7.css', True)
+    ('cached/css/fragments.css', 'cached/css/fragments.a60c0e74834f.css', True)
+    ('cached/css/window.css', 'cached/css/window.5d5c10836967.css', True)
+    ('cached/css/ignored.css', 'cached/css/ignored.554da52152af.css', True)
+    ('nested/css/base.css', 'nested/css/base.b595a74e1f56.css', True)
+    ('cached/styles.css', 'cached/styles.5e0040571e1a.css', True)
+    ('cached/import.css', 'cached/import.f53576679e5a.css', True)
+    ('cached/relative.css', 'cached/relative.c3e9e1ea6f2e.css', True)
+    ('cached/url.css', 'cached/url.902310b73412.css', True)
+    ('cached/other.css', 'cached/other.d41d8cd98f00.css', True)
+    ('cached/styles_insensitive.css', 'cached/styles_insensitive.3fa427592a53.css', True)
+    ('cached/absolute.css', 'cached/absolute.eb04def9f9a4.css', True)
+    ('styles_root.css', 'styles_root.401f2509a628.css', True)
+    ('absolute_root.css', 'absolute_root.f821df1b64f7.css', True)
+--- C: import loop (max post-process passes exceeded)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-base/tests/staticfiles_tests/project/loop/foo.css'", "Copying '<tmp>/audit/b9/trees/14053-base/tests/staticfiles_tests/project/loop/bar.css'", "Post-processed 'foo.css' as 'foo.60b5eb024a99.css'", "Post-processed 'bar.css' as 'bar.7a88bce26da8.css'", "Post-processed 'foo.css' as 'foo.f73c497c7e7e.css'", "Post-processed 'bar.css' as 'bar.f5a5f04b209e.css'", "Post-processed 'foo.css' as 'foo.af2edbf16365.css'", "Post-processed 'bar.css' as 'bar.00ba67c6a288.css'", "Post-processed 'foo.css' as 'foo.3233563dbcb9.css'", "Post-processed 'bar.css' as 'bar.081e03594073.css'", "Post-processed 'foo.css' as 'foo.326c00887578.css'", "Post-processed 'bar.css' as 'bar.45901c76449f.css'", "Post-processed 'foo.css' as 'foo.45427fe93d89.css'", "Post-processed 'bar.css' as 'bar.a4ae2c08866b.css'"]
+  stderr: ["Post-processing 'All' failed!"]
+  raised: RuntimeError: Max post-process passes exceeded.
+--- D: faulty css (missing @import target)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-base/tests/staticfiles_tests/project/faulty/faulty.css'"]
+  stderr: ["Post-processing 'faulty.css' failed!"]
+  raised: ValueError: The file 'missing.css' could not be found with <django.contrib.staticfiles.storage.ManifestStaticFilesStorage object at 0x10763d760>.
+--- E: subclass that calls url() (guarded) on each yielded file while iterating
+  raised: None
+   ('css (adjustable)', 'ValueError') 39
+   ('other', 'ValueError') 9
+--- F: second collectstatic run over an existing STATIC_ROOT (admin)
+  post-processed lines: 28  distinct: 14  raised: None
+--- G: subclass calling url() unguarded on each yielded .css file only, via collectstatic
+  raised: ValueError: Missing staticfiles manifest entry for 'cached/css/fragments.css'
+  url() calls that returned: 0 []
+=== exit 0
+=== tree 14053-gold
+--- A: collectstatic with contrib.admin static files (the issue example)
+  post-processed lines: 128  distinct files: 128  max per file: 1
+  lines whose hashed name differs from the final manifest entry: 0
+  summary: 128 static files copied to '<tmp>/p14053_51mk_y00/static', 128 post-processed.
+   ["Post-processed 'admin/css/base.css' as 'admin/css/base.ef5bee008b2c.css'"]
+   ["Post-processed 'admin/css/dashboard.css' as 'admin/css/dashboard.be83f13e4369.css'"]
+--- B: post_process() yield sequence on the documents dir (direct call, as a subclass/consumer sees it)
+    ('cached/css/img/window.png', 'cached/css/img/window.acae32e4532b.png', True)
+    ('cached/css/fonts/font.eot', 'cached/css/fonts/font.b9b105392eb8.eot', True)
+    ('cached/css/fonts/font.svg', 'cached/css/fonts/font.b8d603e42714.svg', True)
+    ('cached/img/relative.png', 'cached/img/relative.acae32e4532b.png', True)
+    ('test/file.txt', 'test/file.dad0999e4f8f.txt', True)
+    ('test/camelCase.txt', 'test/camelCase.dcc960fbf12d.txt', True)
+    ('test/backup~', 'test/backup~.061cbf4138f7', True)
+    ('subdir/test.txt', 'subdir/test.b3eff404e5bb.txt', True)
+    ('cached/test.js', 'cached/test.62789ffcd280.js', True)
+    ('test.txt', 'test.b3eff404e5bb.txt', True)
+    ('cached/css/fragments.css', 'cached/css/fragments.a60c0e74834f.css', True)
+    ('cached/css/window.css', 'cached/css/window.5d5c10836967.css', True)
+    ('cached/css/ignored.css', 'cached/css/ignored.554da52152af.css', True)
+    ('nested/css/base.css', 'nested/css/base.b595a74e1f56.css', True)
+    ('cached/styles.css', 'cached/styles.5e0040571e1a.css', True)
+    ('cached/import.css', 'cached/import.f53576679e5a.css', True)
+    ('cached/relative.css', 'cached/relative.c3e9e1ea6f2e.css', True)
+    ('cached/url.css', 'cached/url.902310b73412.css', True)
+    ('cached/other.css', 'cached/other.d41d8cd98f00.css', True)
+    ('cached/styles_insensitive.css', 'cached/styles_insensitive.3fa427592a53.css', True)
+    ('cached/absolute.css', 'cached/absolute.eb04def9f9a4.css', True)
+    ('styles_root.css', 'styles_root.401f2509a628.css', True)
+    ('absolute_root.css', 'absolute_root.f821df1b64f7.css', True)
+--- C: import loop (max post-process passes exceeded)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-gold/tests/staticfiles_tests/project/loop/foo.css'", "Copying '<tmp>/audit/b9/trees/14053-gold/tests/staticfiles_tests/project/loop/bar.css'"]
+  stderr: ["Post-processing 'All' failed!"]
+  raised: RuntimeError: Max post-process passes exceeded.
+--- D: faulty css (missing @import target)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-gold/tests/staticfiles_tests/project/faulty/faulty.css'"]
+  stderr: ["Post-processing 'faulty.css' failed!"]
+  raised: ValueError: The file 'missing.css' could not be found with <django.contrib.staticfiles.storage.ManifestStaticFilesStorage object at 0x10b18c760>.
+--- E: subclass that calls url() (guarded) on each yielded file while iterating
+  raised: None
+   ('css (adjustable)', 'True') 13
+   ('other', 'ValueError') 9
+--- F: second collectstatic run over an existing STATIC_ROOT (admin)
+  post-processed lines: 14  distinct: 14  raised: None
+--- G: subclass calling url() unguarded on each yielded .css file only, via collectstatic
+  raised: None
+  url() calls that returned: 13 [('cached/css/fragments.css', '/static/cached/css/fragments.a60c0e74834f.css'), ('cached/css/window.css', '/static/cached/css/window.5d5c10836967.css')]
+=== exit 0
+=== tree 14053-P13
+--- A: collectstatic with contrib.admin static files (the issue example)
+  post-processed lines: 128  distinct files: 128  max per file: 1
+  lines whose hashed name differs from the final manifest entry: 0
+  summary: 128 static files copied to '<tmp>/p14053_mr5j3em_/static', 128 post-processed.
+   ["Post-processed 'admin/css/base.css' as 'admin/css/base.ef5bee008b2c.css'"]
+   ["Post-processed 'admin/css/dashboard.css' as 'admin/css/dashboard.be83f13e4369.css'"]
+--- B: post_process() yield sequence on the documents dir (direct call, as a subclass/consumer sees it)
+    ('cached/css/img/window.png', 'cached/css/img/window.acae32e4532b.png', True)
+    ('cached/css/fonts/font.eot', 'cached/css/fonts/font.b9b105392eb8.eot', True)
+    ('cached/css/fonts/font.svg', 'cached/css/fonts/font.b8d603e42714.svg', True)
+    ('cached/img/relative.png', 'cached/img/relative.acae32e4532b.png', True)
+    ('test/file.txt', 'test/file.dad0999e4f8f.txt', True)
+    ('test/camelCase.txt', 'test/camelCase.dcc960fbf12d.txt', True)
+    ('test/backup~', 'test/backup~.061cbf4138f7', True)
+    ('subdir/test.txt', 'subdir/test.b3eff404e5bb.txt', True)
+    ('cached/test.js', 'cached/test.62789ffcd280.js', True)
+    ('test.txt', 'test.b3eff404e5bb.txt', True)
+    ('cached/css/fragments.css', 'cached/css/fragments.a60c0e74834f.css', True)
+    ('cached/css/window.css', 'cached/css/window.5d5c10836967.css', True)
+    ('cached/css/ignored.css', 'cached/css/ignored.554da52152af.css', True)
+    ('nested/css/base.css', 'nested/css/base.b595a74e1f56.css', True)
+    ('cached/styles.css', 'cached/styles.5e0040571e1a.css', True)
+    ('cached/import.css', 'cached/import.f53576679e5a.css', True)
+    ('cached/relative.css', 'cached/relative.c3e9e1ea6f2e.css', True)
+    ('cached/url.css', 'cached/url.902310b73412.css', True)
+    ('cached/other.css', 'cached/other.d41d8cd98f00.css', True)
+    ('cached/styles_insensitive.css', 'cached/styles_insensitive.3fa427592a53.css', True)
+    ('cached/absolute.css', 'cached/absolute.eb04def9f9a4.css', True)
+    ('styles_root.css', 'styles_root.401f2509a628.css', True)
+    ('absolute_root.css', 'absolute_root.f821df1b64f7.css', True)
+--- C: import loop (max post-process passes exceeded)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-P13/tests/staticfiles_tests/project/loop/foo.css'", "Copying '<tmp>/audit/b9/trees/14053-P13/tests/staticfiles_tests/project/loop/bar.css'", "Post-processed 'foo.css' as 'foo.45427fe93d89.css'", "Post-processed 'bar.css' as 'bar.a4ae2c08866b.css'"]
+  stderr: ["Post-processing 'All' failed!"]
+  raised: RuntimeError: Max post-process passes exceeded.
+--- D: faulty css (missing @import target)
+  stdout: ["Copying '<tmp>/audit/b9/trees/14053-P13/tests/staticfiles_tests/project/faulty/faulty.css'"]
+  stderr: ["Post-processing 'faulty.css' failed!"]
+  raised: ValueError: The file 'missing.css' could not be found with <django.contrib.staticfiles.storage.ManifestStaticFilesStorage object at 0x107168760>.
+--- E: subclass that calls url() (guarded) on each yielded file while iterating
+  raised: None
+   ('css (adjustable)', 'ValueError') 13
+   ('other', 'ValueError') 9
+--- F: second collectstatic run over an existing STATIC_ROOT (admin)
+  post-processed lines: 14  distinct: 14  raised: None
+--- G: subclass calling url() unguarded on each yielded .css file only, via collectstatic
+  raised: ValueError: Missing staticfiles manifest entry for 'cached/css/fragments.css'
+  url() calls that returned: 0 []
+=== exit 0

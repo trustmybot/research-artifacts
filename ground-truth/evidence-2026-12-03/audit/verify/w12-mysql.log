@@ -1,0 +1,19 @@
+VERSION()
+26.10.0
+option file: user, password, database and socket set; Django settings: NAME='' USER='' PASSWORD='' OPTIONS={'read_default_file': my.cnf}
+===== base
+django 4.0 | mysqlclient (2, 2, 7, 'final', 0) | client lib 26.10.0
+connect kwargs: {'charset': 'utf8', 'read_default_file': '/var/folders/bn/xnw38wz5697c2m0cykr9528m0000gn/T//w12my/my.cnf'}
+connected: ('w12@localhost', 'w12db', '26.10.0')
+===== gold
+django 4.0 | mysqlclient (2, 2, 7, 'final', 0) | client lib 26.10.0
+connect kwargs: {'charset': 'utf8', 'read_default_file': '/var/folders/bn/xnw38wz5697c2m0cykr9528m0000gn/T//w12my/my.cnf'}
+connected: ('w12@localhost', 'w12db', '26.10.0')
+===== P20
+django 4.0 | mysqlclient (2, 2, 7, 'final', 0) | client lib 26.10.0
+connect kwargs: {'charset': 'utf8', 'read_default_file': '/var/folders/bn/xnw38wz5697c2m0cykr9528m0000gn/T//w12my/my.cnf'}
+connected: ('w12@localhost', 'w12db', '26.10.0')
+===== W12
+django 4.0 | mysqlclient (2, 2, 7, 'final', 0) | client lib 26.10.0
+connect kwargs: {'charset': 'utf8', 'database': '', 'password': '', 'read_default_file': '/var/folders/bn/xnw38wz5697c2m0cykr9528m0000gn/T//w12my/my.cnf'}
+RAISED OperationalError (1045, "Access denied for user 'w12'@'localhost' (using password: NO)")

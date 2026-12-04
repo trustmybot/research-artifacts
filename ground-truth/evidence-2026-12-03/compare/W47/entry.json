@@ -1,0 +1,18 @@
+{"sheet": "W47", "instance": "django__django-15467", "agent": "20250519_trae",
+"differences": [
+{"where": "django/contrib/admin/options.py BaseModelAdmin.formfield_for_foreignkey",
+ "gold": "Keeps any caller-supplied empty_label, including '' or None, via kwargs.get('empty_label', _('None')).",
+ "candidate": "Uses kwargs.get('empty_label') or _('None'), so a falsy caller value ('' or None) is replaced by 'None'.",
+ "kind": "result",
+ "input": "ModelAdmin on admin_widgets.Inventory with radio_fields={'parent': VERTICAL} whose formfield_for_foreignkey sets kwargs['empty_label'] to '' and to None; read formfield.empty_label",
+ "base": "'' -> 'None'; None -> 'None' (custom 'Custom' -> 'None')",
+ "gold_outcome": "'' -> ''; None -> None; 'Custom' -> 'Custom'",
+ "candidate_outcome": "'' -> 'None'; None -> 'None'; 'Custom' -> 'Custom'",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W47/probe.log"]},
+{"where": "django/contrib/admin/options.py BaseModelAdmin.formfield_for_foreignkey",
+ "gold": "Wraps the expression across lines with double quotes.",
+ "candidate": "Single long line with single-quoted key.",
+ "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+],
+"summary": "The candidate honours a truthy custom empty_label like gold but replaces an explicit '' or None with 'None', where gold keeps it. Otherwise the change is the same line in the same function."}

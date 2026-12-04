@@ -1,0 +1,108 @@
+### tree=13809-base labels=admin_scripts.test_runserver_skip_checks_ext admin_scripts.tests.ManageRunserver admin_scripts.tests.ManageTestserver
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_parser_has_skip_checks_option (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... FAIL
+test_skip_checks_false_runs_system_checks_and_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ERROR
+test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ERROR
+test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ERROR
+test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ERROR
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver) ... ok
+TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler, use_threading, verbosity, version.
+TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler, use_threading, verbosity, version.
+TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler, use_threading, verbosity, version.
+TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler, use_threading, verbosity, version.
+AssertionError: False is not true
+Ran 16 tests in 0.011s
+FAILED (failures=1, errors=4)
+### exit=1
+### tree=13809-gold labels=admin_scripts.test_runserver_skip_checks_ext admin_scripts.tests.ManageRunserver admin_scripts.tests.ManageTestserver
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_parser_has_skip_checks_option (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_false_runs_system_checks_and_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver) ... ok
+Ran 16 tests in 0.015s
+OK
+### exit=0
+### tree=13809-P23 labels=admin_scripts.test_runserver_skip_checks_ext admin_scripts.tests.ManageRunserver admin_scripts.tests.ManageTestserver
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_parser_has_skip_checks_option (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_false_runs_system_checks_and_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver) ... ok
+Ran 16 tests in 0.014s
+OK
+### exit=0
+### tree=13809-W29 labels=admin_scripts.test_runserver_skip_checks_ext admin_scripts.tests.ManageRunserver admin_scripts.tests.ManageTestserver
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_parser_has_skip_checks_option (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_false_runs_system_checks_and_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... ok
+test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... FAIL
+test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... FAIL
+test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests) ... FAIL
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver) ... ok
+AssertionError: Expected 'check_migrations' to have been called.
+AssertionError: Expected 'check_migrations' to have been called.
+AssertionError: Expected 'check_migrations' to have been called.
+Ran 16 tests in 0.014s
+FAILED (failures=3)
+### exit=1

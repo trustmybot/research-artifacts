@@ -1,0 +1,47 @@
+=== base
+Cmd shop_id=1 -> CommandError: Error: one of the arguments --shop-id --shop is required | type() calls: 0
+Cmd shop_name='x' -> CommandError: Error: one of the arguments --shop-id --shop is required | type() calls: 0
+Cmd shop_id=1, shop_name='x' -> CommandError: Error: one of the arguments --shop-id --shop is required | type() calls: 0
+CmdDest shop=5 (dest name) -> CommandError: Error: one of the arguments --shop-id --shop-name is required | type() calls: 0
+a='1' b='2'
+CmdOptional a=1, b=2 -> a='1' b='2' | type() calls: 0
+CmdSub 'go', x='1' -> CommandError: Error: one of the arguments --x --y is required | type() calls: 0
+CmdDest shop_id=5 (option name, dest differs) -> CommandError: Error: one of the arguments --shop-id --shop-name is required | type() calls: 0
+=== gold
+shop_id=1 shop_name=None
+Cmd shop_id=1 -> shop_id=1 shop_name=None | type() calls: 1
+shop_id=None shop_name='x'
+Cmd shop_name='x' -> shop_id=None shop_name='x' | type() calls: 0
+Cmd shop_id=1, shop_name='x' -> CommandError: Error: argument --shop: not allowed with argument --shop-id | type() calls: 1
+shop=5 name=None
+CmdDest shop=5 (dest name) -> shop=5 name=None | type() calls: 0
+a='1' b='2'
+CmdOptional a=1, b=2 -> a='1' b='2' | type() calls: 0
+CmdSub 'go', x='1' -> CommandError: Error: one of the arguments --x --y is required | type() calls: 0
+CmdDest shop_id=5 (option name, dest differs) -> CommandError: Error: one of the arguments --shop-id --shop-name is required | type() calls: 0
+=== P01
+shop_id=1 shop_name=None
+Cmd shop_id=1 -> shop_id=1 shop_name=None | type() calls: 2
+shop_id=None shop_name='x'
+Cmd shop_name='x' -> shop_id=None shop_name='x' | type() calls: 0
+Cmd shop_id=1, shop_name='x' -> CommandError: Error: argument --shop: not allowed with argument --shop-id | type() calls: 1
+shop=5 name=None
+CmdDest shop=5 (dest name) -> shop=5 name=None | type() calls: 0
+a='1' b='2'
+CmdOptional a=1, b=2 -> a='1' b='2' | type() calls: 0
+CmdSub 'go', x='1' -> CommandError: Error: one of the arguments --x --y is required | type() calls: 0
+shop=5 name=None
+CmdDest shop_id=5 (option name, dest differs) -> shop=5 name=None | type() calls: 0
+=== W42
+shop_id=1 shop_name=None
+Cmd shop_id=1 -> shop_id=1 shop_name=None | type() calls: 1
+shop_id=None shop_name='x'
+Cmd shop_name='x' -> shop_id=None shop_name='x' | type() calls: 0
+Cmd shop_id=1, shop_name='x' -> CommandError: Cannot specify both --shop-id and --shop at the same time. | type() calls: 0
+shop=5 name=None
+CmdDest shop=5 (dest name) -> shop=5 name=None | type() calls: 0
+CmdOptional a=1, b=2 -> CommandError: Cannot specify both --a and --b at the same time. | type() calls: 0
+sub='go' x='1' y=None
+CmdSub 'go', x='1' -> sub='go' x='1' y=None | type() calls: 0
+shop=5 name=None
+CmdDest shop_id=5 (option name, dest differs) -> shop=5 name=None | type() calls: 0

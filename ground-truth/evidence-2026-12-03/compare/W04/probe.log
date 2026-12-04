@@ -1,0 +1,37 @@
+=== tree <tmp>/audit/b13/15278/base
+OneToOneField(null=True)               -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+ForeignKey(null=True, unique=True)     -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+CharField(null=True, unique=True)      -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+IntegerField(null=True, unique=True)   -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+IntegerField(null=True)                -> ok | queries=6 remake=False
+    unique constraint on column: False
+=== tree <tmp>/audit/b13/15278/gold
+OneToOneField(null=True)               -> ok | queries=9 remake=True
+    unique constraint on column: True
+ForeignKey(null=True, unique=True)     -> ok | queries=9 remake=True
+    unique constraint on column: True
+CharField(null=True, unique=True)      -> ok | queries=9 remake=True
+    unique constraint on column: True
+IntegerField(null=True, unique=True)   -> ok | queries=9 remake=True
+    unique constraint on column: True
+IntegerField(null=True)                -> ok | queries=6 remake=False
+    unique constraint on column: False
+=== tree <tmp>/audit/b13/15278/cand_P11
+OneToOneField(null=True)               -> ok | queries=9 remake=True
+    unique constraint on column: True
+ForeignKey(null=True, unique=True)     -> ok | queries=9 remake=True
+    unique constraint on column: True
+CharField(null=True, unique=True)      -> ok | queries=9 remake=True
+    unique constraint on column: True
+IntegerField(null=True, unique=True)   -> ok | queries=9 remake=True
+    unique constraint on column: True
+IntegerField(null=True)                -> ok | queries=6 remake=False
+    unique constraint on column: False
+=== tree <tmp>/audit/b13/15278/cand_W04
+OneToOneField(null=True)               -> ok | queries=9 remake=True
+    unique constraint on column: True
+ForeignKey(null=True, unique=True)     -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+CharField(null=True, unique=True)      -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+IntegerField(null=True, unique=True)   -> EXC OperationalError: Cannot add a UNIQUE column | queries=6 remake=False
+IntegerField(null=True)                -> ok | queries=6 remake=False
+    unique constraint on column: False

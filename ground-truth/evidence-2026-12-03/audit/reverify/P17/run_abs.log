@@ -1,0 +1,126 @@
+### tree=<tmp>/audit/b10/trees/P17-gold labels=utils_tests.test_orderedset_reversed utils_tests.test_datastructures
+test_multiple_reversed_iterators_independent (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_after_mutations (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_empty (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_exhaustion (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_iterator_type (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_matches_python_reversal_of_forward_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_raises_on_size_change_during_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_singleton (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_with_duplicates_in_init (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_copy (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_create_with_invalid_key (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_create_with_invalid_values (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_del (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_dict (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_equal (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_getitem (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_in (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_items (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_list (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_repr (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_set (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_str (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_dictwrapper (utils_tests.test_datastructures.DictWrapperTests) ... ok
+test_custom_warning (utils_tests.test_datastructures.ImmutableListTests) ... ok
+test_sort (utils_tests.test_datastructures.ImmutableListTests) ... ok
+test_appendlist (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_copy (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_deepcopy (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_dict_translation (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_default (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_doesnt_mutate (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_none_empty_values (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_internal_getlist_does_mutate (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_multivaluedict (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_pickle (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_repr (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_setdefault (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_setitem (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_dict_arg (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_kwargs (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_multivaluedict_arg (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_no_args (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_raises_correct_exceptions (utils_tests.test_datastructures.MultiValueDictTests) ... Testing against Django installed in '<tmp>/audit/b10/trees/P17-gold/django'
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_update_too_many_args (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_with_empty_iterable (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_with_iterable_of_pairs (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_bool (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_contains (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_discard (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_init_with_iterable (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_len (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_remove (utils_tests.test_datastructures.OrderedSetTests) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.002s
+
+OK
+### exit=0
+### tree=<tmp>/audit/b10/trees/P17-candidate labels=utils_tests.test_orderedset_reversed utils_tests.test_datastructures
+Testing against Django installed in '<tmp>/audit/b10/trees/P17-candidate/django'
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_multiple_reversed_iterators_independent (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_after_mutations (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_empty (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_exhaustion (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_iterator_type (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_matches_python_reversal_of_forward_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_raises_on_size_change_during_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_singleton (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_reversed_with_duplicates_in_init (utils_tests.test_orderedset_reversed.OrderedSetReversedTests) ... ok
+test_copy (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_create_with_invalid_key (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_create_with_invalid_values (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_del (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_dict (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_equal (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_getitem (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_in (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_items (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_list (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_repr (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_set (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_str (utils_tests.test_datastructures.CaseInsensitiveMappingTests) ... ok
+test_dictwrapper (utils_tests.test_datastructures.DictWrapperTests) ... ok
+test_custom_warning (utils_tests.test_datastructures.ImmutableListTests) ... ok
+test_sort (utils_tests.test_datastructures.ImmutableListTests) ... ok
+test_appendlist (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_copy (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_deepcopy (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_dict_translation (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_default (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_doesnt_mutate (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_getlist_none_empty_values (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_internal_getlist_does_mutate (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_multivaluedict (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_pickle (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_repr (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_setdefault (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_setitem (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_dict_arg (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_kwargs (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_multivaluedict_arg (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_no_args (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_raises_correct_exceptions (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_too_many_args (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_with_empty_iterable (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_update_with_iterable_of_pairs (utils_tests.test_datastructures.MultiValueDictTests) ... ok
+test_bool (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_contains (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_discard (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_init_with_iterable (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_len (utils_tests.test_datastructures.OrderedSetTests) ... ok
+test_remove (utils_tests.test_datastructures.OrderedSetTests) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.002s
+
+OK
+### exit=0

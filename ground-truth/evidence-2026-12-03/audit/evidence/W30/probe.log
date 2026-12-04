@@ -1,0 +1,18 @@
+### W30-base: filtered_relation.test_b14_probe
+OK
+PROBE issue shape: alias x2 on book__editor + Case/When fallback [expect Alice->y? per author rows] -> [('Alice', None), ('Alice', 'y'), ('Jane', None)]
+PROBE nested book__editor x2, annotate both names -> [('Alice', None, None), ('Alice', 'x', 'x'), ('Jane', 'x', 'x')]
+PROBE reverse FK, filter(fp__title, fr__title) [expect ['Alice']] -> []
+PROBE reverse FK, filter(alice__isnull=True, jane__isnull=False) [expect ['Jane']] -> []
+### W30-gold: filtered_relation.test_b14_probe
+OK
+PROBE issue shape: alias x2 on book__editor + Case/When fallback [expect Alice->y? per author rows] -> [('Alice', 'x'), ('Alice', 'y'), ('Jane', 'x')]
+PROBE nested book__editor x2, annotate both names -> [('Alice', None, 'y'), ('Alice', 'x', None), ('Jane', 'x', None)]
+PROBE reverse FK, filter(fp__title, fr__title) [expect ['Alice']] -> ['Alice']
+PROBE reverse FK, filter(alice__isnull=True, jane__isnull=False) [expect ['Jane']] -> ['Jane']
+### W30-cand: filtered_relation.test_b14_probe
+OK
+PROBE issue shape: alias x2 on book__editor + Case/When fallback [expect Alice->y? per author rows] -> OperationalError: ON clause references tables to its right
+PROBE nested book__editor x2, annotate both names -> OperationalError: ON clause references tables to its right
+PROBE reverse FK, filter(fp__title, fr__title) [expect ['Alice']] -> []
+PROBE reverse FK, filter(alice__isnull=True, jane__isnull=False) [expect ['Jane']] -> []

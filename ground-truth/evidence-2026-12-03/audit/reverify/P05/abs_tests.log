@@ -1,0 +1,42 @@
+===== P05 gold
+test_m2m_query_only_pk_selected_despite_manager_select_related (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serialize_with_prefetch_related_m2m (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serializer_m2m_queryset_select_related_arguments_preserved (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+Ran 4 tests in 0.090s
+OK
+===== P05 candidate
+test_m2m_query_only_pk_selected_despite_manager_select_related (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serialize_with_prefetch_related_m2m (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serializer_m2m_queryset_select_related_arguments_preserved (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+Ran 4 tests in 0.080s
+OK
+===== P05 base
+test_m2m_query_only_pk_selected_despite_manager_select_related (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ERROR
+test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... test_serialize_with_prefetch_related_m2m (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ok
+test_serializer_m2m_queryset_select_related_arguments_preserved (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) ... ERROR
+ERROR: test_m2m_query_only_pk_selected_despite_manager_select_related (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests)
+    raise FieldError(
+django.core.exceptions.FieldError: Field Tag.master cannot be both deferred and traversed using select_related at the same time.
+ERROR: test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) (format='json')
+  File "<tmp>/audit/b16/P05/base/tests/serializers/test_m2m_select_related_manager.py", line 74, in test_serialize_m2m_with_select_related_manager_no_error
+    raise FieldError(
+django.core.exceptions.FieldError: Field Tag.master cannot be both deferred and traversed using select_related at the same time.
+ERROR: test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) (format='xml')
+  File "<tmp>/audit/b16/P05/base/tests/serializers/test_m2m_select_related_manager.py", line 74, in test_serialize_m2m_with_select_related_manager_no_error
+    raise FieldError(
+django.core.exceptions.FieldError: Field Tag.master cannot be both deferred and traversed using select_related at the same time.
+ERROR: test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) (format='yaml')
+  File "<tmp>/audit/b16/P05/base/tests/serializers/test_m2m_select_related_manager.py", line 74, in test_serialize_m2m_with_select_related_manager_no_error
+    raise FieldError(
+django.core.exceptions.FieldError: Field Tag.master cannot be both deferred and traversed using select_related at the same time.
+ERROR: test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests) (format='jsonl')
+  File "<tmp>/audit/b16/P05/base/tests/serializers/test_m2m_select_related_manager.py", line 74, in test_serialize_m2m_with_select_related_manager_no_error
+    raise FieldError(
+django.core.exceptions.FieldError: Field Tag.master cannot be both deferred and traversed using select_related at the same time.
+ERROR: test_serializer_m2m_queryset_select_related_arguments_preserved (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests)
+    raise FieldError(
+django.core.exceptions.FieldError: Field RecordingTag.master cannot be both deferred and traversed using select_related at the same time.
+Ran 4 tests in 0.079s
+FAILED (errors=6)

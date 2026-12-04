@@ -1,0 +1,88 @@
+=================== gold: SWE-ABS file
+ok
+test_in_lookup_plain_list (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_plain_tuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+Ran 9 tests in 0.006s
+OK
+=================== gold: shared probe
+name__in=['abc']                              ['abc']
+name__in=('abc',)                             ['abc']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        ['a', 'ab', 'abc', 'b']
+name__in=R('abc','xy')                        ['abc', 'xy']
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'list'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['abc']
+resolve_lookup_value([1, 2])                  [1, 2]
+resolve_lookup_value([5])                     [5]
+resolve_lookup_value([[1, 2]])                [[1, 2]]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (abc)
+=================== gold: type probe
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          [2, 3, 4, 5]
+tuple subclass with _make only, range (2, 5)            'EXC TypeError: tuple expected at most 1 argument, got 2'
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'MyList'
+resolve structseq type                                  'struct_time'
+=================== P25: SWE-ABS file
+test_in_lookup_namedtuple (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_in_lookup_plain_list (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_range_lookup_plain_tuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ok
+Ran 9 tests in 0.007s
+OK
+=================== P25: shared probe
+name__in=['abc']                              ['abc']
+name__in=('abc',)                             ['abc']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        ['a', 'ab', 'abc', 'b']
+name__in=R('abc','xy')                        ['abc', 'xy']
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'list'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['abc']
+resolve_lookup_value([1, 2])                  [1, 2]
+resolve_lookup_value([5])                     [5]
+resolve_lookup_value([[1, 2]])                [[1, 2]]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (abc)
+=================== P25: type probe
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          'EXC TypeError: tuple expected at most 1 argument, got 2'
+tuple subclass with _make only, range (2, 5)            [2, 3, 4, 5]
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'MyList'
+resolve structseq type                                  'struct_time'

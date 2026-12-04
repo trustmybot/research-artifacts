@@ -1,0 +1,19 @@
+{"sheet": "W13", "instance": "django__django-11276", "agent": "20251215_livesweagent_claude-opus-4-5",
+ "differences": [
+  {"where": "django/utils/html.py urlize (trim_punctuation and URL building)",
+   "gold": "Replaces the local unescape() helper with html.unescape(), which decodes every HTML5 named and numeric entity, including ones without a trailing semicolon.",
+   "candidate": "Keeps the local unescape() helper, which only decodes &amp; &lt; &gt; &quot; &#39;, and adds &#x27;.",
+   "kind": "result",
+   "input": "urlize('http://example.com/?q=&eacute;t&eacute;') and urlize('http://example.com/?a=1&amp;lt;2')",
+   "base": "href 'http://example.com/?q=&amp;eacute%3Bt=&amp;eacute=' with trailing ';' moved out of the link; href '...?a=1%3C2'",
+   "gold_outcome": "href 'http://example.com/?q=%C3%A9t%C3%A9' with the whole text linked; href '...?a=1&amp;lt%3B2=' (single decode)",
+   "candidate_outcome": "same as base: href '...?q=&amp;eacute%3Bt=&amp;eacute=' and trailing ';' outside the link; href '...?a=1%3C2' (double decode)",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W13/probe.log"]},
+  {"where": "django/utils/html.py urlize.unescape",
+   "gold": "Deletes the nested unescape() helper.",
+   "candidate": "Keeps it with one more .replace() call.",
+   "kind": "form",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "escape() is identical in gold and the candidate: both switch to html.escape and output &#x27; for apostrophes. In urlize the candidate keeps the narrow hand-written unescape, so named entities such as &eacute; or &nbsp; and doubly escaped text are handled as in base, not as in gold."}

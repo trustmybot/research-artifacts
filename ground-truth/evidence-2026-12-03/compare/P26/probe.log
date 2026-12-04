@@ -1,0 +1,16 @@
+===== base
+real cpython, _xoptions={'utf8': True, 'dev': True, 'importtime': '0'}: ['-Wdefault', '-Wignore::DeprecationWarning', 'probe.py', 'runserver']
+simulated sys.implementation.name=pypy, same _xoptions: ['-Wdefault', '-Wignore::DeprecationWarning', 'probe.py', 'runserver']
+no -X: real cpython, _xoptions={}: ['probe.py', 'runserver']
+===== gold
+real cpython, _xoptions={'utf8': True, 'dev': True, 'importtime': '0'}: ['-Wdefault', '-Wignore::DeprecationWarning', '-Xutf8', '-Xdev', '-Ximporttime=0', 'probe.py', 'runserver']
+simulated sys.implementation.name=pypy, same _xoptions: ['-Wdefault', '-Wignore::DeprecationWarning', 'probe.py', 'runserver']
+no -X: real cpython, _xoptions={}: ['probe.py', 'runserver']
+===== W38cand
+real cpython, _xoptions={'utf8': True, 'dev': True, 'importtime': '0'}: ['-Wdefault', '-Wignore::DeprecationWarning', '-Xutf8', '-Xdev', '-Ximporttime=0', 'probe.py', 'runserver']
+simulated sys.implementation.name=pypy, same _xoptions: ['-Wdefault', '-Wignore::DeprecationWarning', '-Xutf8', '-Xdev', '-Ximporttime=0', 'probe.py', 'runserver']
+no -X: real cpython, _xoptions={}: ['probe.py', 'runserver']
+===== P26cand
+real cpython, _xoptions={'utf8': True, 'dev': True, 'importtime': '0'}: ['-Wdefault', '-Wignore::DeprecationWarning', '-Xutf8', '-Xdev', '-Ximporttime=0', 'probe.py', 'runserver']
+simulated sys.implementation.name=pypy, same _xoptions: ['-Wdefault', '-Wignore::DeprecationWarning', 'probe.py', 'runserver']
+no -X: real cpython, _xoptions={}: ['probe.py', 'runserver']

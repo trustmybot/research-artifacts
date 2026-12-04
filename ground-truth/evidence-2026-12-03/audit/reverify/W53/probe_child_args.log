@@ -1,0 +1,88 @@
+=== tree 13837-base
+--- python -m django
+    ARGS=["<py>", "-m", "django", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg (package with __main__)
+    ARGS=["<py>", "/private<proj>/mypkg/__main__.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg.cli (plain module)
+    ARGS=["<py>", "/private<proj>/mypkg/cli.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m clipkg.cli (plain module, package has no __main__)
+    ARGS=["<py>", "/private<proj>/clipkg/cli.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python manage.py
+    ARGS=["<py>", "manage.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python dirapp/ (directory)
+    ARGS=["<py>", "dirapp", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python zapp.zip (zipfile)
+    ARGS=["<py>", "zapp.zip", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -Wall -m mypkg
+    ARGS=["<py>", "-Wall", "/private<proj>/mypkg/__main__.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- SWE-ABS failing-test inputs, with a real importlib ModuleSpec in place of SimpleNamespace(parent=...)
+    SimpleNamespace -> raised RuntimeError Script /path/to/django/__main__.py does not exist.
+    ModuleSpec -> raised RuntimeError Script /path/to/django/__main__.py does not exist.
+=== exit 0
+=== tree 13837-gold
+--- python -m django
+    ARGS=["<py>", "-m", "django", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg (package with __main__)
+    ARGS=["<py>", "-m", "mypkg", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg.cli (plain module)
+    ARGS=["<py>", "-m", "mypkg", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m clipkg.cli (plain module, package has no __main__)
+    ARGS=["<py>", "-m", "clipkg", "childargs"]
+    re-run of returned argv starts the command again: False
+     ["<scratch>/audit/cache/venv/py3.8/bin/python: No module named clipkg.__main__; 'clipkg' is a package and cannot be directly executed"]
+--- python manage.py
+    ARGS=["<py>", "manage.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python dirapp/ (directory)
+    ARGS=["<py>", "dirapp", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python zapp.zip (zipfile)
+    ARGS=["<py>", "zapp.zip", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -Wall -m mypkg
+    ARGS=["<py>", "-Wall", "-m", "mypkg", "childargs"]
+    re-run of returned argv starts the command again: True
+--- SWE-ABS failing-test inputs, with a real importlib ModuleSpec in place of SimpleNamespace(parent=...)
+    SimpleNamespace -> ['<py>', '-m', 'django', 'runserver']
+    ModuleSpec -> ['<py>', '-m', 'django', 'runserver']
+=== exit 0
+=== tree 13837-W53
+--- python -m django
+    ARGS=["<py>", "-m", "django", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg (package with __main__)
+    ARGS=["<py>", "-m", "mypkg", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m mypkg.cli (plain module)
+    ARGS=["<py>", "/private<proj>/mypkg/cli.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -m clipkg.cli (plain module, package has no __main__)
+    ARGS=["<py>", "/private<proj>/clipkg/cli.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python manage.py
+    ARGS=["<py>", "manage.py", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python dirapp/ (directory)
+    ARGS=["<py>", "dirapp", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python zapp.zip (zipfile)
+    ARGS=["<py>", "zapp.zip", "childargs"]
+    re-run of returned argv starts the command again: True
+--- python -Wall -m mypkg
+    ARGS=["<py>", "-Wall", "-m", "mypkg", "childargs"]
+    re-run of returned argv starts the command again: True
+--- SWE-ABS failing-test inputs, with a real importlib ModuleSpec in place of SimpleNamespace(parent=...)
+    SimpleNamespace -> raised AttributeError 'types.SimpleNamespace' object has no attribute 'name'
+    ModuleSpec -> ['<py>', '-m', 'django', 'runserver']
+=== exit 0

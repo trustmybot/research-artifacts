@@ -1,0 +1,68 @@
+===== P05 gold
+serialize python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]}
+serialize xml -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="name" type="CharField">p</field><field name="nn" rel="ManyToManyRel" to="p05app.tagnn"><object pk="1"></object></field><field name="nl" rel="ManyToManyRel" to="p05app.tagnull"><object pk="1"></object><object pk="2"></object></field><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object></field><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="1"></object></field><field name="nk" rel="ManyToManyRel" to="p05app.nktag"><object pk="1"></object></field></object></django-objects>
+serialize json -> [{"model": "p05app.parent", "pk": 1, "fields": {"name": "p", "nn": [1], "nl": [1, 2], "act": [1], "plain": [1], "nk": [1]}}]
+natural keys python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [('nk',)]}
+natural keys xml -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="name" type="CharField">p</field><field name="nn" rel="ManyToManyRel" to="p05app.tagnn"><object pk="1"></object></field><field name="nl" rel="ManyToManyRel" to="p05app.tagnull"><object pk="1"></object><object pk="2"></object></field><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object></field><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="1"></object></field><field name="nk" rel="ManyToManyRel" to="p05app.nktag"><object><natural>nk</natural></object></field></object></django-objects>
+SQL: SELECT "p05app_tagnn"."id", "p05app_master"."id", "p05app_master"."name" FROM "p05app_tagnn" INNER JOIN "p05app_parent_nn" ON ("p05app_tagnn"."id" = "p05app_parent_nn"."tagnn_id") INNER JOIN "p05app_master" ON ("p05app_tagnn"."master_id" = "p05app_master"."id") WHERE "p05app_parent_nn"."parent_id" = 1
+SQL: SELECT "p05app_tagnull"."id" FROM "p05app_tagnull" INNER JOIN "p05app_parent_nl" ON ("p05app_tagnull"."id" = "p05app_parent_nl"."tagnull_id") WHERE "p05app_parent_nl"."parent_id" = 1
+SQL: SELECT "p05app_tagactive"."id" FROM "p05app_tagactive" INNER JOIN "p05app_parent_act" ON ("p05app_tagactive"."id" = "p05app_parent_act"."tagactive_id") WHERE ("p05app_tagactive"."active" AND "p05app_parent_act"."parent_id" = 1)
+SQL: SELECT "p05app_plaintag"."id", "p05app_master"."id", "p05app_master"."name" FROM "p05app_plaintag" INNER JOIN "p05app_parent_plain" ON ("p05app_plaintag"."id" = "p05app_parent_plain"."plaintag_id") INNER JOIN "p05app_master" ON ("p05app_plaintag"."master_id" = "p05app_master"."id") WHERE "p05app_parent_plain"."parent_id" = 1
+SQL: SELECT "p05app_nktag"."id", "p05app_master"."id", "p05app_master"."name" FROM "p05app_nktag" INNER JOIN "p05app_parent_nk" ON ("p05app_nktag"."id" = "p05app_parent_nk"."nktag_id") INNER JOIN "p05app_master" ON ("p05app_nktag"."master_id" = "p05app_master"."id") WHERE "p05app_parent_nk"."parent_id" = 1
+query count: 5
+other-db python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]}
+roundtrip deserialize -> [(1, {'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]})]
+===== P05 candidate
+serialize python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]}
+serialize xml -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="name" type="CharField">p</field><field name="nn" rel="ManyToManyRel" to="p05app.tagnn"><object pk="1"></object></field><field name="nl" rel="ManyToManyRel" to="p05app.tagnull"><object pk="1"></object><object pk="2"></object></field><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object></field><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="1"></object></field><field name="nk" rel="ManyToManyRel" to="p05app.nktag"><object pk="1"></object></field></object></django-objects>
+serialize json -> [{"model": "p05app.parent", "pk": 1, "fields": {"name": "p", "nn": [1], "nl": [1, 2], "act": [1], "plain": [1], "nk": [1]}}]
+natural keys python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [('nk',)]}
+natural keys xml -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="name" type="CharField">p</field><field name="nn" rel="ManyToManyRel" to="p05app.tagnn"><object pk="1"></object></field><field name="nl" rel="ManyToManyRel" to="p05app.tagnull"><object pk="1"></object><object pk="2"></object></field><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object></field><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="1"></object></field><field name="nk" rel="ManyToManyRel" to="p05app.nktag"><object><natural>nk</natural></object></field></object></django-objects>
+SQL: SELECT "p05app_tagnn"."id" FROM "p05app_tagnn" INNER JOIN "p05app_parent_nn" ON ("p05app_tagnn"."id" = "p05app_parent_nn"."tagnn_id") WHERE "p05app_parent_nn"."parent_id" = 1
+SQL: SELECT "p05app_tagnull"."id" FROM "p05app_tagnull" INNER JOIN "p05app_parent_nl" ON ("p05app_tagnull"."id" = "p05app_parent_nl"."tagnull_id") WHERE "p05app_parent_nl"."parent_id" = 1
+SQL: SELECT "p05app_tagactive"."id" FROM "p05app_tagactive" INNER JOIN "p05app_parent_act" ON ("p05app_tagactive"."id" = "p05app_parent_act"."tagactive_id") WHERE ("p05app_tagactive"."active" AND "p05app_parent_act"."parent_id" = 1)
+SQL: SELECT "p05app_plaintag"."id" FROM "p05app_plaintag" INNER JOIN "p05app_parent_plain" ON ("p05app_plaintag"."id" = "p05app_parent_plain"."plaintag_id") WHERE "p05app_parent_plain"."parent_id" = 1
+SQL: SELECT "p05app_nktag"."id" FROM "p05app_nktag" INNER JOIN "p05app_parent_nk" ON ("p05app_nktag"."id" = "p05app_parent_nk"."nktag_id") WHERE "p05app_parent_nk"."parent_id" = 1
+query count: 5
+other-db python -> {'name': 'p', 'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]}
+roundtrip deserialize -> [(1, {'nn': [1], 'nl': [1, 2], 'act': [1], 'plain': [1], 'nk': [1]})]
+===== P05 base
+serialize python -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+serialize xml -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+serialize json -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+natural keys python -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+natural keys xml -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+Traceback (most recent call last):
+  File "<scratch>/audit/evidence/P05/probe_16938.py", line 54, in <module>
+    serializers.serialize("python", [p])
+  File "<tmp>/audit/b16/P05/base/django/core/serializers/__init__.py", line 134, in serialize
+    s.serialize(queryset, **options)
+  File "<tmp>/audit/b16/P05/base/django/core/serializers/base.py", line 143, in serialize
+    self.handle_m2m_field(obj, field)
+  File "<tmp>/audit/b16/P05/base/django/core/serializers/python.py", line 88, in handle_m2m_field
+    self._current[field.name] = [m2m_value(related) for related in m2m_iter]
+  File "<tmp>/audit/b16/P05/base/django/core/serializers/python.py", line 88, in <listcomp>
+    self._current[field.name] = [m2m_value(related) for related in m2m_iter]
+  File "<tmp>/audit/b16/P05/base/django/db/models/query.py", line 515, in _iterator
+    yield from iterable
+  File "<tmp>/audit/b16/P05/base/django/db/models/query.py", line 90, in __iter__
+    results = compiler.execute_sql(
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 1549, in execute_sql
+    sql, params = self.as_sql()
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 736, in as_sql
+    extra_select, order_by, group_by = self.pre_sql_setup(
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 84, in pre_sql_setup
+    self.setup_query(with_col_aliases=with_col_aliases)
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 73, in setup_query
+    self.select, self.klass_info, self.annotation_col_map = self.get_select(
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 279, in get_select
+    related_klass_infos = self.get_related_selections(select, select_mask)
+  File "<tmp>/audit/b16/P05/base/django/db/models/sql/compiler.py", line 1211, in get_related_selections
+    if not select_related_descend(f, restricted, requested, select_mask):
+  File "<tmp>/audit/b16/P05/base/django/db/models/query_utils.py", line 347, in select_related_descend
+    raise FieldError(
+django.core.exceptions.FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.

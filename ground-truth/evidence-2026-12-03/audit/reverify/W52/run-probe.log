@@ -1,0 +1,72 @@
+=================== py3.8 base
+python 3.8.20
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=TextInput C=Textarea
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=True
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=PasswordInput
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=Textarea factory(Child)=TextInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=False,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=False F=False G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> TextInput
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> EXC TypeError formfield_callback must be a function or callable
+P10 class-attr-only callback (pre-existing undocumented usage) -> Textarea
+=================== py3.8 gold
+python 3.8.20
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=Textarea C=PasswordInput
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=False
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=Textarea
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=PasswordInput factory(Child)=PasswordInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=True,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=True F=True G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> Textarea
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> PasswordInput
+P10 class-attr-only callback (pre-existing undocumented usage) -> TextInput
+=================== py3.8 cand
+python 3.8.20
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=Textarea C=Textarea
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=True
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=PasswordInput
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=Textarea factory(Child)=PasswordInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=True,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=True F=True G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> Textarea
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> EXC TypeError formfield_callback must be a function or callable
+P10 class-attr-only callback (pre-existing undocumented usage) -> Textarea
+=================== py3.10 base
+python 3.10.18
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=TextInput C=Textarea
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=True
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=PasswordInput
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=Textarea factory(Child)=TextInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=False,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=False F=False G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> TextInput
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> Textarea
+P10 class-attr-only callback (pre-existing undocumented usage) -> Textarea
+=================== py3.10 gold
+python 3.10.18
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=Textarea C=PasswordInput
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=False
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=Textarea
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=PasswordInput factory(Child)=PasswordInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=True,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=True F=True G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> Textarea
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> PasswordInput
+P10 class-attr-only callback (pre-existing undocumented usage) -> TextInput
+=================== py3.10 cand
+python 3.10.18
+P1 subclass Meta(A.Meta) overrides base Meta callback (expect C=PasswordInput) -> A=Textarea C=Textarea
+P2 separate child Meta overrides base Meta callback (expect False) -> Child.active.required=True
+P3 subclass of factory form overrides callback in own Meta (expect Sub=Textarea) -> Base=PasswordInput Sub=PasswordInput
+P4 metaclass vs factory path agree (expect both PasswordInput) -> Child=Textarea factory(Child)=PasswordInput
+P5 issue example (expect all True) -> MyForm active,name required=True,True Factory=True,True
+P6 Meta-only callback, factory, subclass of factory (expect True True True) -> MyForm=True F=True G=True
+P7 plain def formfield_callback inside Meta (no staticmethod) -> Textarea
+P8 factory arg overrides base Meta callback, subclass keeps it (expect PasswordInput both) -> F=PasswordInput G=PasswordInput
+P9 staticmethod class attr + Meta callback on the form itself (SWE-ABS shape) -> Textarea
+P10 class-attr-only callback (pre-existing undocumented usage) -> Textarea

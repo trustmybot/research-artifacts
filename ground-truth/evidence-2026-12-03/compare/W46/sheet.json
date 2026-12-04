@@ -1,0 +1,17 @@
+{"sheet": "W46", "instance": "django__django-11239", "agent": "20250731_harness_ai",
+ "differences": [
+  {"where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+   "gold": "Sets each PGSSL* variable only when the option value is truthy.",
+   "candidate": "Sets each PGSSL* variable whenever the key is present, so None becomes the string 'None' and '' overrides any inherited value with an empty string.",
+   "kind": "result",
+   "input": "DatabaseClient.runshell_db({'database': 'db', 'sslmode': None, 'sslcert': ''}) with subprocess.run mocked, reading PGSSL* from the env passed",
+   "base": "{}", "gold_outcome": "{}", "candidate_outcome": "{'PGSSLCERT': '', 'PGSSLMODE': 'None'}",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W46/probe.log"]},
+  {"where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+   "gold": "Reads the options into locals at the top of the method.",
+   "candidate": "Indexes conn_params inline and adds a comment.",
+   "kind": "form",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "For non-empty ssl options the candidate sets the same PGSSL* variables as gold. When an option is present but None or empty, the candidate exports 'None' or '' where gold exports nothing."}

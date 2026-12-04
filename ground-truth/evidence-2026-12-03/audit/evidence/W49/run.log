@@ -1,0 +1,145 @@
+gold patches identical
+abs test patches identical
+built <tmp>/audit/b6/13112-gold from 09914ccf688974e068941f55412b930729bafa06 + <tmp>/audit/b6/pk/W49/gold_patch.txt <tmp>/audit/b6/pk/W49/abs_test_patch.txt
+built <tmp>/audit/b6/13112-P22 from 09914ccf688974e068941f55412b930729bafa06 + <tmp>/audit/b6/pk/P22/candidate_patch.txt <tmp>/audit/b6/pk/W49/abs_test_patch.txt
+built <tmp>/audit/b6/13112-W49 from 09914ccf688974e068941f55412b930729bafa06 + <tmp>/audit/b6/pk/W49/candidate_patch.txt <tmp>/audit/b6/pk/W49/abs_test_patch.txt
+built <tmp>/audit/b6/13112-base from 09914ccf688974e068941f55412b930729bafa06 + <tmp>/audit/b6/pk/W49/abs_test_patch.txt
+
+################ SWE-ABS migrations.test_mixed_case_app_label on gold
+A string reference with multiple dots (e.g., 'App.Sub.Model') should be ... ok
+For relations defined by passing the model class, do not rely on an exact ... ok
+For relations defined using a dotted string 'App.Model' where App has ... ok
+'self' recursive relation resolves to the model label on deconstruct(); ... ok
+For relations defined using a single-name string 'Model', deconstruct() ... ok
+Including models in a project state with a mixed-case app_label works and ... ok
+Deconstructing an unbound ForeignKey with a single-name string should ... ok
+Deconstructing an unbound ManyToManyField with a single-name string should ... ok
+Ran 8 tests in 0.004s
+OK
+
+################ SWE-ABS migrations.test_mixed_case_app_label on P22
+A string reference with multiple dots (e.g., 'App.Sub.Model') should be ... ok
+For relations defined by passing the model class, do not rely on an exact ... ok
+For relations defined using a dotted string 'App.Model' where App has ... ok
+'self' recursive relation resolves to the model label on deconstruct(); ... ok
+For relations defined using a single-name string 'Model', deconstruct() ... ok
+Including models in a project state with a mixed-case app_label works and ... ok
+Deconstructing an unbound ForeignKey with a single-name string should ... ok
+Deconstructing an unbound ManyToManyField with a single-name string should ... ok
+Ran 8 tests in 0.003s
+OK
+
+################ SWE-ABS migrations.test_mixed_case_app_label on W49
+A string reference with multiple dots (e.g., 'App.Sub.Model') should be ... FAIL
+For relations defined by passing the model class, do not rely on an exact ... ok
+For relations defined using a dotted string 'App.Model' where App has ... ok
+'self' recursive relation resolves to the model label on deconstruct(); ... ok
+For relations defined using a single-name string 'Model', deconstruct() ... ok
+Including models in a project state with a mixed-case app_label works and ... ok
+Deconstructing an unbound ForeignKey with a single-name string should ... ok
+Deconstructing an unbound ManyToManyField with a single-name string should ... ok
+AssertionError: ValueError not raised
+Ran 8 tests in 0.003s
+FAILED (failures=1)
+
+################ SWE-ABS migrations.test_mixed_case_app_label on base
+A string reference with multiple dots (e.g., 'App.Sub.Model') should be ... FAIL
+For relations defined by passing the model class, do not rely on an exact ... ok
+For relations defined using a dotted string 'App.Model' where App has ... ok
+'self' recursive relation resolves to the model label on deconstruct(); ... ok
+For relations defined using a single-name string 'Model', deconstruct() ... ok
+Including models in a project state with a mixed-case app_label works and ... ERROR
+Deconstructing an unbound ForeignKey with a single-name string should ... ok
+Deconstructing an unbound ManyToManyField with a single-name string should ... ok
+ValueError: The field MiXedCase_migrations.Book.author was declared with a lazy reference to 'mixedcase_migrations.author', but app 'mixedcase_migrations' isn't installed.
+AssertionError: ValueError not raised
+Ran 8 tests in 0.004s
+FAILED (failures=1, errors=1)
+
+################ existing suites field_deconstruction migrations model_fields on gold
+Ran 990 tests in 3.016s
+OK (skipped=6)
+
+################ existing suites field_deconstruction migrations model_fields on P22
+Ran 990 tests in 2.514s
+OK (skipped=6)
+
+################ existing suites field_deconstruction migrations model_fields on W49
+FAIL: test_rename_model_with_renamed_rel_field (migrations.test_autodetector.AutodetectorTests)
+FAIL: test_rename_related_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests)
+FAIL: test_foreign_key (field_deconstruction.tests.FieldDeconstructionTests)
+FAIL: test_foreign_key_swapped (field_deconstruction.tests.FieldDeconstructionTests)
+FAIL: test_one_to_one (field_deconstruction.tests.FieldDeconstructionTests)
+FAIL: test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)
+Ran 990 tests in 2.508s
+FAILED (failures=6, skipped=6)
+
+################ diff of django/ between gold and P22
+diff -r <tmp>/audit/b6/13112-gold/django/db/models/fields/related.py <tmp>/audit/b6/13112-P22/django/db/models/fields/related.py
+585a586,587
+>                 # For a string model reference with app_label,
+>                 # only lowercase the model name part.
+
+################ probe_13112.py on gold
+ForeignKey('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+ForeignKey('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.category'
+OneToOneField('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.category'
+ForeignKey('Category').deconstruct()['to'] -> 'category'
+OneToOneField('Category').deconstruct()['to'] -> 'category'
+ForeignKey('MiXedCase.Sub.Author').deconstruct()['to'] -> EXC ValueError too many values to unpack (expected 2)
+OneToOneField('MiXedCase.Sub.Author').deconstruct()['to'] -> EXC ValueError too many values to unpack (expected 2)
+ForeignKey('auth.permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.permission').deconstruct()['to'] -> 'auth.permission'
+class ref: Content.category to -> 'DJ_RegLogin.category'
+issue: ProjectState.apps renders mixed-case app -> ['DJ_RegLogin.Category', 'DJ_RegLogin.Content']
+autodetector rename FK field, to='testapp.Author' -> ['RenameField', 'AlterField']
+autodetector rename FK field, to='testapp.author' -> ['RenameField', 'AlterField']
+
+################ probe_13112.py on P22
+ForeignKey('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+ForeignKey('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.category'
+OneToOneField('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.category'
+ForeignKey('Category').deconstruct()['to'] -> 'category'
+OneToOneField('Category').deconstruct()['to'] -> 'category'
+ForeignKey('MiXedCase.Sub.Author').deconstruct()['to'] -> EXC ValueError too many values to unpack (expected 2)
+OneToOneField('MiXedCase.Sub.Author').deconstruct()['to'] -> EXC ValueError too many values to unpack (expected 2)
+ForeignKey('auth.permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.permission').deconstruct()['to'] -> 'auth.permission'
+class ref: Content.category to -> 'DJ_RegLogin.category'
+issue: ProjectState.apps renders mixed-case app -> ['DJ_RegLogin.Category', 'DJ_RegLogin.Content']
+autodetector rename FK field, to='testapp.Author' -> ['RenameField', 'AlterField']
+autodetector rename FK field, to='testapp.author' -> ['RenameField', 'AlterField']
+
+################ probe_13112.py on W49
+ForeignKey('auth.Permission').deconstruct()['to'] -> 'auth.Permission'
+OneToOneField('auth.Permission').deconstruct()['to'] -> 'auth.Permission'
+ForeignKey('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.Category'
+OneToOneField('DJ_RegLogin.Category').deconstruct()['to'] -> 'DJ_RegLogin.Category'
+ForeignKey('Category').deconstruct()['to'] -> 'Category'
+OneToOneField('Category').deconstruct()['to'] -> 'Category'
+ForeignKey('MiXedCase.Sub.Author').deconstruct()['to'] -> 'MiXedCase.Sub.Author'
+OneToOneField('MiXedCase.Sub.Author').deconstruct()['to'] -> 'MiXedCase.Sub.Author'
+ForeignKey('auth.permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.permission').deconstruct()['to'] -> 'auth.permission'
+class ref: Content.category to -> 'DJ_RegLogin.category'
+issue: ProjectState.apps renders mixed-case app -> ['DJ_RegLogin.Category', 'DJ_RegLogin.Content']
+autodetector rename FK field, to='testapp.Author' -> ['RemoveField', 'AddField']
+autodetector rename FK field, to='testapp.author' -> ['RenameField', 'AlterField']
+
+################ probe_13112.py on base
+ForeignKey('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.Permission').deconstruct()['to'] -> 'auth.permission'
+ForeignKey('DJ_RegLogin.Category').deconstruct()['to'] -> 'dj_reglogin.category'
+OneToOneField('DJ_RegLogin.Category').deconstruct()['to'] -> 'dj_reglogin.category'
+ForeignKey('Category').deconstruct()['to'] -> 'category'
+OneToOneField('Category').deconstruct()['to'] -> 'category'
+ForeignKey('MiXedCase.Sub.Author').deconstruct()['to'] -> 'mixedcase.sub.author'
+OneToOneField('MiXedCase.Sub.Author').deconstruct()['to'] -> 'mixedcase.sub.author'
+ForeignKey('auth.permission').deconstruct()['to'] -> 'auth.permission'
+OneToOneField('auth.permission').deconstruct()['to'] -> 'auth.permission'
+class ref: Content.category to -> 'DJ_RegLogin.category'
+issue: ProjectState.apps renders mixed-case app -> EXC ValueError The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogin' isn't installed.
+autodetector rename FK field, to='testapp.Author' -> ['RenameField', 'AlterField']
+autodetector rename FK field, to='testapp.author' -> ['RenameField', 'AlterField']

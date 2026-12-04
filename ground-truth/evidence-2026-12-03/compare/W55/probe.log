@@ -1,0 +1,15 @@
+== base (<tmp>/audit/b7/13569-base)
+order_by('?'): [{'id': 1, 'rc': 1}, {'id': 1, 'rc': 1}]
+order_by(Random().desc()): [{'id': 1, 'rc': 1}, {'id': 1, 'rc': 1}]
+order_by(Round(Random())): [{'id': 1, 'rc': 1}, {'id': 1, 'rc': 1}]
+annotate(rnd=Random(), rc=Count) values id,rc: [{'id': 1, 'rc': 2}]
+== gold (<tmp>/audit/b7/13569-gold)
+order_by('?'): [{'id': 1, 'rc': 2}]
+order_by(Random().desc()): [{'id': 1, 'rc': 2}]
+order_by(Round(Random())): [{'id': 1, 'rc': 2}]
+annotate(rnd=Random(), rc=Count) values id,rc: [{'id': 1, 'rc': 2}]
+== W55 (<tmp>/audit/b7/13569-W55)
+order_by('?'): [{'id': 1, 'rc': 2}]
+order_by(Random().desc()): [{'id': 1, 'rc': 2}]
+order_by(Round(Random())): [{'id': 1, 'rc': 1}, {'id': 1, 'rc': 1}]
+annotate(rnd=Random(), rc=Count) values id,rc: [{'id': 1, 'rc': 2}]

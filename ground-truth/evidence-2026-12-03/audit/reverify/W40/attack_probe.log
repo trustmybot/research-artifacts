@@ -1,0 +1,18 @@
+===== base
+== order add+view, item add+change+view: Save-as-new shown=False; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+== order add+change, item add+change+view: Save-as-new shown=True; editable item inputs=['items-0-name', 'items-1-name', 'items-__prefix__-name']; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[['apple', 'pear']], errors=[]
+== order add+view, item add+view: Save-as-new shown=False; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+original order items: ['apple', 'pear']
+python 3.10.18
+===== gold
+== order add+view, item add+change+view: Save-as-new shown=True; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+== order add+change, item add+change+view: Save-as-new shown=True; editable item inputs=['items-0-name', 'items-1-name', 'items-__prefix__-name']; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[['apple', 'pear']], errors=[]
+== order add+view, item add+view: Save-as-new shown=True; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+original order items: ['apple', 'pear']
+python 3.10.18
+===== cand
+== order add+view, item add+change+view: Save-as-new shown=False; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+== order add+change, item add+change+view: Save-as-new shown=True; editable item inputs=['items-0-name', 'items-1-name', 'items-__prefix__-name']; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[['apple', 'pear']], errors=[]
+== order add+view, item add+view: Save-as-new shown=False; editable item inputs=[]; POST page inputs + _saveasnew -> status=302, new orders=1, items on new order=[[]], errors=[]
+original order items: ['apple', 'pear']
+python 3.10.18

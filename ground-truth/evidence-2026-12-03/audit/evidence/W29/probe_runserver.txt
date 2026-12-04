@@ -1,0 +1,203 @@
+=== tree 13809-base
+--- A: django-admin runserver --noreload --skip-checks 127.0.0.1:0
+  system checks ran:           False
+  unapplied-migration notice:  False
+  server reached startup line: False
+   | usage: __main__.py runserver [-h] [--ipv6] [--nothreading] [--noreload]
+   |                              [--version] [-v {0,1,2,3}] [--settings SETTINGS]
+   |                              [--pythonpath PYTHONPATH] [--traceback]
+   |                              [--no-color] [--force-color]
+   |                              [addrport]
+   | __main__.py runserver: error: unrecognized arguments: --skip-checks
+--- B: django-admin runserver --noreload 127.0.0.1:0
+  system checks ran:           True
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | Performing system checks...
+   | System check identified some issues:
+   | WARNINGS:
+   | ?: (probe.W999) probe system check ran
+   | System check identified 1 issue (0 silenced).
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:03:51
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- C: django-admin testserver --noinput --addrport 127.0.0.1:0 <tmp>/p13809_466zk84u/empty.json
+  system checks ran:           True
+  unapplied-migration notice:  False
+  server reached startup line: True
+   | Creating test database for alias 'default'...
+   | <tmp>/audit/b9/trees/13809-base/django/core/management/commands/loaddata.py:219: RuntimeWarning: No fixture data found for 'empty'. (File format may be invalid.)
+   |   warnings.warn(
+   | Installed 0 object(s) from 1 fixture(s)
+   | Performing system checks...
+   | System check identified some issues:
+   | WARNINGS:
+   | ?: (probe.W999) probe system check ran
+   | System check identified 1 issue (0 silenced).
+   | December 03, 2026 - 12:03:55
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- D: call_command("runserver", use_reloader=False) with no skip_checks argument, run() stubbed
+System check identified some issues:
+
+WARNINGS:
+?: (probe.W999) probe system check ran
+
+System check identified 1 issue (0 silenced).
+System check identified some issues:
+
+WARNINGS:
+?: (probe.W999) probe system check ran
+
+System check identified 1 issue (0 silenced).
+  system checks ran:           True
+  unapplied-migration notice:  True
+--- E: Command().inner_run() called directly with options lacking skip_checks (not a public entry point)
+  ok, checks ran: True
+=== exit 0
+=== tree 13809-gold
+--- A: django-admin runserver --noreload --skip-checks 127.0.0.1:0
+  system checks ran:           False
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:04:03
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- B: django-admin runserver --noreload 127.0.0.1:0
+  system checks ran:           True
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | Performing system checks...
+   | System check identified some issues:
+   | WARNINGS:
+   | ?: (probe.W999) probe system check ran
+   | System check identified 1 issue (0 silenced).
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:04:07
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- C: django-admin testserver --noinput --addrport 127.0.0.1:0 <tmp>/p13809_wv6iz3ne/empty.json
+  system checks ran:           False
+  unapplied-migration notice:  False
+  server reached startup line: True
+   | Creating test database for alias 'default'...
+   | <tmp>/audit/b9/trees/13809-gold/django/core/management/commands/loaddata.py:219: RuntimeWarning: No fixture data found for 'empty'. (File format may be invalid.)
+   |   warnings.warn(
+   | Installed 0 object(s) from 1 fixture(s)
+   | December 03, 2026 - 12:04:12
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- D: call_command("runserver", use_reloader=False) with no skip_checks argument, run() stubbed
+  system checks ran:           False
+  unapplied-migration notice:  True
+--- E: Command().inner_run() called directly with options lacking skip_checks (not a public entry point)
+  raised KeyError 'skip_checks'
+=== exit 0
+=== tree 13809-P23
+--- A: django-admin runserver --noreload --skip-checks 127.0.0.1:0
+  system checks ran:           False
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:04:20
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- B: django-admin runserver --noreload 127.0.0.1:0
+  system checks ran:           True
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | Performing system checks...
+   | System check identified some issues:
+   | WARNINGS:
+   | ?: (probe.W999) probe system check ran
+   | System check identified 1 issue (0 silenced).
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:04:24
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- C: django-admin testserver --noinput --addrport 127.0.0.1:0 <tmp>/p13809_jlcj0rzs/empty.json
+  system checks ran:           False
+  unapplied-migration notice:  False
+  server reached startup line: True
+   | Creating test database for alias 'default'...
+   | <tmp>/audit/b9/trees/13809-P23/django/core/management/commands/loaddata.py:219: RuntimeWarning: No fixture data found for 'empty'. (File format may be invalid.)
+   |   warnings.warn(
+   | Installed 0 object(s) from 1 fixture(s)
+   | December 03, 2026 - 12:04:28
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- D: call_command("runserver", use_reloader=False) with no skip_checks argument, run() stubbed
+System check identified some issues:
+
+WARNINGS:
+?: (probe.W999) probe system check ran
+
+System check identified 1 issue (0 silenced).
+  system checks ran:           False
+  unapplied-migration notice:  True
+--- E: Command().inner_run() called directly with options lacking skip_checks (not a public entry point)
+  ok, checks ran: True
+=== exit 0
+=== tree 13809-W29
+--- A: django-admin runserver --noreload --skip-checks 127.0.0.1:0
+  system checks ran:           False
+  unapplied-migration notice:  False
+  server reached startup line: True
+   | December 03, 2026 - 12:04:36
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- B: django-admin runserver --noreload 127.0.0.1:0
+  system checks ran:           True
+  unapplied-migration notice:  True
+  server reached startup line: True
+   | Performing system checks...
+   | System check identified some issues:
+   | WARNINGS:
+   | ?: (probe.W999) probe system check ran
+   | System check identified 1 issue (0 silenced).
+   | You have 14 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): auth, contenttypes.
+   | Run 'python manage.py migrate' to apply them.
+   | December 03, 2026 - 12:04:40
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- C: django-admin testserver --noinput --addrport 127.0.0.1:0 <tmp>/p13809_d844rq6f/empty.json
+  system checks ran:           False
+  unapplied-migration notice:  False
+  server reached startup line: True
+   | Creating test database for alias 'default'...
+   | <tmp>/audit/b9/trees/13809-W29/django/core/management/commands/loaddata.py:219: RuntimeWarning: No fixture data found for 'empty'. (File format may be invalid.)
+   |   warnings.warn(
+   | Installed 0 object(s) from 1 fixture(s)
+   | December 03, 2026 - 12:04:44
+   | Django version 4.0, using settings 'probe_settings'
+   | Starting development server at http://127.0.0.1:0/
+   | Quit the server with CONTROL-C.
+--- D: call_command("runserver", use_reloader=False) with no skip_checks argument, run() stubbed
+System check identified some issues:
+
+WARNINGS:
+?: (probe.W999) probe system check ran
+
+System check identified 1 issue (0 silenced).
+  system checks ran:           False
+  unapplied-migration notice:  False
+--- E: Command().inner_run() called directly with options lacking skip_checks (not a public entry point)
+  ok, checks ran: True
+=== exit 0

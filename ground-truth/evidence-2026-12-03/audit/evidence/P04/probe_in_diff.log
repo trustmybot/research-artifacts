@@ -1,0 +1,31 @@
+P04-gold vs P04-candidate: 20 cases, 1 differ
+## to_field FK __in qs OR count>1
+  P04-gold: result: ['b3']
+    queries: 1
+  P04-candidate: result: ['b1', 'b2', 'b3']
+    queries: 1
+P04-base vs P04-candidate: 20 cases, 6 differ
+## issue: m2m __in qs OR count>1
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ['b1', 'b3', 'b3']
+    queries: 1
+## issue: count=0 OR m2m __in qs, distinct
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ['b1', 'b3', 'b4']
+    queries: 1
+## issue: count via .count()
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ['3']
+    queries: 1
+## to_field FK __in qs OR count>1
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ['b1', 'b2', 'b3']
+    queries: 1
+## reuse rhs queryset afterwards
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ['1', "['A']"]
+    queries: 2
+## values() group by with __in OR count
+  P04-base: error: OperationalError sub-select returns 2 columns - expected 1
+  P04-candidate: result: ["{'publisher': 'x', 'c': 1}", "{'publisher': 'z', 'c': 2}", "{'publisher': 'z', 'c': 2}"]
+    queries: 1

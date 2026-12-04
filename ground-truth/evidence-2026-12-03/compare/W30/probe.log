@@ -1,0 +1,24 @@
+===== W30 base
+1 two FR on book | joins: 1 | rows: ["('Zone', 'Zone')"]
+2 FR on author then plain author__name filter | joins: 1 | rows: []
+3 plain filter then FR | joins: 1 | rows: ["('BobAll', 'Bob')"]
+4 FR condition through editor ERROR OperationalError no such column: filtered_relation_editor.name
+5 two nested FR book__reservation | joins: 2 | rows: ["('new', 'new')"]
+6 FR then values on plain book__title same filter call | joins: 1 | rows: []
+7 two FR on book, one referencing editor ERROR OperationalError no such column: filtered_relation_editor.name
+===== W30 gold
+1 two FR on book | joins: 2 | rows: ["('Zone', 'All')"]
+2 FR on author then plain author__name filter | joins: 2 | rows: []
+3 plain filter then FR | joins: 2 | rows: []
+4 FR condition through editor ERROR OperationalError no such column: filtered_relation_editor.name
+5 two nested FR book__reservation | joins: 3 | rows: ["('new', None)", "(None, 'stopped')"]
+6 FR then values on plain book__title same filter call | joins: 2 | rows: ["('Jane', 'Zone')"]
+7 two FR on book, one referencing editor ERROR OperationalError no such column: filtered_relation_editor.name
+===== W30 cand
+1 two FR on book | joins: 2 | rows: ["('Zone', 'All')"]
+2 FR on author then plain author__name filter | joins: 1 | rows: []
+3 plain filter then FR | joins: 2 | rows: []
+4 FR condition through editor ERROR OperationalError no such column: filtered_relation_editor.name
+5 two nested FR book__reservation | joins: 3 | rows: ["('new', None)"]
+6 FR then values on plain book__title same filter call | joins: 1 | rows: []
+7 two FR on book, one referencing editor ERROR OperationalError no such column: filtered_relation_editor.name

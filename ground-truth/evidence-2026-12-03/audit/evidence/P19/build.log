@@ -1,0 +1,4 @@
+wrote <tmp>/audit/b6/pk/P19/swe_abs_tests.diff 6710 chars
+built <tmp>/audit/b6/13297-gold from 8954f255bbf5f4ee997fd6de62cb50fc9b5dd697 + <tmp>/audit/b6/pk/P19/gold_patch.txt <tmp>/audit/b6/pk/P19/swe_abs_tests.diff
+built <tmp>/audit/b6/13297-P19 from 8954f255bbf5f4ee997fd6de62cb50fc9b5dd697 + <tmp>/audit/b6/pk/P19/candidate_patch.txt <tmp>/audit/b6/pk/P19/swe_abs_tests.diff
+built <tmp>/audit/b6/13297-base from 8954f255bbf5f4ee997fd6de62cb50fc9b5dd697 + <tmp>/audit/b6/pk/P19/swe_abs_tests.diff

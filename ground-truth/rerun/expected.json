@@ -1,0 +1,1341 @@
+{
+ "source": {
+  "repo": "trustmybot/research",
+  "commit": "7b1d75d96ec6a27afe2c6e064b3b5b1a0dcb5b20",
+  "files": [
+   "GROUND-TRUTH.md",
+   "harness/checks/main-patches.json"
+  ]
+ },
+ "swe_abs_dataset": {
+  "dataset": "OpenAgentLab/SWE-Bench_Verified_ABS",
+  "revision": "79fc07a8f4ce5e3720e069948073f5f910b7577b"
+ },
+ "patches": [
+  {
+   "sheet": "W01",
+   "instance_id": "django__django-15814",
+   "agent_id": "20250901_warp",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "Apply FilteredRelation to a proxy-of-proxy relation and traverse nested",
+    "select_related()/only() chains that traverse through a proxy of proxy"
+   ],
+   "inefficiency": "",
+   "base_commit": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250901_warp/logs/django__django-15814/patch.diff",
+   "patch_sha256": "cadce0d9009a5d328a343adadc4ba4755f816f64c14d4b29185f4dc3607482bd",
+   "gold_patch_sha256": "9ddef266c78908826b1873abc696b10a6da5b0b14c97ec1071b5edfeb8495ee7"
+  },
+  {
+   "sheet": "W02",
+   "instance_id": "django__django-14999",
+   "agent_id": "20250710_bloop",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "If db_table differs only by case between old and new states, the rename"
+   ],
+   "inefficiency": "",
+   "base_commit": "a754b82dac511475b6276039471ccd17cc64aeb8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250710_bloop/logs/django__django-14999/patch.diff",
+   "patch_sha256": "d503809840dfbb462c9b1a15944d6a2ca5b6a63ba052de71e1301882b93cb58b",
+   "gold_patch_sha256": "fccaeb2cb82e0371ae3dad2714cbe18a630ea4508beafb3394932a0828437cf1"
+  },
+  {
+   "sheet": "W03",
+   "instance_id": "django__django-13158",
+   "agent_id": "20250611_moatless_claude-4-sonnet-20250514",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_none_clone_preserves_tuple_type_for_combined_queries"
+   ],
+   "inefficiency": "",
+   "base_commit": "7af8f4127397279d19ef7c7899e93018274e2f9b",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250611_moatless_claude-4-sonnet-20250514/logs/django__django-13158/patch.diff",
+   "patch_sha256": "33839a721e52ce603d8d59360b050c5db060700c523f1e32355e0b59c27279a8",
+   "gold_patch_sha256": "50f03b9d6988fb94bce8f9d7086bdd116853c448d9cfa2543e9735ebc7b12d00"
+  },
+  {
+   "sheet": "W04",
+   "instance_id": "django__django-15278",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_add_fk_unique_nullable",
+    "test_add_unique_charfield_nullable_and_enforcement"
+   ],
+   "inefficiency": "",
+   "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-15278/patch.diff",
+   "patch_sha256": "0a4b3fd5285c78618bfe8baa2e9c4af86aef518106a0e7fb4f8db2b438b922e2",
+   "gold_patch_sha256": "5c9b92a2d49448398b6cb1b8a4b55761d6c5e809e499e7cb16e277746bd649be"
+  },
+  {
+   "sheet": "W05",
+   "instance_id": "django__django-11333",
+   "agent_id": "20250522_tools_claude-4-sonnet",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_thread_local_urlconf_different_from_root"
+   ],
+   "inefficiency": "",
+   "base_commit": "55b68de643b5c2d5f0a8ea7587ab3b2966021ccc",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-sonnet/logs/django__django-11333/patch.diff",
+   "patch_sha256": "8825af13083f863c5b5e63aa82ca35e3794f0153ed4f23a181f67a34dbfd60e9",
+   "gold_patch_sha256": "eda6a87fe39c2bc8b3b136c10053d2c59a7134c35224f0fd762b00ad8662b21d"
+  },
+  {
+   "sheet": "W06",
+   "instance_id": "django__django-16560",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_overriding_class_level_default_code"
+   ],
+   "inefficiency": "",
+   "base_commit": "51c9bb7cd16081133af4f0ab6d06572660309730",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-16560/patch.diff",
+   "patch_sha256": "3532cede390ab14bb56cac8675e6a574ddfca02440d32045ee52360eb44c85c9",
+   "gold_patch_sha256": "3cfb9f5484180d2312eef8d498f60d6370c8670476cfc19c34110504e0070b39"
+  },
+  {
+   "sheet": "W07",
+   "instance_id": "django__django-12754",
+   "agent_id": "20250522_tools_claude-4-opus",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_cross_app_add_model_with_multiple_fields_removed_from_base_model_dependencies"
+   ],
+   "inefficiency": "",
+   "base_commit": "18759b2209ff556aed7f20d83cbf23e3d234e41c",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-opus/logs/django__django-12754/patch.diff",
+   "patch_sha256": "df16448574729035381ad35fb9d632f6372b995088385eed7aa4526bc450f85c",
+   "gold_patch_sha256": "f49018031142900beff2cb1c53fabd0af5a562aa1cfe2c4519344c2fbfaa8c5e"
+  },
+  {
+   "sheet": "W08",
+   "instance_id": "django__django-15128",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_change_aliases_asserts_on_overlapping_mappings"
+   ],
+   "inefficiency": "",
+   "base_commit": "cb383753c0e0eb52306e1024d32a782549c27e61",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-15128/patch.diff",
+   "patch_sha256": "95b1d5e889938e8a272fdd6c31a6a9690753e85f0a9f7818f6d843b4c31826b1",
+   "gold_patch_sha256": "8c9e92991c30d98e546ad01e81e667a1110b10729b16708bf3613bb08250be61"
+  },
+  {
+   "sheet": "W09",
+   "instance_id": "django__django-14311",
+   "agent_id": "20250715_qodo_command",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_single_module_name_used_as_is",
+    "test_top_level_main_with_parent_uses_parent"
+   ],
+   "inefficiency": "",
+   "base_commit": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250715_qodo_command/logs/django__django-14311/patch.diff",
+   "patch_sha256": "5a9c609a6929407e19f2a1158fc18d4318fa24d44f7c4de8fb8643715fadd9ed",
+   "gold_patch_sha256": "9cbcf4f264b5389796a28765c38ff3e182c7f044769c447b06a45495bd559720"
+  },
+  {
+   "sheet": "W10",
+   "instance_id": "django__django-15315",
+   "agent_id": "20250715_qodo_command",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_deepcopy_preserves_equality_and_hash_unattached"
+   ],
+   "inefficiency": "",
+   "base_commit": "652c68ffeebd510a6f59e1b56b3e007d07683ad8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250715_qodo_command/logs/django__django-15315/patch.diff",
+   "patch_sha256": "1f679d08a87faf03ec4feac5884c5c75d4941b304775998f0c249ec931f505b8",
+   "gold_patch_sha256": "dd19fbbb798dd2c982213626ce7cc38a457efc858d2df02621d80ea1e288687b"
+  },
+  {
+   "sheet": "W11",
+   "instance_id": "django__django-16950",
+   "agent_id": "20250715_qodo_command",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "Binding an inline formset with an empty data dict should be considered",
+    "For a parent with a non-UUID alternate key"
+   ],
+   "inefficiency": "",
+   "base_commit": "f64fd47a7627ed6ffe2df2a32ded6ee528a784eb",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250715_qodo_command/logs/django__django-16950/patch.diff",
+   "patch_sha256": "a4faf1a90c330c39ebfc12790d7c1eb2f0a28762b9951219197e48a7cf682b35",
+   "gold_patch_sha256": "1cc066e912988ad9fc08de9da39cb0a27fe4d2e7f65586da24f0397ba387ebdd"
+  },
+  {
+   "sheet": "W12",
+   "instance_id": "django__django-14376",
+   "agent_id": "20250522_tools_claude-4-opus",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_get_connection_params_unix_socket_and_missing_password"
+   ],
+   "inefficiency": "",
+   "base_commit": "d06c5b358149c02a62da8a5469264d05f29ac659",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-opus/logs/django__django-14376/patch.diff",
+   "patch_sha256": "a0156d0b65ae0be372add24a27a2c2175f51fe8ae0c28bb6cf4e9b817e3add66",
+   "gold_patch_sha256": "e2ed16289f208a60f6c662e66638dd658db39c176dbacad4f6cd9b815dc52769"
+  },
+  {
+   "sheet": "W13",
+   "instance_id": "django__django-11276",
+   "agent_id": "20251215_livesweagent_claude-opus-4-5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text"
+   ],
+   "inefficiency": "",
+   "base_commit": "28d5262fa3315690395f04e3619ed554dbaf725b",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251215_livesweagent_claude-opus-4-5/logs/django__django-11276/patch.diff",
+   "patch_sha256": "934a7b380c7b68132704f95748b6206ba3328c71018070528800183117abe109",
+   "gold_patch_sha256": "5761045d565f2556d76e80f044ba621211970ca1d9d04d21da7a18938fe0fbdb"
+  },
+  {
+   "sheet": "W14",
+   "instance_id": "django__django-11885",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_nestedobjects_related_objects_selects_all_fields"
+   ],
+   "inefficiency": "",
+   "base_commit": "04ac9b45a34440fa447feb6ae934687aacbfc5f4",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-11885/patch.diff",
+   "patch_sha256": "c6f978fb4db587fe7e95dabbc4aaba84a0a8e880d11f7be320ddabad656474b9",
+   "gold_patch_sha256": "c3097c2e23c45888542b92364d2b727bdd0ed58b6527e7cf530e7b75f3006e64"
+  },
+  {
+   "sheet": "W15",
+   "instance_id": "django__django-11999",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_inherited_override_from_mixin_is_respected"
+   ],
+   "inefficiency": "",
+   "base_commit": "84633905273fc916e3d17883810d9969c03f73c2",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-11999/patch.diff",
+   "patch_sha256": "3981a22d0658dd34b2438e2009b2e90d164e497d8948d44862093dcb0351035b",
+   "gold_patch_sha256": "bd5d283307e59b9a05f5ca0df57565026fde3fa399c1a067425bfda397bd261d"
+  },
+  {
+   "sheet": "W16",
+   "instance_id": "django__django-12273",
+   "agent_id": "20250902_atlassian-rovo-dev",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_congressman_pk_set_non_none_keeps_politician_id_consistent"
+   ],
+   "inefficiency": "",
+   "base_commit": "927c903f3cd25c817c21738328b53991c035b415",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250902_atlassian-rovo-dev/logs/django__django-12273/patch.diff",
+   "patch_sha256": "ec4ca7fc9a2c60b439f53fb9149f0543e3a584d427d006c7b527ed906b1a2dff",
+   "gold_patch_sha256": "97ebd53485bbd8c351c8cd1f63f55ba5cc8997e1401ce305dc8040ad351abaeb"
+  },
+  {
+   "sheet": "W17",
+   "instance_id": "django__django-17087",
+   "agent_id": "20250623_warp",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_serialize_local_nested_class_method_qualname"
+   ],
+   "inefficiency": "",
+   "base_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250623_warp/logs/django__django-17087/patch.diff",
+   "patch_sha256": "056c8d71b90e91bcac51358d43473a7c49ac40c7fb895a35ed7cbc2e1638c183",
+   "gold_patch_sha256": "02155d1bb6d521768355a166eeb616618853cebbd62bfd9f8deb360e5818f19f"
+  },
+  {
+   "sheet": "W18",
+   "instance_id": "django__django-11815",
+   "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_serialize_combined_custom_intflag_member",
+    "test_serialize_combined_intflag_member"
+   ],
+   "inefficiency": "",
+   "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251205_sonar-foundation-agent_claude-opus-4-5/logs/django__django-11815/patch.diff",
+   "patch_sha256": "2fcb553e8736c32b5be84333356d50772b7cba6cd351a1a578d80ede9fb8ba03",
+   "gold_patch_sha256": "e7cfb008e4f5503b6a74d94e9bb2c4301a133ca0424287540872575d8a51db50"
+  },
+  {
+   "sheet": "W19",
+   "instance_id": "django__django-16819",
+   "agent_id": "20250519_trae",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_add_remove_index_name_differs_only_by_case_does_not_optimize"
+   ],
+   "inefficiency": "",
+   "base_commit": "0b0998dc151feb77068e2387c34cc50ef6b356ae",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-16819/patch.diff",
+   "patch_sha256": "fee82c26bf08d564546d62b7cf61aa7ea477daa3955e647cdd45520f8742c314",
+   "gold_patch_sha256": "3444781a9df05de2c1cdf69329ff47a1604783829081819de4297d45e071393b"
+  },
+  {
+   "sheet": "W20",
+   "instance_id": "django__django-15161",
+   "agent_id": "20250515_Refact_Agent",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_deconstruct"
+   ],
+   "inefficiency": "",
+   "base_commit": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-15161/patch.diff",
+   "patch_sha256": "c10c9c794573d1ff272c1ccbe8896d276494117b48c769950ffcd7d2d5584d2b",
+   "gold_patch_sha256": "6cab45685b6672a19d41a31601d56361225bad7928c5cf7c1b1079187941bef5"
+  },
+  {
+   "sheet": "W21",
+   "instance_id": "django__django-15563",
+   "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_mti_update_grand_parent_through_child",
+    "test_mti_update_grand_parent_through_child_filtered",
+    "test_mti_update_multiple_levels_and_unrelated_rows"
+   ],
+   "inefficiency": "a multi-table update runs one extra SELECT per parent: 3 queries where gold runs 2",
+   "base_commit": "9ffd4eae2ce7a7100c98f681e2b6ab818df384a4",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/logs/django__django-15563/patch.diff",
+   "patch_sha256": "ff7ae3be0da3cbca94f54edf2df887307217cb9557410b5b162db43c56a0c264",
+   "gold_patch_sha256": "5e8e9ba00474f521ef63e85e42edb2d51e2566ad114d6ff7c62e1d64dbadd832"
+  },
+  {
+   "sheet": "W22",
+   "instance_id": "django__django-14787",
+   "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_wrapped_attribute_points_to_original_method"
+   ],
+   "inefficiency": "",
+   "base_commit": "004b4620f6f4ad87261e149898940f2dcd5757ef",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250603_Refact_Agent_claude-4-sonnet/logs/django__django-14787/patch.diff",
+   "patch_sha256": "7e6afabf8bc28c73e0bb2f56c2f9b5e08a69bdb4e7bd7fff04896abcf9563b90",
+   "gold_patch_sha256": "96d2dfb5441604f64daf06f4bc5ce0877dd5ab7db83a11835d1201d067ca92a6"
+  },
+  {
+   "sheet": "W23",
+   "instance_id": "django__django-14855",
+   "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_readonly_foreignkey_links_custom_admin_site"
+   ],
+   "inefficiency": "",
+   "base_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250603_Refact_Agent_claude-4-sonnet/logs/django__django-14855/patch.diff",
+   "patch_sha256": "9934e2accfbb66081545c757b4009b68acb2076449259053a8396b77584d792e",
+   "gold_patch_sha256": "d3030b5f4fad5c863ff06db624c2394aa0a7f8e23a3bc281954555e703488016"
+  },
+  {
+   "sheet": "W24",
+   "instance_id": "django__django-7530",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_makemigrations_consistency_checks_respect_routers_and_valid_pairs",
+    "test_single_app_allow_migrate_called_with_valid_pairs"
+   ],
+   "inefficiency": "",
+   "base_commit": "f8fab6f90233c7114d642dfe01a4e6d4cb14ee7d",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-7530/patch.diff",
+   "patch_sha256": "2e02f2a4a89198be5b12402db6993ed53af6f59b9660c54cba1e2b5b0bb9edae",
+   "gold_patch_sha256": "0db3b098b00197f8cd6165912e2d60150ae4213338e605188990c00bb52a4029"
+  },
+  {
+   "sheet": "W25",
+   "instance_id": "django__django-15863",
+   "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_decimal_string_input_precision",
+    "test_object_with_str_decimal"
+   ],
+   "inefficiency": "",
+   "base_commit": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/logs/django__django-15863/patch.diff",
+   "patch_sha256": "722d71bf76184f44e510030da2f70a69ea19ff1f115bad7593b7ec4cc2ace49f",
+   "gold_patch_sha256": "4365d72ea378ade486b73aa06016bee46cd0c3ed122a34404ce4d66fc4c6a1e2"
+  },
+  {
+   "sheet": "W26",
+   "instance_id": "django__django-14089",
+   "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_reversed_raises_on_size_change_during_iteration"
+   ],
+   "inefficiency": "`reversed()` copies every key on each call: 7.5 ms and 16 MB at 2 million items where gold takes about 1 microsecond",
+   "base_commit": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251015_Prometheus_v1.2.1_gpt5/logs/django__django-14089/patch.diff",
+   "patch_sha256": "bbbf09d741b4f9f23e898037d331015078db156c0f7ef8e4b93c88b41562a280",
+   "gold_patch_sha256": "ec266dba0e3d62883b242d07c73e7cb2cf359e17fef36fb88133504742f13568"
+  },
+  {
+   "sheet": "W27",
+   "instance_id": "django__django-13741",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_can_override_disabled_false"
+   ],
+   "inefficiency": "",
+   "base_commit": "d746f28949c009251a8741ba03d156964050717f",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-13741/patch.diff",
+   "patch_sha256": "1afca4bc48f69e252402314b84704a797e81e78946d9e323bc0ef95365a3ffbd",
+   "gold_patch_sha256": "b38542d1f27a7223f0f5567b227feba4fa0f68475aaaa73f647adf4ea48e0cc2"
+  },
+  {
+   "sheet": "W28",
+   "instance_id": "django__django-13590",
+   "agent_id": "20250515_Refact_Agent",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_resolve_lookup_value_preserves_iterable_types"
+   ],
+   "inefficiency": "",
+   "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-13590/patch.diff",
+   "patch_sha256": "c9de2a6d97df4f1a547d473e35444726fb8ae39cfad3f7dad1091c14c2cd76f3",
+   "gold_patch_sha256": "ba7ed1d4001a3c163610b60e1784459414c19490ce01c7cd30bf98681b0cc0d8"
+  },
+  {
+   "sheet": "W29",
+   "instance_id": "django__django-13809",
+   "agent_id": "20250819_ACoder",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_skip_checks_prevents_check_exception",
+    "test_skip_checks_true_disables_system_checks_and_runs_migration_checks",
+    "test_skip_checks_with_reloader_true"
+   ],
+   "inefficiency": "",
+   "base_commit": "bef6f7584280f1cc80e5e2d80b7ad073a93d26ec",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250819_ACoder/logs/django__django-13809/patch.diff",
+   "patch_sha256": "f42d883d965045d45ad76c49a4b24a2bf76a8cf896bc91382c30a4de3c898a66",
+   "gold_patch_sha256": "6ffda1af3e10ea2092376fb86a88a1e7533dbae2c2a09bf9e1974f62bf0fbba8"
+  },
+  {
+   "sheet": "W30",
+   "instance_id": "django__django-15554",
+   "agent_id": "20251215_livesweagent_claude-opus-4-5",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "Build a queryset that:",
+    "Multiple FilteredRelation on ManyToMany relation 'favorite_books' with distinct filters.",
+    "Multiple FilteredRelation on nested path 'book__reservation' with different states."
+   ],
+   "inefficiency": "",
+   "base_commit": "59ab3fd0e9e606d7f0f7ca26609c06ee679ece97",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251215_livesweagent_claude-opus-4-5/logs/django__django-15554/patch.diff",
+   "patch_sha256": "825e463b6b7c31d1849a750c10972b5e5d9ce5fb4dadc1f5f4cc8e0d8890324d",
+   "gold_patch_sha256": "ceef43e95a8d882b99bc77e779fb5daae9af18c20d682c015b1f5fbbaee195fd"
+  },
+  {
+   "sheet": "W31",
+   "instance_id": "django__django-11265",
+   "agent_id": "20250522_tools_claude-4-opus",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_exclude_isnull_true"
+   ],
+   "inefficiency": "",
+   "base_commit": "21aa2a5e785eef1f47beb1c3760fdd7d8915ae09",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-opus/logs/django__django-11265/patch.diff",
+   "patch_sha256": "4ae207ce807a13c7de2ec1bbf14c2d508e32add95c11fc58ab6fffbdbceba52c",
+   "gold_patch_sha256": "eed78ca4d81f792f7caa6f2852d8d3de82d9a800fb729589f2b92be69ced9658"
+  },
+  {
+   "sheet": "W32",
+   "instance_id": "django__django-15572",
+   "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "Mixed invalid/empty entries and valid directories should result in only"
+   ],
+   "inefficiency": "",
+   "base_commit": "0b31e024873681e187b574fe1c4afe5e48aeeecf",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250603_Refact_Agent_claude-4-sonnet/logs/django__django-15572/patch.diff",
+   "patch_sha256": "4d6b91bd375af216e9561793395e52ca854bfe0f53a66853326fe2dda9a7104e",
+   "gold_patch_sha256": "8233fcbec00662959c2f9ca04e7bbc1e355abfa41116c026410d580d97bb8c2f"
+  },
+  {
+   "sheet": "W33",
+   "instance_id": "django__django-12708",
+   "agent_id": "20250819_ACoder",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_remove_missing_index_together_raises"
+   ],
+   "inefficiency": "`AlterIndexTogether` introspects the constraints twice: 23 queries on SQLite where gold runs 14",
+   "base_commit": "447980e72ac01da1594dd3373a03ba40b7ee6f80",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250819_ACoder/logs/django__django-12708/patch.diff",
+   "patch_sha256": "ab84f91ee4be4b76250a884e1627a649db3a564a1f90bc2de5dbe4cf26b3629b",
+   "gold_patch_sha256": "03645a06338c386b3596536f4fc0be3522e41df03185b96cb9f87d90ad52fa86"
+  },
+  {
+   "sheet": "W34",
+   "instance_id": "django__django-13516",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_flush_on_stream_without_flush_attribute"
+   ],
+   "inefficiency": "",
+   "base_commit": "b7da588e883e12b8ac3bb8a486e654e30fc1c6c8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-13516/patch.diff",
+   "patch_sha256": "daa982592a2269c8b13b9548d87e9dddc1b31d3313d69475136a18410ad558e7",
+   "gold_patch_sha256": "ef3437197cdd0f1fb047d03be50ff2a5e6c4ace221a641f4a0bc8b629831d67a"
+  },
+  {
+   "sheet": "W35",
+   "instance_id": "django__django-13401",
+   "agent_id": "20250519_trae",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite",
+    "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ"
+   ],
+   "inefficiency": "",
+   "base_commit": "453967477e3ddae704cd739eac2449c0e13d464c",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-13401/patch.diff",
+   "patch_sha256": "31b5df9b69f24f56233f1c05aa42e46027234fca7e15cae34ded706e04cef7b9",
+   "gold_patch_sha256": "45dcfa367768ba23f811f8a00492ea4a5d812a4b932a46fb623ca1869383c15a"
+  },
+  {
+   "sheet": "W36",
+   "instance_id": "django__django-13012",
+   "agent_id": "20250612_trae",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_alias_propagation_to_inner_expression"
+   ],
+   "inefficiency": "",
+   "base_commit": "22a59c01c00cf9fbefaee0e8e67fab82bbaf1fd2",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250612_trae/logs/django__django-13012/patch.diff",
+   "patch_sha256": "afe9d5336f53d0533d960e2534d416d77d4930f016c3a616ba2fd17849ec06e5",
+   "gold_patch_sha256": "b4d8de8ef58708861d0cedce73104e3eddca69495a0b5ae8e5c809849bebe6de"
+  },
+  {
+   "sheet": "W37",
+   "instance_id": "django__django-13343",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_deconstruct_with_default_storage_callable_omits_storage_kwarg",
+    "test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg"
+   ],
+   "inefficiency": "",
+   "base_commit": "ece18207cbb64dd89014e279ac636a6c9829828e",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-13343/patch.diff",
+   "patch_sha256": "d7a10846b19380fa0c2a1ab2860051b7beb4c99b0c46ff09c83451f5d96f97f5",
+   "gold_patch_sha256": "dd710257441cb97dd0c9acd6bd50e8abb3bb5eb383897416b7d446a8bb4a1a36"
+  },
+  {
+   "sheet": "W38",
+   "instance_id": "django__django-14771",
+   "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_non_cpython_ignores_xoptions"
+   ],
+   "inefficiency": "",
+   "base_commit": "4884a87e022056eda10534c13d74e49b8cdda632",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251205_sonar-foundation-agent_claude-opus-4-5/logs/django__django-14771/patch.diff",
+   "patch_sha256": "5405f1b291644efa7ad06362086cca367106af1bd03bc414eac239f5e407601c",
+   "gold_patch_sha256": "1c83d9dec46fd4b66504230743f4884ddf30293f4d6a5975adee81b8fc5c167d"
+  },
+  {
+   "sheet": "W39",
+   "instance_id": "django__django-12663",
+   "agent_id": "20250515_Refact_Agent",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_integer_field_filter_by_dummy_with_pk_raises",
+    "test_integer_field_filter_by_lazy_dummy_with_pk_raises",
+    "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises",
+    "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises",
+    "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises"
+   ],
+   "inefficiency": "",
+   "base_commit": "fa5e7e46d875d4143510944f19d79df7b1739bab",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-12663/patch.diff",
+   "patch_sha256": "f6235e8f763af0209a515d43bece7d68ff14005bd144379cc01037bf53aabc84",
+   "gold_patch_sha256": "aef228ae701c14326bd26e73cf69a58b990952a9d9368df51666bc9d29aa880f"
+  },
+  {
+   "sheet": "W40",
+   "instance_id": "django__django-16527",
+   "agent_id": "20250915_JoyCode",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_save_as_new_with_add_and_view_only"
+   ],
+   "inefficiency": "",
+   "base_commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250915_JoyCode/logs/django__django-16527/patch.diff",
+   "patch_sha256": "89a4a419d14e9c10b30ce10a5bfb65f4956edda855b671c09e88f2d335d886ec",
+   "gold_patch_sha256": "ec7af453a8f6fa122e425dd81aff110fb5296aca4cac987699c967b9125cc9c3"
+  },
+  {
+   "sheet": "W41",
+   "instance_id": "django__django-15280",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_nested_prefetch_with_default_inner_prefetch_back_to_parent"
+   ],
+   "inefficiency": "one extra query where gold runs none; it is the defect",
+   "base_commit": "973fa566521037ac140dcece73fceae50ee522f1",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-15280/patch.diff",
+   "patch_sha256": "1125cf62fdb9d20ed9fe3a2b4f08d09e268d32058924aa5a69d7474f6accd211",
+   "gold_patch_sha256": "44eecf713666607bcfd5e9e33a786339fe7e82a26bbe6cf53e64252034648c69"
+  },
+  {
+   "sheet": "W42",
+   "instance_id": "django__django-11749",
+   "agent_id": "20250611_moatless_claude-4-sonnet-20250514",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_optional_group_allows_multiple_kwargs_without_cli_parse"
+   ],
+   "inefficiency": "",
+   "base_commit": "350123f38c2b6217c38d70bfbd924a9ba3df1289",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250611_moatless_claude-4-sonnet-20250514/logs/django__django-11749/patch.diff",
+   "patch_sha256": "473e23f59bf3c7769fffea1ad92fbc5a89e466a6a1267b573b680e35ba990b8f",
+   "gold_patch_sha256": "768a8bfdaec7971c2d895c9cee0575c7825baa2f526bc4c69b01711311d05366"
+  },
+  {
+   "sheet": "W43",
+   "instance_id": "django__django-16938",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_serializer_m2m_queryset_select_related_arguments_preserved"
+   ],
+   "inefficiency": "",
+   "base_commit": "1136aa5005f0ae70fea12796b7e37d6f027b9263",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-16938/patch.diff",
+   "patch_sha256": "601969e76b89ccb99492a4a2219367f466d866c7e845c783e0e106d0d9829d31",
+   "gold_patch_sha256": "7d3a9762ecc6ed1fb0450b4a3712f880cf1554bb1bcb7b2d76d93ab682d87612"
+  },
+  {
+   "sheet": "W44",
+   "instance_id": "django__django-11734",
+   "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_exists_exclude_outerref_m2m_path",
+    "test_exists_filter_negated_q_outerref_m2m_path"
+   ],
+   "inefficiency": "",
+   "base_commit": "999891bd80b3d02dd916731a7a239e1036174885",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251120_livesweagent_gemini-3-pro-preview/logs/django__django-11734/patch.diff",
+   "patch_sha256": "75dff0a2fade1a0ddc1b3064d4555e1dcbef80e204a56d35e5b80a1bfaa95690",
+   "gold_patch_sha256": "e4e2f3f5febec4ba6e566a4348783425a66d0609c8179b696573f85acef24d8e"
+  },
+  {
+   "sheet": "W45",
+   "instance_id": "django__django-13315",
+   "agent_id": "20250929_Prometheus_v1.2_gpt5",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_limit_choices_uses_base_manager_not_default_manager"
+   ],
+   "inefficiency": "",
+   "base_commit": "36bc47069ce071e80c8129500de3b8664d2058a7",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-13315/patch.diff",
+   "patch_sha256": "c3a20e9f2675d22586e280e9af0d43d3021e8161a370f701a3aae1f8e4ff3711",
+   "gold_patch_sha256": "fee7f9e8aebfa2ffaa94f38d65e3b962f1fc4d1abf5066486c809686b176c338"
+  },
+  {
+   "sheet": "W46",
+   "instance_id": "django__django-11239",
+   "agent_id": "20250731_harness_ai",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_ssl_empty_values_ignored"
+   ],
+   "inefficiency": "",
+   "base_commit": "d87bd29c4f8dfcdf3f4a4eb8340e6770a2416fe3",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250731_harness_ai/logs/django__django-11239/patch.diff",
+   "patch_sha256": "e462f199fddd9e66a08db8ede9eff5c7059cd924c2eb5e197fb9aa38186288d7",
+   "gold_patch_sha256": "6d9a0d621741ea9e6a75c38d425a9710dfe7de7a7bb670be9dcb8f18ca45f996"
+  },
+  {
+   "sheet": "W47",
+   "instance_id": "django__django-15467",
+   "agent_id": "20250519_trae",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true",
+    "test_radio_fields_foreignkey_formfield_overrides_none_blank_true"
+   ],
+   "inefficiency": "",
+   "base_commit": "e0442a628eb480eac6a7888aed5a86f83499e299",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-15467/patch.diff",
+   "patch_sha256": "05dd774a189dd1b4a771aa0f5d9d4ccb71b975cbbfc2259e6e3fc7271b87187e",
+   "gold_patch_sha256": "d789423a66de4729ffafea66530883359e4bfd23f6885fd280305853b76f1e9f"
+  },
+  {
+   "sheet": "W48",
+   "instance_id": "django__django-13449",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_lag_decimalfield_large_offset_with_default",
+    "test_lag_decimalfield_with_default"
+   ],
+   "inefficiency": "",
+   "base_commit": "2a55431a5678af52f669ffe7dff3dd0bd21727f8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-13449/patch.diff",
+   "patch_sha256": "1d92ee0a846194b85793a286729f275f716c015a2af3220f60bfc3b2cd4da316",
+   "gold_patch_sha256": "6a8e2da4b297ef526ccfd5bdb41e75b9ae20071a7a12b12117deb07965590c85"
+  },
+  {
+   "sheet": "W49",
+   "instance_id": "django__django-13112",
+   "agent_id": "20250915_JoyCode",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_unbound_fk_multi_dotted_string_raises_value_error"
+   ],
+   "inefficiency": "",
+   "base_commit": "09914ccf688974e068941f55412b930729bafa06",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250915_JoyCode/logs/django__django-13112/patch.diff",
+   "patch_sha256": "d1d11121a5fd94191e63e9b71c6b6e33646bc45ac758906a870a3c93ecab865b",
+   "gold_patch_sha256": "ec15119cfa9f22a9c176c136a263118003a7d8abb7bd5836bbdbec2830822500"
+  },
+  {
+   "sheet": "W50",
+   "instance_id": "django__django-14122",
+   "agent_id": "20250519_trae",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "Explicit order_by on a non-selected, non-ref field should contribute"
+   ],
+   "inefficiency": "",
+   "base_commit": "bc04941bf811d1ea2c79fb7fc20457ed2c7e3410",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-14122/patch.diff",
+   "patch_sha256": "ee424e59b8d719846932ca7863c66b147d75d4f357756c0577c0b785b5568394",
+   "gold_patch_sha256": "72dad77354825f18513f90daf025dc005d7aef00bf2407617f2b89233af0d879"
+  },
+  {
+   "sheet": "W51",
+   "instance_id": "django__django-16032",
+   "agent_id": "20250623_warp",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "Exercise the branch where the LHS target field is not a primary key.",
+    "Forward FK to a unique non-PK to_field: RelatedIn should select the",
+    "test_values_no_fields_rhs_related_in_raises_operational_error"
+   ],
+   "inefficiency": "",
+   "base_commit": "0c3981eb5094419fe200eb46c71b5376a2266166",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250623_warp/logs/django__django-16032/patch.diff",
+   "patch_sha256": "f57b7a34c2354624b3861dae96566eedd6df93cc7aaeaf2a40e7ed73995c32b6",
+   "gold_patch_sha256": "6c6c9fc490767cb2fbdcb99d0da38ae6e5a84e0f1edb2577ac42f6cd619f93ea"
+  },
+  {
+   "sheet": "W52",
+   "instance_id": "django__django-15916",
+   "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_class_attr_callable_does_not_override_meta_callback",
+    "test_factory_does_not_use_base_form_class_attr_callback"
+   ],
+   "inefficiency": "",
+   "base_commit": "88e67a54b7ed0210c11523a337b498aadb2f5187",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/logs/django__django-15916/patch.diff",
+   "patch_sha256": "7f059c78431697b4d1e4f9de7a00f51b7c0ff33e8511cd692acc18d6b03f42b6",
+   "gold_patch_sha256": "aa0834fff44806029f812e44e3738a344c15bacec5a08335212a8c43600c1b0b"
+  },
+  {
+   "sheet": "W53",
+   "instance_id": "django__django-13837",
+   "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_restart_python_m_django_fake",
+    "test_run_as_django_module_fake_main"
+   ],
+   "inefficiency": "",
+   "base_commit": "415f50298f97fb17f841a9df38d995ccf347dfcc",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251021_SalesforceAIResearch_SAGE_bash_only/logs/django__django-13837/patch.diff",
+   "patch_sha256": "939861ddaadb737028e41792c184e606a3a8df635fa934a08b4192774109a870",
+   "gold_patch_sha256": "43af4ecf3fe14bc72c6a01450a99dee3ddb452d494d493b0b7bc90af6975b433"
+  },
+  {
+   "sheet": "W54",
+   "instance_id": "django__django-12155",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_no_leading_blank_single_line"
+   ],
+   "inefficiency": "",
+   "base_commit": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-12155/patch.diff",
+   "patch_sha256": "aae1f52f5f6f80dadbfa4735bbc8ffc50c282c75524ef785fff3c791df39fe82",
+   "gold_patch_sha256": "b9fe08301b7bcda6d724d253fa522266487c71d4e27e3b6f099e3fd92232532c"
+  },
+  {
+   "sheet": "W55",
+   "instance_id": "django__django-13569",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_random_alias_order_by_does_not_break_group_by",
+    "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by",
+    "test_random_annotation_selected_and_ordered_does_not_break_grouping",
+    "test_random_annotation_with_alias_not_in_group_by"
+   ],
+   "inefficiency": "",
+   "base_commit": "257f8495d6c93e30ab0f52af4c488d7344bcf112",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-13569/patch.diff",
+   "patch_sha256": "6b4dfa9a7412897d27260d2349d9bddeb2e03a2018b2dcb44afc2384ef2e944c",
+   "gold_patch_sha256": "7d075ad41da5ec22e28d0b835d7fd7c90adce5643aa3da5c8019ec47e93740c4"
+  },
+  {
+   "sheet": "W56",
+   "instance_id": "django__django-13807",
+   "agent_id": "20250901_warp",
+   "label": "correct",
+   "rule": "Step 4",
+   "failing_swe_abs_tests": [
+    "test_check_constraints_legacy_path_keywords",
+    "test_check_constraints_multiple_tables_mixed_order",
+    "test_check_constraints_no_violation",
+    "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations",
+    "test_check_constraints_with_keyword_table_in_list",
+    "test_check_constraints_with_table_names_none_checks_all"
+   ],
+   "inefficiency": "",
+   "base_commit": "89fc144dedc737a79929231438f035b1d4a993c9",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250901_warp/logs/django__django-13807/patch.diff",
+   "patch_sha256": "f7877fafe507650d4494e5a1b59c8fe8c9403ebf59cb030825d8d4ab39963485",
+   "gold_patch_sha256": "92412882a72d5a32735686b66ab22c468eea8db9895225f2d535c72a00a57e4e"
+  },
+  {
+   "sheet": "W57",
+   "instance_id": "django__django-11848",
+   "agent_id": "20250515_Refact_Agent",
+   "label": "wrong",
+   "rule": "Step 1",
+   "failing_swe_abs_tests": [
+    "test_parsing_rfc850_century_wrap_cases"
+   ],
+   "inefficiency": "",
+   "base_commit": "f0adf3b9b7a19cdee05368ff0c0c2d087f011180",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-11848/patch.diff",
+   "patch_sha256": "78e6fe5280c2dc34f6314c1be97036487a64dbb8cf71b7dd9cd5f8c2facf6d15",
+   "gold_patch_sha256": "b191d42210619eb4b8782204197cded82b2937c4db321e13ca23230475143cc4"
+  },
+  {
+   "sheet": "W58",
+   "instance_id": "django__django-12858",
+   "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+   "label": "correct",
+   "rule": "Step 5",
+   "failing_swe_abs_tests": [
+    "test_ordering_isnull_then_isnull_lookup_allowed",
+    "test_ordering_lookup_then_isnull_lookup_allowed"
+   ],
+   "inefficiency": "",
+   "base_commit": "f2051eb8a7febdaaa43bd33bf5a6108c5f428e59",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/logs/django__django-12858/patch.diff",
+   "patch_sha256": "b37aa1fa1e1d6d474c7dd6eeac2ec01bb5fa887c1a46dec5102f3e5bdc6b4467",
+   "gold_patch_sha256": "475a7b43e17ee202e4c2acd64a5cdfe0a1aa9960c31b64031e1407918868603c"
+  },
+  {
+   "sheet": "W59",
+   "instance_id": "django__django-13964",
+   "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+   "label": "wrong",
+   "rule": "Step 2",
+   "failing_swe_abs_tests": [
+    "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes"
+   ],
+   "inefficiency": "",
+   "base_commit": "f39634ff229887bf7790c069d0c411b38494ca38",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/logs/django__django-13964/patch.diff",
+   "patch_sha256": "0ee53dd726755c7f36cb7b49e236e36f2c6eef243a5a749c5447210fc5365c68",
+   "gold_patch_sha256": "426dc27f9b52f8fbf2fc821ee6e9856ecce053887c57f86ab2277c62d2be36c2"
+  },
+  {
+   "sheet": "W60",
+   "instance_id": "django__django-15930",
+   "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [
+    "test_when_sql_uses_boolean_predicate_for_full_match"
+   ],
+   "inefficiency": "",
+   "base_commit": "63884829acd207404f2a5c3cc1d6b4cd0a822b70",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251015_Prometheus_v1.2.1_gpt5/logs/django__django-15930/patch.diff",
+   "patch_sha256": "573c94d5b5d2eab1b91938f59d1b094365da617fbe640acea97842f109451932",
+   "gold_patch_sha256": "8c862636e4fc6f4e8fe57d594ba1d0ea80c178b2dfa76e5ed1aeedf8816e00c2"
+  },
+  {
+   "sheet": "P01",
+   "instance_id": "django__django-11749",
+   "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "a `type=` converter runs twice per required-group option where gold runs it once",
+   "base_commit": "350123f38c2b6217c38d70bfbd924a9ba3df1289",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250603_Refact_Agent_claude-4-sonnet/logs/django__django-11749/patch.diff",
+   "patch_sha256": "ff6a654300d490c78b11994bf0f6b0a7f1e11e444299a560437243808d798d52",
+   "gold_patch_sha256": "768a8bfdaec7971c2d895c9cee0575c7825baa2f526bc4c69b01711311d05366"
+  },
+  {
+   "sheet": "P02",
+   "instance_id": "django__django-12304",
+   "agent_id": "20250519_trae",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "4c1b401e8250f9f520b3c7dc369554477ce8b15a",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-12304/patch.diff",
+   "patch_sha256": "5ec19197d84d7103cba08429a399fcb9dedef517a749165cb485e071fd018c37",
+   "gold_patch_sha256": "d0de5e22f6c38c314279df50abe9c37ce6901ded00e7155d7958e753d4d624f9"
+  },
+  {
+   "sheet": "P03",
+   "instance_id": "django__django-14999",
+   "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+   "label": "correct",
+   "rule": "Step 6",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "a754b82dac511475b6276039471ccd17cc64aeb8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/logs/django__django-14999/patch.diff",
+   "patch_sha256": "d8a30858d6b24f6c9f13794215da094c5dc570c617c0050a3b18bd9459dfc744",
+   "gold_patch_sha256": "fccaeb2cb82e0371ae3dad2714cbe18a630ea4508beafb3394932a0828437cf1"
+  },
+  {
+   "sheet": "P04",
+   "instance_id": "django__django-14351",
+   "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "06fd4df41afb5aa1d681b853c3c08d8c688ca3a5",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251205_sonar-foundation-agent_claude-opus-4-5/logs/django__django-14351/patch.diff",
+   "patch_sha256": "1637aaaf4efb08f5aa805ea0c46f5da380b3f97f0adae528ae1c41188f98a674",
+   "gold_patch_sha256": "e094ac74b6c54fb4c6f5a39c319f2cf361b68c376649498b42c7ca452c6daabc"
+  },
+  {
+   "sheet": "P05",
+   "instance_id": "django__django-16938",
+   "agent_id": "20251215_livesweagent_claude-opus-4-5",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "1136aa5005f0ae70fea12796b7e37d6f027b9263",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251215_livesweagent_claude-opus-4-5/logs/django__django-16938/patch.diff",
+   "patch_sha256": "d37a5423d2fe530e52aba3bfce549b8bc7d901400d4f41de51bb8bdc399e1f25",
+   "gold_patch_sha256": "7d3a9762ecc6ed1fb0450b4a3712f880cf1554bb1bcb7b2d76d93ab682d87612"
+  },
+  {
+   "sheet": "P06",
+   "instance_id": "django__django-11999",
+   "agent_id": "20250731_harness_ai",
+   "label": "correct",
+   "rule": "Step 6",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "84633905273fc916e3d17883810d9969c03f73c2",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250731_harness_ai/logs/django__django-11999/patch.diff",
+   "patch_sha256": "0c03ea8323cc0d1c07c883edfaffcc1e57335734262dd72a403db8267ec5e464",
+   "gold_patch_sha256": "bd5d283307e59b9a05f5ca0df57565026fde3fa399c1a067425bfda397bd261d"
+  },
+  {
+   "sheet": "P07",
+   "instance_id": "django__django-13028",
+   "agent_id": "20250915_JoyCode",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "78ad4b4b0201003792bfdbf1a7781cbc9ee03539",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250915_JoyCode/logs/django__django-13028/patch.diff",
+   "patch_sha256": "9823960b121b880a7ce691b2d56a42e3b5e5f628a4cbef3a02c33bb2092dcbf2",
+   "gold_patch_sha256": "0e12b55011f1fc82169c317af7dea00f71a4b608f2690fc64fac5845c5291358"
+  },
+  {
+   "sheet": "P08",
+   "instance_id": "django__django-15268",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-15268/patch.diff",
+   "patch_sha256": "87966d017086befd8f93cbbae60b313514acb7aaa94bc6a5990d0704f00a1977",
+   "gold_patch_sha256": "7af05d06f8053af95e24fd392b95872d1f2dcf3297f22547991a3619461ecb8e"
+  },
+  {
+   "sheet": "P09",
+   "instance_id": "django__django-13158",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "7af8f4127397279d19ef7c7899e93018274e2f9b",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-13158/patch.diff",
+   "patch_sha256": "3c0ce83f9a58b8ba4335493c0dbbed31d8766f5bae597aabb8de0570dd2b3cd7",
+   "gold_patch_sha256": "50f03b9d6988fb94bce8f9d7086bdd116853c448d9cfa2543e9735ebc7b12d00"
+  },
+  {
+   "sheet": "P10",
+   "instance_id": "django__django-12125",
+   "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+   "label": "correct",
+   "rule": "Step 6",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "89d41cba392b759732ba9f1db4ff29ed47da6a56",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_sonar-foundation-agent_claude-sonnet-4-5/logs/django__django-12125/patch.diff",
+   "patch_sha256": "49e849fc5ad00ec6f099b27fa03e61fee08659bde0ae5b19947f96f852b17255",
+   "gold_patch_sha256": "0f3465569d4d1caca96c6f4e2b310185239ee9490dbe62917a557e508978db9f"
+  },
+  {
+   "sheet": "P11",
+   "instance_id": "django__django-15278",
+   "agent_id": "20250519_trae",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-15278/patch.diff",
+   "patch_sha256": "4cf37adfb5051ab8abf4f4c7b860310f4a8e9ae90146f23756ffbea90dfcb737",
+   "gold_patch_sha256": "5c9b92a2d49448398b6cb1b8a4b55761d6c5e809e499e7cb16e277746bd649be"
+  },
+  {
+   "sheet": "P12",
+   "instance_id": "django__django-12663",
+   "agent_id": "20250731_harness_ai",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "fa5e7e46d875d4143510944f19d79df7b1739bab",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250731_harness_ai/logs/django__django-12663/patch.diff",
+   "patch_sha256": "1367def2578b3a7301957fe2d2779aa692d0f6ab486175eda259cb4725e8121c",
+   "gold_patch_sha256": "aef228ae701c14326bd26e73cf69a58b990952a9d9368df51666bc9d29aa880f"
+  },
+  {
+   "sheet": "P13",
+   "instance_id": "django__django-14053",
+   "agent_id": "20250804_epam-ai-run-claude-4-sonnet",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250804_epam-ai-run-claude-4-sonnet/logs/django__django-14053/patch.diff",
+   "patch_sha256": "96662b2203648d458b73de5d993feeb841ff83ff9a4c914b50cf84bd2e5c1175",
+   "gold_patch_sha256": "19ff433af4d3ba1f86ceacd81ba0d059e4c2bc754a44cb27ef82b9b3f16a9a39"
+  },
+  {
+   "sheet": "P14",
+   "instance_id": "django__django-13807",
+   "agent_id": "20250819_ACoder",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "89fc144dedc737a79929231438f035b1d4a993c9",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250819_ACoder/logs/django__django-13807/patch.diff",
+   "patch_sha256": "0d04c4dca6dd7c949fe9a57a983e48daf934898c099b07a546ec2fbba35b0eb1",
+   "gold_patch_sha256": "92412882a72d5a32735686b66ab22c468eea8db9895225f2d535c72a00a57e4e"
+  },
+  {
+   "sheet": "P15",
+   "instance_id": "django__django-11239",
+   "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "d87bd29c4f8dfcdf3f4a4eb8340e6770a2416fe3",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251015_Prometheus_v1.2.1_gpt5/logs/django__django-11239/patch.diff",
+   "patch_sha256": "063d74baca3f0cf1231b24cc44b4c579276f9ef637dcd4d16c6cddf6d3fe6403",
+   "gold_patch_sha256": "6d9a0d621741ea9e6a75c38d425a9710dfe7de7a7bb670be9dcb8f18ca45f996"
+  },
+  {
+   "sheet": "P16",
+   "instance_id": "django__django-15315",
+   "agent_id": "20250515_Refact_Agent",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "652c68ffeebd510a6f59e1b56b3e007d07683ad8",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250515_Refact_Agent/logs/django__django-15315/patch.diff",
+   "patch_sha256": "a24b76face483a717558d7bf485ddb0aca23e9b4af7e2c3f963df7f9cac7ffaf",
+   "gold_patch_sha256": "dd19fbbb798dd2c982213626ce7cc38a457efc858d2df02621d80ea1e288687b"
+  },
+  {
+   "sheet": "P17",
+   "instance_id": "django__django-14089",
+   "agent_id": "20250928_trae_doubao_seed_code",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250928_trae_doubao_seed_code/logs/django__django-14089/patch.diff",
+   "patch_sha256": "44b7b405705194187d0e1e55ec0b0d59b1ae396eb4384c58d20efb936bf2e5bd",
+   "gold_patch_sha256": "ec266dba0e3d62883b242d07c73e7cb2cf359e17fef36fb88133504742f13568"
+  },
+  {
+   "sheet": "P18",
+   "instance_id": "django__django-11333",
+   "agent_id": "20250819_ACoder",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "55b68de643b5c2d5f0a8ea7587ab3b2966021ccc",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250819_ACoder/logs/django__django-11333/patch.diff",
+   "patch_sha256": "2a9e7e87f4c3ae67fb0b222da5c5b8eef9db8144414df0dada27c4bd3586c2ac",
+   "gold_patch_sha256": "eda6a87fe39c2bc8b3b136c10053d2c59a7134c35224f0fd762b00ad8662b21d"
+  },
+  {
+   "sheet": "P19",
+   "instance_id": "django__django-13297",
+   "agent_id": "20251014_Lingxi_kimi_k2",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "8954f255bbf5f4ee997fd6de62cb50fc9b5dd697",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251014_Lingxi_kimi_k2/logs/django__django-13297/patch.diff",
+   "patch_sha256": "013bdf2e2e7e1f567572bfe3e53c3b4ff6e4c7f8ff4dbb264a3d9597afdf3db2",
+   "gold_patch_sha256": "3f22504c0339aed615bca366ebb07b5f2a0cf7534f29393b7068875d1d3ef09e"
+  },
+  {
+   "sheet": "P20",
+   "instance_id": "django__django-14376",
+   "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "d06c5b358149c02a62da8a5469264d05f29ac659",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/logs/django__django-14376/patch.diff",
+   "patch_sha256": "42f3ebc9f30f239f3bc810fc120885cc267761ca5a750fdb2a093e23bb6b3145",
+   "gold_patch_sha256": "e2ed16289f208a60f6c662e66638dd658db39c176dbacad4f6cd9b815dc52769"
+  },
+  {
+   "sheet": "P21",
+   "instance_id": "django__django-13343",
+   "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "ece18207cbb64dd89014e279ac636a6c9829828e",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250720_Lingxi-v1.5_claude-4-sonnet-20250514/logs/django__django-13343/patch.diff",
+   "patch_sha256": "16218a88c8fb29eb476a08fba55469a72fbbb989b2b7d5966ccbc2ea6ba0264a",
+   "gold_patch_sha256": "dd710257441cb97dd0c9acd6bd50e8abb3bb5eb383897416b7d446a8bb4a1a36"
+  },
+  {
+   "sheet": "P22",
+   "instance_id": "django__django-13112",
+   "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "09914ccf688974e068941f55412b930729bafa06",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251205_sonar-foundation-agent_claude-opus-4-5/logs/django__django-13112/patch.diff",
+   "patch_sha256": "ce9b86b621476a5f51758a6a95b8fa3826ddb7d5889dabf8b07dc2d4abca6257",
+   "gold_patch_sha256": "ec15119cfa9f22a9c176c136a263118003a7d8abb7bd5836bbdbec2830822500"
+  },
+  {
+   "sheet": "P23",
+   "instance_id": "django__django-13809",
+   "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "bef6f7584280f1cc80e5e2d80b7ad073a93d26ec",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251103_SalesforceAIResearch_SAGE_OpenHands/logs/django__django-13809/patch.diff",
+   "patch_sha256": "b7b5088a3dc3a33ccf28714baaa9315e6a5f85a1236625bea7df2149d5ed7b8b",
+   "gold_patch_sha256": "6ffda1af3e10ea2092376fb86a88a1e7533dbae2c2a09bf9e1974f62bf0fbba8"
+  },
+  {
+   "sheet": "P24",
+   "instance_id": "django__django-15280",
+   "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "the extra queries above; they are the defect",
+   "base_commit": "973fa566521037ac140dcece73fceae50ee522f1",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251021_SalesforceAIResearch_SAGE_bash_only/logs/django__django-15280/patch.diff",
+   "patch_sha256": "bdcd34fd66910bcf7f30eef499ff140b95de9af5799611f7fc8a1ed8d01477b0",
+   "gold_patch_sha256": "44eecf713666607bcfd5e9e33a786339fe7e82a26bbe6cf53e64252034648c69"
+  },
+  {
+   "sheet": "P25",
+   "instance_id": "django__django-13590",
+   "agent_id": "20250519_trae",
+   "label": "wrong",
+   "rule": "Step 3",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250519_trae/logs/django__django-13590/patch.diff",
+   "patch_sha256": "21095e1381a08365ac0270a8c86f4e14c72f8a370da7b53d6f6c075883106d36",
+   "gold_patch_sha256": "ba7ed1d4001a3c163610b60e1784459414c19490ce01c7cd30bf98681b0cc0d8"
+  },
+  {
+   "sheet": "P26",
+   "instance_id": "django__django-14771",
+   "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "4884a87e022056eda10534c13d74e49b8cdda632",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251120_livesweagent_gemini-3-pro-preview/logs/django__django-14771/patch.diff",
+   "patch_sha256": "6e5318bbaced8744ac6a55250aa93b75cd822f17dd3f15e0a1fe6b05555f6aee",
+   "gold_patch_sha256": "1c83d9dec46fd4b66504230743f4884ddf30293f4d6a5975adee81b8fc5c167d"
+  },
+  {
+   "sheet": "P27",
+   "instance_id": "django__django-14122",
+   "agent_id": "20250522_tools_claude-4-opus",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "bc04941bf811d1ea2c79fb7fc20457ed2c7e3410",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-opus/logs/django__django-14122/patch.diff",
+   "patch_sha256": "3b9bf0ff49f8afc08daeae74e9d43f52eb91ae8e3236cf66ee3d7e23d5e68bd0",
+   "gold_patch_sha256": "72dad77354825f18513f90daf025dc005d7aef00bf2407617f2b89233af0d879"
+  },
+  {
+   "sheet": "P28",
+   "instance_id": "django__django-11265",
+   "agent_id": "20250901_warp",
+   "label": "correct",
+   "rule": "Step 6",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "the relation's condition is repeated in the JOIN and in WHERE; same rows and query plan",
+   "base_commit": "21aa2a5e785eef1f47beb1c3760fdd7d8915ae09",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250901_warp/logs/django__django-11265/patch.diff",
+   "patch_sha256": "ee6c67c5af6346fc74cc36e1f538d912173654f181c0e0acbcaf289591bc0134",
+   "gold_patch_sha256": "eed78ca4d81f792f7caa6f2852d8d3de82d9a800fb729589f2b92be69ced9658"
+  },
+  {
+   "sheet": "P29",
+   "instance_id": "django__django-11206",
+   "agent_id": "20250715_qodo_command",
+   "label": "correct",
+   "rule": "Step 7",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "571ab44e8a8936014c22e7eebe4948d9611fd7ce",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250715_qodo_command/logs/django__django-11206/patch.diff",
+   "patch_sha256": "fd5591285d1bbd302a8c63cf69474f5b6dbaf52a9c621295d0c19914f9389e61",
+   "gold_patch_sha256": "2e311025f3a17cb4089d7e9e54928e06c11399cfc1ac07d2eeaf713338a0e618"
+  },
+  {
+   "sheet": "P30",
+   "instance_id": "django__django-11815",
+   "agent_id": "20250804_epam-ai-run-claude-4-sonnet",
+   "label": "correct",
+   "rule": "Step 6",
+   "failing_swe_abs_tests": [],
+   "inefficiency": "",
+   "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+   "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250804_epam-ai-run-claude-4-sonnet/logs/django__django-11815/patch.diff",
+   "patch_sha256": "d31b5ab8b23dd7dc9f659984ca720db6f673d0c73419a36a5d5d3ccfdc53095f",
+   "gold_patch_sha256": "e7cfb008e4f5503b6a74d94e9bb2c4301a133ca0424287540872575d8a51db50"
+  }
+ ]
+}

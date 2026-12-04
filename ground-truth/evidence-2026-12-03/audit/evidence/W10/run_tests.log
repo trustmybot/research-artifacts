@@ -1,0 +1,79 @@
+===== gold SWE-ABS
+test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_distinct_unattached_fields_have_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_deepcopy_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_distinct_fields_are_not_equal_and_can_coexist_in_sets (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_attached_field_returns_canonical_instance (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+Ran 9 tests in 0.002s
+OK
+===== gold suites
+FAIL: test_abstract_inherited_fields (model_fields.tests.BasicFieldTests)
+Ran 1391 tests in 4.528s
+FAILED (failures=1, skipped=10, expected failures=1)
+===== cand_P16 SWE-ABS
+test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_distinct_unattached_fields_have_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_deepcopy_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_distinct_fields_are_not_equal_and_can_coexist_in_sets (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_attached_field_returns_canonical_instance (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+Ran 9 tests in 0.006s
+OK
+===== cand_P16 suites
+FAIL: test_abstract_inherited_fields (model_fields.tests.BasicFieldTests)
+Ran 1391 tests in 4.574s
+FAILED (failures=1, skipped=10, expected failures=1)
+===== cand_W10 SWE-ABS
+test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_distinct_unattached_fields_have_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_deepcopy_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... FAIL
+test_distinct_fields_are_not_equal_and_can_coexist_in_sets (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_attached_field_returns_canonical_instance (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+AssertionError: 215 != 216
+Ran 9 tests in 0.002s
+FAILED (failures=1)
+===== cand_W10 suites
+FAIL: test_meta_fields_and_ordering (model_inheritance.tests.ModelInheritanceTests)
+FAIL: test_deepcopy_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)
+FAIL: test_shadowed_fkey_id (model_inheritance.test_abstract_inheritance.AbstractInheritanceTests)
+FAIL: test_fields (model_meta.tests.DataTests)
+FAIL: test_local_concrete_fields (model_meta.tests.DataTests)
+FAIL: test_local_fields (model_meta.tests.DataTests)
+FAIL: test_many_to_many (model_meta.tests.M2MTests)
+FAIL: test_create_swappable_from_abstract (migrations.test_state.ModelStateTests)
+Ran 1391 tests in 5.129s
+FAILED (failures=8, skipped=10, expected failures=1)
+===== base SWE-ABS
+test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... FAIL
+test_distinct_unattached_fields_have_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests) ... ok
+test_deepcopy_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_distinct_fields_are_not_equal_and_can_coexist_in_sets (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... FAIL
+test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... FAIL
+test_pickle_roundtrip_attached_field_returns_canonical_instance (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_pickle_roundtrip_preserves_equality_and_hash_unattached (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... ok
+test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests) ... FAIL
+AssertionError: 7286692242355337349 != 1565095758953560076
+AssertionError: -5946962984458899156 != 4535763817178930201
+AssertionError: -1118253260861934030 != -6043505383137168279
+AssertionError: 8298790105523610068 != 8667544327714449219
+Ran 9 tests in 0.004s
+FAILED (failures=4)
+===== base suites
+FAIL: test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests)
+FAIL: test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)
+FAIL: test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)
+FAIL: test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)
+Ran 1391 tests in 5.271s
+FAILED (failures=4, skipped=10, expected failures=1)

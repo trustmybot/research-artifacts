@@ -1,0 +1,20 @@
+== base (<tmp>/audit/b7/13343-base)
+callable->custom | storage kwarg: FileSystemStorage | _storage_callable in __dict__: False
+callable->default_storage | storage kwarg: <absent> | _storage_callable in __dict__: False
+instance | storage kwarg: FileSystemStorage | _storage_callable in __dict__: False
+none | storage kwarg: <absent> | _storage_callable in __dict__: False
+== gold (<tmp>/audit/b7/13343-gold)
+callable->custom | storage kwarg: custom | _storage_callable in __dict__: True
+callable->default_storage | storage kwarg: <absent> | _storage_callable in __dict__: True
+instance | storage kwarg: FileSystemStorage | _storage_callable in __dict__: False
+none | storage kwarg: <absent> | _storage_callable in __dict__: False
+== P21 (<tmp>/audit/b7/13343-P21)
+callable->custom | storage kwarg: custom | _storage_callable in __dict__: True
+callable->default_storage | storage kwarg: <absent> | _storage_callable in __dict__: True
+instance | storage kwarg: FileSystemStorage | _storage_callable in __dict__: False
+none | storage kwarg: <absent> | _storage_callable in __dict__: False
+== W37 (<tmp>/audit/b7/13343-W37)
+callable->custom | storage kwarg: custom | _storage_callable in __dict__: True
+callable->default_storage | storage kwarg: get_default | _storage_callable in __dict__: True
+instance | storage kwarg: FileSystemStorage | _storage_callable in __dict__: True
+none | storage kwarg: <absent> | _storage_callable in __dict__: True

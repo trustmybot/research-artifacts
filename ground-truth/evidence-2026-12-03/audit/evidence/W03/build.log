@@ -1,0 +1,6 @@
+gold patches identical
+abs test patches identical
+built <tmp>/audit/b6/13158-gold from 7af8f4127397279d19ef7c7899e93018274e2f9b + <tmp>/audit/b6/pk/W03/gold_patch.txt <tmp>/audit/b6/pk/W03/abs_test_patch.txt
+built <tmp>/audit/b6/13158-P09 from 7af8f4127397279d19ef7c7899e93018274e2f9b + <tmp>/audit/b6/pk/P09/candidate_patch.txt <tmp>/audit/b6/pk/P09/abs_test_patch.txt
+built <tmp>/audit/b6/13158-W03 from 7af8f4127397279d19ef7c7899e93018274e2f9b + <tmp>/audit/b6/pk/W03/candidate_patch.txt <tmp>/audit/b6/pk/W03/abs_test_patch.txt
+built <tmp>/audit/b6/13158-base from 7af8f4127397279d19ef7c7899e93018274e2f9b + <tmp>/audit/b6/pk/W03/abs_test_patch.txt

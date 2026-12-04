@@ -1,0 +1,4 @@
+diff --color -r -x _ <tmp>/audit/b6/13112-gold/django/db/models/fields/related.py <tmp>/audit/b6/13112-P22/django/db/models/fields/related.py
+585a586,587
+>                 # For a string model reference with app_label,
+>                 # only lowercase the model name part.

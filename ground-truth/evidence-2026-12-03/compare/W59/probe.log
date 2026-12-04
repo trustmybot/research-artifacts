@@ -1,0 +1,12 @@
+== base (<tmp>/audit/b9/trees/13964-base)
+issue: FK to CharField pk set after assignment -> DoesNotExist: Product matching query does not exist.
+related pk changed after assignment (saved as new row) -> saved product_id='a'; DB product_id='a'; order.product.sku='a'
+to_field FK, to_field value set after assignment -> KeyError: 'parent'
+== gold (<tmp>/audit/b9/trees/13964-gold)
+issue: FK to CharField pk set after assignment -> saved product_id='foo'; Order.filter(product=order.product).exists()=True
+related pk changed after assignment (saved as new row) -> saved product_id='a'; DB product_id='a'; order.product.sku='a'
+to_field FK, to_field value set after assignment -> KeyError: 'parent'
+== W59 (<tmp>/audit/b9/trees/13964-W59)
+issue: FK to CharField pk set after assignment -> saved product_id='foo'; Order.filter(product=order.product).exists()=True
+related pk changed after assignment (saved as new row) -> saved product_id='b'; DB product_id='b'; order.product.sku='b'
+to_field FK, to_field value set after assignment -> saved parent_id='X' (Parent pk=1)

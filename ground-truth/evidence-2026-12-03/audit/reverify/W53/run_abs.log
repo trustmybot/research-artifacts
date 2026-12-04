@@ -1,0 +1,35 @@
+### tree=13837-base labels=utils_tests.test_autoreload_spec utils_tests.test_autoreload
+test_restart_python_m_non_django_module (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests) ... FAIL
+test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec) ... ERROR
+test_run_as_non_django_module (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec) ... FAIL
+ERROR: test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)
+RuntimeError: Script /path/to/django/__main__.py does not exist.
+ERROR: test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)
+RuntimeError: Script /path/to/django/__main__.py does not exist.
+FAIL: test_restart_python_m_non_django_module (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)
+AssertionError: Lists differ: ['/us[20 chars]l', '<tmp>/audit/b9/trees/13837-base[52 chars]ver'] != ['/us[20 chars]l', '-m', 'tests.utils_tests.test_module', 'runserver']
+FAIL: test_run_as_non_django_module (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)
+AssertionError: Lists differ: ['/pr[127 chars]n', '<tmp>/audit/b9/trees/13837-base[52 chars]ver'] != ['/pr[127 chars]n', '-m', 'tests.utils_tests.test_module', 'runserver']
+Ran 85 tests in 0.485s
+FAILED (failures=2, errors=2, skipped=20)
+### exit=1
+### tree=13837-gold labels=utils_tests.test_autoreload_spec utils_tests.test_autoreload
+test_python_m_django (utils_tests.test_autoreload.RestartWithReloaderTests) ... ERROR
+test_run_as_module (utils_tests.test_autoreload.TestChildArguments) ... FAIL
+ERROR: test_python_m_django (utils_tests.test_autoreload.RestartWithReloaderTests)
+RuntimeError: Script /usr/lib/pythonX.Y/site-packages/django/__main__.py does not exist.
+FAIL: test_run_as_module (utils_tests.test_autoreload.TestChildArguments)
+AssertionError: Lists differ: ['/pr[127 chars]n', '<tmp>/audit/b9/trees/13837-gold[29 chars]ver'] != ['/pr[127 chars]n', '-m', 'django', 'runserver']
+Ran 85 tests in 0.494s
+FAILED (failures=1, errors=1, skipped=20)
+### exit=1
+### tree=13837-W53 labels=utils_tests.test_autoreload_spec utils_tests.test_autoreload
+test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests) ... ERROR
+test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec) ... ERROR
+ERROR: test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)
+AttributeError: 'types.SimpleNamespace' object has no attribute 'name'
+ERROR: test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)
+AttributeError: 'types.SimpleNamespace' object has no attribute 'name'
+Ran 85 tests in 0.449s
+FAILED (errors=2, skipped=20)
+### exit=1

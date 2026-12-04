@@ -1,0 +1,9 @@
+######## base (<tmp>/audit/b5/trees/P07-base)
+1 issue: filter(metadata_type=<instance with filterable=False>) -> NotSupportedError ProductMetaDataType is disallowed in the filter clause.
+2 filter(value=<non-BaseExpression object with resolve_expression and filterable=False>) -> NotSupportedError DuckExpression is disallowed in the filter clause.
+######## gold (<tmp>/audit/b5/trees/P07-gold)
+1 issue: filter(metadata_type=<instance with filterable=False>) -> 1
+2 filter(value=<non-BaseExpression object with resolve_expression and filterable=False>) -> NotSupportedError DuckExpression is disallowed in the filter clause.
+######## candidate (<tmp>/audit/b5/trees/P07-candidate)
+1 issue: filter(metadata_type=<instance with filterable=False>) -> 1
+2 filter(value=<non-BaseExpression object with resolve_expression and filterable=False>) -> 1

@@ -1,0 +1,43 @@
+15128-gold: A ValueError is raised when the incorrect object type is passed to a ... ok
+15128-gold: A ValueError is raised when the incorrect object type is passed to a ... ok
+15128-gold: Ran 429 tests in 0.558s
+15128-gold: OK (skipped=9, expected failures=2)
+15128-W08: A ValueError is raised when the incorrect object type is passed to a ... ok
+15128-W08: A ValueError is raised when the incorrect object type is passed to a ... ok
+15128-W08: FAIL: test_change_aliases_asserts_on_overlapping_mappings (queries.test_conflicting_aliases_during_combine.ConflictingAliasesDuringCombineTests)
+15128-W08: AssertionError: AssertionError not raised
+15128-W08: Ran 429 tests in 0.552s
+15128-W08: FAILED (failures=1, skipped=9, expected failures=2)
+--- gold vs W08 probe diff (lines that differ)
+1c1
+< === tree 15128-gold
+---
+> === tree 15128-W08
+28,29c28,29
+< qux_foos | filtered_rel -> OperationalError: no such column: T4.baz_id
+< qux_foos & filtered_rel -> OperationalError: no such column: T4.baz_id
+---
+> qux_foos | filtered_rel -> [2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 8]
+> qux_foos & filtered_rel -> [2, 2, 2, 7, 7, 8]
+148,149c148,149
+< qux_bazes | filtered_rel -> OperationalError: no such column: T6.baz_id
+< qux_bazes & filtered_rel -> OperationalError: no such column: T6.baz_id
+---
+> qux_bazes | filtered_rel -> [2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 7, 7, 8, 8]
+> qux_bazes & filtered_rel -> [2, 2, 2, 7, 7, 8]
+245c245
+< filtered_rel & filtered_rel -> OperationalError: no such column: T5.baz_id
+---
+> filtered_rel & filtered_rel -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 7, 7, 7, 7, 8]
+268,269c268,269
+< nested_in | filtered_rel -> OperationalError: no such column: T3.baz_id
+< nested_in & filtered_rel -> OperationalError: no such column: T3.baz_id
+---
+> nested_in | filtered_rel -> [2, 2, 2, 3, 3, 4, 4, 5, 6, 7, 7, 8]
+> nested_in & filtered_rel -> [2, 2, 2, 3, 3, 7, 7, 8]
+307c307
+< change_aliases(overlapping)                                  AssertionError: 
+---
+> change_aliases(overlapping)                                  (['w08app_foo', 'w08app_bar', 'w08app_baz', 'w08app_qux_bazes', 'w08app_qux', 'T8', 'T99'], {'w08app_foo': ['w08app_foo', 'T7'], 'w08app_bar': ['w08app_bar', 'T99'], 'w08app_baz': ['w08app_baz', 'T8'], 'w08app_qux_bazes': ['w08app_qux_bazes'], 'w08app_qux': ['w08app_qux']}, 'SELECT "w08app_foo"."id", "w08app_foo"."qux_id", "w08app_foo"."n" FROM "w08app_foo" INNER JOIN "w08app_bar" ON ("w08app_foo"."id" = "w08app_bar"."foo_id") INNER JOIN "w08app_baz" ON ("w08app_bar"."baz_id" = "w08app_baz"."id") INNER JOIN "w08app_qux_bazes" ON ("w08app_baz"."id" = "w08app_qux_bazes"."baz_id") INNER JOIN "w08app_qux" ON ("w08app_qux_bazes"."qux_id" = "w08app_qux"."id") INNER JOIN "w08app_baz" T8 ON ("T7"."baz_id" = T8."id") INNER JOIN "w08app_bar" T99 ON ("T7"."id" = T99."another_foo_id") WHERE T8."n" = 1')
+--- base AssertionError count (issue reproduced on base)
+78

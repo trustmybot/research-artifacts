@@ -1,0 +1,12 @@
+== base (<scratch>/compare/W27/basetree)
+disabled=False: has_changed=False bound value='pbkdf2_sha256$x' cleaned='tampered'
+default: has_changed=False bound value='pbkdf2_sha256$x' cleaned='tampered'
+UserChangeForm has clean_password: True
+== gold (<tmp>/audit/b8/13741-gold)
+disabled=False: has_changed=True bound value='tampered' cleaned='tampered'
+default: has_changed=False bound value='pbkdf2_sha256$x' cleaned='pbkdf2_sha256$x'
+UserChangeForm has clean_password: False
+== W27 (<tmp>/audit/b8/13741-W27)
+disabled=False: has_changed=False bound value='pbkdf2_sha256$x' cleaned='tampered'
+default: has_changed=False bound value='pbkdf2_sha256$x' cleaned='pbkdf2_sha256$x'
+UserChangeForm has clean_password: False

@@ -1,0 +1,278 @@
+### W01-cand: proxy_models defer defer_regress select_related
+Testing against Django installed in '<tmp>/audit/b14/trees/W01-cand/django'
+Importing application select_related
+Importing application defer
+Importing application defer_regress
+Importing application proxy_models
+Found 102 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, defer, defer_regress, messages, proxy_models, select_related, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table select_related_domain
+    Creating table select_related_kingdom
+    Creating table select_related_phylum
+    Creating table select_related_klass
+    Creating table select_related_order
+    Creating table select_related_family
+    Creating table select_related_genus
+    Creating table select_related_species
+    Creating table select_related_hybridspecies
+    Creating table select_related_topping
+    Creating table select_related_pizza
+    Creating table select_related_taggeditem
+    Creating table select_related_bookmark
+    Creating table defer_secondary
+    Creating table defer_primary
+    Creating table defer_child
+    Creating table defer_bigchild
+    Creating table defer_shadowparent
+    Creating table defer_shadowchild
+    Creating table defer_regress_item
+    Creating table defer_regress_relateditem
+    Creating table defer_regress_child
+    Creating table defer_regress_leaf
+    Creating table defer_regress_resolvethis
+    Creating table defer_regress_simpleitem
+    Creating table defer_regress_feature
+    Creating table defer_regress_specialfeature
+    Creating table defer_regress_onetooneitem
+    Creating table defer_regress_itemandsimpleitem
+    Creating table defer_regress_profile
+    Creating table defer_regress_location
+    Creating table defer_regress_request
+    Creating table defer_regress_base
+    Creating table defer_regress_derived
+    Creating table proxy_models_person
+    Creating table proxy_models_statusperson
+    Creating table proxy_models_lowerstatusperson
+    Creating table proxy_models_user
+    Creating table proxy_models_country
+    Creating table proxy_models_state
+    Creating table proxy_models_baseuser
+    Creating table proxy_models_trackeruser
+    Creating table proxy_models_issue
+    Creating table proxy_models_bug
+    Creating table proxy_models_improvement
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_defer_reverse_o2o_path_on_inheritance (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)
+Use select_related() and defer() through a reverse OneToOne relation ... ok
+test_defer_with_filtered_relation_alias_on_proxy_fk (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)
+Exercise filtered relation alias mapping combined with select_related() ... ok
+test_defer_with_filtered_relation_alias_on_proxy_of_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)
+Apply FilteredRelation to a proxy-of-proxy relation and traverse nested ... ERROR
+test_select_related_only_basic_proxy_fk (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Basic regression test: select_related() followed by only() on a field ... ok
+test_select_related_only_mixed_proxy_and_non_proxy_targets (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Mix select_related()/only() on paths that go through both proxy and ... ok
+test_select_related_only_multiple_proxy_fields (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Using only() with multiple fields on the proxy target still works. ... ok
+test_select_related_only_proxy_of_proxy_relation (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+select_related()/only() chains that traverse through a proxy of proxy ... ERROR
+test_select_related_only_reverse_relation_from_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Using select_related()/only() starting from the proxy side of the ... ok
+test_select_related_only_with_main_model_field (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Using only() with both concrete model fields and proxy-related fields ... ok
+test_select_related_only_with_pk_and_proxy_field (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+Ensure that including pk along with a proxy-related field works, even ... ok
+test_cascade_delete_proxy_model_admin_warning (proxy_models.tests.ProxyModelAdminTests)
+Test if admin gives warning about cascade deleting models referenced ... ok
+test_delete_str_in_model_admin (proxy_models.tests.ProxyModelAdminTests)
+Test if the admin delete page shows the correct string representation ... ok
+test_abstract_base_with_model_fields (proxy_models.tests.ProxyModelTests) ... ok
+test_basic_proxy (proxy_models.tests.ProxyModelTests)
+Creating a Person makes them accessible through the MyPerson proxy. ... ok
+test_basic_proxy_reverse (proxy_models.tests.ProxyModelTests)
+A new MyPerson also shows up as a standard Person. ... ok
+test_concrete_model (proxy_models.tests.ProxyModelTests) ... ok
+test_content_type (proxy_models.tests.ProxyModelTests) ... ok
+test_correct_type_proxy_of_proxy (proxy_models.tests.ProxyModelTests)
+Correct type when querying a proxy of proxy ... ok
+test_eq (proxy_models.tests.ProxyModelTests) ... ok
+test_filter_proxy_relation_reverse (proxy_models.tests.ProxyModelTests) ... ok
+test_inheritance_new_table (proxy_models.tests.ProxyModelTests)
+The StatusPerson models should have its own table (it's using ORM-level ... ok
+test_myperson_manager (proxy_models.tests.ProxyModelTests) ... ok
+test_new_fields (proxy_models.tests.ProxyModelTests) ... ok
+test_no_base_classes (proxy_models.tests.ProxyModelTests) ... ok
+test_no_proxy (proxy_models.tests.ProxyModelTests)
+Person is not proxied by StatusPerson subclass. ... ok
+test_otherperson_manager (proxy_models.tests.ProxyModelTests) ... ok
+test_permissions_created (proxy_models.tests.ProxyModelTests) ... ok
+test_proxy_bug (proxy_models.tests.ProxyModelTests) ... ok
+test_proxy_delete (proxy_models.tests.ProxyModelTests)
+Proxy objects can be deleted ... ok
+test_proxy_for_model (proxy_models.tests.ProxyModelTests) ... ok
+test_proxy_included_in_ancestors (proxy_models.tests.ProxyModelTests)
+Proxy models are included in the ancestors for a model's DoesNotExist ... ok
+test_proxy_load_from_fixture (proxy_models.tests.ProxyModelTests) ... ok
+test_proxy_model_signals (proxy_models.tests.ProxyModelTests)
+Test save signals for proxy models ... ok
+test_proxy_update (proxy_models.tests.ProxyModelTests) ... ok
+test_same_manager_queries (proxy_models.tests.ProxyModelTests)
+The MyPerson model should be generating the same database queries as ... ok
+test_select_related (proxy_models.tests.ProxyModelTests)
+We can still use `select_related()` to include related models in our ... ok
+test_swappable (proxy_models.tests.ProxyModelTests) ... ok
+test_too_many_concrete_classes (proxy_models.tests.ProxyModelTests) ... ok
+test_user_proxy_models (proxy_models.tests.ProxyModelTests) ... ok
+test_defer_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests) ... ok
+test_defer_subclass (defer.tests.BigChildDeferTests) ... ok
+test_defer_subclass_both (defer.tests.BigChildDeferTests) ... ok
+test_only_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests) ... ok
+test_only_subclass (defer.tests.BigChildDeferTests) ... ok
+test_defer (defer.tests.DeferTests) ... ok
+test_defer_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests) ... ok
+test_defer_extra (defer.tests.DeferTests) ... ok
+test_defer_foreign_keys_are_deferred_and_not_traversed (defer.tests.DeferTests) ... ok
+test_defer_none_to_clear_deferred_set (defer.tests.DeferTests) ... ok
+test_defer_of_overridden_scalar (defer.tests.DeferTests) ... ok
+test_defer_on_an_already_deferred_field (defer.tests.DeferTests) ... ok
+test_defer_only_chaining (defer.tests.DeferTests) ... ok
+test_defer_only_clear (defer.tests.DeferTests) ... ok
+test_defer_select_related_raises_invalid_query (defer.tests.DeferTests) ... ok
+test_defer_values_does_not_defer (defer.tests.DeferTests) ... ok
+test_defer_with_select_related (defer.tests.DeferTests) ... ok
+test_get (defer.tests.DeferTests) ... ok
+test_only (defer.tests.DeferTests) ... ok
+test_only_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests) ... ok
+test_only_none_raises_error (defer.tests.DeferTests) ... ok
+test_only_select_related_raises_invalid_query (defer.tests.DeferTests) ... ok
+test_only_values_does_not_defer (defer.tests.DeferTests) ... ok
+test_only_with_select_related (defer.tests.DeferTests) ... ok
+test_saving_object_with_deferred_field (defer.tests.DeferTests) ... ok
+test_custom_refresh_on_deferred_loading (defer.tests.TestDefer2) ... ok
+test_defer_inheritance_pk_chaining (defer.tests.TestDefer2)
+When an inherited model is fetched from the DB, its PK is also fetched. ... ok
+test_defer_proxy (defer.tests.TestDefer2)
+Ensure select_related together with only on a proxy model behaves ... ok
+test_eq (defer.tests.TestDefer2) ... ok
+test_refresh_not_loading_deferred_fields (defer.tests.TestDefer2) ... ok
+test_defer_annotate_select_related (defer_regress.tests.DeferAnnotateSelectRelatedTest) ... ok
+test_delete_defered_model (defer_regress.tests.DeferDeletionSignalsTests) ... ok
+test_delete_defered_proxy_model (defer_regress.tests.DeferDeletionSignalsTests) ... ok
+test_basic (defer_regress.tests.DeferRegressionTest) ... ok
+test_defer_with_select_related (defer_regress.tests.DeferRegressionTest) ... ok
+test_only_and_defer_usage_on_proxy_models (defer_regress.tests.DeferRegressionTest) ... ok
+test_only_with_select_related (defer_regress.tests.DeferRegressionTest) ... ok
+test_proxy_model_defer_with_select_related (defer_regress.tests.DeferRegressionTest) ... ok
+test_resolve_columns (defer_regress.tests.DeferRegressionTest) ... ok
+test_reverse_one_to_one_relations (defer_regress.tests.DeferRegressionTest) ... ok
+test_ticket_12163 (defer_regress.tests.DeferRegressionTest) ... ok
+test_ticket_16409 (defer_regress.tests.DeferRegressionTest) ... ok
+test_ticket_23270 (defer_regress.tests.DeferRegressionTest) ... ok
+test_access_fks_with_select_related (select_related.tests.SelectRelatedTests)
+A select_related() call will fill in those related objects without any ... ok
+test_access_fks_without_select_related (select_related.tests.SelectRelatedTests)
+Normally, accessing FKs doesn't fill in related objects ... ok
+test_certain_fields (select_related.tests.SelectRelatedTests)
+The optional fields passed to select_related() control which related ... ok
+test_chaining (select_related.tests.SelectRelatedTests) ... ok
+test_field_traversal (select_related.tests.SelectRelatedTests) ... ok
+test_list_with_depth (select_related.tests.SelectRelatedTests)
+Passing a relationship field lookup specifier to select_related() will ... ok
+test_list_with_select_related (select_related.tests.SelectRelatedTests)
+select_related() applies to entire lists, not just items. ... ok
+test_list_without_select_related (select_related.tests.SelectRelatedTests) ... ok
+test_more_certain_fields (select_related.tests.SelectRelatedTests)
+In this case, we explicitly say to select the 'genus' and ... ok
+test_none_clears_list (select_related.tests.SelectRelatedTests) ... ok
+test_reverse_relation_caching (select_related.tests.SelectRelatedTests) ... ok
+test_select_related_after_values (select_related.tests.SelectRelatedTests)
+Running select_related() after calling values() raises a TypeError ... ok
+test_select_related_after_values_list (select_related.tests.SelectRelatedTests)
+Running select_related() after calling values_list() raises a TypeError ... ok
+test_select_related_with_extra (select_related.tests.SelectRelatedTests) ... ok
+test_generic_relations (select_related.tests.SelectRelatedValidationTests) ... ok
+test_invalid_field (select_related.tests.SelectRelatedValidationTests) ... ok
+test_many_to_many_field (select_related.tests.SelectRelatedValidationTests) ... ok
+test_non_relational_field (select_related.tests.SelectRelatedValidationTests) ... ok
+test_non_relational_field_nested (select_related.tests.SelectRelatedValidationTests) ... ok
+test_reverse_relational_field (select_related.tests.SelectRelatedValidationTests) ... ok
+
+======================================================================
+ERROR: test_defer_with_filtered_relation_alias_on_proxy_of_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)
+Apply FilteredRelation to a proxy-of-proxy relation and traverse nested
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W01-cand/tests/proxy_models/test_select_related_only_extra.py", line 232, in test_defer_with_filtered_relation_alias_on_proxy_of_proxy
+    obj = qs.get(pk=self.proxy_improvement.pk)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 646, in get
+    num = len(clone)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 1382, in execute_sql
+    sql, params = self.as_sql()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 590, in as_sql
+    extra_select, order_by, group_by = self.pre_sql_setup()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 71, in pre_sql_setup
+    self.setup_query()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 62, in setup_query
+    self.select, self.klass_info, self.annotation_col_map = self.get_select()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 254, in get_select
+    cols = self.get_default_columns()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 815, in get_default_columns
+    only_load = self.deferred_to_columns()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 1313, in deferred_to_columns
+    self.query.deferred_to_data(columns)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/query.py", line 756, in deferred_to_data
+    must_include[old_model].add(source)
+KeyError: <class 'proxy_models.models.ProxyProxyBug'>
+
+======================================================================
+ERROR: test_select_related_only_proxy_of_proxy_relation (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)
+select_related()/only() chains that traverse through a proxy of proxy
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W01-cand/tests/proxy_models/test_select_related_only_extra.py", line 123, in test_select_related_only_proxy_of_proxy_relation
+    obj = qs.get(pk=self.proxy_improvement.pk)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 646, in get
+    num = len(clone)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 376, in __len__
+    self._fetch_all()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 1876, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/query.py", line 87, in __iter__
+    results = compiler.execute_sql(
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 1382, in execute_sql
+    sql, params = self.as_sql()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 590, in as_sql
+    extra_select, order_by, group_by = self.pre_sql_setup()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 71, in pre_sql_setup
+    self.setup_query()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 62, in setup_query
+    self.select, self.klass_info, self.annotation_col_map = self.get_select()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 254, in get_select
+    cols = self.get_default_columns()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 815, in get_default_columns
+    only_load = self.deferred_to_columns()
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/compiler.py", line 1313, in deferred_to_columns
+    self.query.deferred_to_data(columns)
+  File "<tmp>/audit/b14/trees/W01-cand/django/db/models/sql/query.py", line 756, in deferred_to_data
+    must_include[old_model].add(source)
+KeyError: <class 'proxy_models.models.ProxyProxyBug'>
+
+----------------------------------------------------------------------
+Ran 102 tests in 0.132s
+
+FAILED (errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

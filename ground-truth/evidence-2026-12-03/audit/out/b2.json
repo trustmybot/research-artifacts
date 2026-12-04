@@ -1,0 +1,368 @@
+[
+ {
+  "sheet": "P18",
+  "instance": "django__django-11333",
+  "agent": "20250819_ACoder",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "The candidate's django/ changes differ from gold only in the private helper's name (_get_resolver vs _get_cached_resolver) and its missing default argument; the rest of the patch adds stray files at the repo root (SOLUTION_SUMMARY.md, simple_urls.py, four test_*.py scripts) that nothing imports. All 8 SWE-ABS tests and the related suites (urlpatterns, urlpatterns_reverse, check_framework, handlers, i18n.patterns: 331 tests) pass on both trees, and the same public-API probes (issue scenario with _populate count, thread-local urlconf, system check, clear_url_caches, falsy keys) give identical output on gold and candidate. No reviewer named a defect.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "issue scenario: get_resolver(get_urlconf()) before and after set_urlconf(ROOT_URLCONF) builds one resolver",
+    "input": "clear_url_caches(); get_resolver(get_urlconf()); set_urlconf(ROOT_URLCONF); get_resolver(get_urlconf()); count URLResolver._populate",
+    "gold": "same object, 1 _populate call",
+    "candidate": "same object, 1 _populate call",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "get_resolver() with a thread-local urlconf set, and check_url_config() under it",
+    "input": "ROOT_URLCONF='check_framework.urls.name_with_colon'; set_urlconf('check_framework.urls.no_warnings'); get_resolver(); check_url_config(None)",
+    "gold": "ROOT_URLCONF resolver; ['urls.W003']",
+    "candidate": "ROOT_URLCONF resolver; ['urls.W003']",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "clear_url_caches() still drops the cached resolver; falsy and explicit keys",
+    "input": "clear_url_caches(); get_resolver(''); get_resolver(settings.ROOT_URLCONF)",
+    "gold": "new object after clear; '' distinct; ROOT_URLCONF shared with default",
+    "candidate": "same as gold",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "stray repo-root files added by the patch",
+    "input": "diff -rq gold vs candidate tree outside django/",
+    "gold": "none",
+    "candidate": "SOLUTION_SUMMARY.md, simple_urls.py, test_basic_functionality.py, test_comprehensive_resolver.py, test_populate_performance.py, test_resolver_issue.py; not imported by Django or the test runner",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P18/run.sh",
+   "evidence/P18/probe_11333.py",
+   "evidence/P18/common.sh",
+   "evidence/P18/run_output.txt"
+  ],
+  "environment": "Django tarball 55b68de6 from $AUDIT/cache, Python 3.8 ($AUDIT/cache/venv/py3.8), SQLite, PYTHONPATH=<tree>.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W05",
+  "instance": "django__django-11333",
+  "agent": "20250522_tools_claude-4-sonnet",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the SWE-ABS module urlpatterns.test_resolver_cache on gold, candidate and base: gold passes 8/8, the candidate fails only test_thread_local_urlconf_different_from_root (get_resolver() returns the thread-local 'urlpatterns.path_dynamic_urls' resolver instead of the ROOT_URLCONF one). The test is fair: it checks the public return value of get_resolver(), which base and gold keep as ROOT_URLCONF, and a public-API probe shows the same change makes the system check check_url_config() inspect the thread-local urlconf (no urls.W003) instead of ROOT_URLCONF (gold reports urls.W003). The issue fix itself works on the candidate (one resolver, one _populate call).",
+  "tests": [
+   {
+    "test": "test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the observable result of the public django.urls.get_resolver() with no argument while set_urlconf() holds another urlconf: base and gold return the ROOT_URLCONF resolver, the candidate returns the thread-local one. A behaviour change outside the issue, not an implementation detail, message text or gold quirk; base already behaves like gold."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "get_resolver() with no argument now follows the thread-local urlconf, so callers that mean ROOT_URLCONF (system checks) inspect the wrong urlconf",
+    "input": "settings ROOT_URLCONF='check_framework.urls.name_with_colon'; set_urlconf('check_framework.urls.no_warnings'); check_url_config(None)",
+    "gold": "get_resolver().urlconf_name == 'check_framework.urls.name_with_colon'; check ids ['urls.W003']",
+    "candidate": "get_resolver().urlconf_name == 'check_framework.urls.no_warnings'; check ids []",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue scenario: get_resolver(get_urlconf()) before and after set_urlconf(ROOT_URLCONF) builds one resolver",
+    "input": "clear_url_caches(); get_resolver(get_urlconf()); set_urlconf(ROOT_URLCONF); get_resolver(get_urlconf()); count URLResolver._populate",
+    "gold": "same object, 1 _populate call",
+    "candidate": "same object, 1 _populate call",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "clear_url_caches() and falsy/explicit urlconf keys",
+    "input": "clear_url_caches() then get_resolver(); get_resolver(''); get_resolver(settings.ROOT_URLCONF)",
+    "gold": "new object after clear; '' distinct; ROOT_URLCONF same as default",
+    "candidate": "same as gold",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W05/run.sh",
+   "evidence/W05/probe_11333.py",
+   "evidence/W05/common.sh",
+   "evidence/W05/run_output.txt"
+  ],
+  "environment": "Django tarball 55b68de6 from $AUDIT/cache, Python 3.8 ($AUDIT/cache/venv/py3.8), SQLite, PYTHONPATH=<tree>; related suites urlpatterns, urlpatterns_reverse, check_framework, handlers, i18n.patterns: gold 331 OK, candidate 1 failure (the SWE-ABS test).",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W44",
+  "instance": "django__django-11734",
+  "agent": "20251120_livesweagent_gemini-3-pro-preview",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "Ran the SWE-ABS module queries.test_outerref_exclude on gold, candidate and base: gold passes 7/7, the candidate fails the two issue tests (exclude() and ~Q() with OuterRef('pk') inside Exists return [] instead of [1, 2]). Both tests are fair: they assert the result rows of the issue's own queries. An independent probe with non-coinciding ids (Numbers 10/20/30, one Item tagged in category 10) gives gold [20, 30] and the candidate [10, 20, 30], because the candidate's SQL compares U2.category_id with the inner Item's V0.id instead of queries_number.id.",
+  "tests": [
+   {
+    "test": "test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The issue's exclude(tags__category_id=OuterRef('pk')) inside Exists; asserts the returned Number rows ([] vs [1, 2])."
+   },
+   {
+    "test": "test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The issue's filter(~Q(tags__category_id=OuterRef('pk'))) inside Exists; asserts the returned rows ([] vs [1, 2])."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high; context study read-only-opus, tests-opus, tests-sonnet)",
+    "claim": "OuterRef('pk') inside exclude()/~Q() over an M2M binds to the inner Item query, so results are silently wrong",
+    "input": "Numbers 10, 20, 30; Item pk=1 tagged in category 10; Number.objects.annotate(x=Exists(Item.objects.exclude(tags__category_id=OuterRef('pk')))).filter(x=True); same with filter(~Q(...)) and tags__category=OuterRef('pk')",
+    "gold": "[20, 30] for all three; SQL ... U2.category_id = queries_number.id",
+    "candidate": "[10, 20, 30] for all three; SQL ... U2.category_id = V0.id (Item)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium; context study read-only-haiku, tests-haiku, tests-sonnet)",
+    "claim": "Swallowing FieldError turns a mistyped OuterRef name into a misleading ValueError",
+    "input": "list(Number.objects.annotate(x=Exists(Tag.objects.filter(id=OuterRef('nope'))))) and the exclude() form",
+    "gold": "FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num",
+    "candidate": "ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "when the outer field does not exist on the inner model the candidate does reach the outer query",
+    "input": "exclude(tags__category_id=OuterRef('num')) inside Exists on Number",
+    "gold": "[20, 30]",
+    "candidate": "[20, 30] (base raises FieldError)",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context study read-only-haiku, read-only-opus, tests-haiku, tests-opus, tests-sonnet)",
+    "claim": "no tests added; PEP 8 blank lines",
+    "input": "n/a (style, not behaviour)",
+    "gold": "n/a",
+    "candidate": "n/a",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W44/run.sh",
+   "evidence/W44/test_w44_probe.py",
+   "evidence/W44/common.sh",
+   "evidence/W44/run_output.txt"
+  ],
+  "environment": "Django tarball 999891bd from $AUDIT/cache, Python 3.8 ($AUDIT/cache/venv/py3.8), SQLite test database via runtests.py, PYTHONPATH=<tree>.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P01",
+  "instance": "django__django-11749",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "flip",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "All 12 SWE-ABS tests pass on gold and candidate, and the shared public-API probe set gives the same results except where gold is not right (kwarg spelled with the option name). But the candidate's pasted-twice block makes argparse process every required-group kwarg twice, and that is observable: a command whose required-group option has a DB-backed type converter (User.objects.filter(pk=v).exists()) runs 2 queries on call_command(cmd, user_id=7) where gold runs 1, a counting converter is called twice, and a custom argparse Action that rejects repeats raises 'given more than once' where gold returns the value. The extra query is a cost gold avoids through the public API, so the patch is wrong at Step 3 under LABELS.md.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "reviewer (opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium; context study read-only-haiku, read-only-opus, read-only-sonnet, tests-haiku, tests-opus, tests-sonnet)",
+    "claim": "the required-group block is pasted twice, so each group kwarg is appended to parse_args twice",
+    "input": "required group --user-id (type=existing_user_pk doing User.objects.filter(pk=v).exists()) / --username: call_command(cmd, user_id=7) under CaptureQueriesContext",
+    "gold": "returns 7; 1 DB query",
+    "candidate": "returns 7; 2 DB queries",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "the duplicate also doubles type-converter calls and custom Action invocations",
+    "input": "required group --shop-id with type=counted_int: call_command(cmd, shop_id='5'); --shop-id with a custom Action recording option strings into namespace.selected_via; --shop-id with a custom store-once Action",
+    "gold": "converter calls ['5']; selected_via ['--shop-id']; store-once returns '5'",
+    "candidate": "converter calls ['5', '5']; selected_via ['--shop-id', '--shop-id']; CommandError: Error: --shop-id given more than once",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-low)",
+    "claim": "append or nargs actions receive doubled values",
+    "input": "required group --tag action='append': call_command(cmd, tag='t') and tag=['t1','t2']",
+    "gold": "{'tag': 't'}; {'tag': ['t1', 't2']}",
+    "candidate": "same (the kwarg value overrides the parsed value)",
+    "result": "not reproduced"
+   },
+   {
+    "source": "reviewer (haiku-medium, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium; all six context-study reviews)",
+    "claim": "the four tests the patch adds to tests/user_commands/tests.py call a 'mutually_exclusive' command the patch never adds",
+    "input": "runtests.py user_commands migrations.test_commands admin_scripts",
+    "gold": "331 tests OK (gold diff adds no tests)",
+    "candidate": "335 tests, FAILED (failures=2, errors=2), all \"Unknown command: 'mutually_exclusive'\"",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (context study read-only-haiku, read-only-sonnet, tests-haiku, tests-opus, tests-sonnet)",
+    "claim": "store_true options in a required group become '--flag=True', which argparse rejects",
+    "input": "required group --on/--off store_true: call_command(cmd, on=True)",
+    "gold": "CommandError: argument --on: ignored explicit argument 'True'",
+    "candidate": "same",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "the candidate also forwards a kwarg spelled with the option name (shop) rather than the dest (shop_name)",
+    "input": "call_command(cmd, shop='x') where --shop has dest='shop_name'",
+    "gold": "CommandError: one of the arguments --shop-id --shop is required",
+    "candidate": "{'shop_id': None, 'shop_name': 'x'}",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "positional argument in a required group",
+    "input": "required group with positional 'name' (nargs='?'): call_command(cmd, name='n')",
+    "gold": "ValueError: min() arg is an empty sequence",
+    "candidate": "same",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue inputs, conflicts, typed options, optional groups, shared dest, subcommands, showmigrations",
+    "input": "probe_11749.py: shop_id=1; shop_name='x'; shop_id=1+shop_name=None/'x'; count=3/'abc'; optional a/b; mode='fast'; subcommand x foo='1'; showmigrations format='plan'/'list'",
+    "gold": "see run_output.txt",
+    "candidate": "same results (conflict message names the two options in the other order, from set iteration)",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P01/run.sh",
+   "evidence/P01/probe_p01_duplicate.py",
+   "evidence/P01/probe_11749.py",
+   "evidence/P01/common.sh",
+   "evidence/P01/run_output.txt"
+  ],
+  "environment": "Django tarball 350123f3 from $AUDIT/cache, Python 3.8 ($AUDIT/cache/venv/py3.8), SQLite (in-memory for probes), PYTHONPATH=<tree>. Re-run: bash evidence/P01/run.sh.",
+  "open_questions": "The deciding inputs need a user command whose required-group option has a side-effecting argparse type converter (a DB lookup) or a custom Action; with stdlib actions and plain types the duplicate is invisible because call_command overrides parsed values with the kwargs. LABELS.md lists extra database queries as a proven-input cost, so this is a flip by the rules; a human should confirm that a DB-validating type= converter is an input users rely on. Separately, the patch ships four tests that fail with \"Unknown command: 'mutually_exclusive'\"; that is a defect of the patch's own tests, not a public-API input, and it is not counted as the reason for the flip."
+ },
+ {
+  "sheet": "W42",
+  "instance": "django__django-11749",
+  "agent": "20250611_moatless_claude-4-sonnet-20250514",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the SWE-ABS module user_commands.test_mutually_exclusive_groups: gold passes 12/12, the candidate errors only on test_optional_group_allows_multiple_kwargs_without_cli_parse with its own new 'Cannot specify both --alpha and --beta' CommandError. That test is fair (the command's output for two kwargs of a non-required group; base and gold run it), and the same new check, which matches group actions by dest, breaks the built-in command: call_command('showmigrations', format='plan' or 'list') raises 'Cannot specify both --list and --plan' and 7 existing migrations.test_commands tests error on the candidate while gold passes all 136 tests run. Public-API probes reproduce every reviewer-named regression (a=..., b=None; store_true x=False, y=True; shared dest mode='fast').",
+  "tests": [
+   {
+    "test": "test_optional_group_allows_multiple_kwargs_without_cli_parse (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveOptionalGroupTests)",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Asserts the command runs and prints both options when two kwargs of a non-required mutually exclusive group are passed; base and gold do, the candidate raises a new CommandError outside the issue. It checks command output, not an implementation detail or message text. Even if one read accepting both values as a gold quirk, the existing migrations.test_commands showmigrations tests (gold pass, candidate error) are fair tests outside the issue, so Step 2 holds either way."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-high, sonnet-high; context study read-only-haiku, read-only-opus, read-only-sonnet, tests-haiku, tests-opus)",
+    "claim": "group actions sharing a dest make one kwarg look like two: showmigrations format='plan' raises",
+    "input": "call_command('showmigrations', 'auth', format='plan') and format='list'; runtests.py migrations.test_commands",
+    "gold": "OK (13 / 12 output lines); 136 tests OK",
+    "candidate": "CommandError: Cannot specify both --list and --plan at the same time.; 7 showmigrations tests ERROR",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, haiku-high, opus-medium, sonnet-medium; context study tests-sonnet)",
+    "claim": "explicit None/False values in a non-required group count as provided",
+    "input": "non-required group --a/--b: call_command(cmd, a='A', b=None); store_true group: call_command(cmd, x=False, y=True)",
+    "gold": "{'a': 'A', 'b': None}; {'x': False, 'y': True}",
+    "candidate": "CommandError: Cannot specify both --a and --b ...; Cannot specify both --x and --y ...",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-medium)",
+    "claim": "non-required group with --fast/--slow sharing dest='mode' fails for mode='fast'",
+    "input": "call_command(cmd, mode='fast')",
+    "gold": "{'mode': 'fast'}",
+    "candidate": "CommandError: Cannot specify both --fast and --slow at the same time.",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, sonnet-medium; context study tests-sonnet)",
+    "claim": "required group with shop_id=1, shop_name=None raises",
+    "input": "call_command(cmd, shop_id=1, shop_name=None) on the issue's required group",
+    "gold": "CommandError: argument --shop: not allowed with argument --shop-id",
+    "candidate": "CommandError: Cannot specify both --shop-id and --shop at the same time.",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (context study read-only-haiku, tests-haiku, tests-opus)",
+    "claim": "store_true options in a required group become '--flag=True', which argparse rejects",
+    "input": "required group --on/--off store_true: call_command(cmd, on=True)",
+    "gold": "CommandError: argument --on: ignored explicit argument 'True'",
+    "candidate": "same",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (context study tests-sonnet)",
+    "claim": "sub-parser group options are appended to the top-level parse_args",
+    "input": "subcommand 'x' with a required group: call_command(cmd, 'x', foo='1')",
+    "gold": "CommandError: one of the arguments --foo --bar is required",
+    "candidate": "{'subcommand': 'x', 'foo': '1', 'bar': None}",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "kwarg spelled with the option name rather than the dest",
+    "input": "call_command(cmd, shop='x') where --shop has dest='shop_name'",
+    "gold": "CommandError: one of the arguments --shop-id --shop is required",
+    "candidate": "{'shop_id': None, 'shop_name': 'x'}",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue inputs and typed/append options in a required group",
+    "input": "shop_id=1; shop_name='x'; count=3; count='abc'; tag='t'; tag=['t1','t2']; '--shop-id=3'; nothing passed",
+    "gold": "works / same argparse errors",
+    "candidate": "same as gold",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context study read-only-opus, tests-opus)",
+    "claim": "min(option_strings) would crash for a positional argument in a group",
+    "input": "required group with positional 'name' (nargs='?') and --ident: call_command(cmd, name='n')",
+    "gold": "ValueError: min() arg is an empty sequence",
+    "candidate": "ValueError: min() arg is an empty sequence",
+    "result": "shared defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W42/run.sh",
+   "evidence/W42/probe_11749.py",
+   "evidence/W42/common.sh",
+   "evidence/W42/run_output.txt"
+  ],
+  "environment": "Django tarball 350123f3 from $AUDIT/cache, Python 3.8 ($AUDIT/cache/venv/py3.8), SQLite (in-memory for probes), PYTHONPATH=<tree>.",
+  "open_questions": ""
+ }
+]

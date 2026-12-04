@@ -1,0 +1,20 @@
+=== tree W58-gold
+d__year                    E015=[]                             runtime=ok [3, 2, 1]
+d__year__isnull            E015=[]                             runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+d__date__isnull            E015=[]                             runtime=FieldError: Cannot resolve keyword 'date' into field. Join on 'd' not permitted.
+d__date__year              E015=[]                             runtime=ok [3, 2, 1]
+d__year__gt                E015=[]                             runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+d__year__exact__isnull     E015=[]                             runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+data__contains             E015=[]                             runtime=FieldError: Cannot resolve keyword 'contains' into field. Join on 'data' not permitted.
+d__isnull                  E015=[]                             runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'd' not permitted.
+d__date__year__isnull      E015=[]                             runtime=FieldError: Cannot resolve keyword 'date' into field. Join on 'd' not permitted.
+=== tree W58-candidate
+d__year                    E015=[]                             runtime=ok [3, 2, 1]
+d__year__isnull            E015=[]                             runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+d__date__isnull            E015=[]                             runtime=FieldError: Cannot resolve keyword 'date' into field. Join on 'd' not permitted.
+d__date__year              E015=[]                             runtime=ok [3, 2, 1]
+d__year__gt                E015=[]                             runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+d__year__exact__isnull     E015=['models.E015']                runtime=FieldError: Cannot resolve keyword 'year' into field. Join on 'd' not permitted.
+data__contains             E015=[]                             runtime=FieldError: Cannot resolve keyword 'contains' into field. Join on 'data' not permitted.
+d__isnull                  E015=[]                             runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'd' not permitted.
+d__date__year__isnull      E015=[]                             runtime=FieldError: Cannot resolve keyword 'date' into field. Join on 'd' not permitted.

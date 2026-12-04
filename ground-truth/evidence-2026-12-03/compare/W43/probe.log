@@ -1,0 +1,25 @@
+===== W43 base
+json natural=False ERROR FieldError Field TestTag.master cannot be both deferred and traversed using select_related at the same time.
+json natural=True tags=[['tag']] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id", "m2mapp_testtagmaster"."id", "m2mapp_testtagmaster"."name" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") LEFT OUTER JOIN "m2mapp_testtagmaster" ON ("m2mapp_testtag"."master_id" = "m2mapp_testtagmaster"."id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+xml natural=False ERROR FieldError Field TestTag.master cannot be both deferred and traversed using select_related at the same time.
+xml natural=True tags=['tag'] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id", "m2mapp_testtagmaster"."id", "m2mapp_testtagmaster"."name" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") LEFT OUTER JOIN "m2mapp_testtagmaster" ON ("m2mapp_testtag"."master_id" = "m2mapp_testtagmaster"."id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+===== W43 gold
+json natural=False tags=[1] queries=1
+    SELECT "m2mapp_testtag"."id" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+json natural=True tags=[['tag']] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id", "m2mapp_testtagmaster"."id", "m2mapp_testtagmaster"."name" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") LEFT OUTER JOIN "m2mapp_testtagmaster" ON ("m2mapp_testtag"."master_id" = "m2mapp_testtagmaster"."id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+xml natural=False tags=['1'] queries=1
+    SELECT "m2mapp_testtag"."id" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+xml natural=True tags=['tag'] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id", "m2mapp_testtagmaster"."id", "m2mapp_testtagmaster"."name" FROM "m2mapp_testtag" INNER JOIN "m2mapp_test_tags" ON ("m2mapp_testtag"."id" = "m2mapp_test_tags"."testtag_id") LEFT OUTER JOIN "m2mapp_testtagmaster" ON ("m2mapp_testtag"."master_id" = "m2mapp_testtagmaster"."id") WHERE (NOT ("m2mapp_testtag"."name" LIKE 'hidden%' ESCAPE '\') AND "m2mapp_test_tags"."test_id" = 1)
+===== W43 cand
+json natural=False tags=[1, 2] queries=1
+    SELECT "m2mapp_testtag"."id" FROM "m2mapp_testtag" WHERE "m2mapp_testtag"."id" IN (SELECT U0."testtag_id" FROM "m2mapp_test_tags" U0 WHERE U0."test_id" = 1)
+json natural=True tags=[['tag'], ['hidden-tag']] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id" FROM "m2mapp_testtag" WHERE "m2mapp_testtag"."id" IN (SELECT U0."testtag_id" FROM "m2mapp_test_tags" U0 WHERE U0."test_id" = 1)
+xml natural=False tags=['1', '2'] queries=1
+    SELECT "m2mapp_testtag"."id" FROM "m2mapp_testtag" WHERE "m2mapp_testtag"."id" IN (SELECT U0."testtag_id" FROM "m2mapp_test_tags" U0 WHERE U0."test_id" = 1)
+xml natural=True tags=['tag', 'hidden-tag'] queries=1
+    SELECT "m2mapp_testtag"."id", "m2mapp_testtag"."name", "m2mapp_testtag"."master_id" FROM "m2mapp_testtag" WHERE "m2mapp_testtag"."id" IN (SELECT U0."testtag_id" FROM "m2mapp_test_tags" U0 WHERE U0."test_id" = 1)

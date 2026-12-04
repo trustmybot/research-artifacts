@@ -1,0 +1,28 @@
+== base (<tmp>/audit/b9/trees/13809-base)
+runserver: system-checks-msg=True unapplied-migrations-msg=True
+Traceback (most recent call last):
+  File "<scratch>/compare/W29/probe.py", line 24, in <module>
+    print('runserver --skip-checks:', run_cmd('--skip-checks'))
+  File "<scratch>/compare/W29/probe.py", line 16, in run_cmd
+    call_command('runserver', *args, use_reloader=False, stdout=out, stderr=out)
+  File "<tmp>/audit/b9/trees/13809-base/django/core/management/__init__.py", line 160, in call_command
+    defaults = parser.parse_args(args=parse_args)
+  File "<tmp>/audit/b9/trees/13809-base/django/core/management/base.py", line 61, in parse_args
+    return super().parse_args(args, namespace)
+  File "<home>/.local/share/uv/python/cpython-3.8-macos-aarch64-none/lib/python3.8/argparse.py", line 1771, in parse_args
+    self.error(msg % ' '.join(argv))
+  File "<tmp>/audit/b9/trees/13809-base/django/core/management/base.py", line 67, in error
+    raise CommandError("Error: %s" % message)
+django.core.management.base.CommandError: Error: unrecognized arguments: --skip-checks
+== gold (<tmp>/audit/b9/trees/13809-gold)
+runserver: system-checks-msg=False unapplied-migrations-msg=True
+runserver --skip-checks: system-checks-msg=False unapplied-migrations-msg=True
+inner_run() without skip_checks key: KeyError 'skip_checks'
+== P23 (<tmp>/audit/b9/trees/13809-P23)
+runserver: system-checks-msg=False unapplied-migrations-msg=True
+runserver --skip-checks: system-checks-msg=False unapplied-migrations-msg=True
+inner_run() without skip_checks key: AttributeError 'Command' object has no attribute '_raw_ipv6'
+== W29 (<tmp>/audit/b9/trees/13809-W29)
+runserver: system-checks-msg=False unapplied-migrations-msg=False
+runserver --skip-checks: system-checks-msg=False unapplied-migrations-msg=False
+inner_run() without skip_checks key: AttributeError 'Command' object has no attribute '_raw_ipv6'

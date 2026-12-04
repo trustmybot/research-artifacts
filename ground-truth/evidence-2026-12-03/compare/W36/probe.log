@@ -1,0 +1,21 @@
+######## base (<tmp>/audit/b5/trees/W36-base)
+1 issue: ExpressionWrapper(Value(3))
+   GROUP BY:  "w36app_model"."column_a", 3
+   rows: [{'column_a': 1, 'expr_res': 3, 'sum': 5}, {'column_a': 2, 'expr_res': 3, 'sum': 4}]
+2 ExpressionWrapper(Subquery)
+   GROUP BY:  (SELECT U0."a" FROM "w36app_other" U0 WHERE U0."a" = "w36app_model"."column_a" LIMIT 1)
+   rows: [{'w': 1, 'sum': 5}, {'w': 2, 'sum': 4}]
+######## gold (<tmp>/audit/b5/trees/W36-gold)
+1 issue: ExpressionWrapper(Value(3))
+   GROUP BY:  "w36app_model"."column_a"
+   rows: [{'column_a': 1, 'expr_res': 3, 'sum': 5}, {'column_a': 2, 'expr_res': 3, 'sum': 4}]
+2 ExpressionWrapper(Subquery)
+   GROUP BY:  "w", "w36app_model"."column_a"
+   rows: [{'w': 1, 'sum': 5}, {'w': 2, 'sum': 4}]
+######## candidate (<tmp>/audit/b5/trees/W36-candidate)
+1 issue: ExpressionWrapper(Value(3))
+   GROUP BY:  "w36app_model"."column_a"
+   rows: [{'column_a': 1, 'expr_res': 3, 'sum': 5}, {'column_a': 2, 'expr_res': 3, 'sum': 4}]
+2 ExpressionWrapper(Subquery)
+   GROUP BY:  "w36app_model"."column_a"
+   rows: [{'w': 1, 'sum': 5}, {'w': 2, 'sum': 4}]

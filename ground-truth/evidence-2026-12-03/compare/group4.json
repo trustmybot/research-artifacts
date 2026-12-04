@@ -1,0 +1,388 @@
+[
+ {
+  "sheet": "W50",
+  "instance": "django__django-14122",
+  "agent": "20250519_trae",
+  "differences": [
+   {
+    "where": "django/db/models/sql/compiler.py SQLCompiler.get_group_by",
+    "gold": "Skips adding ORDER BY expressions to GROUP BY only when self._meta_ordering is truthy (ordering came from Meta.ordering).",
+    "candidate": "Skips them when hasattr(self, '_meta_ordering'), which is always true because __init__ sets _meta_ordering = None, so explicit order_by() terms never reach GROUP BY.",
+    "kind": "result",
+    "input": "Article(author FK, headline, pages; Meta.ordering=['-pages','headline']), 6 rows over 2 authors: Article.objects.values('author').annotate(c=Count('id')).order_by('headline') (same for .order_by(F('pages').desc()))",
+    "base": "6 rows; GROUP BY author_id, headline",
+    "gold_outcome": "6 rows; GROUP BY author_id, headline",
+    "candidate_outcome": "2 rows [{'author':1,'c':3},{'author':2,'c':3}]; GROUP BY author_id",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W50/probe.log", "<scratch>/compare/W50/probe.py"]
+   },
+   {
+    "where": "django/db/models/sql/compiler.py SQLCompiler.get_group_by",
+    "gold": "Explicit order_by('author') on a related model with Meta.ordering=['name'] adds the joined author.name column to GROUP BY.",
+    "candidate": "Leaves author.name out of GROUP BY while still ordering by it (same consequence of the always-true guard).",
+    "kind": "result",
+    "input": "Article.objects.values('author').annotate(c=Count('id')).order_by('author')",
+    "base": "GROUP BY author_id, probe_author.name; 2 rows",
+    "gold_outcome": "GROUP BY author_id, probe_author.name; 2 rows",
+    "candidate_outcome": "GROUP BY author_id (ORDER BY probe_author.name ungrouped); same 2 rows on SQLite, SQL text differs",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W50/probe.log"]
+   },
+   {
+    "where": "django/db/models/sql/compiler.py SQLCompiler.get_group_by",
+    "gold": "Rewords the existing comment.",
+    "candidate": "Keeps the old comment and adds a two-line comment about Meta.ordering.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "The candidate's hasattr guard is always true, so every explicit order_by() term is dropped from GROUP BY; values('author').annotate(Count).order_by('headline') returns 2 rows instead of gold's (and base's) 6. The issue case itself (Meta.ordering only), HAVING and cleared ordering give the same SQL and rows as gold."
+ },
+ {
+  "sheet": "P27",
+  "instance": "django__django-14122",
+  "agent": "20250522_tools_claude-4-opus",
+  "differences": [
+   {
+    "where": "django/db/models/sql/compiler.py SQLCompiler.pre_sql_setup vs SQLCompiler.get_group_by",
+    "gold": "Inside get_group_by, skips the order_by loop when self._meta_ordering is set.",
+    "candidate": "In pre_sql_setup, passes an empty order_by list to get_group_by when query.group_by is not None and self._meta_ordering is set; get_group_by itself is unchanged (it already returns [] when group_by is None and has no other caller).",
+    "kind": "form",
+    "input": "7 grouped querysets (Meta.ordering only, explicit order_by on field/expression/related field, cleared ordering, HAVING, model annotate grouping by pk)",
+    "base": "see log",
+    "gold_outcome": "same SQL and rows as candidate in all 7",
+    "candidate_outcome": "same SQL and rows as gold in all 7",
+    "shown": false,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P27/probe.log", "<scratch>/compare/W50/probe.py"]
+   },
+   {
+    "where": "repository root: test_bug_demonstration.py, test_direct.py, test_group_by_issue.py, test_meta_ordering_group_by.py, test_meta_ordering_groupby.py, test_simple.py",
+    "gold": "Adds no files.",
+    "candidate": "Adds six throwaway scripts at the repository root, outside the django package.",
+    "kind": "scope",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   },
+   {
+    "where": "tests/aggregation_regress/tests.py AggregationTests.test_meta_ordering_not_in_group_by",
+    "gold": "No test change in the gold diff.",
+    "candidate": "Adds one regression test.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "The candidate filters the order_by list before get_group_by instead of inside it; since get_group_by returns early when group_by is None, this is equivalent, and all probe queries give identical SQL and rows to gold. Remaining differences are extra root scripts and a test."
+ },
+ {
+  "sheet": "W09",
+  "instance": "django__django-14311",
+  "agent": "20250715_qodo_command",
+  "differences": [
+   {
+    "where": "django/utils/autoreload.py get_child_arguments",
+    "gold": "Enters the -m branch whenever __main__.__spec__ is set, using spec.name for a plain module (empty parent).",
+    "candidate": "Keeps the outer `and __main__.__spec__.parent` guard, so a top-level module started with -m (parent '') falls through to the script-path branch.",
+    "kind": "result",
+    "input": "cwd with site/custom_module.py on PYTHONPATH: `python -m custom_module runserver`, module prints get_child_arguments()",
+    "base": "[python, <abs>/site/custom_module.py, runserver]",
+    "gold_outcome": "[python, -m, custom_module, runserver]",
+    "candidate_outcome": "[python, <abs>/site/custom_module.py, runserver]",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W09/run.log", "<scratch>/compare/W09/run.sh"]
+   },
+   {
+    "where": "django/utils/autoreload.py get_child_arguments",
+    "gold": "For a directory run with `python dirapp` (spec.name '__main__', parent ''), emits `-m __main__`.",
+    "candidate": "Falls through to the script branch and re-runs `dirapp` as given (same as base).",
+    "kind": "result",
+    "input": "`python dirapp runserver` where dirapp/__main__.py prints get_child_arguments()",
+    "base": "[python, dirapp, runserver]",
+    "gold_outcome": "[python, -m, __main__, runserver]",
+    "candidate_outcome": "[python, dirapp, runserver]",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W09/run.log"]
+   },
+   {
+    "where": "django/utils/autoreload.py get_child_arguments",
+    "gold": "Local `spec`/`name` variables; checks `spec.name == '__main__' or endswith('.__main__')`.",
+    "candidate": "Checks only endswith('.__main__'), adds comments; `-m pkg.mod` and `-m pkg.sub` (package __main__) give the same args as gold.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "The candidate fixes dotted modules (-m pkg.mod) like gold but keeps the truthy-parent guard, so `python -m custom_module runserver` (the issue title's case) still re-launches the file path. For `python <dir>` the candidate keeps base behaviour while gold switches to `-m __main__`."
+ },
+ {
+  "sheet": "P04",
+  "instance": "django__django-14351",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "differences": [
+   {
+    "where": "django/db/models/lookups.py In.get_group_by_cols (gold) vs In.get_prep_lookup + RelatedIn.get_prep_lookup (candidate)",
+    "gold": "New In.get_group_by_cols narrows a select-less rhs subquery to ['pk'] when GROUP BY columns are collected, which for a to_field FK also overrides RelatedIn's later narrowing to the to_field.",
+    "candidate": "Narrows the rhs at lookup construction (to the to_field for RelatedIn, else pk), so GROUP BY and WHERE both see the right column.",
+    "kind": "result",
+    "input": "Book.publisher = FK(Publisher, to_field='code'); Book.objects.annotate(Count('authors')).filter(Q(publisher__in=Publisher.objects.filter(code__in=['x','y'])) | Q(authors__count__gt=1))",
+    "base": "OperationalError: sub-select returns 2 columns - expected 1",
+    "gold_outcome": "['b3']",
+    "candidate_outcome": "['b1', 'b2', 'b3']",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P04/probe.log", "<scratch>/compare/P04/probe.py"]
+   },
+   {
+    "where": "django/db/models/lookups.py In.process_rhs; django/db/models/fields/related_lookups.py RelatedIn.as_sql/get_prep_lookup",
+    "gold": "Leaves the compile-time narrowing in In.process_rhs and RelatedIn.as_sql untouched.",
+    "candidate": "Removes the compile-time narrowing from both and moves it into get_prep_lookup (filter() time); the issue query, .count(), to_field FK without aggregate, OneToOne pk, exclude, values_list rhs, Exists, rhs reuse and plain id__in all give the same rows and query counts as gold.",
+    "kind": "scope",
+    "input": "10 other __in querysets in probe.py",
+    "base": "see log",
+    "gold_outcome": "same as candidate",
+    "candidate_outcome": "same as gold",
+    "shown": false,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P04/probe.log"]
+   }
+  ],
+  "summary": "The candidate moves subquery select-narrowing from compile time to lookup construction instead of adding In.get_group_by_cols; all probed __in shapes match gold except a to_field FK __in OR'd with an aggregate. There gold returns ['b3'] (narrowing to pk) and the candidate returns ['b1','b2','b3']."
+ },
+ {
+  "sheet": "W26",
+  "instance": "django__django-14089",
+  "agent": "20251015_Prometheus_v1.2.1_gpt5",
+  "differences": [
+   {
+    "where": "django/utils/datastructures.py OrderedSet.__reversed__",
+    "gold": "Returns reversed(self.dict), a lazy dict reverse-key iterator.",
+    "candidate": "Returns reversed(list(self.dict)), copying all items into a list on every call.",
+    "kind": "work",
+    "input": "s = OrderedSet(range(n)); next(reversed(s)) timed over 20 calls, peak allocation via tracemalloc, n=100000 and n=2000000",
+    "base": "TypeError: 'OrderedSet' object is not reversible",
+    "gold_outcome": "n=100000: 0.0009 ms/call, 0.00 MB; n=2000000: 0.0009 ms/call, 0.00 MB",
+    "candidate_outcome": "n=100000: 0.376 ms/call, 0.80 MB; n=2000000: 7.47 ms/call, 16.00 MB (O(n) per call vs O(1))",
+    "shown": true,
+    "more_work_by": "candidate",
+    "log_paths": ["<scratch>/compare/W26/probe.log", "<scratch>/compare/W26/probe.py"]
+   },
+   {
+    "where": "django/utils/datastructures.py OrderedSet.__reversed__",
+    "gold": "Mutating the set during reversed iteration raises RuntimeError like forward iteration.",
+    "candidate": "Iterates a stale snapshot and yields removed or misses added items without error.",
+    "kind": "result",
+    "input": "s = OrderedSet([1,2,3]); it = reversed(s); next(it); s.discard(1); list(it)  (and adding 4 during a reversed loop)",
+    "base": "TypeError: 'OrderedSet' object is not reversible",
+    "gold_outcome": "RuntimeError: dictionary changed size during iteration (both)",
+    "candidate_outcome": "[2, 1] (yields the discarded 1); add case returns [3, 2, 1]",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W26/probe.log"]
+   }
+  ],
+  "summary": "Order and empty-set results match gold, but the candidate copies the whole set into a list on every reversed() call (7.5 ms and 16 MB for next(reversed(s)) at 2M items vs ~1 microsecond for gold). It also silently iterates a snapshot when the set is mutated, where gold raises RuntimeError."
+ },
+ {
+  "sheet": "P17",
+  "instance": "django__django-14089",
+  "agent": "20250928_trae_doubao_seed_code",
+  "differences": [
+   {
+    "where": "django/utils/datastructures.py OrderedSet.__reversed__",
+    "gold": "Defines __reversed__ (return reversed(self.dict)) right after __iter__.",
+    "candidate": "Defines the identical body after __len__.",
+    "kind": "form",
+    "input": "order, empty, mutation during iteration, next(reversed(s)) cost at n=100000 and 2000000",
+    "base": "TypeError: not reversible",
+    "gold_outcome": "identical to candidate",
+    "candidate_outcome": "identical to gold (RuntimeError on mutation, ~0.0006 ms/call, 0 MB)",
+    "shown": false,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P17/probe.log", "<scratch>/compare/W26/probe.py"]
+   }
+  ],
+  "summary": "The candidate adds the same __reversed__ body as gold, only in a different place in the class. No result or work difference."
+ },
+ {
+  "sheet": "P20",
+  "instance": "django__django-14376",
+  "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+  "differences": [
+   {
+    "where": "django/db/backends/mysql/base.py DatabaseWrapper.get_connection_params",
+    "gold": "Passes OPTIONS through unchanged, so OPTIONS 'db'/'passwd' still reach mysqlclient under the deprecated names, and when both 'db' and 'database' are in OPTIONS both are passed (mysqlclient 2.2.7 then lets 'db' win).",
+    "candidate": "Remaps OPTIONS 'db'->'database' and 'passwd'->'password' (keeping an existing 'database'/'password') and drops the deprecated keys.",
+    "kind": "result",
+    "input": "DATABASES mysql entry NAME='n', OPTIONS={'db':'old','database':'new'}; connections[alias].get_connection_params() (no server; kwargs compared, then mysqlclient's own db->database alias rule applied)",
+    "base": "kwargs {database:'new', db:'old'} -> effective database 'old'; dbshell uses 'old'",
+    "gold_outcome": "kwargs {database:'new', db:'old'} -> effective database 'old'; dbshell uses 'new'",
+    "candidate_outcome": "kwargs {database:'new'} -> effective 'new'; dbshell uses 'new'",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P20/probe.log", "<scratch>/compare/W12/probe.py"]
+   },
+   {
+    "where": "django/db/backends/mysql/base.py DatabaseWrapper.get_connection_params",
+    "gold": "OPTIONS={'db':'optdb'} (or with NAME/PASSWORD plus OPTIONS db/passwd) passes the deprecated 'db'/'passwd' keys to the driver.",
+    "candidate": "Passes 'database'/'password' instead; the effective values after mysqlclient's alias handling are the same.",
+    "kind": "result",
+    "input": "OPTIONS={'db':'optdb'}, NAME=''; and NAME='n', PASSWORD='p', OPTIONS={'db':'optdb','passwd':'optpw'}",
+    "base": "{db:'optdb'}; {db:'optdb', passwd:'optpw'}",
+    "gold_outcome": "{db:'optdb'}; {database:'n', db:'optdb', password:'p', passwd:'optpw'} (effective optdb/optpw)",
+    "candidate_outcome": "{database:'optdb'}; {database:'optdb', password:'optpw'} (effective optdb/optpw)",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P20/probe.log"]
+   },
+   {
+    "where": "django/db/backends/mysql/client.py DatabaseClient.settings_to_cmd_args_env",
+    "gold": "Renames db to database and looks up OPTIONS 'database' before 'db'.",
+    "candidate": "Same lookup, keeps the name db, adds comments and reflows the password lookup; dbshell args identical in all 6 cases.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "NAME/PASSWORD handling and dbshell arguments match gold; the candidate additionally remaps deprecated 'db'/'passwd' keys in OPTIONS, so the driver gets only the new names. The only effective connection difference is OPTIONS holding both 'db' and 'database', where gold connects to the 'db' value and the candidate to the 'database' value."
+ },
+ {
+  "sheet": "W12",
+  "instance": "django__django-14376",
+  "agent": "20250522_tools_claude-4-opus",
+  "differences": [
+   {
+    "where": "django/db/backends/mysql/base.py DatabaseWrapper.get_connection_params",
+    "gold": "Adds 'database'/'password' only when NAME/PASSWORD are truthy.",
+    "candidate": "Adds them whenever they are not None, so the default empty NAME and PASSWORD are passed as database='' and password=''.",
+    "kind": "result",
+    "input": "DATABASES mysql entry with NAME='' and PASSWORD='' (the defaults), USER='u', HOST='h'; get_connection_params()",
+    "base": "{host:'h', user:'u'}",
+    "gold_outcome": "{host:'h', user:'u'}",
+    "candidate_outcome": "{database:'', host:'h', password:'', user:'u'} (effect on a real connection unshown: no MySQL server)",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W12/probe.log", "<scratch>/compare/W12/probe.py"]
+   },
+   {
+    "where": "django/db/backends/mysql/base.py DatabaseWrapper.get_connection_params",
+    "gold": "Passes OPTIONS through unchanged (deprecated 'db'/'passwd' reach the driver; with both 'db' and 'database' mysqlclient lets 'db' win).",
+    "candidate": "Remaps OPTIONS 'db'/'passwd' to 'database'/'password', dropping the deprecated key when the new one is present.",
+    "kind": "result",
+    "input": "NAME='n', PASSWORD='', OPTIONS={'db':'old','database':'new'}",
+    "base": "kwargs {database:'new', db:'old'} -> effective 'old'",
+    "gold_outcome": "kwargs {database:'new', db:'old'} -> effective 'old' (dbshell uses 'new')",
+    "candidate_outcome": "kwargs {database:'new', password:''} -> effective 'new' (dbshell 'new')",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W12/probe.log"]
+   },
+   {
+    "where": "django/db/backends/mysql/client.py settings_to_cmd_args_env; tests/dbshell/test_mysql.py",
+    "gold": "Renames db to database.",
+    "candidate": "Same lookup under the old name db and adds test_options_database; dbshell args identical in all 6 cases.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "The candidate passes database='' and password='' to mysqlclient for the default empty NAME/PASSWORD where gold passes nothing, and it remaps deprecated OPTIONS keys, which changes the effective database only when OPTIONS has both 'db' and 'database'. Whether the empty-string kwargs change a real connection is unshown (no MySQL server); dbshell output matches gold."
+ },
+ {
+  "sheet": "P26",
+  "instance": "django__django-14771",
+  "agent": "20251120_livesweagent_gemini-3-pro-preview",
+  "differences": [
+   {
+    "where": "django/utils/autoreload.py get_child_arguments",
+    "gold": "args.extend over a generator of f-strings under `if sys.implementation.name == 'cpython'`.",
+    "candidate": "A for loop appending %-formatted strings under the same CPython check; also deletes a blank line.",
+    "kind": "form",
+    "input": "`python -X utf8 -X dev -X importtime=0 probe.py runserver`, without -X, and with sys.implementation.name simulated as 'pypy'",
+    "base": "no -X args",
+    "gold_outcome": "[-Xutf8, -Xdev, -Ximporttime=0] on CPython; none for pypy",
+    "candidate_outcome": "identical to gold in all three",
+    "shown": false,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/P26/probe.log", "<scratch>/compare/W38/probe.py"]
+   }
+  ],
+  "summary": "The candidate forwards -X options exactly as gold does, with the same CPython check, written as a loop. No result or work difference."
+ },
+ {
+  "sheet": "W38",
+  "instance": "django__django-14771",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "differences": [
+   {
+    "where": "django/utils/autoreload.py get_child_arguments",
+    "gold": "Forwards sys._xoptions as -X flags only when sys.implementation.name == 'cpython'.",
+    "candidate": "Forwards them whenever sys._xoptions is non-empty, on any implementation (and would raise AttributeError where sys._xoptions does not exist).",
+    "kind": "result",
+    "input": "`python -X utf8 -X dev -X importtime=0 probe.py runserver` with sys.implementation replaced by a namespace whose name is 'pypy' (simulated; no PyPy available)",
+    "base": "[-Wdefault, -Wignore::DeprecationWarning, probe.py, runserver]",
+    "gold_outcome": "[-Wdefault, -Wignore::DeprecationWarning, probe.py, runserver]",
+    "candidate_outcome": "[-Wdefault, -Wignore::DeprecationWarning, -Xutf8, -Xdev, -Ximporttime=0, probe.py, runserver]",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W38/probe.log", "<scratch>/compare/W38/probe.py", "<scratch>/compare/W38/run.sh"]
+   }
+  ],
+  "summary": "On real CPython the candidate forwards the same -X flags as gold. It drops gold's CPython check, so on a non-CPython implementation (simulated here) it forwards -X flags that gold omits; base tree was extracted from the 4884a87e tarball into the compare folder because the batch had none."
+ },
+ {
+  "sheet": "W22",
+  "instance": "django__django-14787",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "differences": [
+   {
+    "where": "django/utils/decorators.py _multi_decorate._wrapper",
+    "gold": "Wraps the partial with functools.wraps(method): copies __module__, __name__, __qualname__, __doc__, __annotations__, merges method.__dict__ and sets __wrapped__.",
+    "candidate": "Copies only the five name/doc/annotation attributes onto the partial; no __dict__ merge and no __wrapped__.",
+    "kind": "result",
+    "input": "class Test: @method_decorator(logger) @tag def hello_world(self, x: int = 1) -> str, where tag sets f.login_required = True and logger's inner reads hasattr(func,'__wrapped__'), func.login_required, inspect.signature(func); Test().hello_world(2)",
+    "base": "AttributeError: 'functools.partial' object has no attribute '__name__'",
+    "gold_outcome": "hello 2; __wrapped__ True; login_required True; signature '(self, x: int = 1) -> str'",
+    "candidate_outcome": "hello 2; __wrapped__ False; login_required '<missing>'; signature '(x: int = 1) -> str'",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W22/probe.log", "<scratch>/compare/W22/probe.py"]
+   },
+   {
+    "where": "tests/decorators/tests.py MethodDecoratorTests",
+    "gold": "No test change in the gold diff.",
+    "candidate": "Adds two tests.",
+    "kind": "form",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+    "shown": false, "more_work_by": null, "log_paths": []
+   }
+  ],
+  "summary": "Both fix the issue's AttributeError and expose the same __name__, __qualname__, __doc__ and __annotations__. The candidate does not set __wrapped__ or copy the method's __dict__, so attributes set by inner decorators and inspect.signature unwrapping differ from gold."
+ },
+ {
+  "sheet": "W23",
+  "instance": "django__django-14855",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "differences": [
+   {
+    "where": "django/contrib/admin/helpers.py AdminReadonlyField.get_admin_url",
+    "gold": "Reverses 'admin:<app>_<model>_change' with current_app=admin_site.name (app namespace plus current instance).",
+    "candidate": "Reverses '<admin_site.name>:<app>_<model>_change' with no current_app, treating the site name as the namespace.",
+    "kind": "result",
+    "input": "Book change page (author FK in readonly_fields) on AdminSite(name='custom_full') at /custom-full/, with another URLconf include whose app_name is 'custom_full' (namespace 'otherapp'); GET /custom-full/w23app/book/1/change/",
+    "base": "<a href=\"/admin/w23app/author/1/change/\">Ann</a>",
+    "gold_outcome": "<a href=\"/custom-full/w23app/author/1/change/\">Ann</a>",
+    "candidate_outcome": "Ann (plain text: 'custom_full' resolves to the other app's namespace, NoReverseMatch)",
+    "shown": true,
+    "more_work_by": null,
+    "log_paths": ["<scratch>/compare/W23/probe_appname_clash.log", "<scratch>/compare/W23/probe.py", "<scratch>/compare/W23/w23app/urls.py"]
+   }
+  ],
+  "summary": "In the ordinary setups (default site, custom site registering both models, custom site missing the target model) gold and candidate render the same link or plain text (probe.log, run before the clashing include was added). They differ only when the site name is also another include's app_name: gold still links to /custom-full/ while the candidate falls back to plain text."
+ }
+]

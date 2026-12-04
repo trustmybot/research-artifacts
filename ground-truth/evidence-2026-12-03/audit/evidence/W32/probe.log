@@ -1,0 +1,33 @@
+### base none_dir
+DIRS = ['<tmp>/tmpc4gdkf5o/tpl', None]
+render_to_string('page.html') -> 'hello x'
+autoreload_started.send (what runserver does at start) -> TypeError: Invalid path type: NoneType
+watched template dirs -> []
+file_changed.send for tpl/page.html -> TypeError: Invalid path type: NoneType
+### gold none_dir
+DIRS = ['<tmp>/tmpwejdyqym/tpl', None]
+render_to_string('page.html') -> 'hello x'
+autoreload_started.send (what runserver does at start) -> [None]
+watched template dirs -> ['<tmp>/tmpwejdyqym/tpl']
+file_changed.send for tpl/page.html -> [True]
+### cand none_dir
+DIRS = ['<tmp>/tmpjf3dzmcs/tpl', None]
+render_to_string('page.html') -> 'hello x'
+autoreload_started.send (what runserver does at start) -> TypeError: expected str, bytes or os.PathLike object, not NoneType
+watched template dirs -> []
+file_changed.send for tpl/page.html -> TypeError: expected str, bytes or os.PathLike object, not NoneType
+### base whitespace_dir
+DIRS = ['  ']
+render_to_string('ws.html') first -> 'ws v1'
+file_changed receivers returned [True] (True = template change handled, loaders reset, no restart)
+render_to_string('ws.html') after edit -> 'ws v2'
+### gold whitespace_dir
+DIRS = ['  ']
+render_to_string('ws.html') first -> 'ws v1'
+file_changed receivers returned [True] (True = template change handled, loaders reset, no restart)
+render_to_string('ws.html') after edit -> 'ws v2'
+### cand whitespace_dir
+DIRS = ['  ']
+render_to_string('ws.html') first -> 'ws v1'
+file_changed receivers returned [None] (True = template change handled, loaders reset, no restart)
+render_to_string('ws.html') after edit -> 'ws v1'

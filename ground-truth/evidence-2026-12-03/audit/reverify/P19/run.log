@@ -1,0 +1,157 @@
+
+################ SWE-ABS generic_views.test_lazy_url_kwargs on gold
+test_charfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_datefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_datetimefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_integerfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_integerfield_filtering_with_lazy_str_numeric_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_non_string_kwarg_preserves_numeric_methods (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_slugfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+Ran 7 tests in 0.004s
+OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+################ SWE-ABS generic_views.test_lazy_url_kwargs on P19
+test_charfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_datefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_datetimefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_integerfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_integerfield_filtering_with_lazy_str_numeric_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_non_string_kwarg_preserves_numeric_methods (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_slugfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+Ran 7 tests in 0.004s
+OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+################ SWE-ABS generic_views.test_lazy_url_kwargs on base
+test_charfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ERROR
+test_datefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_datetimefield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_integerfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ERROR
+test_integerfield_filtering_with_lazy_str_numeric_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ERROR
+test_non_string_kwarg_preserves_numeric_methods (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ok
+test_slugfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests) ... ERROR
+sqlite3.InterfaceError: Error binding parameter 0 - probably unsupported type.
+django.db.utils.InterfaceError: Error binding parameter 0 - probably unsupported type.
+TypeError: int() argument must be a string, a bytes-like object or a number, not 'SimpleLazyObject'
+TypeError: Field 'pages' expected a number but got <SimpleLazyObject: 321>.
+TypeError: int() argument must be a string, a bytes-like object or a number, not 'SimpleLazyObject'
+TypeError: Field 'pages' expected a number but got <SimpleLazyObject: '123'>.
+sqlite3.InterfaceError: Error binding parameter 0 - probably unsupported type.
+django.db.utils.InterfaceError: Error binding parameter 0 - probably unsupported type.
+Ran 7 tests in 0.007s
+FAILED (errors=4)
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+################ existing suites generic_views model_fields lookup on gold
+Ran 674 tests in 4.168s
+OK (skipped=10)
+
+################ existing suites generic_views model_fields lookup on P19
+Ran 674 tests in 4.552s
+OK (skipped=10)
+
+################ probe_13297.py on gold
+issue: Group.objects.get(name=slug).pk                         1   rendered='1|abc'
+issue: get_object_or_404(User, username=slug).pk               1   rendered='1|abc'
+filter(name__in=[slug]).count()                                1   rendered='1|abc'
+filter(name__iexact=slug).count()                              1   rendered='1|abc'
+filter(name__startswith=slug).count()                          1   rendered='1|abc'
+filter(username__regex=slug).count()                           EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+raw('... username = %s', [slug])                               EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+cursor.execute('... name = %s', [slug])                        EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+filter(user__username=slug).count()                            1   rendered='1|abc'
+slug + '-suffix'                                               'abc-suffix'   rendered='abc-suffix|abc'
+'%s-x' % slug                                                  'abc-x'   rendered='abc-x|abc'
+f'{slug}-x'                                                    'abc-x'   rendered='abc-x|abc'
+slug.upper()                                                   'ABC'   rendered='ABC|abc'
+slug == 'abc'                                                  True   rendered='True|abc'
+json.dumps(slug)                                               EXC TypeError: Object of type __proxy__ is not JSON serializable
+filter(pk=int kwarg).count()                                   1   rendered='1|'
+FK: Permission.filter(content_type=int kwarg).count()          4   rendered='4|'
+FK: Permission.filter(content_type_id=int kwarg).count()       4   rendered='4|'
+M2M: Group.filter(user=int kwarg).count()                      1   rendered='1|'
+M2M: User.filter(groups=int kwarg).count()                     1   rendered='1|'
+M2M: user.groups.filter(pk=int kwarg).count()                  1   rendered='1|'
+M2M add: user.groups.add(int kwarg)                            1   rendered='1|'
+int kwarg + 1                                                  2   rendered='2|'
+int kwarg .bit_length()                                        1   rendered='1|'
+range(int kwarg)                                               [0]   rendered='[0]|'
+json.dumps(int kwarg)                                          EXC TypeError: Object of type __proxy__ is not JSON serializable
+Group.objects.create(name=slug+'2').name                       'abc2'   rendered='abc2|abc'
+Group(name=slug).save() then refetch                           'abc3'   rendered='abc3|abc'
+filter(name=slug).update(name=slug)                            1   rendered='1|abc'
+
+################ probe_13297.py on P19
+issue: Group.objects.get(name=slug).pk                         1   rendered='1|abc'
+issue: get_object_or_404(User, username=slug).pk               1   rendered='1|abc'
+filter(name__in=[slug]).count()                                1   rendered='1|abc'
+filter(name__iexact=slug).count()                              1   rendered='1|abc'
+filter(name__startswith=slug).count()                          1   rendered='1|abc'
+filter(username__regex=slug).count()                           EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+raw('... username = %s', [slug])                               EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+cursor.execute('... name = %s', [slug])                        EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+filter(user__username=slug).count()                            1   rendered='1|abc'
+slug + '-suffix'                                               EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+'%s-x' % slug                                                  'abc-x'   rendered='abc-x|abc'
+f'{slug}-x'                                                    'abc-x'   rendered='abc-x|abc'
+slug.upper()                                                   'ABC'   rendered='ABC|abc'
+slug == 'abc'                                                  True   rendered='True|abc'
+json.dumps(slug)                                               EXC TypeError: first argument must be a string, not SimpleLazyObject
+filter(pk=int kwarg).count()                                   1   rendered='1|'
+FK: Permission.filter(content_type=int kwarg).count()          EXC TypeError: 'int' object is not iterable
+FK: Permission.filter(content_type_id=int kwarg).count()       EXC TypeError: 'int' object is not iterable
+M2M: Group.filter(user=int kwarg).count()                      EXC TypeError: 'int' object is not iterable
+M2M: User.filter(groups=int kwarg).count()                     EXC TypeError: 'int' object is not iterable
+M2M: user.groups.filter(pk=int kwarg).count()                  1   rendered='1|'
+M2M add: user.groups.add(int kwarg)                            1   rendered='1|'
+int kwarg + 1                                                  EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'int'
+int kwarg .bit_length()                                        1   rendered='1|'
+range(int kwarg)                                               EXC TypeError: 'SimpleLazyObject' object cannot be interpreted as an integer
+json.dumps(int kwarg)                                          EXC TypeError: Object of type int is not JSON serializable
+Group.objects.create(name=slug+'2').name                       EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+Group(name=slug).save() then refetch                           EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+filter(name=slug).update(name=slug)                            1   rendered='1|abc'
+
+################ probe_13297.py on base
+issue: Group.objects.get(name=slug).pk                         EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+issue: get_object_or_404(User, username=slug).pk               EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+filter(name__in=[slug]).count()                                EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+filter(name__iexact=slug).count()                              1   rendered='1|abc'
+filter(name__startswith=slug).count()                          1   rendered='1|abc'
+filter(username__regex=slug).count()                           EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+raw('... username = %s', [slug])                               EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+cursor.execute('... name = %s', [slug])                        EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+filter(user__username=slug).count()                            EXC InterfaceError: Error binding parameter 0 - probably unsupported type.
+slug + '-suffix'                                               EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+'%s-x' % slug                                                  'abc-x'   rendered='abc-x|abc'
+f'{slug}-x'                                                    'abc-x'   rendered='abc-x|abc'
+slug.upper()                                                   'ABC'   rendered='ABC|abc'
+slug == 'abc'                                                  True   rendered='True|abc'
+json.dumps(slug)                                               EXC TypeError: first argument must be a string, not SimpleLazyObject
+filter(pk=int kwarg).count()                                   EXC TypeError: Field 'id' expected a number but got <SimpleLazyObject: 1>.
+FK: Permission.filter(content_type=int kwarg).count()          EXC TypeError: 'int' object is not iterable
+FK: Permission.filter(content_type_id=int kwarg).count()       EXC TypeError: 'int' object is not iterable
+M2M: Group.filter(user=int kwarg).count()                      EXC TypeError: 'int' object is not iterable
+M2M: User.filter(groups=int kwarg).count()                     EXC TypeError: 'int' object is not iterable
+M2M: user.groups.filter(pk=int kwarg).count()                  EXC TypeError: Field 'id' expected a number but got <SimpleLazyObject: 1>.
+M2M add: user.groups.add(int kwarg)                            EXC TypeError: Field 'id' expected a number but got <SimpleLazyObject: 1>.
+int kwarg + 1                                                  EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'int'
+int kwarg .bit_length()                                        1   rendered='1|'
+range(int kwarg)                                               EXC TypeError: 'SimpleLazyObject' object cannot be interpreted as an integer
+json.dumps(int kwarg)                                          EXC TypeError: Object of type int is not JSON serializable
+Group.objects.create(name=slug+'2').name                       EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+Group(name=slug).save() then refetch                           EXC TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+filter(name=slug).update(name=slug)                            EXC InterfaceError: Error binding parameter 0 - probably unsupported type.

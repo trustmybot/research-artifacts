@@ -1,0 +1,15 @@
+=== tree 11265-gold
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author_favorite_books" U1 INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id" AND (U5."title" LIKE %jane% ESCAPE '\')) WHERE U2."id" IS NOT NULL))
+raised: django.db.utils.OperationalError: no such column: U7.title
+=== tree 11265-P28
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author_favorite_books" U1 INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id" AND (U5."title" LIKE %jane% ESCAPE '\')) WHERE U2."id" IS NOT NULL))
+raised: django.db.utils.OperationalError: no such column: U7.title
+=== tree 11265-W31
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_author_favorite_books" U1 ON (U0."id" = U1."author_id") INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id") WHERE (U2."title" LIKE %jane% ESCAPE '\' AND U1."book_id" IS NOT NULL)))
+rows: ['Jane']

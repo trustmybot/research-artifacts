@@ -1,0 +1,18 @@
+######## base (<scratch>/compare/W54/base)
+single line -> parse_docstring ('Single line docstring.', '', {})
+issue (text on first line) -> parse_docstring ('test tests something.\n    body line', '', {})
+trailing spaces -> parse_docstring ('Title   ', '    body', {})
+whitespace only -> parse_docstring ('', '', {})
+has trim_docstring: True
+######## gold (<tmp>/audit/b4/W54/gold)
+single line -> parse_docstring ('Single line docstring.', '', {})
+issue (text on first line) -> parse_docstring ('test tests something.\nbody line', '', {})
+trailing spaces -> parse_docstring ('Title   ', 'body   ', {})
+whitespace only -> parse_docstring ('   ', '', {})
+has trim_docstring: False
+######## candidate (<tmp>/audit/b4/W54/cand)
+single line -> parse_docstring ERROR ValueError min() arg is an empty sequence
+issue (text on first line) -> parse_docstring ('test tests something.\nbody line', '', {})
+trailing spaces -> parse_docstring ('Title   ', 'body', {})
+whitespace only -> parse_docstring ('', '', {})
+has trim_docstring: True

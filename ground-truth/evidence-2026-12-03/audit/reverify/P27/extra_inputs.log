@@ -1,0 +1,87 @@
+=== tree P27-base
+## reverse() on meta ordering grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## extra order_by on grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## order_by(?) random grouped
+result: [[{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]]
+## dates() style: values annotate Max with filter
+sql: SELECT "probe_article"."author_id", MAX("probe_article"."pages") AS "m" FROM "probe_article" WHERE "probe_article"."pages" > 10 GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'm': 20}, {'author': 1, 'm': 30}, {'author': None, 'm': 50}, {'author': None, 'm': 60}]
+## annotate then values then annotate
+sql: SELECT "probe_article"."author_id", SUM(("probe_article"."pages" * 2)) AS "s" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 's': 20}, {'author': 1, 's': 40}, {'author': 1, 's': 60}, {'author': 2, 's': 20}, {'author': None, 's': 100}, {'author': None, 's': 120}]
+## Exists subquery in grouped
+sql: SELECT EXISTS(SELECT (1) AS "a" FROM "probe_article" U0 WHERE (U0."author_id" = "probe_author"."id" AND U0."pages" > 15) LIMIT 1) AS "has", COUNT("probe_author"."id") AS "c" FROM "probe_author" GROUP BY "has", "probe_author"."name"
+rows: [{'has': False, 'c': 1}, {'has': True, 'c': 1}]
+## alias group by expr values
+sql: SELECT LOWER("probe_article"."headline") AS "l", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY LOWER("probe_article"."headline"), "probe_article"."pages", "probe_article"."headline"
+rows: [{'l': 'h1', 'c': 1}, {'l': 'h2', 'c': 1}, {'l': 'h3', 'c': 1}, {'l': 'h4', 'c': 1}, {'l': 'h5', 'c': 1}, {'l': 'h6', 'c': 1}]
+## related model meta ordering via values(fk) and select_related
+sql: SELECT "probe_relordered"."author_id", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."author_id", "probe_author"."name"
+rows: [{'author': 1, 'c': 2}, {'author': 2, 'c': 1}]
+## count() on grouped
+result: [3]
+## slice of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline" LIMIT 2
+rows: [{'author': None, 'c': 1}, {'author': None, 'c': 1}]
+=== tree P27-gold
+## reverse() on meta ordering grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## extra order_by on grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## order_by(?) random grouped
+result: [[{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]]
+## dates() style: values annotate Max with filter
+sql: SELECT "probe_article"."author_id", MAX("probe_article"."pages") AS "m" FROM "probe_article" WHERE "probe_article"."pages" > 10 GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'm': 30}, {'author': None, 'm': 60}]
+## annotate then values then annotate
+sql: SELECT "probe_article"."author_id", SUM(("probe_article"."pages" * 2)) AS "s" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 's': 120}, {'author': 2, 's': 20}, {'author': None, 's': 220}]
+## Exists subquery in grouped
+sql: SELECT EXISTS(SELECT (1) AS "a" FROM "probe_article" U0 WHERE (U0."author_id" = "probe_author"."id" AND U0."pages" > 15) LIMIT 1) AS "has", COUNT("probe_author"."id") AS "c" FROM "probe_author" GROUP BY "has"
+rows: [{'has': False, 'c': 1}, {'has': True, 'c': 1}]
+## alias group by expr values
+sql: SELECT LOWER("probe_article"."headline") AS "l", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY LOWER("probe_article"."headline")
+rows: [{'l': 'h1', 'c': 1}, {'l': 'h2', 'c': 1}, {'l': 'h3', 'c': 1}, {'l': 'h4', 'c': 1}, {'l': 'h5', 'c': 1}, {'l': 'h6', 'c': 1}]
+## related model meta ordering via values(fk) and select_related
+sql: SELECT "probe_relordered"."author_id", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."author_id"
+rows: [{'author': 1, 'c': 2}, {'author': 2, 'c': 1}]
+## count() on grouped
+result: [3]
+## slice of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" LIMIT 2
+rows: [{'author': 1, 'c': 3}, {'author': None, 'c': 2}]
+=== tree P27-candidate
+## reverse() on meta ordering grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## extra order_by on grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## order_by(?) random grouped
+result: [[{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]]
+## dates() style: values annotate Max with filter
+sql: SELECT "probe_article"."author_id", MAX("probe_article"."pages") AS "m" FROM "probe_article" WHERE "probe_article"."pages" > 10 GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'm': 30}, {'author': None, 'm': 60}]
+## annotate then values then annotate
+sql: SELECT "probe_article"."author_id", SUM(("probe_article"."pages" * 2)) AS "s" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 's': 120}, {'author': 2, 's': 20}, {'author': None, 's': 220}]
+## Exists subquery in grouped
+sql: SELECT EXISTS(SELECT (1) AS "a" FROM "probe_article" U0 WHERE (U0."author_id" = "probe_author"."id" AND U0."pages" > 15) LIMIT 1) AS "has", COUNT("probe_author"."id") AS "c" FROM "probe_author" GROUP BY "has"
+rows: [{'has': False, 'c': 1}, {'has': True, 'c': 1}]
+## alias group by expr values
+sql: SELECT LOWER("probe_article"."headline") AS "l", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY LOWER("probe_article"."headline")
+rows: [{'l': 'h1', 'c': 1}, {'l': 'h2', 'c': 1}, {'l': 'h3', 'c': 1}, {'l': 'h4', 'c': 1}, {'l': 'h5', 'c': 1}, {'l': 'h6', 'c': 1}]
+## related model meta ordering via values(fk) and select_related
+sql: SELECT "probe_relordered"."author_id", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."author_id"
+rows: [{'author': 1, 'c': 2}, {'author': 2, 'c': 1}]
+## count() on grouped
+result: [3]
+## slice of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" LIMIT 2
+rows: [{'author': 1, 'c': 3}, {'author': None, 'c': 2}]

@@ -1,0 +1,320 @@
+[
+ {
+  "sheet": "W49",
+  "instance": "django__django-13112",
+  "agent": "20250915_JoyCode",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "The only failing SWE-ABS test (test_unbound_fk_multi_dotted_string_raises_value_error) fails on the candidate and passes on gold, but it pins gold's incidental 'too many values to unpack' ValueError on an invalid three-part reference, which is unfair. The label still stands on a proven input: unbound ForeignKey('auth.Permission').deconstruct() gives 'auth.Permission' on the candidate and 'auth.permission' on gold, and an autodetector run renaming an FK whose migration state says to='testapp.Author' (the capitalized form Django's own contrib migrations use) yields RemoveField+AddField (column data lost) on the candidate versus RenameField+AlterField on gold. Five pre-existing Django tests (3 field_deconstruction, 2 test_autodetector) also fail only on the candidate.",
+  "tests": [
+   {
+    "test": "test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts deconstruct() raises ValueError for 'MiXedCase_migrations.Sub.Author'; on gold that error is only the tuple-unpacking crash of split('.') (message 'too many values to unpack'), base does not raise, and the issue says nothing about multi-dot references: a gold quirk, not behaviour a user relies on."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high; context study all six)",
+    "claim": "String references are no longer lowercased, so the model-name part keeps its case; 5 existing tests fail and the autodetector loses rename detection",
+    "input": "models.ForeignKey('auth.Permission', models.CASCADE).deconstruct()[3]['to'] (also OneToOneField, 'Category')",
+    "gold": "'auth.permission' ('category')",
+    "candidate": "'auth.Permission' ('Category')",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (same group as above: autodetector consequence)",
+    "claim": "Renaming an FK field becomes RemoveField+AddField instead of RenameField",
+    "input": "MigrationAutodetector: before state Book.author = ForeignKey('testapp.Author'), after state Book.writer = ForeignKey('testapp.Author', db_column='author_id'), questioner answers yes to rename",
+    "gold": "['RenameField', 'AlterField']",
+    "candidate": "['RemoveField', 'AddField']",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high, tests-haiku, tests-opus, tests-sonnet)",
+    "claim": "Pre-existing tests regress",
+    "input": "runtests.py field_deconstruction migrations model_fields",
+    "gold": "990 tests OK",
+    "candidate": "6 failures: test_foreign_key, test_foreign_key_swapped, test_one_to_one, test_rename_model_with_renamed_rel_field, test_rename_related_field_preserved_db_column, plus the SWE-ABS multi-dot test",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-medium, read-only-haiku, read-only-sonnet, tests-haiku)",
+    "claim": "Class branch rebuilds label_lower by hand; misleading comment",
+    "input": "Content.category = ForeignKey(Category) in app 'DJ_RegLogin'; deconstruct()['to']",
+    "gold": "'DJ_RegLogin.category'",
+    "candidate": "'DJ_RegLogin.category'",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (sonnet-high, read-only-opus, tests-haiku, tests-opus)",
+    "claim": "No regression test added",
+    "input": "n/a (not a behaviour)",
+    "gold": "n/a",
+    "candidate": "n/a",
+    "result": "not reproduced"
+   },
+   {
+    "source": "reviewer (read-only-sonnet)",
+    "claim": "ManyToManyField.deconstruct left inconsistent",
+    "input": "SWE-ABS M2M tests (string and class references in a mixed-case app)",
+    "gold": "pass",
+    "candidate": "pass",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W49/build.sh",
+   "evidence/W49/run.sh",
+   "evidence/W49/probe_13112.py",
+   "evidence/W49/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 09914ccf + packet patches, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "If pre-existing Django tests (field_deconstruction.test_foreign_key etc., which gold passes and the candidate fails) count as fair tests for Step 2, the step stays Step 2; with only SWE-ABS tests counted, the single SWE-ABS failure is unfair and the label rests on the proven input at Step 3. Re-run: bash evidence/W49/run.sh > run.log 2>&1."
+ },
+ {
+  "sheet": "P09",
+  "instance": "django__django-13158",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "All 10 SWE-ABS tests (queries.test_combined_none) and the existing queries and model_forms suites (572 tests) pass on gold and the candidate. The candidate instead raises EmptyResultSet in get_combinator_sql when the outer combined query is empty; I probed 38 public-API inputs on both trees (none() and empty slices [0:0]/[2:2] on union, union(all=True), 3-way union, intersection and difference; count/exists/first/values_list on them; empty operands inside union/difference; union.none() and sliced unions as __in subqueries in filter and exclude; the original union after none(); ModelMultipleChoiceField.clean([]) and M2M set). Every output is identical to gold.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate fixes emptiness at compile time on the outer query instead of propagating set_empty to sub-queries, so another path (slices, empty operands, subqueries, intersection/difference) could differ from gold",
+    "input": "probe_13158.py: 38 queryset expressions over auth Group ids 0..9, e.g. A.union(B)[0:0], A.union(B)[2:2], A.union(B).values_list('id', flat=True)[0:0], A.none().union(B, C), Group.objects.exclude(id__in=A.union(B).none().values('id')), ModelMultipleChoiceField(A.union(B), required=False).clean([])",
+    "gold": "[] for every empty case, [0,1,8,9] for the original union after none(), all ten ids for the exclude subquery, [8,9]/[5,8,9]/[0,1]/[0,1,5] for empty operands",
+    "candidate": "identical to gold on every line",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P09/build.sh",
+   "evidence/P09/run.sh",
+   "evidence/P09/probe_13158.py",
+   "evidence/W03/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 7af8f412 + packet patches, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W03",
+  "instance": "django__django-13158",
+  "agent": "20250611_moatless_claude-4-sonnet-20250514",
+  "label_now": "wrong",
+  "step_now": "Step 3",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "At the dossier base 7af8f412 the candidate fails only test_none_clone_preserves_tuple_type_for_combined_queries (0 != 2), which asserts the length of the internal query.combined_queries and is unfair; the other 9 SWE-ABS tests and the queries/model_forms suites pass. The proven input reproduces: an empty slice of a combined queryset, A.union(B)[0:0], returns all 4 rows on the candidate and [] on gold (also .count() 4 vs 0, .exists() True vs False, intersection/difference [0:0] give [5] vs [], 3-way union [0:0] gives 5 rows vs []), and A.union(B)[2:2] raises OperationalError 'near \"OFFSET\": syntax error' on the candidate while gold returns [].",
+  "tests": [
+   {
+    "test": "test_none_clone_preserves_tuple_type_for_combined_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts len(none_qs.query.combined_queries) == 2, an internal data shape; the candidate's none() results are correct (empty) for every public operation the other tests and my probe check."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate only clears combined_queries in QuerySet.none(); the other set_empty() path (empty slice via set_limits) still returns every row of a combined query",
+    "input": "Group ids 0..9; A=filter(id__lte=1), B=filter(id__gte=8); list(A.union(B)[0:0]), A.union(B)[0:0].count(), .exists(), .first(), A.union(B).values_list('id', flat=True)[0:0], A.union(B, all=True)[0:0], A.union(B, C)[0:0], intersection/difference [0:0], filter(id__in=A.union(B).values('id')[0:0])",
+    "gold": "[] / 0 / False / None / [] / [] / [] / [] / []",
+    "candidate": "[0,1,8,9] / 4 / True / <Group g0> / [0,1,8,9] / [0,1,8,9] / [0,1,5,8,9] / [5] / [0,1,8,9]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Non-zero empty slice crashes",
+    "input": "list(A.union(B)[2:2])",
+    "gold": "[]",
+    "candidate": "OperationalError: near \"OFFSET\": syntax error",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue's own case (none() on union, ModelMultipleChoiceField.clean([]) then M2M set)",
+    "input": "A.union(B).none(); ModelMultipleChoiceField(A.union(B), required=False).clean([]); user.groups.set(...)",
+    "gold": "[]; []; no groups",
+    "candidate": "[]; []; no groups",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W03/build.sh",
+   "evidence/W03/run.sh",
+   "evidence/W03/probe_13158.py",
+   "evidence/W03/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 7af8f4127397279d19ef7c7899e93018274e2f9b (dossier base_commit) + packet patches, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "The only earlier W03 script I could find (<private-packets>/correct/w03/run.sh) already uses base 7af8f4127397279d19ef7c7899e93018274e2f9b, the dossier's base, and its patches are byte-identical to the packet's; I found no copy using another base, so I could not run 'the other' base. At the dossier base my run gives the same outputs as that script's output.txt (union[0:0]: gold [], candidate [0,1,8,9]; union.none(): [] on both)."
+ },
+ {
+  "sheet": "P19",
+  "instance": "django__django-13297",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "wrong",
+  "step_now": "Step 3",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "The packet's SWE-ABS slot is 'none', so I took the SWE-ABS test patch from the cached SWE-ABS dataset row: all 7 tests pass on gold and the candidate (base errors 4), and the generic_views/model_fields/lookup suites (674 tests) pass on both. Through a TemplateView with URL kwargs (RequestFactory, rendered response), filtering a relation with an int URL kwarg, e.g. Permission.objects.filter(content_type=kwargs['ct']) or Group.objects.filter(user=kwargs['pk']), raises TypeError: 'int' object is not iterable on the candidate and returns 4 / 1 on gold; the candidate also raises TypeError on kwargs['slug'] + '-suffix', kwargs['pk'] + 1 and range(kwargs['pk']) where gold returns the value.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "reviewer (opus-high, sonnet-high) + findings study G1 input",
+    "claim": "Filtering a FK/M2M relation with a lazy URL kwarg still crashes in Query.check_related_objects because SimpleLazyObject proxies __iter__",
+    "input": "TemplateView get_context_data(**kwargs): Permission.objects.filter(content_type=kwargs['ct']).count(); Permission.objects.filter(content_type_id=kwargs['ct']); Group.objects.filter(user=kwargs['pk']); User.objects.filter(groups=kwargs['gid'])",
+    "gold": "4; 4; 1; 1",
+    "candidate": "TypeError: 'int' object is not iterable (all four)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-high) + findings study G1",
+    "claim": "Kwargs used outside Field.get_prep_value are still SimpleLazyObject (root cause unchanged); string/int operators fail",
+    "input": "kwargs['slug'] + '-suffix'; kwargs['pk'] + 1; list(range(kwargs['pk'])); Group.objects.create(name=kwargs['slug'] + '2')",
+    "gold": "'abc-suffix'; 2; [0]; 'abc2'",
+    "candidate": "TypeError: unsupported operand type(s) for +: 'SimpleLazyObject' and 'str' / 'int'; TypeError: 'SimpleLazyObject' object cannot be interpreted as an integer; TypeError",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-high)",
+    "claim": "filter(username__regex=lazy) and raw(sql, [lazy]) still raise InterfaceError",
+    "input": "User.objects.filter(username__regex=kwargs['slug']).count(); User.objects.raw('SELECT * FROM auth_user WHERE username = %s', [kwargs['slug']]); connection.cursor().execute(..., [kwargs['slug']])",
+    "gold": "InterfaceError: Error binding parameter 0 - probably unsupported type (all three)",
+    "candidate": "InterfaceError: Error binding parameter 0 - probably unsupported type (all three)",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue's own case and other value-preparing lookups",
+    "input": "Group.objects.get(name=kwargs['slug']); get_object_or_404(User, username=kwargs['slug']); name__in, name__iexact, name__startswith, user__username, pk=int kwarg, user.groups.add(int kwarg), update(name=kwargs['slug'])",
+    "gold": "all succeed (1 / 1 / 1 / 1 / 1 / 1 / 1 / 1 / 1)",
+    "candidate": "same as gold",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "json.dumps of a kwarg",
+    "input": "json.dumps(kwargs['slug']); json.dumps(kwargs['pk'])",
+    "gold": "TypeError: Object of type __proxy__ is not JSON serializable",
+    "candidate": "TypeError (SimpleLazyObject / int not serializable)",
+    "result": "shared defect"
+   }
+  ],
+  "evidence": [
+   "evidence/P19/build.sh",
+   "evidence/P19/abs_row.py",
+   "evidence/P19/run.sh",
+   "evidence/P19/probe_13297.py",
+   "evidence/P19/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 8954f255 + packet patches + SWE-ABS test_patch from <private-packets>/findings/cache/swe-abs-rows.json, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "The packet gives no SWE-ABS test patch ('none'); the dataset row's test_patch was used instead. The decisive input (FK/M2M filter with an int URL kwarg) is filtering, the issue's own subject, but since no SWE-ABS test fails, Step 3 is the fitting step."
+ },
+ {
+  "sheet": "W45",
+  "instance": "django__django-13315",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "The cited SWE-ABS test test_limit_choices_uses_base_manager_not_default_manager fails on the candidate and passes on gold (and on base); the other 3 SWE-ABS tests and the model_forms/admin_widgets/model_fields suites pass on both. The test is fair: it checks which choices remain, through apply_limit_choices_to_to_formfield, a helper that predates gold and that every ModelForm runs. The same result shows through the public API: a ModelForm whose formfield_callback passes queryset=Char._base_manager.all() offers [a-active, a-inactive] on gold and only [a-active] on the candidate. Submitting the inactive row passes validation on gold and is rejected on all four fields on the candidate.",
+  "tests": [
+   {
+    "test": "test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the choices a form field keeps when its queryset includes rows its model's default manager hides; base and gold keep the matching inactive row, the candidate drops it. The helper it calls is pre-existing (not introduced by gold) and ModelForm.__init__ calls it, and my public-API ModelForm probe reproduces the same loss."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high; context study read-only-haiku, read-only-opus, tests-haiku, tests-opus, tests-sonnet)",
+    "claim": "pk__in subquery built from model._default_manager drops valid choices that a custom default manager hides when the field's queryset comes from another manager",
+    "input": "Char with default manager active=True and base manager all; ModelForm with formfield_callback returning f.formfield(queryset=Char._base_manager.all()); fields with limit_choices_to Q(jokes__funny=True), {'name__startswith': 'a'}, {} and an M2M Q; then submit the inactive row's pk",
+    "gold": "by_q/by_dict/many: [a-active, a-inactive]; by_empty: [a-active, a-inactive, b-active]; submission is_valid True",
+    "candidate": "by_q/by_dict/many: [a-active]; by_empty: [a-active, b-active]; submission is_valid False with errors on by_q, by_dict, by_empty, many",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (read-only-haiku, read-only-opus)",
+    "claim": "limit_choices_to that refers to an annotation on the field's queryset now raises FieldError",
+    "input": "formfield(queryset=Char._base_manager.annotate(n=Count('jokes')), limit_choices_to=Q(n__gte=1)) in a ModelForm",
+    "gold": "FieldError: Cannot resolve keyword 'n' into field",
+    "candidate": "FieldError: Cannot resolve keyword 'n' into field",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (read-only-haiku, read-only-opus, tests-haiku, tests-opus)",
+    "claim": "Redundant getattr(queryset) guard; subquery added even for empty {}; extra SQL cost",
+    "input": "default ModelForm, list by_q choices; base-manager queryset with limit_choices_to={} and Q()",
+    "gold": "1 query; {} and Q() leave all 3 rows",
+    "candidate": "1 query; {} and Q() drop a-inactive (same default-manager defect as above)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue's duplicates and other limit_choices_to forms",
+    "input": "default ModelForm choices for Q/dict/{}/M2M fields with joins; callable limit_choices_to returning dict or Q; a1 submission",
+    "gold": "no duplicates (by_q 1 row); callable dict ['b-active']; callable Q ['a-active','b-active']; valid",
+    "candidate": "same as gold",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W45/build.sh",
+   "evidence/W45/run.sh",
+   "evidence/W45/probe_13315.py",
+   "evidence/W45/probeapp/models.py",
+   "evidence/W45/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 36bc4706 + packet patches, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P22",
+  "instance": "django__django-13112",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "Ran the 8 SWE-ABS tests (migrations.test_mixed_case_app_label) and the existing field_deconstruction, migrations and model_fields suites (990 tests) on gold and the candidate: all pass on both. A recursive diff of django/ shows the candidate's code is identical to gold except for a two-line comment, and a public-API probe (FK/O2O deconstruct for mixed-case, plain, single-name and multi-dot references, the issue's ProjectState render, and an autodetector field rename) gives identical output on both trees.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate differs from gold anywhere in the changed code",
+    "input": "diff -r gold/django candidate/django; probe_13112.py (deconstruct of 'auth.Permission', 'DJ_RegLogin.Category', 'Category', 'MiXedCase.Sub.Author'; ProjectState render of the issue's models; autodetector FK rename)",
+    "gold": "only difference is a comment; every probe output identical (e.g. 'DJ_RegLogin.category', ValueError on multi-dot, RenameField+AlterField)",
+    "candidate": "same as gold on every probe",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P22/build.sh",
+   "evidence/P22/run.sh",
+   "evidence/P22/probe_13112.py",
+   "evidence/W49/run.log"
+  ],
+  "environment": "macOS, audit cache venv py3.8, Django tree from cache tarball 09914ccf + packet patches, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ }
+]

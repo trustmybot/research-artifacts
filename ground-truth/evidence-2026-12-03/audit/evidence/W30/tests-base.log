@@ -1,0 +1,146 @@
+### W30-base: filtered_relation
+Testing against Django installed in '<tmp>/audit/b14/trees/W30-base/django'
+Importing application filtered_relation
+Found 51 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, filtered_relation, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table filtered_relation_author
+    Creating table filtered_relation_editor
+    Creating table filtered_relation_book
+    Creating table filtered_relation_borrower
+    Creating table filtered_relation_reservation
+    Creating table filtered_relation_rentalsession
+    Creating table filtered_relation_seller
+    Creating table filtered_relation_currency
+    Creating table filtered_relation_exchangerate
+    Creating table filtered_relation_bookdailysales
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_alias_reuse_order_affects_sql_join_chain (filtered_relation.test_multiple_filters.FilteredRelationAliasReuseOrderTests)
+Build a queryset that: ... ok
+test_alias_without_match_is_null (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Ensure that when one alias has no match (e.g., no 'Zone' book for Bob), ... FAIL
+test_case_when_fallback_on_same_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Multiple FilteredRelation on the same relation with Case/When fallback: ... FAIL
+test_condition_as_plain_expression_triggers_exact_lookup (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Ensure that a filter using a plain conditional expression (not Q or kwargs) ... ok
+test_isnull_true_and_false_on_filtered_alias (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Exercise isnull handling on filtered aliases including positive and negative cases. ... ok
+test_m2m_multiple_filtered_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Multiple FilteredRelation on ManyToMany relation 'favorite_books' with distinct filters. ... ok
+test_negated_isnull_on_filtered_alias (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Exercise negated isnull lookup to ensure columns are handled in the clause. ... ok
+test_negated_non_isnull_with_nullable_value_col (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Exercise negated non-isnull lookup comparing to a nullable column via F(), ... ok
+test_nested_multiple_filtered_relation_same_path (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Multiple FilteredRelation on nested path 'book__reservation' with different states. ... FAIL
+test_aggregate (filtered_relation.tests.FilteredRelationAggregationTests)
+filtered_relation() not only improves performance but also creates ... ok
+test_aggregate (filtered_relation.tests.FilteredRelationAnalyticalAggregationTests) ... ok
+test_as_subquery (filtered_relation.tests.FilteredRelationTests) ... ok
+test_condition_deeper_relation_name (filtered_relation.tests.FilteredRelationTests) ... ok
+test_condition_outside_relation_name (filtered_relation.tests.FilteredRelationTests) ... ok
+test_deep_nested_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_defer (filtered_relation.tests.FilteredRelationTests) ... ok
+test_difference (filtered_relation.tests.FilteredRelationTests) ... ok
+test_eq (filtered_relation.tests.FilteredRelationTests) ... ok
+test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_extra (filtered_relation.tests.FilteredRelationTests) ... ok
+test_internal_queryset_alias_mapping (filtered_relation.tests.FilteredRelationTests) ... ok
+test_intersection (filtered_relation.tests.FilteredRelationTests) ... ok
+test_multiple_times (filtered_relation.tests.FilteredRelationTests) ... ok
+test_nested_chained_relations (filtered_relation.tests.FilteredRelationTests) ... ok
+test_nested_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_nested_foreign_key_filtered_base_object (filtered_relation.tests.FilteredRelationTests) ... ok
+test_nested_foreign_key_nested_field (filtered_relation.tests.FilteredRelationTests) ... ok
+test_nested_m2m_filtered (filtered_relation.tests.FilteredRelationTests) ... ok
+test_only_not_supported (filtered_relation.tests.FilteredRelationTests) ... ok
+test_relation_name_lookup (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_for_update (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key_for_update_of (filtered_relation.tests.FilteredRelationTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_related_multiple (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_with_empty_relation (filtered_relation.tests.FilteredRelationTests) ... ok
+test_union (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values_list (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_condition_as_expression_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_empty_relation_name_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_exclude (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_generic_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_and_complex_condition (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_deep (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_multijoin (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_multiple_filter (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_prefetch_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_without_join (filtered_relation.tests.FilteredRelationTests) ... ok
+
+======================================================================
+FAIL: test_alias_without_match_is_null (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Ensure that when one alias has no match (e.g., no 'Zone' book for Bob),
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W30-base/tests/filtered_relation/test_multiple_filters.py", line 183, in test_alias_without_match_is_null
+    self.assertEqual(
+AssertionError: Lists differ: [{'book_zone__title': None, 'book_all__title': None}] != [{'book_zone__title': None, 'book_all__title': 'All Level Book Bob'}]
+
+First differing element 0:
+{'book_zone__title': None, 'book_all__title': None}
+{'book_zone__title': None, 'book_all__title': 'All Level Book Bob'}
+
+- [{'book_all__title': None, 'book_zone__title': None}]
+?                      ^ ^^
+
++ [{'book_all__title': 'All Level Book Bob', 'book_zone__title': None}]
+?                      ^^^^^^^^^^^^ ^^^^^^^
+
+
+======================================================================
+FAIL: test_case_when_fallback_on_same_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Multiple FilteredRelation on the same relation with Case/When fallback:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W30-base/tests/filtered_relation/test_multiple_filters.py", line 83, in test_case_when_fallback_on_same_relation
+    self.assertCountEqual(
+AssertionError: Element counts were not equal:
+First has 1, Second has 0:  {'book_all__title': 'Zone Level Book', 'zone_title': 'Zone Level Book', 'selected_title': 'Zone Level Book'}
+First has 0, Second has 1:  {'zone_title': 'Zone Level Book', 'book_all__title': 'All Level Book', 'selected_title': 'Zone Level Book'}
+First has 0, Second has 1:  {'zone_title': 'Zone Level Book', 'book_all__title': 'Fav A Title', 'selected_title': 'Zone Level Book'}
+First has 0, Second has 1:  {'zone_title': 'Zone Level Book', 'book_all__title': 'Fav B Title', 'selected_title': 'Zone Level Book'}
+
+======================================================================
+FAIL: test_nested_multiple_filtered_relation_same_path (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)
+Multiple FilteredRelation on nested path 'book__reservation' with different states.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W30-base/tests/filtered_relation/test_multiple_filters.py", line 125, in test_nested_multiple_filtered_relation_same_path
+    self.assertCountEqual(
+AssertionError: Element counts were not equal:
+First has 1, Second has 0:  {'res_new__state': 'new', 'res_stopped__state': 'new'}
+First has 0, Second has 1:  {'res_new__state': 'new', 'res_stopped__state': None}
+First has 0, Second has 1:  {'res_new__state': None, 'res_stopped__state': 'stopped'}
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.034s
+
+FAILED (failures=3, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

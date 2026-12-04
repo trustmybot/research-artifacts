@@ -1,0 +1,378 @@
+=================== gold
+Testing against Django installed in '<tmp>/audit/b15/W51/gold/django'
+Importing application annotations
+Found 125 test(s).
+Skipping setup of unused database(s): other.
+  Synchronize unmigrated apps: annotations, auth, contenttypes, messages, sessions, staticfiles
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table annotations_author
+    Creating table annotations_publisher
+    Creating table annotations_book
+    Creating table annotations_store
+    Creating table annotations_departmentstore
+    Creating table annotations_employee
+    Creating table annotations_company
+    Creating table annotations_ticket
+    Creating table annotations_uniquetarget
+    Creating table annotations_childfk
+    Creating table annotations_reftarget
+    Creating table annotations_ownedwitho2o
+    Running deferred SQL...
+System check identified no issues (0 silenced).
+test_aggregate_over_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_aggregate_over_full_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_alias_after_annotate_non_pk_target_field_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Exercise the branch where the LHS target field is not a primary key. ... ok
+test_alias_before_annotate_still_allows_in_subquery (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+If alias() is called before annotate(), the queryset should still ... ok
+test_alias_forbidden_chars (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_alias_sql_injection (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotate_exists (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotate_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_aggregate_with_m2o (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_and_alias_filter_in_subquery_pk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Baseline regression test: alias() after annotate() should still allow ... ok
+test_annotation_and_alias_filter_related_in_subquery_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Baseline regression test: alias() after annotate() on a related model ... ok
+test_annotation_exists_aggregate_values_chaining (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_filter_with_subquery (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_in_f_grouped_by_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_reverse_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_subquery_and_aggregate_values_chaining (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_subquery_outerref_transform (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_with_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_arguments_must_be_expressions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_basic_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_basic_f_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_boolean_value_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_chaining_annotation_filter_with_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_chaining_transforms (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_column_field_ordering (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Columns are aligned in the correct order for resolve_columns. This test ... ok
+test_column_field_ordering_with_deferred (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_annotation_commutative (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_f_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_functions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_functions_can_ref_other_functions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_transform_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_decimal_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_defer_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Deferred attributes can be referenced by an annotation, ... ok
+test_distinct_on_with_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_empty_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_empty_queryset_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_agg_with_double_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation_with_double_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation_with_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_decimal_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_wrong_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_full_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_full_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_grouping_by_q_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_joined_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_joined_transformed_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mixed_type_annotation_date_interval (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mixed_type_annotation_numbers (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mti_annotations (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Fields on an inherited model can be referenced by an ... ok
+test_multiple_alias_calls_with_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Multiple alias() calls chained after annotate() shouldn't break the ... ok
+test_null_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Annotating None onto a model round-trips ... ok
+test_order_by_aggregate (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_order_by_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_q_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_raw_sql_with_inherited_field (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_rawsql_group_by_collapse (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... skipped "Database doesn't support feature(s): allows_group_by_pk"
+test_related_m2m_lookup_with_alias_and_annotate_in_exists (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Exercise a m2m-related lookup using a queryset with annotate()+alias() ... ok
+test_rhs_values_list_flat_with_alias_used_in_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+If the RHS queryset uses values_list(flat=True) and alias, it should ... ok
+test_rhs_with_extra_annotations_preserved_after_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_rhs_without_explicit_select_uses_set_values_for_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Directly exercise the path where has_select_fields is initially False ... ok
+test_subquery_with_alias_in_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+A Subquery used inside annotate() that internally uses alias() after ... ok
+test_update_with_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_values_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Annotations can reference fields in a values clause, ... ok
+test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_values_with_pk_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_aggregate_over_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_aggregate_over_full_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_alias_forbidden_chars (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_alias_sql_injection (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotate_exists (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotate_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_aggregate_with_m2o (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_exists_aggregate_values_chaining (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_filter_with_subquery (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_in_f_grouped_by_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_reverse_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_subquery_and_aggregate_values_chaining (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_subquery_outerref_transform (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_with_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_arguments_must_be_expressions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_basic_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_basic_f_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_boolean_value_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_chaining_annotation_filter_with_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_chaining_transforms (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_column_field_ordering (annotations.tests.NonAggregateAnnotationTestCase)
+Columns are aligned in the correct order for resolve_columns. This test ... ok
+test_column_field_ordering_with_deferred (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_annotation_commutative (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_f_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_functions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_functions_can_ref_other_functions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_transform_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_decimal_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_defer_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Deferred attributes can be referenced by an annotation, ... ok
+test_distinct_on_with_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_empty_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_empty_queryset_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_agg_with_double_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation_with_double_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation_with_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_decimal_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_wrong_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_full_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_full_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_grouping_by_q_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_joined_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_joined_transformed_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mixed_type_annotation_date_interval (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mixed_type_annotation_numbers (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mti_annotations (annotations.tests.NonAggregateAnnotationTestCase)
+Fields on an inherited model can be referenced by an ... ok
+test_null_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Annotating None onto a model round-trips ... ok
+test_order_by_aggregate (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_order_by_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_q_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_raw_sql_with_inherited_field (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_rawsql_group_by_collapse (annotations.tests.NonAggregateAnnotationTestCase) ... skipped "Database doesn't support feature(s): allows_group_by_pk"
+test_update_with_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_values_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Annotations can reference fields in a values clause, ... ok
+test_values_with_pk_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_set_values_to_lhs_field_name_when_local_pk_o2o_forward (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)
+For OneToOneField with primary_key=True on the local model, and the RHS queryset ... ok
+test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)
+Forward FK to a unique non-PK to_field: RelatedIn should select the ... ok
+
+----------------------------------------------------------------------
+Ran 125 tests in 0.074s
+
+OK (skipped=4)
+=================== cand
+Testing against Django installed in '<tmp>/audit/b15/W51/cand/django'
+Importing application annotations
+Found 125 test(s).
+Skipping setup of unused database(s): other.
+  Synchronize unmigrated apps: annotations, auth, contenttypes, messages, sessions, staticfiles
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table annotations_author
+    Creating table annotations_publisher
+    Creating table annotations_book
+    Creating table annotations_store
+    Creating table annotations_departmentstore
+    Creating table annotations_employee
+    Creating table annotations_company
+    Creating table annotations_ticket
+    Creating table annotations_uniquetarget
+    Creating table annotations_childfk
+    Creating table annotations_reftarget
+    Creating table annotations_ownedwitho2o
+    Running deferred SQL...
+System check identified no issues (0 silenced).
+test_aggregate_over_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_aggregate_over_full_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_alias_after_annotate_non_pk_target_field_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Exercise the branch where the LHS target field is not a primary key. ... FAIL
+test_alias_before_annotate_still_allows_in_subquery (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+If alias() is called before annotate(), the queryset should still ... ok
+test_alias_forbidden_chars (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_alias_sql_injection (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotate_exists (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotate_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_aggregate_with_m2o (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_and_alias_filter_in_subquery_pk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Baseline regression test: alias() after annotate() should still allow ... ok
+test_annotation_and_alias_filter_related_in_subquery_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Baseline regression test: alias() after annotate() on a related model ... ok
+test_annotation_exists_aggregate_values_chaining (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_filter_with_subquery (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_in_f_grouped_by_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_reverse_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_subquery_and_aggregate_values_chaining (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_subquery_outerref_transform (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_annotation_with_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_arguments_must_be_expressions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_basic_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_basic_f_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_boolean_value_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_chaining_annotation_filter_with_m2m (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_chaining_transforms (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_column_field_ordering (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Columns are aligned in the correct order for resolve_columns. This test ... ok
+test_column_field_ordering_with_deferred (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_annotation_commutative (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_combined_f_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_functions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_functions_can_ref_other_functions (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_custom_transform_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_decimal_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_defer_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Deferred attributes can be referenced by an annotation, ... ok
+test_distinct_on_with_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_empty_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_empty_queryset_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_agg_with_double_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation_with_double_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_annotation_with_f (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_decimal_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_filter_wrong_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_full_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_full_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_grouping_by_q_expression_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_joined_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_joined_transformed_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mixed_type_annotation_date_interval (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mixed_type_annotation_numbers (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_mti_annotations (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Fields on an inherited model can be referenced by an ... ok
+test_multiple_alias_calls_with_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Multiple alias() calls chained after annotate() shouldn't break the ... ok
+test_null_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Annotating None onto a model round-trips ... ok
+test_order_by_aggregate (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_order_by_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_q_expression_annotation_with_aggregation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_raw_sql_with_inherited_field (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_rawsql_group_by_collapse (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... skipped "Database doesn't support feature(s): allows_group_by_pk"
+test_related_m2m_lookup_with_alias_and_annotate_in_exists (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Exercise a m2m-related lookup using a queryset with annotate()+alias() ... ok
+test_rhs_values_list_flat_with_alias_used_in_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+If the RHS queryset uses values_list(flat=True) and alias, it should ... ok
+test_rhs_with_extra_annotations_preserved_after_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_rhs_without_explicit_select_uses_set_values_for_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Directly exercise the path where has_select_fields is initially False ... ok
+test_subquery_with_alias_in_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+A Subquery used inside annotate() that internally uses alias() after ... ok
+test_update_with_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_values_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Annotations can reference fields in a values clause, ... ok
+test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... FAIL
+test_values_with_pk_annotation (annotations.test_alias_in_subquery.AliasInSubqueryTests) ... ok
+test_aggregate_over_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_aggregate_over_full_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_alias_forbidden_chars (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_alias_sql_injection (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotate_exists (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotate_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_aggregate_with_m2o (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_exists_aggregate_values_chaining (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_filter_with_subquery (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_in_f_grouped_by_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_reverse_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_subquery_and_aggregate_values_chaining (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_subquery_outerref_transform (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_annotation_with_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_arguments_must_be_expressions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_basic_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_basic_f_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_boolean_value_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_chaining_annotation_filter_with_m2m (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_chaining_transforms (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_column_field_ordering (annotations.tests.NonAggregateAnnotationTestCase)
+Columns are aligned in the correct order for resolve_columns. This test ... ok
+test_column_field_ordering_with_deferred (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_annotation_commutative (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_combined_f_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_functions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_functions_can_ref_other_functions (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_custom_transform_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_decimal_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_defer_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Deferred attributes can be referenced by an annotation, ... ok
+test_distinct_on_with_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_empty_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_empty_queryset_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_agg_with_double_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation_with_double_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_annotation_with_f (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_decimal_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_filter_wrong_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_full_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_full_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_grouping_by_q_expression_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_joined_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_joined_transformed_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mixed_type_annotation_date_interval (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mixed_type_annotation_numbers (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_mti_annotations (annotations.tests.NonAggregateAnnotationTestCase)
+Fields on an inherited model can be referenced by an ... ok
+test_null_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Annotating None onto a model round-trips ... ok
+test_order_by_aggregate (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_order_by_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_q_expression_annotation_with_aggregation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_raw_sql_with_inherited_field (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_rawsql_group_by_collapse (annotations.tests.NonAggregateAnnotationTestCase) ... skipped "Database doesn't support feature(s): allows_group_by_pk"
+test_update_with_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_values_annotation (annotations.tests.NonAggregateAnnotationTestCase)
+Annotations can reference fields in a values clause, ... ok
+test_values_with_pk_annotation (annotations.tests.NonAggregateAnnotationTestCase) ... ok
+test_set_values_to_lhs_field_name_when_local_pk_o2o_forward (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)
+For OneToOneField with primary_key=True on the local model, and the RHS queryset ... ok
+test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)
+Forward FK to a unique non-PK to_field: RelatedIn should select the ... FAIL
+
+======================================================================
+FAIL: test_alias_after_annotate_non_pk_target_field_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+Exercise the branch where the LHS target field is not a primary key.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b15/W51/cand/tests/annotations/test_alias_in_subquery.py", line 79, in test_alias_after_annotate_non_pk_target_field_in_lookup
+    self.assertGreaterEqual(pub.num_awards, 2)
+AssertionError: 1 not greater than or equal to 2
+
+======================================================================
+FAIL: test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b15/W51/cand/tests/annotations/test_alias_in_subquery.py", line 182, in test_values_no_fields_rhs_related_in_raises_operational_error
+    Publisher.objects.filter(book__in=rhs).values("name").count()
+AssertionError: OperationalError not raised
+
+======================================================================
+FAIL: test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)
+Forward FK to a unique non-PK to_field: RelatedIn should select the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b15/W51/cand/tests/annotations/test_alias_in_subquery.py", line 255, in test_set_values_to_target_field_for_non_pk_to_field_forward_fk
+    assert set(qs) == {"C1", "C3"}
+AssertionError
+
+----------------------------------------------------------------------
+Ran 125 tests in 0.083s
+
+FAILED (failures=3, skipped=4)

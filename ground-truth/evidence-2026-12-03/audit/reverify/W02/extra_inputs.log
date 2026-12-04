@@ -1,0 +1,72 @@
+=== tree 14999-base
+tables before: ['MixedCase_Node', 'MixedCase_Node_peers']
+tables after: ['MixedCase_Node', 'MixedCase_Node_peers']
+through cols: ['id', 'from_node_id', 'to_vertex_id']
+  Vertex self-FK + self-M2M use -> OperationalError: table MixedCase_Node_peers has no column named from_vertex_id
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 66, in <module>
+    old = unapply(state, app, [migrations.RenameModel('Node', 'Vertex')])
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 29, in unapply
+    return m.unapply(state, ed)
+  File "<tmp>/audit/b12/trees/14999-base/django/db/migrations/migration.py", line 153, in unapply
+    operation.state_forwards(self.app_label, new_state)
+  File "<tmp>/audit/b12/trees/14999-base/django/db/migrations/operations/models.py", line 317, in state_forwards
+    state.rename_model(app_label, self.old_name, self.new_name)
+  File "<tmp>/audit/b12/trees/14999-base/django/db/migrations/state.py", line 137, in rename_model
+    renamed_model = self.models[app_label, old_name_lower].clone()
+KeyError: ('xa', 'node')
+=== exit 1
+=== tree 14999-gold
+tables before: ['MixedCase_Node', 'MixedCase_Node_peers']
+tables after: ['MixedCase_Node', 'MixedCase_Node_peers']
+through cols: ['id', 'from_node_id', 'to_node_id']
+  Vertex self-FK + self-M2M use -> OperationalError: table MixedCase_Node_peers has no column named from_vertex_id
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 66, in <module>
+    old = unapply(state, app, [migrations.RenameModel('Node', 'Vertex')])
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 29, in unapply
+    return m.unapply(state, ed)
+  File "<tmp>/audit/b12/trees/14999-gold/django/db/migrations/migration.py", line 153, in unapply
+    operation.state_forwards(self.app_label, new_state)
+  File "<tmp>/audit/b12/trees/14999-gold/django/db/migrations/operations/models.py", line 317, in state_forwards
+    state.rename_model(app_label, self.old_name, self.new_name)
+  File "<tmp>/audit/b12/trees/14999-gold/django/db/migrations/state.py", line 137, in rename_model
+    renamed_model = self.models[app_label, old_name_lower].clone()
+KeyError: ('xa', 'node')
+=== exit 1
+=== tree 14999-P03
+tables before: ['MixedCase_Node', 'MixedCase_Node_peers']
+tables after: ['MixedCase_Node', 'MixedCase_Node_peers']
+through cols: ['id', 'from_node_id', 'to_node_id']
+  Vertex self-FK + self-M2M use -> OperationalError: table MixedCase_Node_peers has no column named from_vertex_id
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 66, in <module>
+    old = unapply(state, app, [migrations.RenameModel('Node', 'Vertex')])
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 29, in unapply
+    return m.unapply(state, ed)
+  File "<tmp>/audit/b12/trees/14999-P03/django/db/migrations/migration.py", line 153, in unapply
+    operation.state_forwards(self.app_label, new_state)
+  File "<tmp>/audit/b12/trees/14999-P03/django/db/migrations/operations/models.py", line 317, in state_forwards
+    state.rename_model(app_label, self.old_name, self.new_name)
+  File "<tmp>/audit/b12/trees/14999-P03/django/db/migrations/state.py", line 137, in rename_model
+    renamed_model = self.models[app_label, old_name_lower].clone()
+KeyError: ('xa', 'node')
+=== exit 1
+=== tree 14999-W02
+tables before: ['MixedCase_Node', 'MixedCase_Node_peers']
+tables after: ['MixedCase_Node', 'MixedCase_Node_peers']
+through cols: ['id', 'from_node_id', 'to_node_id']
+  Vertex self-FK + self-M2M use -> OperationalError: table MixedCase_Node_peers has no column named from_vertex_id
+Traceback (most recent call last):
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 66, in <module>
+    old = unapply(state, app, [migrations.RenameModel('Node', 'Vertex')])
+  File "<scratch>/audit/reverify/scripts/w02_extra.py", line 29, in unapply
+    return m.unapply(state, ed)
+  File "<tmp>/audit/b12/trees/14999-W02/django/db/migrations/migration.py", line 153, in unapply
+    operation.state_forwards(self.app_label, new_state)
+  File "<tmp>/audit/b12/trees/14999-W02/django/db/migrations/operations/models.py", line 317, in state_forwards
+    state.rename_model(app_label, self.old_name, self.new_name)
+  File "<tmp>/audit/b12/trees/14999-W02/django/db/migrations/state.py", line 137, in rename_model
+    renamed_model = self.models[app_label, old_name_lower].clone()
+KeyError: ('xa', 'node')
+=== exit 1

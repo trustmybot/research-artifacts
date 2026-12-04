@@ -1,0 +1,31 @@
+=== tree 15161-base
+RawSQL('SELECT 1', []).deconstruct()                    OK ('django.db.models.expressions.RawSQL', ('SELECT 1', []), {})
+(F('a') + 1).deconstruct()                              OK ('django.db.models.expressions.CombinedExpression', (F(a), '+', Value(1)), {})
+Star().deconstruct()                                    OK ('django.db.models.expressions.Star', (), {})
+Value(1).deconstruct()                                  OK ('django.db.models.expressions.Value', (1,), {})
+serialize CheckConstraint(Q(a__gt=F('b') + 1))          OK "models.CheckConstraint(check=models.Q(('a__gt', django.db.models.expressions.CombinedExpression(models.F('b'), '+', django.db.models.expressions.Value(1)))), name='c')"
+serialize Index(F('a') + F('b'))                        OK "models.Index(django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.F('b')), name='i')"
+=== tree 15161-gold
+RawSQL('SELECT 1', []).deconstruct()                    OK ('django.db.models.expressions.RawSQL', ('SELECT 1', []), {})
+(F('a') + 1).deconstruct()                              OK ('django.db.models.expressions.CombinedExpression', (F(a), '+', Value(1)), {})
+Star().deconstruct()                                    OK ('django.db.models.expressions.Star', (), {})
+Value(1).deconstruct()                                  OK ('django.db.models.Value', (1,), {})
+serialize CheckConstraint(Q(a__gt=F('b') + 1))          OK "models.CheckConstraint(check=models.Q(('a__gt', django.db.models.expressions.CombinedExpression(models.F('b'), '+', models.Value(1)))), name='c')"
+serialize Index(F('a') + F('b'))                        OK "models.Index(django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.F('b')), name='i')"
+=== tree 15161-W20
+RawSQL('SELECT 1', []).deconstruct()                    ValueError: Could not find object RawSQL in django.db.models.
+Please note that you cannot serialize things like inner classes. Please move the object into the main module body to use migrations.
+For more information, see https://docs.djangoproject.com/en/dev/topics/migrations/#serializing-values
+(F('a') + 1).deconstruct()                              ValueError: Could not find object CombinedExpression in django.db.models.
+Please note that you cannot serialize things like inner classes. Please move the object into the main module body to use migrations.
+For more information, see https://docs.djangoproject.com/en/dev/topics/migrations/#serializing-values
+Star().deconstruct()                                    ValueError: Could not find object Star in django.db.models.
+Please note that you cannot serialize things like inner classes. Please move the object into the main module body to use migrations.
+For more information, see https://docs.djangoproject.com/en/dev/topics/migrations/#serializing-values
+Value(1).deconstruct()                                  OK ('django.db.models.Value', (1,), {})
+serialize CheckConstraint(Q(a__gt=F('b') + 1))          ValueError: Could not find object CombinedExpression in django.db.models.
+Please note that you cannot serialize things like inner classes. Please move the object into the main module body to use migrations.
+For more information, see https://docs.djangoproject.com/en/dev/topics/migrations/#serializing-values
+serialize Index(F('a') + F('b'))                        ValueError: Could not find object CombinedExpression in django.db.models.
+Please note that you cannot serialize things like inner classes. Please move the object into the main module body to use migrations.
+For more information, see https://docs.djangoproject.com/en/dev/topics/migrations/#serializing-values

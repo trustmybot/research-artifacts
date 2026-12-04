@@ -1,0 +1,58 @@
+
+################ SWE-ABS - on gold
+- (unittest.loader._FailedTest) ... ERROR
+ImportError: Failed to import test module: -
+ModuleNotFoundError: No module named '-'
+Ran 1 test in 0.000s
+FAILED (errors=1)
+
+################ SWE-ABS - on P01
+- (unittest.loader._FailedTest) ... ERROR
+ImportError: Failed to import test module: -
+ModuleNotFoundError: No module named '-'
+Ran 1 test in 0.000s
+FAILED (errors=1)
+
+################ SWE-ABS - on base
+- (unittest.loader._FailedTest) ... ERROR
+ImportError: Failed to import test module: -
+ModuleNotFoundError: No module named '-'
+Ran 1 test in 0.000s
+FAILED (errors=1)
+
+################ probe probe_p01_duplicate.py on gold
+'5'
+type converter: call_command(cmd, shop_id="5")                 '5'
+  converter calls                                              ['5']
+7
+DB-backed type converter: call_command(cmd, user_id=7)         7
+  DB queries during the call                                   1
+{'shop_id': '5', 'selected_via': ['--shop-id']}
+custom action tracking options: call_command(cmd, shop_id="5") {'shop_id': '5', 'selected_via': ['--shop-id']}
+'5'
+custom store-once action: call_command(cmd, shop_id="5")       '5'
+'5'
+custom store-once action via args "--shop-id=5"                '5'
+
+################ probe probe_p01_duplicate.py on P01
+'5'
+type converter: call_command(cmd, shop_id="5")                 '5'
+  converter calls                                              ['5', '5']
+7
+DB-backed type converter: call_command(cmd, user_id=7)         7
+  DB queries during the call                                   2
+{'shop_id': '5', 'selected_via': ['--shop-id', '--shop-id']}
+custom action tracking options: call_command(cmd, shop_id="5") {'shop_id': '5', 'selected_via': ['--shop-id', '--shop-id']}
+custom store-once action: call_command(cmd, shop_id="5")       EXCEPTION CommandError: Error: --shop-id given more than once
+'5'
+custom store-once action via args "--shop-id=5"                '5'
+
+################ probe probe_p01_duplicate.py on base
+type converter: call_command(cmd, shop_id="5")                 EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+  converter calls                                              []
+DB-backed type converter: call_command(cmd, user_id=7)         EXCEPTION CommandError: Error: one of the arguments --user-id --username is required
+  DB queries during the call                                   0
+custom action tracking options: call_command(cmd, shop_id="5") EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+custom store-once action: call_command(cmd, shop_id="5")       EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+'5'
+custom store-once action via args "--shop-id=5"                '5'

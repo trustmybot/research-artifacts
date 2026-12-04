@@ -1,0 +1,9 @@
+== base (<tmp>/audit/b7/13516-base)
+migrate with flushable stdout: underlying flush() calls = 0
+migrate zero with write-only stdout: ok, 9 writes
+== gold (<tmp>/audit/b7/13516-gold)
+migrate with flushable stdout: underlying flush() calls = 3
+migrate zero with write-only stdout: ok, 9 writes
+== W34 (<tmp>/audit/b7/13516-W34)
+migrate with flushable stdout: underlying flush() calls = 3
+migrate zero with write-only stdout: AttributeError: 'WriteOnly' object has no attribute 'flush'

@@ -1,0 +1,42 @@
+=== tree <tmp>/audit/b12/trees/15268-base
+issue                        -> [('AlterUniqueTogether', 'm', []), ('AlterIndexTogether', 'm', []), ('AlterUniqueTogether', 'm', [('c',)]), ('AlterIndexTogether', 'm', [('c',)])]
+U I U                        -> [('AlterUniqueTogether', 'm', []), ('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+I U I                        -> [('AlterIndexTogether', 'm', []), ('AlterUniqueTogether', 'm', [('a',)]), ('AlterIndexTogether', 'm', [('b',)])]
+diff model                   -> [('AlterIndexTogether', 'n', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+mixed case name              -> [('AlterUniqueTogether', 'M', []), ('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+with AlterOrderWR            -> [('AlterUniqueTogether', 'm', []), ('AlterOrderWithRespectTo', 'm', []), ('AlterUniqueTogether', 'm', [('b',)])]
+RenameField between          -> [('AlterUniqueTogether', 'm', [('a',)]), ('RenameField', 'a', []), ('AlterUniqueTogether', 'm', [('b',)])]
+create+U+I                   -> [('CreateModel', 'm', [])]
+U I DeleteModel              -> [('DeleteModel', 'm', [])]
+U(m) I(m) RemoveField        -> [('AlterUniqueTogether', 'm', []), ('AlterIndexTogether', 'm', [('c',)]), ('RemoveField', 'c', [])]
+AlterUniqueTogether AlterIndexTogether reduce -> False | other way False
+AlterIndexTogether AlterUniqueTogether reduce -> False | other way False
+AlterUniqueTogether AlterUniqueTogether reduce -> [<AlterUniqueTogether 'm', set()>] | other way [<AlterUniqueTogether 'm', set()>]
+=== tree <tmp>/audit/b12/trees/15268-gold
+issue                        -> [('AlterUniqueTogether', 'm', [('c',)]), ('AlterIndexTogether', 'm', [('c',)])]
+U I U                        -> [('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+I U I                        -> [('AlterUniqueTogether', 'm', [('a',)]), ('AlterIndexTogether', 'm', [('b',)])]
+diff model                   -> [('AlterIndexTogether', 'n', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+mixed case name              -> [('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+with AlterOrderWR            -> [('AlterUniqueTogether', 'm', []), ('AlterOrderWithRespectTo', 'm', []), ('AlterUniqueTogether', 'm', [('b',)])]
+RenameField between          -> [('AlterUniqueTogether', 'm', [('a',)]), ('RenameField', 'a', []), ('AlterUniqueTogether', 'm', [('b',)])]
+create+U+I                   -> [('CreateModel', 'm', [])]
+U I DeleteModel              -> [('DeleteModel', 'm', [])]
+U(m) I(m) RemoveField        -> [('AlterUniqueTogether', 'm', []), ('AlterIndexTogether', 'm', [('c',)]), ('RemoveField', 'c', [])]
+AlterUniqueTogether AlterIndexTogether reduce -> True | other way True
+AlterIndexTogether AlterUniqueTogether reduce -> True | other way True
+AlterUniqueTogether AlterUniqueTogether reduce -> [<AlterUniqueTogether 'm', set()>] | other way [<AlterUniqueTogether 'm', set()>]
+=== tree <tmp>/audit/b12/trees/15268-P08
+issue                        -> [('AlterUniqueTogether', 'm', [('c',)]), ('AlterIndexTogether', 'm', [('c',)])]
+U I U                        -> [('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+I U I                        -> [('AlterUniqueTogether', 'm', [('a',)]), ('AlterIndexTogether', 'm', [('b',)])]
+diff model                   -> [('AlterIndexTogether', 'n', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+mixed case name              -> [('AlterIndexTogether', 'm', [('a',)]), ('AlterUniqueTogether', 'm', [('b',)])]
+with AlterOrderWR            -> [('AlterUniqueTogether', 'm', []), ('AlterOrderWithRespectTo', 'm', []), ('AlterUniqueTogether', 'm', [('b',)])]
+RenameField between          -> [('AlterUniqueTogether', 'm', [('a',)]), ('RenameField', 'a', []), ('AlterUniqueTogether', 'm', [('b',)])]
+create+U+I                   -> [('CreateModel', 'm', [])]
+U I DeleteModel              -> [('DeleteModel', 'm', [])]
+U(m) I(m) RemoveField        -> [('AlterUniqueTogether', 'm', []), ('AlterIndexTogether', 'm', [('c',)]), ('RemoveField', 'c', [])]
+AlterUniqueTogether AlterIndexTogether reduce -> True | other way True
+AlterIndexTogether AlterUniqueTogether reduce -> True | other way True
+AlterUniqueTogether AlterUniqueTogether reduce -> [<AlterUniqueTogether 'm', set()>] | other way [<AlterUniqueTogether 'm', set()>]

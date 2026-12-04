@@ -1,0 +1,39 @@
+=== tree <tmp>/audit/b12/trees/14999-base
+case1 RenameModel db_table=foo_table: queries 10 tables ['app_ref', 'foo_table']
+    PRAGMA foreign_keys = OFF
+    PRAGMA foreign_keys
+    BEGIN
+    CREATE TABLE "new__app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRE
+    INSERT INTO "new__app_ref" ("id", "foo_id") SELECT "id", "foo_id" FROM "app_ref"
+    DROP TABLE "app_ref"
+    ALTER TABLE "new__app_ref" RENAME TO "app_ref"
+    CREATE INDEX "app_ref_foo_id_a941dc5c" ON "app_ref" ("foo_id")
+    PRAGMA foreign_key_check
+    PRAGMA foreign_keys = ON
+case2db_table 'CaseTbl'->'casetbl': queries 10 tables ['CaseTbl', 'app_ref'] app_ref.foo_id -> CREATE TABLE "app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRED)
+=== tree <tmp>/audit/b12/trees/14999-gold
+case1 RenameModel db_table=foo_table: queries 5 tables ['app_ref', 'foo_table']
+    PRAGMA foreign_keys = OFF
+    PRAGMA foreign_keys
+    BEGIN
+    CREATE TABLE "new__app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRE
+    INSERT INTO "new__app_ref" ("id", "foo_id") SELECT "id", "foo_id" FROM "app_ref"
+    DROP TABLE "app_ref"
+    ALTER TABLE "new__app_ref" RENAME TO "app_ref"
+    CREATE INDEX "app_ref_foo_id_a941dc5c" ON "app_ref" ("foo_id")
+    PRAGMA foreign_key_check
+    PRAGMA foreign_keys = ON
+case2db_table 'CaseTbl'->'casetbl': queries 10 tables ['CaseTbl', 'app_ref'] app_ref.foo_id -> CREATE TABLE "app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRED)
+=== tree <tmp>/audit/b12/trees/14999-P03
+case1 RenameModel db_table=foo_table: queries 5 tables ['app_ref', 'foo_table']
+    PRAGMA foreign_keys = OFF
+    PRAGMA foreign_keys
+    BEGIN
+    CREATE TABLE "new__app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRE
+    INSERT INTO "new__app_ref" ("id", "foo_id") SELECT "id", "foo_id" FROM "app_ref"
+    DROP TABLE "app_ref"
+    ALTER TABLE "new__app_ref" RENAME TO "app_ref"
+    CREATE INDEX "app_ref_foo_id_a941dc5c" ON "app_ref" ("foo_id")
+    PRAGMA foreign_key_check
+    PRAGMA foreign_keys = ON
+case2db_table 'CaseTbl'->'casetbl': queries 10 tables ['CaseTbl', 'app_ref'] app_ref.foo_id -> CREATE TABLE "app_ref" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "foo_id" integer NOT NULL REFERENCES "casetbl" ("id") DEFERRABLE INITIALLY DEFERRED)

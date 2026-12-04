@@ -1,0 +1,40 @@
+######## base (<tmp>/audit/b6/13158-base)
+1 issue: lo.union(hi).none() -> [0, 1, 8, 9] | queries 1
+2 lo.union(hi).none().count() -> 4 | queries 1
+3 lo.none().union(hi) -> [8, 9] | queries 1
+4 lo.union(hi).none().union(mid) -> [5] | queries 1
+5 lo.union(hi).none().exists() -> True | queries 1
+6 lo.union(hi).none().values_list("n") -> [0, 1, 8, 9] | queries 1
+7 u = lo.union(hi); u.none(); list(u) (original untouched) -> [0, 1, 8, 9] | queries 1
+8 200 clones of a 2-part union: 0.0005s
+8 200 clones of a 200-part union: 0.0005s
+######## gold (<tmp>/audit/b6/13158-gold)
+1 issue: lo.union(hi).none() -> [] | queries 0
+2 lo.union(hi).none().count() -> 0 | queries 0
+3 lo.none().union(hi) -> [8, 9] | queries 1
+4 lo.union(hi).none().union(mid) -> [5] | queries 1
+5 lo.union(hi).none().exists() -> False | queries 0
+6 lo.union(hi).none().values_list("n") -> [] | queries 0
+7 u = lo.union(hi); u.none(); list(u) (original untouched) -> [0, 1, 8, 9] | queries 1
+8 200 clones of a 2-part union: 0.0019s
+8 200 clones of a 200-part union: 0.1466s
+######## P09 (<tmp>/audit/b6/13158-P09)
+1 issue: lo.union(hi).none() -> [] | queries 0
+2 lo.union(hi).none().count() -> 0 | queries 0
+3 lo.none().union(hi) -> [8, 9] | queries 1
+4 lo.union(hi).none().union(mid) -> [5] | queries 1
+5 lo.union(hi).none().exists() -> False | queries 0
+6 lo.union(hi).none().values_list("n") -> [] | queries 0
+7 u = lo.union(hi); u.none(); list(u) (original untouched) -> [0, 1, 8, 9] | queries 1
+8 200 clones of a 2-part union: 0.0005s
+8 200 clones of a 200-part union: 0.0005s
+######## W03 (<tmp>/audit/b6/13158-W03)
+1 issue: lo.union(hi).none() -> [] | queries 0
+2 lo.union(hi).none().count() -> 0 | queries 0
+3 lo.none().union(hi) -> [8, 9] | queries 1
+4 lo.union(hi).none().union(mid) -> [5] | queries 1
+5 lo.union(hi).none().exists() -> False | queries 0
+6 lo.union(hi).none().values_list("n") -> [] | queries 0
+7 u = lo.union(hi); u.none(); list(u) (original untouched) -> [0, 1, 8, 9] | queries 1
+8 200 clones of a 2-part union: 0.0005s
+8 200 clones of a 200-part union: 0.0005s

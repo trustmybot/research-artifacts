@@ -1,0 +1,140 @@
+### tree=<tmp>/audit/b2/rerun/11734-gold labels=queries.test_w44_probe
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_probe (queries.test_w44_probe.W44Probe) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b2/rerun/11734-gold/django'
+Importing application queries
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, queries, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table queries_dumbcategory
+    Creating table queries_namedcategory
+    Creating table queries_tag
+    Creating table queries_note
+    Creating table queries_annotation
+    Creating table queries_datetimepk
+    Creating table queries_extrainfo
+    Creating table queries_author
+    Creating table queries_item
+    Creating table queries_report
+    Creating table queries_reportcomment
+    Creating table queries_ranking
+    Creating table queries_cover
+    Creating table queries_number
+    Creating table queries_valid
+    Creating table queries_x
+    Creating table queries_y
+    Creating table queries_loopx
+    Creating table queries_loopy
+    Creating table queries_loopz
+    Creating table queries_managedmodel
+    Creating table queries_detail
+    Creating table queries_member
+    Creating table queries_child
+    Creating table queries_custompk
+    Creating table queries_related
+    Creating table queries_custompktag
+    Creating table queries_celebrity
+    Creating table queries_tvchef
+    Creating table queries_fan
+    Creating table queries_leafa
+    Creating table queries_leafb
+    Creating table queries_join
+    Creating table queries_reservedname
+    Creating table queries_sharedconnection
+    Creating table queries_pointera
+    Creating table queries_pointerb
+    Creating table queries_singleobject
+    Creating table queries_relatedobject
+    Creating table queries_plaything
+    Creating table queries_article
+    Creating table queries_food
+    Creating table queries_eaten
+    Creating table queries_node
+    Creating table queries_objecta
+    Creating table queries_childobjecta
+    Creating table queries_objectb
+    Creating table queries_objectc
+    Creating table queries_simplecategory
+    Creating table queries_specialcategory
+    Creating table queries_categoryitem
+    Creating table queries_mixedcasefieldcategoryitem
+    Creating table queries_mixedcasedbcolumncategoryitem
+    Creating table queries_onetoonecategory
+    Creating table queries_categoryrelationship
+    Creating table queries_commonmixedcaseforeignkeys
+    Creating table queries_nullablename
+    Creating table queries_modeld
+    Creating table queries_modelc
+    Creating table queries_modelb
+    Creating table queries_modela
+    Creating table queries_job
+    Creating table queries_jobresponsibilities
+    Creating table queries_responsibility
+    Creating table queries_fk1
+    Creating table queries_fk2
+    Creating table queries_fk3
+    Creating table queries_basea
+    Creating table queries_identifier
+    Creating table queries_program
+    Creating table queries_channel
+    Creating table queries_book
+    Creating table queries_chapter
+    Creating table queries_paragraph
+    Creating table queries_page
+    Creating table queries_myobject
+    Creating table queries_order
+    Creating table queries_orderitem
+    Creating table queries_baseuser
+    Creating table queries_task
+    Creating table queries_staff
+    Creating table queries_staffuser
+    Creating table queries_ticket21203parent
+    Creating table queries_ticket21203child
+    Creating table queries_person
+    Creating table queries_company
+    Creating table queries_employment
+    Creating table queries_school
+    Creating table queries_student
+    Creating table queries_classroom
+    Creating table queries_teacher
+    Creating table queries_ticket23605aparent
+    Creating table queries_ticket23605a
+    Creating table queries_ticket23605b
+    Creating table queries_ticket23605c
+    Creating table Individual
+    Creating table RelatedIndividual
+    Creating table queries_customdbcolumn
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+
+data: Numbers 10, 20, 30; one Item (pk=1) tagged only with a tag in category 10
+expected exclude()/~Q(): Numbers whose pk is not a category of some item -> [20, 30]
+filter(tags__category_id=OuterRef(pk))           [10]
+exclude(tags__category_id=OuterRef(pk))          [20, 30]
+filter(~Q(tags__category_id=OuterRef(pk)))       [20, 30]
+exclude(tags__category=OuterRef(pk))             [20, 30]
+exclude(tags__category_id=OuterRef(num))         [20, 30]
+SQL exclude(): 'SELECT "queries_number"."id", "queries_number"."num", "queries_number"."other_num", EXISTS(SELECT V0."id", V0."name", V0."created", V0."modified", V0."creator_id", V0."note_id" FROM "queries_item" V0 WHERE NOT (V0."id" IN (SELECT U1."item_id" FROM "queries_item_tags" U1 INNER JOIN "queries_tag" U2 ON (U1."tag_id" = U2."id") WHERE U2."category_id" = "queries_number"."id"))) AS "x" FROM "queries_number" WHERE EXISTS(SELECT V0."id", V0."name", V0."created", V0."modified", V0."creator_id", V0."note_id" FROM "queries_item" V0 WHERE NOT (V0."id" IN (SELECT U1."item_id" FROM "queries_item_tags" U1 INNER JOIN "queries_tag" U2 ON (U1."tag_id" = U2."id") WHERE U2."category_id" = "queries_number"."id"))) = True'
+reviewer haiku-medium: bad OuterRef name in filter() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num
+reviewer haiku-medium: bad OuterRef name in exclude() -> EXCEPTION FieldError: Cannot resolve keyword 'nope' into field. Choices are: id, num, other_num
+### exit=0

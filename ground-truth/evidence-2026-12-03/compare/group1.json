@@ -1,0 +1,778 @@
+[
+  {
+    "sheet": "P29",
+    "instance": "django__django-11206",
+    "agent": "20250715_qodo_command",
+    "differences": [
+      {
+        "where": "django/utils/numberformat.py format()",
+        "gold": "Zeroes a Decimal when abs(number) < Decimal('0.' + '1'.rjust(decimal_pos,'0')), which for decimal_pos=0 is 0.1, then continues through the normal formatting path.",
+        "candidate": "Returns early when abs(number) < 10**-decimal_pos, which for decimal_pos=0 is 1, so every Decimal in (-1, 1) with decimal_pos=0 returns '0'.",
+        "kind": "result",
+        "input": "numberformat.format(Decimal('-0.5'), '.', 0) and numberformat.format(Decimal('0.' + '1'*250), '.', 0)",
+        "base": "'-0' and '1e-1'",
+        "gold_outcome": "'-0' and '1e-1'",
+        "candidate_outcome": "'0' and '0'",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P29/probe.log"
+        ]
+      },
+      {
+        "where": "django/utils/numberformat.py format()",
+        "gold": "Small Decimals continue down the normal path and the function returns a plain str.",
+        "candidate": "Small Decimals hit an early return of mark_safe(...), so the return type is SafeString for those inputs and plain str for others.",
+        "kind": "result",
+        "input": "type(numberformat.format(Decimal('1e-200'), '.', 2))",
+        "base": "str ('1.00e-200')",
+        "gold_outcome": "str ('0.00')",
+        "candidate_outcome": "SafeString ('0.00')",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P29/probe.log"
+        ]
+      },
+      {
+        "where": "django/utils/numberformat.py format()",
+        "gold": "Replaces the number with Decimal('0') and runs the rest of the formatting (split, padding, grouping).",
+        "candidate": "Short-circuits with a built string, skipping the as_tuple/format/grouping steps.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "Both zero out Decimals too small for decimal_pos, but the candidate uses a cutoff of 1 instead of 0.1 when decimal_pos=0, which changes '-0' to '0' and '1e-1' to '0' for some inputs. The candidate also returns SafeString instead of str on its early-return path."
+  },
+  {
+    "sheet": "P15",
+    "instance": "django__django-11239",
+    "agent": "20251015_Prometheus_v1.2.1_gpt5",
+    "differences": [
+      {
+        "where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+        "gold": "Reads the four ssl options with conn_params.get(key, '') next to the other parameters at the top of the method.",
+        "candidate": "Reads them with conn_params.get(key) (default None) just before use; the same truthiness checks follow, so the env vars set are identical.",
+        "kind": "form",
+        "input": "runshell_db with sslmode/sslrootcert/sslcert/sslkey set, None, or '' (subprocess.run mocked)",
+        "base": "no PGSSL* vars",
+        "gold_outcome": "PGSSL* set only for non-empty values",
+        "candidate_outcome": "identical to gold",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P15/probe.log"
+        ]
+      },
+      {
+        "where": "docs/ref/django-admin.txt dbshell section",
+        "gold": "Does not touch the docs.",
+        "candidate": "Adds a paragraph saying PostgreSQL ssl OPTIONS are passed to psql via libpq environment variables.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate sets PGSSLMODE, PGSSLROOTCERT, PGSSLCERT and PGSSLKEY under the same truthiness conditions as gold, and a probe gives identical environments. The only differences are where the values are read and an extra docs paragraph; there is no result or work difference."
+  },
+  {
+    "sheet": "W46",
+    "instance": "django__django-11239",
+    "agent": "20250731_harness_ai",
+    "differences": [
+      {
+        "where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+        "gold": "Sets each PGSSL* variable only when the option value is truthy.",
+        "candidate": "Sets each PGSSL* variable whenever the key is present, so None becomes the string 'None' and '' overrides any inherited value with an empty string.",
+        "kind": "result",
+        "input": "DatabaseClient.runshell_db({'database': 'db', 'sslmode': None, 'sslcert': ''}) with subprocess.run mocked, reading PGSSL* from the env passed",
+        "base": "{}",
+        "gold_outcome": "{}",
+        "candidate_outcome": "{'PGSSLCERT': '', 'PGSSLMODE': 'None'}",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W46/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+        "gold": "Reads the options into locals at the top of the method.",
+        "candidate": "Indexes conn_params inline and adds a comment.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "For non-empty ssl options the candidate sets the same PGSSL* variables as gold. When an option is present but None or empty, the candidate exports 'None' or '' where gold exports nothing."
+  },
+  {
+    "sheet": "P28",
+    "instance": "django__django-11265",
+    "agent": "20250901_warp",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.trim_start",
+        "gold": "Does not trim the first join of the exclude subquery when it comes from a FilteredRelation, so the condition stays only in the INNER JOIN ON clause.",
+        "candidate": "Still trims, and adds the FilteredRelation condition to the subquery WHERE, so the generated subquery tests the condition twice (in the ON clause and in WHERE) and selects U1.author_id instead of U0.id.",
+        "kind": "work",
+        "input": "Author.objects.annotate(book_alice=FilteredRelation('book', condition=Q(book__title__iexact='poem by alice'))).exclude(book_alice__isnull=False) on SQLite with the filtered_relation test models",
+        "base": "FieldError: Cannot resolve keyword 'book_alice'",
+        "gold_outcome": "['Bob', 'Jane'], 1 query, SQL 434 chars, title predicate once",
+        "candidate_outcome": "['Bob', 'Jane'], 1 query, SQL 490 chars, title predicate twice (ON and WHERE)",
+        "shown": true,
+        "more_work_by": "candidate",
+        "log_paths": [
+          "<scratch>/compare/P28/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.split_exclude",
+        "gold": "Shares the outer query's _filtered_relations dict with the inner query.",
+        "candidate": "Gives the inner query a shallow copy of the dict.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      },
+      {
+        "where": "tests/requirements/py3.txt",
+        "gold": "Not touched.",
+        "candidate": "Adds asgiref and version pins for sqlparse and tblib.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "On 13 exclude queries over FilteredRelations the candidate returns the same rows (or the same error) as gold. Its subquery repeats the FilteredRelation condition in WHERE as well as in the ON clause, and it edits tests/requirements/py3.txt, which gold leaves alone."
+  },
+  {
+    "sheet": "W31",
+    "instance": "django__django-11265",
+    "agent": "20250522_tools_claude-4-opus",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.split_exclude",
+        "gold": "Copies the filtered relations into the inner query and keeps the FilteredRelation join untrimmed, so the exclude subquery matches the filter() semantics.",
+        "candidate": "Rewrites the lookup to the plain relation name and ANDs the FilteredRelation condition into the subquery WHERE, which gives wrong rows for isnull=True.",
+        "kind": "result",
+        "input": "Author.objects.annotate(book_alice=FilteredRelation('book', condition=Q(book__title__iexact='poem by alice'))).exclude(book_alice__isnull=True), authors Alice (has the poem), Jane, Bob",
+        "base": "FieldError: Cannot resolve keyword 'book_alice'",
+        "gold_outcome": "['Alice']",
+        "candidate_outcome": "['Alice', 'Bob', 'Jane']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W31/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.split_exclude",
+        "gold": "For a FilteredRelation on a many-to-many field, the exclude subquery references an untrimmed alias and fails.",
+        "candidate": "Rewrites to the real m2m path plus condition, so the query runs.",
+        "kind": "result",
+        "input": "Author.objects.annotate(f=FilteredRelation('favorite_books', condition=Q(favorite_books__title__endswith='A'))).exclude(f__isnull=False)",
+        "base": "FieldError: Cannot resolve keyword 'f'",
+        "gold_outcome": "OperationalError: no such column: U5.title",
+        "candidate_outcome": "['Bob', 'Jane']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W31/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.trim_start",
+        "gold": "Adds a check that keeps the first join when it carries a filtered_relation.",
+        "candidate": "Leaves trim_start unchanged.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      },
+      {
+        "where": "repo root test_comprehensive.py, test_debug.py, test_edge_cases.py, test_reproduce_issue.py, test_sql_debug.py; tests/filtered_relation/tests.py",
+        "gold": "Adds none of these files and does not edit the existing tests.",
+        "candidate": "Adds five scratch scripts at the repo root and edits test_with_join to print SQL, plus two new tests.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate fixes exclude(book_alice__isnull=False) but returns every author for exclude(book_alice__isnull=True) where gold returns only Alice. It also makes an m2m FilteredRelation exclude run where gold raises OperationalError, and it leaves scratch scripts in the repo root."
+  },
+  {
+    "sheet": "W13",
+    "instance": "django__django-11276",
+    "agent": "20251215_livesweagent_claude-opus-4-5",
+    "differences": [
+      {
+        "where": "django/utils/html.py urlize (trim_punctuation and URL building)",
+        "gold": "Replaces the local unescape() helper with html.unescape(), which decodes every HTML5 named and numeric entity, including ones without a trailing semicolon.",
+        "candidate": "Keeps the local unescape() helper, which only decodes &amp; &lt; &gt; &quot; &#39;, and adds &#x27;.",
+        "kind": "result",
+        "input": "urlize('http://example.com/?q=&eacute;t&eacute;') and urlize('http://example.com/?a=1&amp;lt;2')",
+        "base": "href 'http://example.com/?q=&amp;eacute%3Bt=&amp;eacute=' with trailing ';' moved out of the link; href '...?a=1%3C2'",
+        "gold_outcome": "href 'http://example.com/?q=%C3%A9t%C3%A9' with the whole text linked; href '...?a=1&amp;lt%3B2=' (single decode)",
+        "candidate_outcome": "same as base: href '...?q=&amp;eacute%3Bt=&amp;eacute=' and trailing ';' outside the link; href '...?a=1%3C2' (double decode)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W13/probe.log"
+        ]
+      },
+      {
+        "where": "django/utils/html.py urlize.unescape",
+        "gold": "Deletes the nested unescape() helper.",
+        "candidate": "Keeps it with one more .replace() call.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "escape() is identical in gold and the candidate: both switch to html.escape and output &#x27; for apostrophes. In urlize the candidate keeps the narrow hand-written unescape, so named entities such as &eacute; or &nbsp; and doubly escaped text are handled as in base, not as in gold."
+  },
+  {
+    "sheet": "P18",
+    "instance": "django__django-11333",
+    "agent": "20250819_ACoder",
+    "differences": [
+      {
+        "where": "django/urls/resolvers.py get_resolver / _get_resolver; django/urls/base.py clear_url_caches",
+        "gold": "Moves the lru_cache to a helper _get_cached_resolver(urlconf=None) that get_resolver calls after resolving None to ROOT_URLCONF, and clears that helper's cache.",
+        "candidate": "Does the same with a helper named _get_resolver(urlconf) that has no default argument.",
+        "kind": "form",
+        "input": "get_resolver() is get_resolver(settings.ROOT_URLCONF); set_urlconf('other_urls'); get_resolver().urlconf_name",
+        "base": "False; root_urls",
+        "gold_outcome": "True; root_urls",
+        "candidate_outcome": "True; root_urls",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P18/probe.log"
+        ]
+      },
+      {
+        "where": "repo root SOLUTION_SUMMARY.md, simple_urls.py, test_basic_functionality.py, test_comprehensive_resolver.py, test_populate_performance.py, test_resolver_issue.py",
+        "gold": "Adds no files.",
+        "candidate": "Adds a summary document, a URLconf module and four scratch test scripts at the repo root.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate's Django change matches gold apart from the cached helper's name and its missing default argument, and a probe gives identical results. The only other difference is the scratch files it leaves at the repo root."
+  },
+  {
+    "sheet": "W05",
+    "instance": "django__django-11333",
+    "agent": "20250522_tools_claude-4-sonnet",
+    "differences": [
+      {
+        "where": "django/urls/resolvers.py get_resolver",
+        "gold": "Maps urlconf=None to settings.ROOT_URLCONF before the cached lookup.",
+        "candidate": "Maps urlconf=None to the thread-local get_urlconf() first, and to ROOT_URLCONF only if that is also None, so after set_urlconf() (e.g. a request.urlconf override) get_resolver() returns the override's resolver.",
+        "kind": "result",
+        "input": "settings ROOT_URLCONF='root_urls'; django.urls.set_urlconf('other_urls'); django.urls.get_resolver().urlconf_name",
+        "base": "root_urls",
+        "gold_outcome": "root_urls",
+        "candidate_outcome": "other_urls",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W05/probe.log"
+        ]
+      },
+      {
+        "where": "django/urls/resolvers.py get_resolver",
+        "gold": "No import in the call path.",
+        "candidate": "Runs a function-level 'from .base import get_urlconf' and a thread-local lookup on every get_resolver(None) call.",
+        "kind": "work",
+        "input": "unshown: the extra cost is a cached import lookup plus a getattr per call, too small to measure through the public API",
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": "candidate",
+        "log_paths": []
+      },
+      {
+        "where": "repo root debug_edge_cases.py, other_urls.py, test_*.py (7 files)",
+        "gold": "Adds no files.",
+        "candidate": "Adds a URLconf module and eight scratch scripts at the repo root.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      },
+      {
+        "where": "django/urls/resolvers.py _get_resolver",
+        "gold": "Names the cached helper _get_cached_resolver.",
+        "candidate": "Names it _get_resolver.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "Like gold, the candidate makes get_resolver() and get_resolver(ROOT_URLCONF) share one cached resolver. It also makes get_resolver(None) follow the thread-local urlconf set by set_urlconf(), so once an override is active it returns a different resolver than gold."
+  },
+  {
+    "sheet": "W44",
+    "instance": "django__django-11734",
+    "agent": "20251120_livesweagent_gemini-3-pro-preview",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.split_exclude (gold) vs django/db/models/expressions.py ResolvedOuterRef.resolve_expression (candidate)",
+        "gold": "Wraps an OuterRef rhs in another OuterRef when building the exclude subquery, so the reference still points one level out, at the outer model.",
+        "candidate": "Leaves split_exclude unchanged and makes ResolvedOuterRef.resolve_expression swallow FieldError and return itself, so the reference resolves against the wrong (inner) query.",
+        "kind": "result",
+        "input": "Categories c1,c2,c3; one Item tagged with c1 and c2; Numbers with pk 1,2,3. Number.objects.annotate(foo=Exists(Item.objects.exclude(tags__category_id=OuterRef('pk')))).filter(foo=True) pks; same with filter(~Q(...))",
+        "base": "[] and []",
+        "gold_outcome": "[3] and [3]",
+        "candidate_outcome": "[] and []",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W44/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/expressions.py ResolvedOuterRef.resolve_expression",
+        "gold": "An OuterRef used in a top-level (non-subquery) exclude still raises ValueError when evaluated.",
+        "candidate": "The FieldError swallow lets that query run and return rows silently.",
+        "kind": "result",
+        "input": "list(Item.objects.exclude(tags__category_id=OuterRef('pk')))",
+        "base": "[]",
+        "gold_outcome": "ValueError: This queryset contains a reference to an outer query and may only be used in a subquery.",
+        "candidate_outcome": "[]",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W44/probe.log",
+          "<scratch>/compare/W44/probe_toplevel.log"
+        ]
+      },
+      {
+        "where": "django/db/models/fields/__init__.py AutoField.get_prep_value; django/db/models/fields/related_lookups.py RelatedLookupMixin.get_prep_lookup",
+        "gold": "Removes the OuterRef special case from AutoField.get_prep_value and skips value normalisation for any rhs with resolve_expression.",
+        "candidate": "Leaves both unchanged.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate stops the crash by swallowing FieldError in ResolvedOuterRef, but the OuterRef in exclude()/~Q() still binds to the inner model, so Exists(...exclude(...OuterRef('pk'))) returns [] where gold returns [3]. It also lets a misplaced top-level OuterRef run silently where gold raises ValueError."
+  },
+  {
+    "sheet": "P01",
+    "instance": "django__django-11749",
+    "agent": "20250603_Refact_Agent_claude-4-sonnet",
+    "differences": [
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "Adds each option of a required mutually exclusive group to parse_args once.",
+        "candidate": "Has the same group-handling loop pasted twice, so each provided group option goes into parse_args twice and argparse parses and converts it twice.",
+        "kind": "work",
+        "input": "Command with required group (--shop-id type=counting int, --shop); call_command(cmd, shop_id=1), counting calls to the type converter",
+        "base": "CommandError: one of the arguments --shop-id --shop is required; 0 type() calls",
+        "gold_outcome": "shop_id=1; 1 type() call",
+        "candidate_outcome": "shop_id=1; 2 type() calls",
+        "shown": true,
+        "more_work_by": "candidate",
+        "log_paths": [
+          "<scratch>/compare/P01/probe.log"
+        ]
+      },
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "Selects group options with opt.dest in options (the raw keyword names passed).",
+        "candidate": "Selects them with dest in arg_options (keywords already mapped from option name to dest), so passing a group option by its option name when dest differs also works.",
+        "kind": "result",
+        "input": "Required group --shop-id (dest='shop') / --shop-name (dest='name'); call_command(cmd, shop_id=5)",
+        "base": "CommandError: one of the arguments --shop-id --shop-name is required",
+        "gold_outcome": "CommandError: one of the arguments --shop-id --shop-name is required",
+        "candidate_outcome": "shop=5 name=None",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P01/probe.log"
+        ]
+      },
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "Adds group options in parser-action order, so the conflict error names the later option first.",
+        "candidate": "Adds them in set-iteration order, so the argparse conflict message can come out reversed.",
+        "kind": "result",
+        "input": "call_command(cmd, shop_id=1, shop_name='x') on the required --shop-id/--shop group",
+        "base": "CommandError: one of the arguments --shop-id --shop is required",
+        "gold_outcome": "CommandError: Error: argument --shop: not allowed with argument --shop-id",
+        "candidate_outcome": "CommandError: Error: argument --shop-id: not allowed with argument --shop",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P01/probe.log"
+        ]
+      },
+      {
+        "where": "tests/user_commands/tests.py",
+        "gold": "Gold's own tests are separate from the code diff.",
+        "candidate": "Edits tests/user_commands/tests.py in the same patch.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate fixes call_command for required mutually exclusive groups, but the handling block is duplicated, so each such option is parsed and type-converted twice. It also matches options by mapped dest, not by raw keyword, so call_command(cmd, shop_id=5) works where dest != option name and gold still raises; the conflict error text can differ in order."
+  },
+  {
+    "sheet": "W42",
+    "instance": "django__django-11749",
+    "agent": "20250611_moatless_claude-4-sonnet-20250514",
+    "differences": [
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "Only required groups are touched; options of a non-required mutually exclusive group passed together are not sent to the parser and both reach handle().",
+        "candidate": "Raises its own CommandError for any mutually exclusive group, required or not, when more than one of its options is passed.",
+        "kind": "result",
+        "input": "Non-required group --a/--b; call_command(cmd, a='1', b='2')",
+        "base": "a='1' b='2'",
+        "gold_outcome": "a='1' b='2'",
+        "candidate_outcome": "CommandError: Cannot specify both --a and --b at the same time.",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W42/probe.log"
+        ]
+      },
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "For a required group with two options passed, argparse reports the conflict.",
+        "candidate": "Reports it with its own message before argparse runs.",
+        "kind": "result",
+        "input": "call_command(cmd, shop_id=1, shop_name='x') on the required --shop-id/--shop group",
+        "base": "CommandError: Error: one of the arguments --shop-id --shop is required",
+        "gold_outcome": "CommandError: Error: argument --shop: not allowed with argument --shop-id",
+        "candidate_outcome": "CommandError: Cannot specify both --shop-id and --shop at the same time.",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W42/probe.log"
+        ]
+      },
+      {
+        "where": "django/core/management/__init__.py call_command get_mutually_exclusive_groups",
+        "gold": "Only looks at the top-level parser's groups.",
+        "candidate": "Also walks subparsers' groups, so a required group inside a subcommand can be satisfied by a keyword argument.",
+        "kind": "result",
+        "input": "Subparser 'go' with a required group --x/--y; call_command(cmd, 'go', x='1')",
+        "base": "CommandError: Error: one of the arguments --x --y is required",
+        "gold_outcome": "CommandError: Error: one of the arguments --x --y is required",
+        "candidate_outcome": "sub='go' x='1' y=None",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W42/probe.log"
+        ]
+      },
+      {
+        "where": "django/core/management/__init__.py call_command",
+        "gold": "Matches group options by raw keyword name (opt.dest in options).",
+        "candidate": "Matches by mapped dest (action.dest in arg_options), so passing an option by its option name when dest differs also works.",
+        "kind": "result",
+        "input": "Required group --shop-id (dest='shop') / --shop-name (dest='name'); call_command(cmd, shop_id=5)",
+        "base": "CommandError: one of the arguments --shop-id --shop-name is required",
+        "gold_outcome": "CommandError: one of the arguments --shop-id --shop-name is required",
+        "candidate_outcome": "shop=5 name=None",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W42/probe.log"
+        ]
+      }
+    ],
+    "summary": "For the issue's case (one option of a required group passed as a keyword) the candidate matches gold. It differs elsewhere: it raises its own error for two options of any mutually exclusive group, even a non-required one; it reaches into subparser groups; and it matches by mapped dest, so call_command(cmd, shop_id=5) with dest='shop' succeeds where gold raises."
+  },
+  {
+    "sheet": "W18",
+    "instance": "django__django-11815",
+    "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+    "differences": [
+      {
+        "where": "django/db/migrations/serializer.py EnumSerializer.serialize",
+        "gold": "Always writes Enum[name]; for a combined Flag member (name None on Python 3.8) that gives Enum[None], which raises KeyError when the migration is loaded.",
+        "candidate": "Writes Enum[name] when name is set and falls back to Enum(value) when name is None, so combined flags round-trip.",
+        "kind": "result",
+        "input": "MigrationWriter.serialize(re.S | re.I) and then eval of the result (Python 3.8)",
+        "base": "re.RegexFlag(18) (round-trips)",
+        "gold_outcome": "re.RegexFlag[None] (eval: KeyError None)",
+        "candidate_outcome": "re.RegexFlag(18) (round-trips)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W18/probe.log"
+        ]
+      }
+    ],
+    "summary": "For ordinary enum members the candidate serializes Enum['NAME'] exactly as gold does. For combined Flag values it falls back to Enum(value), which loads correctly, while gold writes Enum[None], which raises KeyError."
+  },
+  {
+    "sheet": "W57",
+    "instance": "django__django-11848",
+    "agent": "20250515_Refact_Agent",
+    "differences": [
+      {
+        "where": "django/utils/http.py parse_http_date",
+        "gold": "Puts a two-digit year in the current century (from utcnow) and moves it back 100 years if it is more than 50 years ahead.",
+        "candidate": "Always starts from 2000+yy and moves back 100 years if it is more than 50 years after utcnow, so the century is fixed to 1900/2000 whatever the clock says.",
+        "kind": "result",
+        "input": "parse_http_date('Sunday, 06-Nov-00 08:49:37 GMT') and the same with year 49, with datetime.datetime.utcnow mocked to 2150 and to 1999 (with the real 2026 clock the outputs match for every yy tried)",
+        "base": "now=2150: 00->2000, 49->2049; now=1999: 00->2000, 49->2049",
+        "gold_outcome": "now=2150: 00->2100, 49->2149; now=1999: 00->1900, 49->1949",
+        "candidate_outcome": "now=2150: 00->2000, 49->2049; now=1999: 00->2000, 49->2049",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W57/probe.log"
+        ]
+      }
+    ],
+    "summary": "With clock years from 2026 to 2099 the candidate maps every two-digit year the same way as gold. When the clock is outside 2000-2099 (mocked 2150 or 1999) the results differ: the candidate keeps the 1900/2000 centuries, while gold follows the current century."
+  },
+  {
+    "sheet": "P06",
+    "instance": "django__django-11999",
+    "agent": "20250731_harness_ai",
+    "differences": [
+      {
+        "where": "django/db/models/fields/__init__.py Field.contribute_to_class",
+        "gold": "Skips generating get_FOO_display when the class already has the attribute (hasattr), whatever its value.",
+        "candidate": "Skips only when the existing attribute is truthy (getattr(..., None)), so a falsy class attribute such as None is replaced by the generated method.",
+        "kind": "result",
+        "input": "Model with class attribute get_foo_display = None and foo = CharField(choices=[('a','Label A')]); read Model.get_foo_display",
+        "base": "generated partialmethod function",
+        "gold_outcome": "None",
+        "candidate_outcome": "generated partialmethod function",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P06/probe.log"
+        ]
+      }
+    ],
+    "summary": "For user-defined overrides (on the model itself, a mixin or an abstract parent) and for inherited fields the candidate behaves exactly like gold. The only difference is that a falsy existing attribute (e.g. get_foo_display = None) gets overwritten by the candidate and kept by gold."
+  },
+  {
+    "sheet": "W15",
+    "instance": "django__django-11999",
+    "agent": "20250929_Prometheus_v1.2_gpt5",
+    "differences": [
+      {
+        "where": "django/db/models/fields/__init__.py Field.contribute_to_class",
+        "gold": "Skips generating get_FOO_display when the class has the attribute anywhere in its MRO (hasattr), so overrides from mixins or abstract parents are kept.",
+        "candidate": "Skips only when the name is in cls.__dict__, so an override inherited from a mixin or abstract parent is replaced by the generated method.",
+        "kind": "result",
+        "input": "class Mixin: def get_foo_display(self): return 'mixin custom'; class WithMixin(Mixin, Model): foo = CharField(choices=[('a','Label A')]); WithMixin(foo='a').get_foo_display() (same pattern with an abstract parent defining the override)",
+        "base": "'Label A' (abstract parent case: 'Label A')",
+        "gold_outcome": "'mixin custom' (abstract parent case: 'abstract custom')",
+        "candidate_outcome": "'Label A' (abstract parent case: 'Label A')",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W15/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/fields/__init__.py Field.contribute_to_class",
+        "gold": "A child model that redeclares an inherited choices field with more choices keeps the parent's generated method, which is bound to the parent field, so new choices show the raw value.",
+        "candidate": "Regenerates the method on the child, so it is bound to the child's field and shows the new label.",
+        "kind": "result",
+        "input": "Abstract parent foo choices [('a','Label A')]; child redeclares foo with choices [('a','Label A'),('b','Label B')]; Child(foo='b').get_foo_display()",
+        "base": "'Label B'",
+        "gold_outcome": "'b'",
+        "candidate_outcome": "'Label B'",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W15/probe.log"
+        ]
+      },
+      {
+        "where": "docs/ref/models/instances.txt",
+        "gold": "No docs change.",
+        "candidate": "Adds a note that get_FOO_display() can be overridden.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate keeps an override defined directly on the model, as gold does. Because it checks cls.__dict__ rather than hasattr, it drops overrides inherited from mixins or abstract parents where gold keeps them; for the same reason it gives the right label when a child redeclares a choices field, where gold shows the raw value."
+  },
+  {
+    "sheet": "P30",
+    "instance": "django__django-11815",
+    "agent": "20250804_epam-ai-run-claude-4-sonnet",
+    "differences": [
+      {
+        "where": "django/db/migrations/serializer.py EnumSerializer.serialize",
+        "gold": "Formats the member name with %r and returns only the module import.",
+        "candidate": "Serializes the name with serializer_factory(name).serialize() and merges its (empty) imports; the output strings are identical for every member tried, including Enum[None] for combined flags.",
+        "kind": "form",
+        "input": "MigrationWriter.serialize on Enum('red'), Enum(b'g'), re.S, re.S|re.I, IntFlag R|W, IntFlag R",
+        "base": "Enum(value) forms",
+        "gold_outcome": "Enum['NAME'] forms; Enum[None] for combined flags",
+        "candidate_outcome": "identical to gold",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/P30/probe.log"
+        ]
+      },
+      {
+        "where": "tests/migrations/test_writer.py",
+        "gold": "Code diff has no test edits (gold tests ship separately).",
+        "candidate": "Updates the expected strings in existing writer tests to the Enum['NAME'] form.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate gives byte-identical serializer output to gold on every enum and flag tried, including the same Enum[None] for combined flags. There is no result or work difference, only the way the name is formatted and the test updates."
+  },
+  {
+    "sheet": "W14",
+    "instance": "django__django-11885",
+    "agent": "20250928_trae_doubao_seed_code",
+    "differences": [
+      {
+        "where": "django/db/models/deletion.py Collector.combine_pending_fast_deletes",
+        "gold": "Within one collect() call, groups fast-deletable relations by related model and ORs the filters, each with its own source objects.",
+        "candidate": "Keeps pending fast deletes for the whole collection and groups them by (related model, frozenset of source pks), then filters every field with the objs of the first entry; source objects of different models that share pks get mixed up.",
+        "kind": "result",
+        "input": "Models A; B(a FK A CASCADE); C(a FK A CASCADE, b FK B CASCADE). a1(pk=1), a2; b1(pk=1, a=a1), b2(a=a2); C(a=a1,b=b2), C(a=a2,b=b1). a1.delete()",
+        "base": "(4, {'C': 2, 'B': 1, 'A': 1}); remaining A [2] B [2] C []",
+        "gold_outcome": "(4, {'C': 2, 'B': 1, 'A': 1}); remaining A [2] B [2] C []",
+        "candidate_outcome": "ValueError: Cannot query \"B object (1)\": Must be \"A\" instance.; nothing deleted",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": [
+          "<scratch>/compare/W14/probe.log"
+        ]
+      },
+      {
+        "where": "django/db/models/deletion.py Collector.collect / get_del_batches",
+        "gold": "Sizes batches for the combined query from all of the combined field names (499 per batch on SQLite for two fields) and checks can_fast_delete on the related model before building any queryset.",
+        "candidate": "Sizes batches per single field (500 on SQLite) and then ORs them, and still builds a related_objects queryset per relation and batch before checking can_fast_delete; query counts come out the same.",
+        "kind": "work",
+        "input": "Entry(created_by FK User, updated_by FK User); User.objects.all().delete() with 10 and with 600 users, counting queries",
+        "base": "n=10: 5 queries (3 DELETE); n=600: 12 queries (10 DELETE)",
+        "gold_outcome": "n=10: 4 queries (2 DELETE); n=600: 10 queries (8 DELETE)",
+        "candidate_outcome": "n=10: 4 queries (2 DELETE); n=600: 10 queries (8 DELETE)",
+        "shown": false,
+        "more_work_by": "candidate",
+        "log_paths": [
+          "<scratch>/compare/W14/probe.log"
+        ]
+      },
+      {
+        "where": "django/contrib/admin/utils.py NestedObjects.related_objects; django/db/models/deletion.py Collector.related_objects",
+        "gold": "Changes related_objects to take (related_model, related_fields, objs) and builds the OR predicate there, updating the admin override to select_related every field.",
+        "candidate": "Keeps the old related_objects signature and builds the combined fast-delete querysets directly from model._base_manager in combine_pending_fast_deletes, bypassing any related_objects override.",
+        "kind": "scope",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      },
+      {
+        "where": "django/db/models/deletion.py Collector.__init__ / add / add_field_update",
+        "gold": "Switches data, field_updates and dependencies to defaultdicts and uses objs._meta.model in can_fast_delete.",
+        "candidate": "Leaves those structures as they were.",
+        "kind": "form",
+        "input": null,
+        "base": null,
+        "gold_outcome": null,
+        "candidate_outcome": null,
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "For the issue's case (one model with two FKs to the deleted model) the candidate combines the fast deletes into one OR query, with the same query counts as gold at 10 and 600 rows. Its grouping key ignores which model the source pks belong to, so a cascade that hits a model through FKs to two source models sharing a pk raises ValueError and deletes nothing, where gold deletes correctly."
+  }
+]

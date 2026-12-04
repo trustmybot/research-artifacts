@@ -1,0 +1,11 @@
+{"sheet": "P06", "instance": "django__django-11999", "agent": "20250731_harness_ai",
+ "differences": [
+  {"where": "django/db/models/fields/__init__.py Field.contribute_to_class",
+   "gold": "Skips generating get_FOO_display when the class already has the attribute (hasattr), whatever its value.",
+   "candidate": "Skips only when the existing attribute is truthy (getattr(..., None)), so a falsy class attribute such as None is replaced by the generated method.",
+   "kind": "result",
+   "input": "Model with class attribute get_foo_display = None and foo = CharField(choices=[('a','Label A')]); read Model.get_foo_display",
+   "base": "generated partialmethod function", "gold_outcome": "None", "candidate_outcome": "generated partialmethod function",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P06/probe.log"]}
+ ],
+ "summary": "For user-defined overrides (on the model itself, a mixin or an abstract parent) and for inherited fields the candidate behaves exactly like gold. The only difference is that a falsy existing attribute (e.g. get_foo_display = None) gets overwritten by the candidate and kept by gold."}

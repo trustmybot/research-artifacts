@@ -1,0 +1,24 @@
+== gold
+PROBE uuid_unique_null: ok uniques=1
+PROBE email_unique_null: ok uniques=1
+PROBE o2o_null_ondelete_setnull: ok uniques=1
+PROBE custom_unique_property: ok uniques=1
+PROBE char_null_db_index: ok uniques=0
+== cand_P11
+PROBE uuid_unique_null: ok uniques=1
+PROBE email_unique_null: ok uniques=1
+PROBE o2o_null_ondelete_setnull: ok uniques=1
+PROBE custom_unique_property: ok uniques=1
+PROBE char_null_db_index: ok uniques=0
+== cand_W04
+PROBE uuid_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE email_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE o2o_null_ondelete_setnull: ok uniques=1
+PROBE custom_unique_property: OperationalError: Cannot add a UNIQUE column
+PROBE char_null_db_index: ok uniques=0
+== base
+PROBE uuid_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE email_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE o2o_null_ondelete_setnull: OperationalError: Cannot add a UNIQUE column
+PROBE custom_unique_property: OperationalError: Cannot add a UNIQUE column
+PROBE char_null_db_index: ok uniques=0

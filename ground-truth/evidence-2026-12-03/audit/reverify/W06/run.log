@@ -1,0 +1,28 @@
+=================== tests gold
+Ran 89 tests in 0.036s
+OK (skipped=4)
+=================== tests cand
+test_overriding_class_level_default_code (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests) ... FAIL
+AssertionError: None != 'class_default'
+Ran 89 tests in 0.038s
+FAILED (failures=1, skipped=4)
+=================== probe gold
+P1 subclass with class-level violation_error_code, no argument: attr = 'price_check'
+P1 validate() code -> ['price_check']
+P2 full_clean() via Meta.constraints (check violated) -> {'__all__': ['price_check']}
+P3 subclass instance with explicit code argument -> ['arg']
+P4 reviewer: UniqueConstraint(fields=['name'], violation_error_code='uniq_code') -> ['unique']
+P5 UniqueConstraint(Lower('name'), violation_error_code='lower_code') -> ['lower_code']
+P6 deconstruct of class-level-code subclass -> {'name': 'd', 'violation_error_code': 'price_check', 'check': <Q: (AND: ('price__gt', 0))>}
+P7 plain CheckConstraint without code -> [None]
+P8 eq/repr with code: False <CheckConstraint: check=(AND: ('price__gt', 0)) name='e' violation_error_code='k'>
+=================== probe cand
+P1 subclass with class-level violation_error_code, no argument: attr = None
+P1 validate() code -> [None]
+P2 full_clean() via Meta.constraints (check violated) -> {'__all__': [None]}
+P3 subclass instance with explicit code argument -> ['arg']
+P4 reviewer: UniqueConstraint(fields=['name'], violation_error_code='uniq_code') -> ['unique']
+P5 UniqueConstraint(Lower('name'), violation_error_code='lower_code') -> ['lower_code']
+P6 deconstruct of class-level-code subclass -> {'name': 'd', 'check': <Q: (AND: ('price__gt', 0))>}
+P7 plain CheckConstraint without code -> [None]
+P8 eq/repr with code: False <CheckConstraint: check=(AND: ('price__gt', 0)) name='e' violation_error_code='k'>

@@ -1,0 +1,76 @@
+=== tree 11239-gold
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-W46
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key', 'PGSSLROOTCERT': 'ca.crt'}
+clean env                                               | all four empty  | {'PGSSLMODE': '', 'PGSSLCERT': '', 'PGSSLKEY': '', 'PGSSLROOTCERT': ''}
+clean env                                               | all four None   | {'PGSSLMODE': 'None', 'PGSSLCERT': 'None', 'PGSSLKEY': 'None', 'PGSSLROOTCERT': 'None'}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': '', 'PGSSLROOTCERT': '', 'PGSSLCERT': '', 'PGSSLKEY': ''}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'None', 'PGSSLROOTCERT': 'None', 'PGSSLCERT': 'None', 'PGSSLKEY': 'None'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: invalid sslmode value: ""
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-P15
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-base
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?

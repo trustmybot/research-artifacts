@@ -1,0 +1,29 @@
+===== W43 gold
+related manager p.act.all() pks: [1]
+1 python act (filtering default manager) -> [1]
+1 xml act -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object></field></object></django-objects>
+1 natural-key branch python act -> [1]
+other-db parent pk 3 related manager pks: [6] db: other
+2 python plain (instance on other db) -> [6]
+2 xml plain (instance on other db) -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="3"><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="6"></object></field></object></django-objects>
+===== W43 candidate
+related manager p.act.all() pks: [1]
+1 python act (filtering default manager) -> [1, 2]
+1 xml act -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="1"><field name="act" rel="ManyToManyRel" to="p05app.tagactive"><object pk="1"></object><object pk="2"></object></field></object></django-objects>
+1 natural-key branch python act -> [1, 2]
+other-db parent pk 3 related manager pks: [6] db: other
+2 python plain (instance on other db) -> []
+2 xml plain (instance on other db) -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="3"><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"></field></object></django-objects>
+===== W43 base
+related manager p.act.all() pks: [1]
+1 python act (filtering default manager) -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+1 xml act -> EXC FieldError: Field TagActive.master cannot be both deferred and traversed using select_related at the same time.
+1 natural-key branch python act -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+other-db parent pk 3 related manager pks: [6] db: other
+2 python plain (instance on other db) -> EXC FieldError: Field TagNN.master cannot be both deferred and traversed using select_related at the same time.
+2 xml plain (instance on other db) -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="p05app.parent" pk="3"><field name="plain" rel="ManyToManyRel" to="p05app.plaintag"><object pk="6"></object></field></object></django-objects>

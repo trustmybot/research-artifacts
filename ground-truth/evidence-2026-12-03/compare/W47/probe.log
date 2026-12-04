@@ -1,0 +1,15 @@
+===== W47 base
+passed='<unset>' -> empty_label='None'
+passed='Custom' -> empty_label='None'
+passed='' -> empty_label='None'
+passed=None -> empty_label='None'
+===== W47 gold
+passed='<unset>' -> empty_label='None'
+passed='Custom' -> empty_label='Custom'
+passed='' -> empty_label=''
+passed=None -> empty_label=None
+===== W47 cand
+passed='<unset>' -> empty_label='None'
+passed='Custom' -> empty_label='Custom'
+passed='' -> empty_label='None'
+passed=None -> empty_label='None'

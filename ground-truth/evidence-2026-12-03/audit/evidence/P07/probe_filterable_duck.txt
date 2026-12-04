@@ -1,0 +1,9 @@
+=== tree P07-gold
+filterable=False NotSupportedError: DuckSelf is disallowed in the filter clause.
+filterable=True ['brand']
+=== tree P07-candidate
+filterable=False ['brand']
+filterable=True ['brand']
+=== tree P07-base
+filterable=False NotSupportedError: DuckSelf is disallowed in the filter clause.
+filterable=True ['brand']
