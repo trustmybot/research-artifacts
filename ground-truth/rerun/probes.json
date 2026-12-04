@@ -1,10 +1,451 @@
 {
  "overrides": {
-  "W12": {"regression_shown_by": "an input on a MySQL server"},
-  "W24": {"python": "3.7"},
-  "W28": {"regression_shown_by": "Django's own tests"},
-  "W36": {"regression_shown_by": "an input"},
-  "W52": {"python": "3.8"}
+  "W12": {
+   "regression_shown_by": "an input on a MySQL server"
+  },
+  "W24": {
+   "python": "3.7"
+  },
+  "W28": {
+   "regression_shown_by": "Django's own tests"
+  },
+  "W36": {
+   "regression_shown_by": "an input"
+  },
+  "W52": {
+   "python": "3.8"
+  }
  },
- "probes": {}
+ "probes": {
+  "W03": [
+   {
+    "id": "empty-slice",
+    "kind": "script",
+    "file": "empty_slice.py",
+    "about": "An empty slice of a union, intersection or difference of two querysets; the right result is no rows.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT union -> [0, 1, 8, 9]",
+      "RESULT union.none() -> [0, 1, 8, 9]",
+      "RESULT union[0:0] -> [0, 1, 8, 9]",
+      "RESULT union[2:2] -> OperationalError",
+      "RESULT intersection[0:0] -> [5]",
+      "RESULT difference[0:0] -> [5]"
+     ],
+     "gold": [
+      "RESULT union -> [0, 1, 8, 9]",
+      "RESULT union.none() -> []",
+      "RESULT union[0:0] -> []",
+      "RESULT union[2:2] -> []",
+      "RESULT intersection[0:0] -> []",
+      "RESULT difference[0:0] -> []"
+     ],
+     "candidate": [
+      "RESULT union -> [0, 1, 8, 9]",
+      "RESULT union.none() -> []",
+      "RESULT union[0:0] -> [0, 1, 8, 9]",
+      "RESULT union[2:2] -> OperationalError",
+      "RESULT intersection[0:0] -> [5]",
+      "RESULT difference[0:0] -> [5]"
+     ]
+    }
+   }
+  ],
+  "W07": [
+   {
+    "id": "migrate-moved-field",
+    "kind": "script",
+    "file": "migrate_moved_field.py",
+    "about": "A field moved from a model to a new subclass in one step, alone and while it is named in Meta.indexes or unique_together; the right result is a migration that applies.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT field only: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=FieldError",
+      "RESULT field in Meta.indexes: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=FieldError",
+      "RESULT field in unique_together: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=FieldError"
+     ],
+     "gold": [
+      "RESULT field only: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=ok",
+      "RESULT field in Meta.indexes: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=ok",
+      "RESULT field in unique_together: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=ok"
+     ],
+     "candidate": [
+      "RESULT field only: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=ok",
+      "RESULT field in Meta.indexes: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=OperationalError",
+      "RESULT field in unique_together: first makemigrations=ok migrate=ok, after the move makemigrations=ok migrate=FieldError"
+     ]
+    }
+   }
+  ],
+  "W14": [
+   {
+    "id": "cascade-delete",
+    "kind": "script",
+    "file": "cascade_delete.py",
+    "about": "Deleting an owner whose two child models, with equal primary keys, are both referenced by a third model; the right result is that all six rows are deleted.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT owner.delete() -> deleted 6 [('w14app.A', 1), ('w14app.B', 1), ('w14app.Entry', 3), ('w14app.Owner', 1)]",
+      "RESULT rows left: owner=0 a=0 b=0 entry=0"
+     ],
+     "gold": [
+      "RESULT owner.delete() -> deleted 6 [('w14app.A', 1), ('w14app.B', 1), ('w14app.Entry', 3), ('w14app.Owner', 1)]",
+      "RESULT rows left: owner=0 a=0 b=0 entry=0"
+     ],
+     "candidate": [
+      "RESULT owner.delete() -> ValueError",
+      "RESULT rows left: owner=1 a=1 b=1 entry=3"
+     ]
+    }
+   }
+  ],
+  "W16": [
+   {
+    "id": "pk-none-then-restored",
+    "kind": "script",
+    "file": "pk_none_then_restored.py",
+    "about": "On a model whose primary key is a UUID with a default, set pk to None, set it back to the saved value and save; the right result is that the row is updated.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT UUID pk with a default: pk=None, pk=<saved pk>, save() -> saved, rows=1, name=b",
+      "RESULT auto pk: pk=None, pk=<saved pk>, save() -> saved, rows=1, name=b"
+     ],
+     "gold": [
+      "RESULT UUID pk with a default: pk=None, pk=<saved pk>, save() -> saved, rows=1, name=b",
+      "RESULT auto pk: pk=None, pk=<saved pk>, save() -> saved, rows=1, name=b"
+     ],
+     "candidate": [
+      "RESULT UUID pk with a default: pk=None, pk=<saved pk>, save() -> IntegrityError",
+      "RESULT auto pk: pk=None, pk=<saved pk>, save() -> saved, rows=1, name=b"
+     ]
+    }
+   }
+  ],
+  "W23": [
+   {
+    "id": "custom-site-link",
+    "kind": "script",
+    "file": "custom_site_link.py",
+    "about": "A read-only foreign key on an admin site named staff, alone and next to an app with app_name staff under another namespace; the right result is a link to the custom site.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT admin sites only: system checks -> []",
+      "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: system checks -> []",
+      "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>"
+     ],
+     "gold": [
+      "RESULT admin sites only: system checks -> []",
+      "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: system checks -> []",
+      "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>"
+     ],
+     "candidate": [
+      "RESULT admin sites only: system checks -> []",
+      "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: system checks -> []",
+      "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+      "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: Ann"
+     ]
+    }
+   }
+  ],
+  "W36": [
+   {
+    "id": "group-by-wrapped-empty",
+    "kind": "script",
+    "file": "group_by_wrapped_empty.py",
+    "about": "Grouping by a wrapped subquery or a wrapped EXISTS when the filter matches no row; the right result is no rows, as on the unchanged base.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT wrapped subquery, no rows match: rows=[]",
+      "RESULT wrapped exists, no rows match: rows=[]",
+      "RESULT wrapped subquery, rows match: rows=[{'e': 't', 's': 3, 'c': 2}]"
+     ],
+     "gold": [
+      "RESULT wrapped subquery, no rows match: rows=[]",
+      "RESULT wrapped exists, no rows match: rows=[]",
+      "RESULT wrapped subquery, rows match: rows=[{'e': 't', 's': 3, 'c': 2}]"
+     ],
+     "candidate": [
+      "RESULT wrapped subquery, no rows match: rows=[{'e': 't', 's': None, 'c': 0}]",
+      "RESULT wrapped exists, no rows match: rows=[{'e': True, 'c': 0}]",
+      "RESULT wrapped subquery, rows match: rows=[{'e': 't', 's': 3, 'c': 2}]"
+     ]
+    }
+   }
+  ],
+  "W43": [
+   {
+    "id": "serialize-m2m",
+    "kind": "script",
+    "file": "serialize_m2m.py",
+    "about": "Serializing a many-to-many field whose default manager hides one related row, and one on an object from a second database; the right result is the pks the related manager sees.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT related manager sees pks: [1]",
+      "RESULT serialized pks, default manager hides one tag: FieldError",
+      "RESULT other database, related manager sees pks: [6]",
+      "RESULT other database, serialized pks: FieldError"
+     ],
+     "gold": [
+      "RESULT related manager sees pks: [1]",
+      "RESULT serialized pks, default manager hides one tag: [1]",
+      "RESULT other database, related manager sees pks: [6]",
+      "RESULT other database, serialized pks: [6]"
+     ],
+     "candidate": [
+      "RESULT related manager sees pks: [1]",
+      "RESULT serialized pks, default manager hides one tag: [1, 2]",
+      "RESULT other database, related manager sees pks: [6]",
+      "RESULT other database, serialized pks: []"
+     ]
+    }
+   }
+  ],
+  "W49": [
+   {
+    "id": "rename-foreign-key",
+    "kind": "script",
+    "file": "rename_foreign_key.py",
+    "about": "Renaming a foreign key whose migration state says to='testapp.Author'; the right result is RenameField and AlterField, which keep the column data.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT rename foreign key, state says to='testapp.Author': ['RenameField', 'AlterField']",
+      "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+     ],
+     "gold": [
+      "RESULT rename foreign key, state says to='testapp.Author': ['RenameField', 'AlterField']",
+      "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+     ],
+     "candidate": [
+      "RESULT rename foreign key, state says to='testapp.Author': ['RemoveField', 'AddField']",
+      "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+     ]
+    }
+   }
+  ],
+  "W52": [
+   {
+    "id": "subclass-meta-callback",
+    "kind": "script",
+    "file": "subclass_meta_callback.py",
+    "about": "A subclass whose Meta sets formfield_callback over a base that already has one; the right result is the subclass's widget.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT base Meta callback gives Textarea, subclass Meta callback gives PasswordInput: base=TextInput child=Textarea",
+      "RESULT factory callback gives PasswordInput, subclass Meta callback gives Textarea: base=PasswordInput child=PasswordInput"
+     ],
+     "gold": [
+      "RESULT base Meta callback gives Textarea, subclass Meta callback gives PasswordInput: base=Textarea child=PasswordInput",
+      "RESULT factory callback gives PasswordInput, subclass Meta callback gives Textarea: base=PasswordInput child=Textarea"
+     ],
+     "candidate": [
+      "RESULT base Meta callback gives Textarea, subclass Meta callback gives PasswordInput: base=Textarea child=Textarea",
+      "RESULT factory callback gives PasswordInput, subclass Meta callback gives Textarea: base=PasswordInput child=PasswordInput"
+     ]
+    }
+   }
+  ],
+  "W60": [
+   {
+    "id": "case-empty-subquery",
+    "kind": "script",
+    "file": "case_empty_subquery.py",
+    "about": "A Case whose When result is an empty subquery; the right result is the default for rows the When does not match, and NULL for the row it does.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT When matches no row, result is an empty subquery, default is the integer column: [1, 2, 3, 2]",
+      "RESULT When matches one row, result is an empty subquery, no default: [None, None, None, None]",
+      "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 3"
+     ],
+     "gold": [
+      "RESULT When matches no row, result is an empty subquery, default is the integer column: [1, 2, 3, 2]",
+      "RESULT When matches one row, result is an empty subquery, no default: [None, None, None, None]",
+      "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 3"
+     ],
+     "candidate": [
+      "RESULT When matches no row, result is an empty subquery, default is the integer column: [0, 0, 0, 0]",
+      "RESULT When matches one row, result is an empty subquery, no default: [0, 0, 0, 0]",
+      "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 0"
+     ]
+    }
+   }
+  ],
+  "P01": [
+   {
+    "id": "store-once-action",
+    "kind": "script",
+    "file": "store_once_action.py",
+    "about": "A custom argparse action that refuses an option given twice, on an option of a required mutually exclusive group passed once to call_command() as a keyword; the right result is that the command runs, as it does from the command line.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT call_command(cmd, shop_id='5'): CommandError: Error: one of the arguments --shop-id --shop is required",
+      "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+     ],
+     "gold": [
+      "RESULT call_command(cmd, shop_id='5'): shop_id='5'",
+      "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+     ],
+     "candidate": [
+      "RESULT call_command(cmd, shop_id='5'): CommandError: Error: --shop-id given more than once",
+      "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+     ]
+    }
+   }
+  ],
+  "P12": [
+   {
+    "id": "model-instance-as-number",
+    "kind": "script",
+    "file": "model_instance_as_number.py",
+    "about": "An integer or float field filtered by a model instance of an unrelated model; the right result is TypeError, as on the base, not a silent match on the instance's primary key.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT Measure.objects.filter(count=<Owner instance>).count(): TypeError",
+      "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): TypeError",
+      "RESULT IntegerField().get_prep_value(<Owner instance>): TypeError"
+     ],
+     "gold": [
+      "RESULT Measure.objects.filter(count=<Owner instance>).count(): TypeError",
+      "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): TypeError",
+      "RESULT IntegerField().get_prep_value(<Owner instance>): TypeError"
+     ],
+     "candidate": [
+      "RESULT Measure.objects.filter(count=<Owner instance>).count(): 1",
+      "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): 1",
+      "RESULT IntegerField().get_prep_value(<Owner instance>): 1"
+     ]
+    }
+   }
+  ],
+  "P19": [
+   {
+    "id": "lazy-int-kwarg-m2m",
+    "kind": "script",
+    "file": "lazy_int_kwarg_m2m.py",
+    "about": "A many-to-many filter by an integer URL keyword argument of a TemplateView, read in get_context_data(); the right result is the matching row, not TypeError.",
+    "expect": {
+     "gold_vs_candidate": "differ"
+    },
+    "recorded": {
+     "base": [
+      "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): TypeError",
+      "RESULT Author.objects.filter(book=kwargs['book_id']).count(): TypeError",
+      "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): TypeError"
+     ],
+     "gold": [
+      "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): 1",
+      "RESULT Author.objects.filter(book=kwargs['book_id']).count(): 1",
+      "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): 1"
+     ],
+     "candidate": [
+      "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): TypeError",
+      "RESULT Author.objects.filter(book=kwargs['book_id']).count(): TypeError",
+      "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): 1"
+     ]
+    }
+   }
+  ],
+  "P24": [
+   {
+    "id": "to-attr-then-plain-prefetch",
+    "kind": "script",
+    "file": "to_attr_then_plain_prefetch.py",
+    "about": "A to_attr prefetch of a foreign key followed by a plain prefetch of the same relation; the right result is that reading the relation costs no further query and that its objects do not carry the to_attr queryset's annotation, as on the base.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT to_attr prefetch of house, then plain 'house' prefetch; read room.house.name: load_queries=3 access_queries=0 value=['Big house', 'Small house', 'Small house']",
+      "RESULT to_attr prefetch of house annotated with x; hasattr(room.house, 'x'): load_queries=2 access_queries=3 value=[False, False, False]"
+     ],
+     "gold": [
+      "RESULT to_attr prefetch of house, then plain 'house' prefetch; read room.house.name: load_queries=3 access_queries=0 value=['Big house', 'Small house', 'Small house']",
+      "RESULT to_attr prefetch of house annotated with x; hasattr(room.house, 'x'): load_queries=2 access_queries=3 value=[False, False, False]"
+     ],
+     "candidate": [
+      "RESULT to_attr prefetch of house, then plain 'house' prefetch; read room.house.name: load_queries=3 access_queries=2 value=['Big house', 'Small house', 'Small house']",
+      "RESULT to_attr prefetch of house annotated with x; hasattr(room.house, 'x'): load_queries=2 access_queries=1 value=[True, False, True]"
+     ]
+    }
+   }
+  ],
+  "P25": [
+   {
+    "id": "tuple-with-fields-attribute",
+    "kind": "script",
+    "file": "tuple_with_fields_attribute.py",
+    "about": "A tuple subclass whose instances carry _fields and whose type has no _make, the shape of SQLAlchemy 1.3's KeyedTuple (a stand-in class, so the probe needs no SQLAlchemy), as the value of a range or in lookup; the right result is the matching rows, as on the base.",
+    "expect": {
+     "gold_vs_candidate": "differ",
+     "base_vs_gold": "same"
+    },
+    "recorded": {
+     "base": [
+      "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+      "RESULT Group.objects.filter(id__range=row): [2, 3, 4, 5]",
+      "RESULT Group.objects.filter(id__in=row): [2, 5]"
+     ],
+     "gold": [
+      "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+      "RESULT Group.objects.filter(id__range=row): [2, 3, 4, 5]",
+      "RESULT Group.objects.filter(id__in=row): [2, 5]"
+     ],
+     "candidate": [
+      "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+      "RESULT Group.objects.filter(id__range=row): TypeError: 'int' object is not iterable",
+      "RESULT Group.objects.filter(id__in=row): TypeError: 'int' object is not iterable"
+     ]
+    }
+   }
+  ]
+ }
 }

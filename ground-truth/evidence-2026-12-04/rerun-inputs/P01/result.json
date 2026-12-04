@@ -1,0 +1,88 @@
+{
+ "sheet": "P01",
+ "instance_id": "django__django-11749",
+ "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "user_commands.test_mutually_exclusive_groups"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 12,
+   "failed": [
+    "test_call_command_with_command_object (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_empty_string_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_get_commands_returns_instance (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_invalid_int_value_none (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_id (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_with_default_nargs_option_in_required_group (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_with_additional_options (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "store-once-action",
+   "about": "A custom argparse action that refuses an option given twice, on an option of a required mutually exclusive group passed once to call_command() as a keyword; the right result is that the command runs, as it does from the command line.",
+   "expect": {
+    "gold_vs_candidate": "differ"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "differ"
+   },
+   "lines": {
+    "base": [
+     "RESULT call_command(cmd, shop_id='5'): CommandError: Error: one of the arguments --shop-id --shop is required",
+     "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+    ],
+    "gold": [
+     "RESULT call_command(cmd, shop_id='5'): shop_id='5'",
+     "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+    ],
+    "candidate": [
+     "RESULT call_command(cmd, shop_id='5'): CommandError: Error: --shop-id given more than once",
+     "RESULT call_command(cmd, '--shop-id=5'): shop_id='5'"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT call_command(cmd, shop_id='5'): shop_id='5'",
+     "candidate": "RESULT call_command(cmd, shop_id='5'): CommandError: Error: --shop-id given more than once"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}
