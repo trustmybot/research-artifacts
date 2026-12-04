@@ -2,6 +2,8 @@
 
 These are the scripts, logs and findings of the re-run that the labels in [`GROUND-TRUTH.md`](../../GROUND-TRUTH.md) rest on. Each of the 90 patches was built as three Django trees (base, gold, candidate), the SWE-ABS tests were run on them, and the inputs that decide a label were run on all three.
 
+Ten labels changed after this re-run, in the reviewer round of 2026-12-04. Its runs are in [`../evidence-2026-12-04/`](../evidence-2026-12-04/); where a verdict here differs from `GROUND-TRUTH.md`, the later folder and `GROUND-TRUTH.md` are the result.
+
 The files are working records, kept as they were written. They are not one pipeline: batches differ in layout and script names. To repeat the work on a patch, use [`../rerun/`](../rerun/) or the steps in the labels' re-evaluation guide, and read the files here for the exact input and the output we saw.
 
 ## Layout

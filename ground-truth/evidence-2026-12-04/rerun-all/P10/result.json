@@ -1,0 +1,52 @@
+{
+ "sheet": "P10",
+ "instance_id": "django__django-12125",
+ "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+ "label": "correct",
+ "rule": "Step 6",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "migrations.test_nested_qualname"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_serialize_field_with_default_as_nested_class (migrations.test_nested_qualname.NestedClassSerializationTests)",
+    "test_serialize_multi_level_nested_enum_class (migrations.test_nested_qualname.NestedClassSerializationTests)",
+    "test_serialize_nested_classes_inside_model (migrations.test_nested_qualname.NestedClassSerializationTests)",
+    "test_serialize_nested_enum_and_textchoices_classes (migrations.test_nested_qualname.NestedClassSerializationTests)",
+    "test_serialize_nested_field_class (migrations.test_nested_qualname.NestedClassSerializationTests)",
+    "test_serialize_usage_of_nested_classes_in_field_arguments (migrations.test_nested_qualname.NestedClassSerializationTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

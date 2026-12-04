@@ -127,7 +127,7 @@ def parse_tests(output):
             if where.endswith("." + method):
                 where = where[: -len(method) - 1]
             doc = lines[index + 1].strip() if index + 1 < len(lines) and not lines[index + 1].startswith("---") else ""
-            failures["%s (%s)" % (method, where)] = {"kind": match.group(1), "method": method, "doc": doc}
+            failures["%s (%s)" % (method, where)] = {"kind": match.group(1), "method": method, "where": where, "doc": doc}
         if RAN.match(line):
             ran = int(RAN.match(line).group(1))
         if line.strip() == "OK" or line.startswith("OK ("):
@@ -201,11 +201,35 @@ def run_probe(probe, trees, python, work, out, sheet):
 
 
 def expected_found(token, failures):
-    token = token.strip()
-    for info in failures.values():
-        if token == info["method"] or (info["doc"] and (token in info["doc"] or info["doc"] in token)):
-            return True
-    return False
+    return any(token.strip() == info["method"] for info in failures.values())
+
+
+def base_result(name, info, base):
+    if name in base["failures"]:
+        return "fail"
+    for other in base["failures"].values():
+        unloaded = "_FailedTest" in other["where"]
+        class_setup = other["method"] in ("setUpClass", "setUpTestData") and other["where"] == info["where"]
+        if unloaded or class_setup:
+            return "not run"
+    return "pass" if base["status"] in ("ok", "failed") else "not run"
+
+
+def regression_seen(failing):
+    results = {entry["base"] for entry in failing}
+    if not results:
+        return ""
+    if "pass" in results:
+        return "yes"
+    return "no" if results == {"fail"} else "unknown"
+
+
+def regression_check(recorded, seen, shown_by):
+    if recorded not in ("yes", "no"):
+        return ""
+    if shown_by != "tests":
+        return "not checked: shown by %s" % shown_by
+    return "reproduced" if seen == recorded else "not reproduced"
 
 
 def run_instance(instance, rows, args, probes, overrides):
@@ -225,7 +249,7 @@ def run_instance(instance, rows, args, probes, overrides):
                 shutil.rmtree(out)
             out.mkdir(parents=True)
             python = python_for(version, overrides.get(sheet, {}).get("python"), pathlib.Path(args.envs))
-            result = {"sheet": sheet, "instance_id": instance, "agent_id": row["agent_id"], "label": row["label"], "rule": row["rule"], "django": version, "python": python.parent.parent.name, "test_labels": labels}
+            result = {"sheet": sheet, "instance_id": instance, "agent_id": row["agent_id"], "label": row["label"], "rule": row["rule"], "overlay": row.get("overlay", ""), "regression": row.get("regression", ""), "django": version, "python": python.parent.parent.name, "test_labels": labels}
             try:
                 trees, runs, build_log = {}, {}, []
                 for kind in KINDS:
@@ -249,16 +273,21 @@ def run_instance(instance, rows, args, probes, overrides):
                     and bool(candidate_only) == bool(wanted)
                     and all(expected_found(token, candidate_only) for token in wanted)
                 )
+                failing = [{"test": name, "doc": info["doc"], "base": base_result(name, info, runs["base"])} for name, info in sorted(candidate_only.items())]
+                seen = regression_seen(failing)
+                checked = regression_check(row.get("regression", ""), seen, overrides.get(sheet, {}).get("regression_shown_by", "tests"))
                 probe_results = [run_probe(probe, trees, python, work, out, sheet) for probe in probes.get(sheet, [])]
                 result.update(
                     {
                         "build": build_log,
                         "tests": {kind: {"status": runs[kind]["status"], "ran": runs[kind]["ran"], "failed": sorted(runs[kind]["failures"])} for kind in KINDS},
-                        "candidate_only_failures": [{"test": name, "doc": info["doc"]} for name, info in sorted(candidate_only.items())],
+                        "candidate_only_failures": failing,
                         "expected_failing_tests": wanted,
                         "tests_reproduced": tests_ok,
+                        "regression_observed": seen,
+                        "regression_check": checked,
                         "probes": probe_results,
-                        "reproduced": tests_ok and all(p["reproduced"] for p in probe_results),
+                        "reproduced": tests_ok and checked != "not reproduced" and all(p["reproduced"] for p in probe_results),
                     }
                 )
             except Exception as error:
@@ -276,16 +305,17 @@ def write_summary(results_dir):
     rows = [json.loads(path.read_text()) for path in sorted(results_dir.glob("*/result.json"))]
     with open(results_dir / "summary.csv", "w", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["sheet", "instance_id", "agent_id", "label", "rule", "python", "tests_ran_candidate", "gold_failures", "candidate_only_failures", "expected_failing_tests", "tests_reproduced", "probes", "probes_reproduced", "reproduced", "error"])
+        writer.writerow(["sheet", "instance_id", "agent_id", "label", "rule", "overlay", "python", "tests_ran_candidate", "gold_failures", "candidate_only_failures", "failing_on_base", "expected_failing_tests", "tests_reproduced", "regression", "regression_observed", "regression_check", "probes", "probes_reproduced", "reproduced", "error"])
         for r in rows:
             tests = r.get("tests", {})
             probes = r.get("probes", [])
             writer.writerow(
                 [
-                    r["sheet"], r["instance_id"], r["agent_id"], r["label"], r["rule"], r.get("python", ""),
+                    r["sheet"], r["instance_id"], r["agent_id"], r["label"], r["rule"], r.get("overlay", ""), r.get("python", ""),
                     tests.get("candidate", {}).get("ran", ""), len(tests.get("gold", {}).get("failed", [])),
-                    len(r.get("candidate_only_failures", [])), len(r.get("expected_failing_tests", [])),
-                    r.get("tests_reproduced", ""), len(probes), sum(p["reproduced"] for p in probes), r["reproduced"], r.get("error", ""),
+                    len(r.get("candidate_only_failures", [])), sum(entry["base"] == "fail" for entry in r.get("candidate_only_failures", [])),
+                    len(r.get("expected_failing_tests", [])),
+                    r.get("tests_reproduced", ""), r.get("regression", ""), r.get("regression_observed", ""), r.get("regression_check", ""), len(probes), sum(p["reproduced"] for p in probes), r["reproduced"], r.get("error", ""),
                 ]
             )
     return rows

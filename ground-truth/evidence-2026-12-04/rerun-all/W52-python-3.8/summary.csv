@@ -1,0 +1,2 @@
+sheet,instance_id,agent_id,label,rule,overlay,python,tests_ran_candidate,gold_failures,candidate_only_failures,failing_on_base,expected_failing_tests,tests_reproduced,regression,regression_observed,regression_check,probes,probes_reproduced,reproduced,error
+W52,django__django-15916,20250720_Lingxi-v1.5_claude-4-sonnet-20250514,wrong,Step 3,,py3.8,152,0,2,2,2,True,,no,,0,0,True,

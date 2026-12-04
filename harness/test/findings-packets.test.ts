@@ -51,8 +51,8 @@ describe("gold packets", () => {
     const labelCheck = join(root, "label-check");
     mkdirSync(join(labelCheck, "logs"), { recursive: true });
     const patches = [
-      { instance_id: "django__django-1", agent_id: "agent", rule: "L2", failing: [["test_a (t.T.test_a)"], ["test_a (t.T.test_a)"], ["test_a (t.T.test_a)", "test_b (t.T.test_b)"]] },
-      { instance_id: "django__django-2", agent_id: "agent", rule: "L7", failing: [[], [], []] },
+      { instance_id: "django__django-1", agent_id: "agent", rule: "Step 2", failing: [["test_a (t.T.test_a)"], ["test_a (t.T.test_a)"], ["test_a (t.T.test_a)", "test_b (t.T.test_b)"]] },
+      { instance_id: "django__django-2", agent_id: "agent", rule: "Step 3", failing: [[], [], []] },
     ];
     const pins: object[] = [];
     const absRows = new Map<string, AbsRow>();
@@ -129,7 +129,7 @@ function records(): ReviewRecord[] {
       n++;
       const instance = `django__django-${n}`;
       out.push({
-        review_id: `${model}-${effort}-${instance}-agent`, model, effort, instance_id: instance, agent_id: "agent", label, rule: label === "wrong" ? "L2" : "L5",
+        review_id: `${model}-${effort}-${instance}-agent`, model, effort, instance_id: instance, agent_id: "agent", label, rule: label === "wrong" ? "Step 2" : "Step 7",
         verdict_status: verdict, feedback: verdict === "malformed" ? null : `Feedback ${n} about the patch.`,
         findings: verdict === "fail" ? [{ location: "django/x.py:3", problem: `Problem ${n}` }] : [],
         final_message: verdict === "malformed" ? `Final message ${n}` : null,

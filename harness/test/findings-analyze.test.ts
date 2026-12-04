@@ -19,7 +19,7 @@ after(() => { for (const r of roots) rmSync(r, { recursive: true, force: true })
 const tmp = () => { const d = mkdtempSync(join(tmpdir(), "findings-analyze-")); roots.push(d); return d; };
 
 const record = (pass: Pass, item: string, A: Record<string, unknown> | null, B: Record<string, unknown> | null): CodeRecord => ({
-  pass, item, batch: `${pass}-01`, model: "opus", effort: "low", instance_id: "django__django-1", agent_id: "agent", label: "wrong", rule: "L1", is_decoy: false,
+  pass, item, batch: `${pass}-01`, model: "opus", effort: "low", instance_id: "django__django-1", agent_id: "agent", label: "wrong", rule: "Step 1", is_decoy: false,
   A, B, ...(pass === "M" ? { derived: { A: A && reviewLevel(A), B: B && reviewLevel(B) } } : {}),
 });
 const mItem = (item: string, scores: [number, string, number][], feedback: [string, number][] = []) => ({
@@ -143,7 +143,7 @@ describe("settle", () => {
 
 describe("analyze", () => {
   const settledRecord = (pass: Pass, model: string, effort: string, patch: string, final: object, level?: string): SettledRecord => ({
-    pass, item: `${model}${effort}${patch}${pass}`, batch: `${pass}-01`, model, effort, instance_id: patch, agent_id: "agent", label: "wrong", rule: patch === "p3" ? "L7" : "L1", is_decoy: false,
+    pass, item: `${model}${effort}${patch}${pass}`, batch: `${pass}-01`, model, effort, instance_id: patch, agent_id: "agent", label: "wrong", rule: patch === "p3" ? "Step 3" : "Step 1", is_decoy: false,
     coders: "both", final, sources: {},
     ...(level ? { derived: { review_level: level as "named", binary: level === "named" ? 1 : 0, sensitivity: level === "named" || level === "partial" ? 1 : 0, feedback_named: null } } : {}),
   });
@@ -172,8 +172,8 @@ describe("analyze", () => {
       assert.equal(cell.right_reason.named.k, effort === "low" ? 0 : 1);
     }
     assert.deepEqual((f.effort_steps.opus as Record<string, object>).low_medium, { gained: 1, lost: 0, both: 0, neither: 2 });
-    const noL7 = (f.sensitivity as Record<string, Record<string, Record<string, { patches: number; rejections: number }>>>).no_L7.opus.high;
-    assert.deepEqual([noL7.patches, noL7.rejections], [2, 1]);
+    const noStep3 = (f.sensitivity as Record<string, Record<string, Record<string, { patches: number; rejections: number }>>>).no_step_3.opus.high;
+    assert.deepEqual([noStep3.patches, noStep3.rejections], [2, 1]);
     const svg = fig7(f.by_model as Parameters<typeof fig7>[0]);
     assert.match(svg, /<title id="t">/);
     assert.match(svg, /<desc id="d">100% stacked bars over the 3 wrong patches/);

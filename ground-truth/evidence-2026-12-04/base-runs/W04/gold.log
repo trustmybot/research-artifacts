@@ -1,0 +1,36 @@
+### tree=<tmp>/audit/b13/15278/gold labels=schema.test_sqlite_add_unique_o2o
+Testing against Django installed in '<tmp>/audit/b13/15278/gold/django'
+Importing application schema
+Found 5 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_add_fk_nullable_uses_alter_table_not_remake (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_o2o_not_null (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_o2o_nullable_adds_fk_and_unique (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+### exit=0

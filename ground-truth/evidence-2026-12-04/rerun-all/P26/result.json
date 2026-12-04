@@ -1,0 +1,49 @@
+{
+ "sheet": "P26",
+ "instance_id": "django__django-14771",
+ "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "utils_tests.test_autoreload_xoptions"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_cpython_includes_true_and_value_xoptions_for_script (utils_tests.test_autoreload_xoptions.TestXOptions)",
+    "test_order_warn_then_xoptions_then_script_args (utils_tests.test_autoreload_xoptions.TestXOptions)",
+    "test_run_as_module_includes_xoptions_on_cpython (utils_tests.test_autoreload_xoptions.TestXOptions)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

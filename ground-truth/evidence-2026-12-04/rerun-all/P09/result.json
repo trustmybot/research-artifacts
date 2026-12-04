@@ -1,0 +1,55 @@
+{
+ "sheet": "P09",
+ "instance_id": "django__django-13158",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "queries.test_combined_none"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_difference_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_intersection_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_modelform_union_queryset_empty_submission_assigns_no_m2m (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_all_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_chaining_and_ordering (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_multiple_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_two_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_with_values (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_with_values_list_flat (queries.test_combined_none.CombinedQuerySetNoneTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

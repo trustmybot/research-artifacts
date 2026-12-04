@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b16/W24/base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/migrations/test_commands_router_consistency.py
+### non-test differences base copy vs source:

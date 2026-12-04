@@ -1,0 +1,68 @@
+{
+ "sheet": "W25",
+ "instance_id": "django__django-15863",
+ "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "O6",
+ "regression": "no",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "template_tests.filter_tests.test_floatformat_decimal_precision_extended"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_decimal_long_fraction_no_precision_loss (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+    "test_decimal_more_than_28_fractional_digits_preserved (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionHighPrecisionTests)",
+    "test_decimal_string_input_precision (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+    "test_non_integer_arg_returns_input_val (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+    "test_object_with_str_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_decimal_string_input_precision (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+    "test_object_with_str_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_decimal_string_input_precision (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_object_with_str_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_decimal_string_input_precision",
+  "test_object_with_str_decimal"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

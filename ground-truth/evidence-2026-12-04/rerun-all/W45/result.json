@@ -1,0 +1,57 @@
+{
+ "sheet": "W45",
+ "instance_id": "django__django-13315",
+ "agent_id": "20250929_Prometheus_v1.2_gpt5",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "model_forms.test_limit_choices_to_no_duplicates"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_no_duplicates_fk_q_and_dict_and_m2m (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_limit_choices_uses_base_manager_not_default_manager"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

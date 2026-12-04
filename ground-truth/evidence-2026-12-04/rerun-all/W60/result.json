@@ -1,0 +1,65 @@
+{
+ "sheet": "W60",
+ "instance_id": "django__django-15930",
+ "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "expressions_case.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 99,
+   "failed": [
+    "test_aggregate_with_full_when_condition (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_full_when_match_all_negated_in (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_multiple_when_first_is_full_match (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_multiple_when_second_is_full_match (expressions_case.tests.CaseExpressionTests)",
+    "test_boolean_output_field_with_full_when (expressions_case.tests.CaseExpressionTests)",
+    "test_case_in_subquery_with_full_when (expressions_case.tests.CaseExpressionTests)",
+    "test_full_when_combined_with_empty_when (expressions_case.tests.CaseExpressionTests)",
+    "test_negated_empty_q_in_when_without_other_lookups (expressions_case.tests.CaseExpressionTests)",
+    "test_order_by_case_with_full_when (expressions_case.tests.CaseExpressionTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 99,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 99,
+   "failed": [
+    "test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_when_sql_uses_boolean_predicate_for_full_match"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

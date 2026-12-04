@@ -1,0 +1,60 @@
+{
+ "sheet": "W57",
+ "instance_id": "django__django-11848",
+ "agent_id": "20250515_Refact_Agent",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_http_rfc850_dynamic_year"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_parsing_rfc850_boundary_exactly_50_years (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)",
+    "test_parsing_rfc850_boundary_more_than_50_years (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)",
+    "test_parsing_rfc850_century_wrap_cases (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)",
+    "test_parsing_rfc850_original_cases (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_parsing_rfc850_century_wrap_cases (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_parsing_rfc850_century_wrap_cases (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_parsing_rfc850_century_wrap_cases"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

@@ -1,0 +1,57 @@
+{
+ "sheet": "W23",
+ "instance_id": "django__django-14855",
+ "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "admin_views.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 345,
+   "failed": [
+    "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 345,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 345,
+   "failed": [
+    "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_readonly_foreignkey_links_custom_admin_site"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

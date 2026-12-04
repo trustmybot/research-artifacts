@@ -1,0 +1,53 @@
+{
+ "sheet": "P24",
+ "instance_id": "django__django-15280",
+ "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "prefetch_related.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 94,
+   "failed": [
+    "test_nested_prefetch_does_not_override_existing_cache (prefetch_related.tests.NestedPrefetchDefaultInnerTests)",
+    "test_nested_prefetch_does_not_override_existing_cache (prefetch_related.tests.NestedPrefetchTests)",
+    "test_nested_prefetch_is_not_overwritten_by_related_object (prefetch_related.tests.NestedPrefetchDefaultInnerTests)",
+    "test_nested_prefetch_is_not_overwritten_by_related_object (prefetch_related.tests.NestedPrefetchTests)",
+    "test_nested_prefetch_multiple_parents_and_children (prefetch_related.tests.NestedPrefetchDefaultInnerTests)",
+    "test_nested_prefetch_multiple_parents_and_children (prefetch_related.tests.NestedPrefetchTests)",
+    "test_nested_prefetch_with_default_inner_prefetch_back_to_parent (prefetch_related.tests.NestedPrefetchDefaultInnerTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 94,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 94,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

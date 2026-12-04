@@ -1,0 +1,80 @@
+variant: elidable_subclass
+schema from the three unsquashed migrations: shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashmigrations shop 0002 0003 wrote 0002_unique_squashed_0003_index.py with operations:
+    operations = [
+        migrations.AlterIndexTogether(
+            name='item',
+            index_together={('a', 'b')},
+        ),
+    ]
+schema on a fresh database from the squashed migration (plus 0001 when not squashed): shop_item indexes/constraints = [(('a', 'b'), 'index')]
+squashed schema equals unsquashed schema: False
+
+variant: elidable_subclass_full
+schema from the three unsquashed migrations: shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashmigrations shop 0003 wrote 0001_squashed_0003_index.py with operations:
+    operations = [
+        migrations.CreateModel(
+            name='Item',
+            fields=[
+                ('id', models.AutoField(primary_key=True)),
+                ('a', models.IntegerField()),
+                ('b', models.IntegerField()),
+            ],
+            options={
+                'unique_together': {('a', 'b')},
+                'index_together': {('a', 'b')},
+            },
+        ),
+    ]
+schema on a fresh database from the squashed migration (plus 0001 when not squashed): shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashed schema equals unsquashed schema: True
+
+variant: stock
+schema from the three unsquashed migrations: shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashmigrations shop 0002 0003 wrote 0002_unique_squashed_0003_index.py with operations:
+    operations = [
+        migrations.AlterUniqueTogether(
+            name='item',
+            unique_together={('a', 'b')},
+        ),
+        migrations.AlterIndexTogether(
+            name='item',
+            index_together={('a', 'b')},
+        ),
+    ]
+schema on a fresh database from the squashed migration (plus 0001 when not squashed): shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashed schema equals unsquashed schema: True
+
+variant: runpython_between
+schema from the three unsquashed migrations: shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashmigrations shop 0002 0003 wrote 0002_unique_squashed_0003_index.py with operations:
+    operations = [
+        migrations.AlterUniqueTogether(
+            name='item',
+            unique_together={('a', 'b')},
+        ),
+        migrations.AlterIndexTogether(
+            name='item',
+            index_together={('a', 'b')},
+        ),
+    ]
+schema on a fresh database from the squashed migration (plus 0001 when not squashed): shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashed schema equals unsquashed schema: True
+
+variant: custom_op_between
+schema from the three unsquashed migrations: shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashmigrations shop 0002 0003 wrote 0002_unique_squashed_0003_index.py with operations:
+    operations = [
+        migrations.AlterUniqueTogether(
+            name='item',
+            unique_together={('a', 'b')},
+        ),
+        migrations.AlterIndexTogether(
+            name='item',
+            index_together={('a', 'b')},
+        ),
+    ]
+schema on a fresh database from the squashed migration (plus 0001 when not squashed): shop_item indexes/constraints = [(('a', 'b'), 'index'), (('a', 'b'), 'unique')]
+squashed schema equals unsquashed schema: True
+

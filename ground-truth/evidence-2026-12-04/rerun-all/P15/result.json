@@ -1,0 +1,52 @@
+{
+ "sheet": "P15",
+ "instance_id": "django__django-11239",
+ "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "dbshell.test_postgresql_ssl"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

@@ -1,0 +1,62 @@
+{
+ "sheet": "W17",
+ "instance_id": "django__django-17087",
+ "agent_id": "20250623_warp",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "migrations.test_nested_class_methods"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_field_default_uses_nested_class_method (migrations.test_nested_class_methods.NestedMethodTests)",
+    "test_field_default_with_choices_from_nested_class (migrations.test_nested_class_methods.NestedMethodTests)",
+    "test_serialize_deeply_nested_methods (migrations.test_nested_class_methods.NestedMethodTests)",
+    "test_serialize_local_nested_class_method_qualname (migrations.test_nested_class_methods.NestedMethodTests)",
+    "test_serialize_nested_class_method (migrations.test_nested_class_methods.NestedMethodTests)",
+    "test_serialize_nested_dunder_classmethod (migrations.test_nested_class_methods.NestedMethodTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_serialize_local_nested_class_method_qualname (migrations.test_nested_class_methods.NestedMethodTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_serialize_local_nested_class_method_qualname (migrations.test_nested_class_methods.NestedMethodTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_serialize_local_nested_class_method_qualname"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

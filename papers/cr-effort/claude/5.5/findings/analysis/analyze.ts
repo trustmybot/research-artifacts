@@ -14,7 +14,7 @@ export const PATCH_OUTCOMES = ["rejected_named", "rejected_partial", "rejected_o
 export type PatchOutcome = (typeof PATCH_OUTCOMES)[number];
 const STEPS = [["low", "medium"], ["medium", "high"]] as const;
 const REASON_FLAGS = ["false_positive_issue", "redundant", "out_of_scope", "overcorrection", "environment_artifact"] as const;
-const L7 = "L7";
+const STEP_3 = "Step 3";
 
 export interface Settled { gold: Record<string, GoldSummary>; records: SettledRecord[] }
 
@@ -81,10 +81,10 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
   const inCell = (rs: SettledRecord[], model: string, effort: string) => rs.filter((r) => r.model === model && r.effort === effort);
   const isNamed = (r: SettledRecord) => r.derived!.review_level === "named";
   const contested = new Set(Object.entries(gold).filter(([, g]) => g.contested.length).map(([k]) => k));
-  const l7 = new Set(records.filter((r) => r.rule === L7).map(keyOf));
+  const step3 = new Set(records.filter((r) => r.rule === STEP_3).map(keyOf));
 
   const byModel: Obj = {};
-  const sensitivity: Obj = { two_or_one: {}, no_contested: {}, no_malformed: {}, no_L7: {} };
+  const sensitivity: Obj = { two_or_one: {}, no_contested: {}, no_malformed: {}, no_step_3: {} };
   for (const [model] of MODELS) {
     const perEffort: Obj = {};
     for (const effort of ARMS) {
@@ -120,7 +120,7 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
       const notContested = M.filter((r) => !contested.has(keyOf(r)));
       variant("no_contested", namedOver(notContested, patches.filter((p) => !contested.has(p)).length, isNamed));
       variant("no_malformed", namedOver(M.filter((r) => review(r).verdict_status !== "malformed"), patches.length, isNamed));
-      variant("no_L7", namedOver(M.filter((r) => !l7.has(keyOf(r))), patches.filter((p) => !l7.has(p)).length, isNamed));
+      variant("no_step_3", namedOver(M.filter((r) => !step3.has(keyOf(r))), patches.filter((p) => !step3.has(p)).length, isNamed));
     }
     byModel[model] = perEffort;
   }

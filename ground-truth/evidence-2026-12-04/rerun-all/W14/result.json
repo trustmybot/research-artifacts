@@ -1,0 +1,61 @@
+{
+ "sheet": "W14",
+ "instance_id": "django__django-11885",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "delete.test_combined_fast_delete"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_fast_delete_combined_relationships (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_fast_delete_combined_relationships_original (delete.test_combined_fast_delete.RegressionOriginalTest)",
+    "test_fast_delete_combined_relationships_queryset_batched (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_fast_delete_combined_relationships_queryset_small (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_nestedobjects_related_objects_selects_all_fields"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

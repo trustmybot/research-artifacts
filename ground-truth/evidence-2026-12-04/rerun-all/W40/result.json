@@ -1,0 +1,58 @@
+{
+ "sheet": "W40",
+ "instance_id": "django__django-16527",
+ "agent_id": "20250915_JoyCode",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "admin_views.test_templatetags_save_as_new"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_save_as_new_requires_add_permission (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests)",
+    "test_save_as_new_with_add_and_view_only (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_save_as_new_with_add_and_view_only (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_save_as_new_with_add_and_view_only (admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_save_as_new_with_add_and_view_only"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

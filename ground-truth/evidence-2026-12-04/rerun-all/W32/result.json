@@ -1,0 +1,60 @@
+{
+ "sheet": "W32",
+ "instance_id": "django__django-15572",
+ "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "template_tests.test_autoreloader"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_app_directories_loader_with_empty_dirs_entry (template_tests.test_autoreloader.TemplateReloadTests)",
+    "test_filesystem_loader_ignores_empty_directory (template_tests.test_autoreloader.TemplateReloadTests)",
+    "test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)",
+    "test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 16,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)",
+   "doc": "Mixed invalid/empty entries and valid directories should result in only",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_template_dirs_mixed_empty_and_valid"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

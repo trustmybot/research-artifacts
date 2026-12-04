@@ -1,0 +1,52 @@
+{
+ "sheet": "P13",
+ "instance_id": "django__django-14053",
+ "agent_id": "20250804_epam-ai-run-claude-4-sonnet",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "staticfiles_tests.test_storage"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 53,
+   "failed": [
+    "test_post_processing (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+    "test_post_processing (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)",
+    "test_post_processing_unique_across_multiple_runs (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+    "test_post_processing_unique_across_multiple_runs (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)",
+    "test_post_processing_unique_with_reduced_pass_limit (staticfiles_tests.test_storage.TestCollectionManifestStorage)",
+    "test_post_processing_unique_with_reduced_pass_limit (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 53,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 53,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

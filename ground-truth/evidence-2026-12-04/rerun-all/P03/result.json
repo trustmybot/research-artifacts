@@ -1,0 +1,48 @@
+{
+ "sheet": "P03",
+ "instance_id": "django__django-14999",
+ "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+ "label": "correct",
+ "rule": "Step 6",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "migrations.test_rename_model_noop_extra"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_noop_with_fk_and_m2m (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)",
+    "test_noop_with_self_referential_fk (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

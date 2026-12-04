@@ -1,0 +1,65 @@
+{
+ "sheet": "W52",
+ "instance_id": "django__django-15916",
+ "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.2",
+ "python": "py3.8",
+ "test_labels": [
+  "model_forms.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 152,
+   "failed": [
+    "test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)",
+    "test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 152,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 152,
+   "failed": [
+    "test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)",
+    "test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_class_attr_callable_does_not_override_meta_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_class_attr_callable_does_not_override_meta_callback",
+  "test_factory_does_not_use_base_form_class_attr_callback"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

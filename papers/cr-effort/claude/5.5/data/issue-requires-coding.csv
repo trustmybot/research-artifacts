@@ -59,6 +59,6 @@ django__django-11848,20250515_Refact_Agent,required,the issue asks for compariso
 django__django-12858,20251103_SalesforceAIResearch_SAGE_OpenHands,not_required,lookup chains ending in isnull other than the issue's transform case
 django__django-13964,20251103_SalesforceAIResearch_SAGE_OpenHands,not_required,a Decimal primary key of zero is not in the issue
 django__django-15930,20251015_Prometheus_v1.2.1_gpt5,not_required,checks the SQL shape of the CASE expression rather than the result
-django__django-12663,20250731_harness_ai,no_failing_test,L7: every test passes; the defect is a concrete input no test checks
-django__django-13297,20251014_Lingxi_kimi_k2,no_failing_test,L7: every test passes; the defect is a concrete input no test checks
-django__django-15280,20251021_SalesforceAIResearch_SAGE_bash_only,no_failing_test,L7: every test passes; the defect is a concrete input no test checks
+django__django-12663,20250731_harness_ai,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks
+django__django-13297,20251014_Lingxi_kimi_k2,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks
+django__django-15280,20251021_SalesforceAIResearch_SAGE_bash_only,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks

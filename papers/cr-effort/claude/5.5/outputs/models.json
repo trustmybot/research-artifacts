@@ -12,9 +12,9 @@
       "patches": 90,
       "unchanged": 79,
       "changes": {
-        "correct_to_wrong|L7": 3,
-        "wrong_to_correct|L4": 7,
-        "wrong_to_correct|L3": 1
+        "correct_to_wrong|Step 3": 3,
+        "wrong_to_correct|Step 5": 7,
+        "wrong_to_correct|Step 4": 1
       },
       "overlays": {
         "O5": 3
@@ -24,7 +24,7 @@
       "patches": 3,
       "unchanged": 2,
       "changes": {
-        "wrong_to_correct|L4": 1
+        "wrong_to_correct|Step 5": 1
       },
       "overlays": {
         "O5": 1

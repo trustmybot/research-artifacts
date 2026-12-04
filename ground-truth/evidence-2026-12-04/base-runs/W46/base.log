@@ -1,0 +1,93 @@
+### tree=<tmp>/base-runs/W46/base labels=dbshell
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort quries. ... ok
+test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_sigint_handler_passthrough_preserved (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+Ensure SIGINT is ignored during run and restored after. ... ok
+test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+
+======================================================================
+FAIL: test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 157, in test_preserve_preexisting_pg_env
+    self._assert_pg_env_contains(pg_env, {'PGSSLMODE': 'require'})
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {'PGTZ': 'UTC', 'PGPASSFILE': '/tmp/pgpass'}
+
+======================================================================
+FAIL: test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 53, in test_ssl_certificate_all_vars_no_password
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+======================================================================
+FAIL: test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 74, in test_ssl_certificate_with_password
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {'PGPASSWORD': 'somepassword'}
+
+======================================================================
+FAIL: test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 104, in test_ssl_partial_only_cert_key
+    self._assert_pg_env_contains(pg_env, {'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'k.key'})
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLCERT' not found in {}
+
+======================================================================
+FAIL: test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 91, in test_ssl_partial_only_mode
+    self._assert_pg_env_contains(pg_env, {'PGSSLMODE': 'verify-full'})
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+======================================================================
+FAIL: test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 136, in test_ssl_unicode_paths
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/base-runs/W46/base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+FAILED (failures=6, skipped=2)
+Testing against Django installed in '<tmp>/base-runs/W46/base/django'
+Importing application dbshell
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1

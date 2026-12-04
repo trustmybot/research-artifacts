@@ -1,0 +1,65 @@
+{
+ "sheet": "W50",
+ "instance_id": "django__django-14122",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "ordering.test_groupby_meta_ordering"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 13,
+   "failed": [
+    "test_group_by_annotated_expression_upper_author_name (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_counts_using_count_on_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_having_gt_one (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_name_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_resolves_string_references_in_group_by (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_second_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_having_on_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_having_on_non_aggregate_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 13,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 13,
+   "failed": [
+    "test_order_by_non_selected_field_splits_grouping (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_order_by_non_selected_field_splits_grouping (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+   "doc": "Explicit order_by on a non-selected, non-ref field should contribute",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_order_by_non_selected_field_splits_grouping"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

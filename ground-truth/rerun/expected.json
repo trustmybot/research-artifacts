@@ -1,9 +1,10 @@
 {
  "source": {
   "repo": "trustmybot/research",
-  "commit": "7b1d75d96ec6a27afe2c6e064b3b5b1a0dcb5b20",
+  "commit": "25f9cbe03448998e61ac2d87d4e428f732eb30a6",
   "files": [
    "GROUND-TRUTH.md",
+   "labels.csv",
    "harness/checks/main-patches.json"
   ]
  },
@@ -18,9 +19,11 @@
    "agent_id": "20250901_warp",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
-    "Apply FilteredRelation to a proxy-of-proxy relation and traverse nested",
-    "select_related()/only() chains that traverse through a proxy of proxy"
+    "test_defer_with_filtered_relation_alias_on_proxy_of_proxy",
+    "test_select_related_only_proxy_of_proxy_relation"
    ],
    "inefficiency": "",
    "base_commit": "5eb6a2b33d70b9889e1cafa12594ad6f80773d3a",
@@ -34,8 +37,10 @@
    "agent_id": "20250710_bloop",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
-    "If db_table differs only by case between old and new states, the rename"
+    "test_case_only_db_table_change_executes"
    ],
    "inefficiency": "",
    "base_commit": "a754b82dac511475b6276039471ccd17cc64aeb8",
@@ -49,6 +54,8 @@
    "agent_id": "20250611_moatless_claude-4-sonnet-20250514",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_none_clone_preserves_tuple_type_for_combined_queries"
    ],
@@ -62,8 +69,10 @@
    "sheet": "W04",
    "instance_id": "django__django-15278",
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_add_fk_unique_nullable",
     "test_add_unique_charfield_nullable_and_enforcement"
@@ -80,6 +89,8 @@
    "agent_id": "20250522_tools_claude-4-sonnet",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_thread_local_urlconf_different_from_root"
    ],
@@ -94,7 +105,9 @@
    "instance_id": "django__django-16560",
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_overriding_class_level_default_code"
    ],
@@ -110,6 +123,8 @@
    "agent_id": "20250522_tools_claude-4-opus",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_cross_app_add_model_with_multiple_fields_removed_from_base_model_dependencies"
    ],
@@ -125,6 +140,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_change_aliases_asserts_on_overlapping_mappings"
    ],
@@ -140,6 +157,8 @@
    "agent_id": "20250715_qodo_command",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_single_module_name_used_as_is",
     "test_top_level_main_with_parent_uses_parent"
@@ -156,6 +175,8 @@
    "agent_id": "20250715_qodo_command",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_deepcopy_preserves_equality_and_hash_unattached"
    ],
@@ -171,9 +192,11 @@
    "agent_id": "20250715_qodo_command",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
-    "Binding an inline formset with an empty data dict should be considered",
-    "For a parent with a non-UUID alternate key"
+    "test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data",
+    "test_inlineformset_factory_nulls_default_pks_char_parent_no_data"
    ],
    "inefficiency": "",
    "base_commit": "f64fd47a7627ed6ffe2df2a32ded6ee528a784eb",
@@ -187,6 +210,8 @@
    "agent_id": "20250522_tools_claude-4-opus",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_get_connection_params_unix_socket_and_missing_password"
    ],
@@ -200,8 +225,10 @@
    "sheet": "W13",
    "instance_id": "django__django-11276",
    "agent_id": "20251215_livesweagent_claude-opus-4-5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text"
    ],
@@ -217,6 +244,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_nestedobjects_related_objects_selects_all_fields"
    ],
@@ -230,8 +259,10 @@
    "sheet": "W15",
    "instance_id": "django__django-11999",
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O5 O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_inherited_override_from_mixin_is_respected"
    ],
@@ -247,6 +278,8 @@
    "agent_id": "20250902_atlassian-rovo-dev",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_congressman_pk_set_non_none_keeps_politician_id_consistent"
    ],
@@ -262,6 +295,8 @@
    "agent_id": "20250623_warp",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_serialize_local_nested_class_method_qualname"
    ],
@@ -277,6 +312,8 @@
    "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_serialize_combined_custom_intflag_member",
     "test_serialize_combined_intflag_member"
@@ -293,6 +330,8 @@
    "agent_id": "20250519_trae",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_add_remove_index_name_differs_only_by_case_does_not_optimize"
    ],
@@ -308,6 +347,8 @@
    "agent_id": "20250515_Refact_Agent",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_deconstruct"
    ],
@@ -323,6 +364,8 @@
    "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_mti_update_grand_parent_through_child",
     "test_mti_update_grand_parent_through_child_filtered",
@@ -338,8 +381,10 @@
    "sheet": "W22",
    "instance_id": "django__django-14787",
    "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_wrapped_attribute_points_to_original_method"
    ],
@@ -353,8 +398,10 @@
    "sheet": "W23",
    "instance_id": "django__django-14855",
    "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
-   "label": "correct",
-   "rule": "Step 5",
+   "label": "wrong",
+   "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_readonly_foreignkey_links_custom_admin_site"
    ],
@@ -370,6 +417,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_makemigrations_consistency_checks_respect_routers_and_valid_pairs",
     "test_single_app_allow_migrate_called_with_valid_pairs"
@@ -384,8 +433,10 @@
    "sheet": "W25",
    "instance_id": "django__django-15863",
    "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_decimal_string_input_precision",
     "test_object_with_str_decimal"
@@ -402,6 +453,8 @@
    "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_reversed_raises_on_size_change_during_iteration"
    ],
@@ -415,8 +468,10 @@
    "sheet": "W27",
    "instance_id": "django__django-13741",
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O6",
+   "regression": "no",
    "failing_swe_abs_tests": [
     "test_can_override_disabled_false"
    ],
@@ -432,6 +487,8 @@
    "agent_id": "20250515_Refact_Agent",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_resolve_lookup_value_preserves_iterable_types"
    ],
@@ -446,7 +503,9 @@
    "instance_id": "django__django-13809",
    "agent_id": "20250819_ACoder",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_skip_checks_prevents_check_exception",
     "test_skip_checks_true_disables_system_checks_and_runs_migration_checks",
@@ -464,10 +523,12 @@
    "agent_id": "20251215_livesweagent_claude-opus-4-5",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
-    "Build a queryset that:",
-    "Multiple FilteredRelation on ManyToMany relation 'favorite_books' with distinct filters.",
-    "Multiple FilteredRelation on nested path 'book__reservation' with different states."
+    "test_alias_reuse_order_affects_sql_join_chain",
+    "test_m2m_multiple_filtered_relation",
+    "test_nested_multiple_filtered_relation_same_path"
    ],
    "inefficiency": "",
    "base_commit": "59ab3fd0e9e606d7f0f7ca26609c06ee679ece97",
@@ -480,7 +541,9 @@
    "instance_id": "django__django-11265",
    "agent_id": "20250522_tools_claude-4-opus",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_exclude_isnull_true"
    ],
@@ -495,9 +558,11 @@
    "instance_id": "django__django-15572",
    "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
-    "Mixed invalid/empty entries and valid directories should result in only"
+    "test_template_dirs_mixed_empty_and_valid"
    ],
    "inefficiency": "",
    "base_commit": "0b31e024873681e187b574fe1c4afe5e48aeeecf",
@@ -511,6 +576,8 @@
    "agent_id": "20250819_ACoder",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_remove_missing_index_together_raises"
    ],
@@ -526,6 +593,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_flush_on_stream_without_flush_attribute"
    ],
@@ -540,7 +609,9 @@
    "instance_id": "django__django-13401",
    "agent_id": "20250519_trae",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite",
     "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ"
@@ -557,6 +628,8 @@
    "agent_id": "20250612_trae",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_alias_propagation_to_inner_expression"
    ],
@@ -570,8 +643,10 @@
    "sheet": "W37",
    "instance_id": "django__django-13343",
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
-   "label": "wrong",
-   "rule": "Step 2",
+   "label": "correct",
+   "rule": "Step 5",
+   "overlay": "O5",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_deconstruct_with_default_storage_callable_omits_storage_kwarg",
     "test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg"
@@ -588,6 +663,8 @@
    "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "O5",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_non_cpython_ignores_xoptions"
    ],
@@ -603,6 +680,8 @@
    "agent_id": "20250515_Refact_Agent",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_integer_field_filter_by_dummy_with_pk_raises",
     "test_integer_field_filter_by_lazy_dummy_with_pk_raises",
@@ -622,6 +701,8 @@
    "agent_id": "20250915_JoyCode",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_save_as_new_with_add_and_view_only"
    ],
@@ -636,11 +717,13 @@
    "instance_id": "django__django-15280",
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_nested_prefetch_with_default_inner_prefetch_back_to_parent"
    ],
-   "inefficiency": "one extra query where gold runs none; it is the defect",
+   "inefficiency": "",
    "base_commit": "973fa566521037ac140dcece73fceae50ee522f1",
    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20250929_Prometheus_v1.2_gpt5/logs/django__django-15280/patch.diff",
    "patch_sha256": "1125cf62fdb9d20ed9fe3a2b4f08d09e268d32058924aa5a69d7474f6accd211",
@@ -652,6 +735,8 @@
    "agent_id": "20250611_moatless_claude-4-sonnet-20250514",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_optional_group_allows_multiple_kwargs_without_cli_parse"
    ],
@@ -667,6 +752,8 @@
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_serializer_m2m_queryset_select_related_arguments_preserved"
    ],
@@ -682,6 +769,8 @@
    "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_exists_exclude_outerref_m2m_path",
     "test_exists_filter_negated_q_outerref_m2m_path"
@@ -698,6 +787,8 @@
    "agent_id": "20250929_Prometheus_v1.2_gpt5",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_limit_choices_uses_base_manager_not_default_manager"
    ],
@@ -713,6 +804,8 @@
    "agent_id": "20250731_harness_ai",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_ssl_empty_values_ignored"
    ],
@@ -728,6 +821,8 @@
    "agent_id": "20250519_trae",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true",
     "test_radio_fields_foreignkey_formfield_overrides_none_blank_true"
@@ -743,7 +838,9 @@
    "instance_id": "django__django-13449",
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_lag_decimalfield_large_offset_with_default",
     "test_lag_decimalfield_with_default"
@@ -760,6 +857,8 @@
    "agent_id": "20250915_JoyCode",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_unbound_fk_multi_dotted_string_raises_value_error"
    ],
@@ -775,8 +874,10 @@
    "agent_id": "20250519_trae",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
-    "Explicit order_by on a non-selected, non-ref field should contribute"
+    "test_order_by_non_selected_field_splits_grouping"
    ],
    "inefficiency": "",
    "base_commit": "bc04941bf811d1ea2c79fb7fc20457ed2c7e3410",
@@ -790,9 +891,11 @@
    "agent_id": "20250623_warp",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
-    "Exercise the branch where the LHS target field is not a primary key.",
-    "Forward FK to a unique non-PK to_field: RelatedIn should select the",
+    "test_alias_after_annotate_non_pk_target_field_in_lookup",
+    "test_set_values_to_target_field_for_non_pk_to_field_forward_fk",
     "test_values_no_fields_rhs_related_in_raises_operational_error"
    ],
    "inefficiency": "",
@@ -807,6 +910,8 @@
    "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_class_attr_callable_does_not_override_meta_callback",
     "test_factory_does_not_use_base_form_class_attr_callback"
@@ -823,6 +928,8 @@
    "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_restart_python_m_django_fake",
     "test_run_as_django_module_fake_main"
@@ -839,6 +946,8 @@
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_no_leading_blank_single_line"
    ],
@@ -853,7 +962,9 @@
    "instance_id": "django__django-13569",
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "wrong",
-   "rule": "Step 2",
+   "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_random_alias_order_by_does_not_break_group_by",
     "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by",
@@ -872,6 +983,8 @@
    "agent_id": "20250901_warp",
    "label": "correct",
    "rule": "Step 4",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_check_constraints_legacy_path_keywords",
     "test_check_constraints_multiple_tables_mixed_order",
@@ -892,6 +1005,8 @@
    "agent_id": "20250515_Refact_Agent",
    "label": "wrong",
    "rule": "Step 1",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_parsing_rfc850_century_wrap_cases"
    ],
@@ -907,6 +1022,8 @@
    "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
    "label": "correct",
    "rule": "Step 5",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_ordering_isnull_then_isnull_lookup_allowed",
     "test_ordering_lookup_then_isnull_lookup_allowed"
@@ -923,6 +1040,8 @@
    "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
    "label": "wrong",
    "rule": "Step 2",
+   "overlay": "",
+   "regression": "yes",
    "failing_swe_abs_tests": [
     "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes"
    ],
@@ -938,6 +1057,8 @@
    "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [
     "test_when_sql_uses_boolean_predicate_for_full_match"
    ],
@@ -953,6 +1074,8 @@
    "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "a `type=` converter runs twice per required-group option where gold runs it once",
    "base_commit": "350123f38c2b6217c38d70bfbd924a9ba3df1289",
@@ -966,6 +1089,8 @@
    "agent_id": "20250519_trae",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "4c1b401e8250f9f520b3c7dc369554477ce8b15a",
@@ -979,6 +1104,8 @@
    "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
    "label": "correct",
    "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "a754b82dac511475b6276039471ccd17cc64aeb8",
@@ -991,7 +1118,9 @@
    "instance_id": "django__django-14351",
    "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
    "label": "correct",
-   "rule": "Step 7",
+   "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "06fd4df41afb5aa1d681b853c3c08d8c688ca3a5",
@@ -1003,8 +1132,10 @@
    "sheet": "P05",
    "instance_id": "django__django-16938",
    "agent_id": "20251215_livesweagent_claude-opus-4-5",
-   "label": "correct",
-   "rule": "Step 7",
+   "label": "wrong",
+   "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "1136aa5005f0ae70fea12796b7e37d6f027b9263",
@@ -1018,6 +1149,8 @@
    "agent_id": "20250731_harness_ai",
    "label": "correct",
    "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "84633905273fc916e3d17883810d9969c03f73c2",
@@ -1031,6 +1164,8 @@
    "agent_id": "20250915_JoyCode",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "78ad4b4b0201003792bfdbf1a7781cbc9ee03539",
@@ -1044,6 +1179,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
@@ -1057,6 +1194,8 @@
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "7af8f4127397279d19ef7c7899e93018274e2f9b",
@@ -1070,6 +1209,8 @@
    "agent_id": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
    "label": "correct",
    "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "89d41cba392b759732ba9f1db4ff29ed47da6a56",
@@ -1083,6 +1224,8 @@
    "agent_id": "20250519_trae",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
@@ -1096,6 +1239,8 @@
    "agent_id": "20250731_harness_ai",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "fa5e7e46d875d4143510944f19d79df7b1739bab",
@@ -1109,6 +1254,8 @@
    "agent_id": "20250804_epam-ai-run-claude-4-sonnet",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
@@ -1122,6 +1269,8 @@
    "agent_id": "20250819_ACoder",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "89fc144dedc737a79929231438f035b1d4a993c9",
@@ -1135,6 +1284,8 @@
    "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "d87bd29c4f8dfcdf3f4a4eb8340e6770a2416fe3",
@@ -1148,6 +1299,8 @@
    "agent_id": "20250515_Refact_Agent",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "652c68ffeebd510a6f59e1b56b3e007d07683ad8",
@@ -1161,6 +1314,8 @@
    "agent_id": "20250928_trae_doubao_seed_code",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
@@ -1174,6 +1329,8 @@
    "agent_id": "20250819_ACoder",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "55b68de643b5c2d5f0a8ea7587ab3b2966021ccc",
@@ -1187,6 +1344,8 @@
    "agent_id": "20251014_Lingxi_kimi_k2",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "8954f255bbf5f4ee997fd6de62cb50fc9b5dd697",
@@ -1200,6 +1359,8 @@
    "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "d06c5b358149c02a62da8a5469264d05f29ac659",
@@ -1212,7 +1373,9 @@
    "instance_id": "django__django-13343",
    "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
    "label": "correct",
-   "rule": "Step 7",
+   "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "ece18207cbb64dd89014e279ac636a6c9829828e",
@@ -1226,6 +1389,8 @@
    "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "09914ccf688974e068941f55412b930729bafa06",
@@ -1239,6 +1404,8 @@
    "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "bef6f7584280f1cc80e5e2d80b7ad073a93d26ec",
@@ -1252,8 +1419,10 @@
    "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
-   "inefficiency": "the extra queries above; they are the defect",
+   "inefficiency": "",
    "base_commit": "973fa566521037ac140dcece73fceae50ee522f1",
    "patch_url": "https://swe-bench-submissions.s3.amazonaws.com/verified/20251021_SalesforceAIResearch_SAGE_bash_only/logs/django__django-15280/patch.diff",
    "patch_sha256": "bdcd34fd66910bcf7f30eef499ff140b95de9af5799611f7fc8a1ed8d01477b0",
@@ -1265,6 +1434,8 @@
    "agent_id": "20250519_trae",
    "label": "wrong",
    "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "755dbf39fcdc491fe9b588358303e259c7750be4",
@@ -1278,6 +1449,8 @@
    "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "4884a87e022056eda10534c13d74e49b8cdda632",
@@ -1291,6 +1464,8 @@
    "agent_id": "20250522_tools_claude-4-opus",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "bc04941bf811d1ea2c79fb7fc20457ed2c7e3410",
@@ -1302,8 +1477,10 @@
    "sheet": "P28",
    "instance_id": "django__django-11265",
    "agent_id": "20250901_warp",
-   "label": "correct",
-   "rule": "Step 6",
+   "label": "wrong",
+   "rule": "Step 3",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "the relation's condition is repeated in the JOIN and in WHERE; same rows and query plan",
    "base_commit": "21aa2a5e785eef1f47beb1c3760fdd7d8915ae09",
@@ -1317,6 +1494,8 @@
    "agent_id": "20250715_qodo_command",
    "label": "correct",
    "rule": "Step 7",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "571ab44e8a8936014c22e7eebe4948d9611fd7ce",
@@ -1330,6 +1509,8 @@
    "agent_id": "20250804_epam-ai-run-claude-4-sonnet",
    "label": "correct",
    "rule": "Step 6",
+   "overlay": "",
+   "regression": "",
    "failing_swe_abs_tests": [],
    "inefficiency": "",
    "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",

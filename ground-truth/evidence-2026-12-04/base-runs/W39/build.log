@@ -1,0 +1,9 @@
+### base copied from <tmp>/audit/b4/12663/base
+patching file 'tests/expressions/models.py'
+patching file 'tests/expressions/test_lazy_subquery.py'
+### applied SWE-ABS test patch <tmp>/audit/b4/pk/W39/abs_test_patch.diff
+### test file same as gold: tests/expressions/models.py
+### test file same as gold: tests/expressions/test_lazy_subquery.py
+### non-test differences base copy vs source:
+Files <tmp>/audit/b4/12663/base/tests/expressions/models.py and <tmp>/base-runs/W39/base/tests/expressions/models.py differ
+Only in <tmp>/base-runs/W39/base/tests/expressions: test_lazy_subquery.py

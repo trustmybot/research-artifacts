@@ -1,0 +1,59 @@
+{
+ "sheet": "W54",
+ "instance_id": "django__django-12155",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "admin_docs.test_docstring_cleandoc_ext"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_parse_rst_with_docstring_no_leading_line_feed (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)",
+    "test_spaces_indentation_is_cleaned_and_blank_lines_preserved (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)",
+    "test_tabs_indentation_is_cleaned (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 16,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_no_leading_blank_single_line (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_no_leading_blank_single_line (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_no_leading_blank_single_line"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

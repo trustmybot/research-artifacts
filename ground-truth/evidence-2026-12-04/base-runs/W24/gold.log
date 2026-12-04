@@ -1,0 +1,53 @@
+### tree=<tmp>/audit/b16/W24/gold labels=migrations.test_commands_router_consistency
+Testing against Django installed in '<tmp>/audit/b16/W24/gold/django'
+Importing application migrations
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique...test_makemigrations_consistency_checks_respect_routers_and_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)
+The history consistency checks in makemigrations respect settings.DATABASE_ROUTERS ... ok
+test_single_app_allow_migrate_called_with_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)
+For a single app, allow_migrate() should be called only with that app's models. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.024s
+
+OK
+ OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+### exit=0

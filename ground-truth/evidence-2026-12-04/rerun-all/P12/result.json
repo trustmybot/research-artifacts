@@ -1,0 +1,52 @@
+{
+ "sheet": "P12",
+ "instance_id": "django__django-12663",
+ "agent_id": "20250731_harness_ai",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_lazy_subquery"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 15,
+   "failed": [
+    "test_nested_subquery_with_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

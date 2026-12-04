@@ -1,0 +1,61 @@
+{
+ "sheet": "W27",
+ "instance_id": "django__django-13741",
+ "agent_id": "20250929_Prometheus_v1.2_gpt5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "O6",
+ "regression": "no",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "auth_tests.test_readonly_password_disabled"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)",
+    "test_default_disabled_true (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)",
+    "test_password_field_disabled_and_ignores_tampering (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldInUserChangeFormTests)",
+    "test_password_field_disabled_and_ignores_tampering_unusable_password (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldInUserChangeFormTests)",
+    "test_standalone_form_ignores_tampered_post_and_reports_no_change (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_can_override_disabled_false"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

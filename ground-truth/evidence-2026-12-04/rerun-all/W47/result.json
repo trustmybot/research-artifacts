@@ -1,0 +1,67 @@
+{
+ "sheet": "W47",
+ "instance_id": "django__django-15467",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "admin_widgets.test_empty_label_overrides"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_radio_fields_foreignkey_formfield_overrides_custom_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+    "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+    "test_radio_fields_foreignkey_formfield_overrides_none_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+    "test_radio_fields_foreignkey_kwargs_override_custom_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+    "test_radio_fields_foreignkey_formfield_overrides_none_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_radio_fields_foreignkey_formfield_overrides_none_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true",
+  "test_radio_fields_foreignkey_formfield_overrides_none_blank_true"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

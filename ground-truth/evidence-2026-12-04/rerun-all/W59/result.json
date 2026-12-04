@@ -1,0 +1,59 @@
+{
+ "sheet": "W59",
+ "instance_id": "django__django-13964",
+ "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "many_to_one.test_non_numeric_pk_assignment"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)",
+    "test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)",
+    "test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

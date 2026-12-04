@@ -1,0 +1,83 @@
+### tree=<tmp>/base-runs/W32/base labels=template_tests.test_autoreloader
+test_get_template_directories (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_reset_all_loaders (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_watch_for_template_changes (template_tests.test_autoreloader.Jinja2TemplateReloadTests) ... ok
+test_dirs_with_single_dot_includes_cwd (template_tests.test_autoreloader.TemplateDotDirectoryTests) ... ok
+test_filesystem_loader_with_single_dot_includes_cwd (template_tests.test_autoreloader.TemplateDotDirectoryTests) ... ok
+test_app_directories_loader_with_empty_dirs_entry (template_tests.test_autoreloader.TemplateReloadTests)
+When using APP_DIR loader, an empty DIRS entry should still be ignored ... FAIL
+test_filesystem_loader_ignores_empty_directory (template_tests.test_autoreloader.TemplateReloadTests)
+Filesystem loader returning an empty directory entry should have that ... FAIL
+test_get_template_directories (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_non_template_changed (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_non_template_changed_in_template_directory (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_reset_all_loaders (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_template_changed (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)
+An explicit empty string in DIRS should be ignored and must not be ... FAIL
+test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)
+Mixed invalid/empty entries and valid directories should result in only ... ERROR
+test_template_dirs_normalized_to_paths (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+test_watch_for_template_changes (template_tests.test_autoreloader.TemplateReloadTests) ... ok
+
+======================================================================
+ERROR: test_template_dirs_mixed_empty_and_valid (template_tests.test_autoreloader.TemplateReloadTests)
+Mixed invalid/empty entries and valid directories should result in only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W32/base/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/base-runs/W32/base/tests/template_tests/test_autoreloader.py", line 135, in test_template_dirs_mixed_empty_and_valid
+    dirs = autoreload.get_template_directories()
+  File "<tmp>/base-runs/W32/base/django/template/autoreload.py", line 20, in get_template_directories
+    items.update(cwd / to_path(dir) for dir in backend.engine.dirs)
+  File "<tmp>/base-runs/W32/base/django/template/autoreload.py", line 20, in <genexpr>
+    items.update(cwd / to_path(dir) for dir in backend.engine.dirs)
+  File "<tmp>/base-runs/W32/base/django/utils/_os.py", line 61, in to_path
+    raise TypeError("Invalid path type: %s" % type(value).__name__)
+TypeError: Invalid path type: NoneType
+
+======================================================================
+FAIL: test_app_directories_loader_with_empty_dirs_entry (template_tests.test_autoreloader.TemplateReloadTests)
+When using APP_DIR loader, an empty DIRS entry should still be ignored
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W32/base/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/base-runs/W32/base/tests/template_tests/test_autoreloader.py", line 193, in test_app_directories_loader_with_empty_dirs_entry
+    self.assertNotIn(Path.cwd(), dirs)
+AssertionError: PosixPath('<tmp>/base-runs/W32/base/tests') unexpectedly found in {PosixPath('<tmp>/base-runs/W32/base/tests/template_tests/dir_from_dirs'), PosixPath('<tmp>/base-runs/W32/base/tests/template_tests/templates'), PosixPath('<tmp>/base-runs/W32/base/tests')}
+
+======================================================================
+FAIL: test_filesystem_loader_ignores_empty_directory (template_tests.test_autoreloader.TemplateReloadTests)
+Filesystem loader returning an empty directory entry should have that
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W32/base/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/base-runs/W32/base/tests/template_tests/test_autoreloader.py", line 167, in test_filesystem_loader_ignores_empty_directory
+    self.assertNotIn(Path.cwd(), dirs)
+AssertionError: PosixPath('<tmp>/base-runs/W32/base/tests') unexpectedly found in {PosixPath('<tmp>/base-runs/W32/base/tests/template_tests/loader_dir'), PosixPath('<tmp>/base-runs/W32/base/tests')}
+
+======================================================================
+FAIL: test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)
+An explicit empty string in DIRS should be ignored and must not be
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W32/base/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/base-runs/W32/base/tests/template_tests/test_autoreloader.py", line 120, in test_template_dirs_ignore_empty_path
+    self.assertEqual(autoreload.get_template_directories(), set())
+AssertionError: Items in the first set but not the second:
+PosixPath('<tmp>/base-runs/W32/base/tests')
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.008s
+
+FAILED (failures=3, errors=1)
+Testing against Django installed in '<tmp>/base-runs/W32/base/django'
+Importing application template_tests
+Found 16 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1

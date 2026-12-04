@@ -3,15 +3,15 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "fe7063cf37f879d3d7aa22dab7d5d806cf4f78ac",
+  "sourceCommit": "75312c11565aef21c9890dccbd713d692f88655b",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
-      "sha256": "a7b7ff8f5b3a4c8351d219b146f6c92949582889f16d45cf8f11219b1a47440c"
+      "sha256": "49ee4ab4f8f69e08198571624166021382668fed5dd6c68bf9492b4b31d932ea"
     },
     {
       "path": "LABELS.md",
-      "sha256": "21861b549ea7cb75698ae882405f08c3f0ec39a1b308d72781c605b53bebd139"
+      "sha256": "2134b08b7e2e5ab2f5613b61966430de1acb96c47b5b5581a743be3b91835942"
     },
     {
       "path": "LICENSE",
@@ -25,7 +25,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "65e6c47b600a6acbca2ea671b0d772bb81889ba41b1187df9e159e016fe96594",
+      "sha256": "1164784267106b05b7018b548d9c0fc84c9ad7bd5b33f5e59bca9e1e49917d4d",
       "source": "public-export/README.md"
     },
     {
@@ -343,7 +343,7 @@
     },
     {
       "path": "harness/test/analysis-metrics.test.ts",
-      "sha256": "7e947ab0b959bc9c67edfd4e275a1c5fe095913ba43252b299e74101a5aadf79"
+      "sha256": "61f1ad94900575ba286496a8ce33b7428dfc64a40d76a20827ed52afa0db0400"
     },
     {
       "path": "harness/test/analyze-study.test.ts",
@@ -399,19 +399,19 @@
     },
     {
       "path": "harness/test/findings-analyze.test.ts",
-      "sha256": "45fe8ab43707497148a798606c31e74cce7b911070c2a4880dd040162077713b"
+      "sha256": "27e80ac21e8c9d07a045e8719a359ae54680c8618c6bea073f6f8f85834b0d65"
     },
     {
       "path": "harness/test/findings-collect.test.ts",
-      "sha256": "0c79edf69bcc9ff4a0a2619f9c4fe46c97a82c37e581de7694c80cc30a7675ba"
+      "sha256": "55a8b4f856cef29ec394013393afdaf138f3bfe786b913e1a4647cf807d1805b"
     },
     {
       "path": "harness/test/findings-extract.test.ts",
-      "sha256": "717acafbec65b16c96cacc8cd1b3283894165a951f8d779ea49d6131882c322f"
+      "sha256": "a654b0decb9f0ba7ba6d51a6fec4d975084688229c00a9f9eab6da7bb9110ed7"
     },
     {
       "path": "harness/test/findings-packets.test.ts",
-      "sha256": "8ab3f65bfd292487de4f0137f72b9f3a769104780a515aa366429aba10a39413"
+      "sha256": "7bc0f5ca550c4f448969d0e306177516744adbf693b00fc76aa2f8419c772160"
     },
     {
       "path": "harness/test/fixtures/analysis/coding.csv",
@@ -498,6 +498,10 @@
       "sha256": "619a11476f0877f4afc272ccb856429c4a2037419651fc0980a7961de6aaa313"
     },
     {
+      "path": "harness/test/ground-truth-consistency.test.ts",
+      "sha256": "d11b1e78dae6b6c41f425adccc010b03f849b7d4f28af19222d220710d3beda8"
+    },
+    {
       "path": "harness/test/label-check.test.ts",
       "sha256": "7eb75929e315b04fa2fe0b1e341f0045c1be820531c554c382ba834ded323a5e"
     },
@@ -563,7 +567,7 @@
     },
     {
       "path": "labels.csv",
-      "sha256": "c46cbfbced2417efe77a5d1aeb6494bed26b1b053539a047ddb35d6d0cb1917b"
+      "sha256": "6c00fb34cf11a790cadfb6a6f93403a22ae78102cbfc1bd7ae957e4dd0d0bcd8"
     },
     {
       "path": "package-lock.json",
@@ -651,7 +655,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/data/issue-requires-coding.csv",
-      "sha256": "9bd696f60f873b5868cfb0fd8765bc067755e118402e55d321ac2008986a7d8a"
+      "sha256": "40c153a86e7222d421689c656592aaf1c6cebe95aa935d8a4759a3367139e1c1"
     },
     {
       "path": "papers/cr-effort/claude/5.5/data/label-check-exclusions.csv",
@@ -667,7 +671,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/data/labels.csv",
-      "sha256": "c46cbfbced2417efe77a5d1aeb6494bed26b1b053539a047ddb35d6d0cb1917b"
+      "sha256": "7746a4bddbb52965e81d7782d34e4fb0e506fcf1b14f018d82ee4938e3f3ce7a"
     },
     {
       "path": "papers/cr-effort/claude/5.5/data/memory-coding.csv",
@@ -719,11 +723,11 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/README.md",
-      "sha256": "037f16fee0f17163daed6e5c003d926dc49f67a1885dc0f8cfc5c81816d8e53d"
+      "sha256": "8addde37989dcf5e70ac5c71d1f32fb381c0c4b536c627efbedf3eeace60874a"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/analysis/analyze.ts",
-      "sha256": "9d837d6db928407b4e1a39f25dfda06ef03f3946b242687013449e9fa438713e"
+      "sha256": "cace8f9f2fc7fafa0801e82043656b33c8bea72a038e3c3c96a3bad405cd2a5f"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/analysis/collect.ts",
@@ -739,7 +743,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/analysis/gold-packets.ts",
-      "sha256": "9ed8087fbe04dcb5557d486f62b93b80e6601a15c03975292ff388ddebe0dcf3"
+      "sha256": "b4f2a4ffbe9de4cf8f712f9082c169fc23c050ff9c2fd7195af90ee7d841a710"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/analysis/location.ts",
@@ -763,7 +767,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/codebook.md",
-      "sha256": "00d3a02ade384d6a1f70aa7a65cb6756137a1eaa3a6cc660a4ce80bc5b43aa81"
+      "sha256": "9acd97e485c74d86cbeca477ed3364e02ca54266ef20253278a998d26dcd3d52"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/data/adjudication-log.csv",
@@ -771,11 +775,11 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/data/blind-key.json",
-      "sha256": "b3f97ed8d50039b7630bd9fd555b741bc6c2d154c6516603b65eadbfe54207ab"
+      "sha256": "a3a6c08a45daebe408cab26206bf4b351c2b90865a0cd502b44db453973de870"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/data/findings.csv",
-      "sha256": "d733e20543dbedc54c7e8e49efcf9a38484e961f9eee606f7e23595dd9bb23d4"
+      "sha256": "516714539ba5a0787edac8b7eea13e7b7c2e227a40ca4ce02afba65398205b85"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/data/gold-behaviours.json",
@@ -787,7 +791,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/outputs/findings.json",
-      "sha256": "17a08fd8a8e73a6f981cfec0dc96049074a76e99ef659f9e15c0aa0523becf99"
+      "sha256": "11516895b4a750708b1657ef779f0b1d2b50fedf942b4c02759a6f4a73c888bd"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/prompts/A-accepted.md",
@@ -859,15 +863,15 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/outputs/models-swap.json",
-      "sha256": "6f698ca69f351509e958a7e2aedf41e65f0420de9e29842aa054d49f56f095e4"
+      "sha256": "249e0ba932e25f1a26a434dae963663ccd67f51aa19c106b62fea6410f08d8e8"
     },
     {
       "path": "papers/cr-effort/claude/5.5/outputs/models.json",
-      "sha256": "5e4ece2795c737676290e2f112de2cfea681b568d79eeebb85cccf825948de18"
+      "sha256": "a678fa583fa8796ee3e22cdfff13fbf9d45380dacca529504eb30589b4b5a3a1"
     },
     {
       "path": "papers/cr-effort/claude/5.5/outputs/results.json",
-      "sha256": "dbd15b6484e647773ace9854ad1b5831a6598f4a21e64166731bd5b17767f141"
+      "sha256": "f9224f36aedc4e5ecc2eead2a592c6a56280d86434d230e5202f532b700128d4"
     },
     {
       "path": "papers/cr-effort/claude/5.5/outputs/shallow-pass.json",
@@ -959,7 +963,7 @@
     },
     {
       "path": "papers/cr-effort/supplement.md",
-      "sha256": "933e2e90369563b0f5f918b68f242175a7eca0ecd823ec6845df5d5374813095"
+      "sha256": "acb72a65c592d0b09509145890bd777b043bd5b524d36249b7b5717ac293252d"
     }
   ]
 }

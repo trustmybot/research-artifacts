@@ -1,0 +1,65 @@
+{
+ "sheet": "W31",
+ "instance_id": "django__django-11265",
+ "agent_id": "20250522_tools_claude-4-opus",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "filtered_relation.test_exclude_filtered_relation"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with patch -p1",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+    "test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_exclude_isnull_true"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

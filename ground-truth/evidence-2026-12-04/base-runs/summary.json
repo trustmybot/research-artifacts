@@ -1,0 +1,282 @@
+[
+ {
+  "sheet": "W04",
+  "instance": "django__django-15278",
+  "test": "test_add_fk_unique_nullable",
+  "candidate": "error",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "django.db.utils.OperationalError: Cannot add a UNIQUE column",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W04",
+  "instance": "django__django-15278",
+  "test": "test_add_unique_charfield_nullable_and_enforcement",
+  "candidate": "error",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "django.db.utils.OperationalError: Cannot add a UNIQUE column",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W19",
+  "instance": "django__django-16819",
+  "test": "test_add_remove_index_name_differs_only_by_case_does_not_optimize",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W21",
+  "instance": "django__django-15563",
+  "test": "test_mti_update_grand_parent_through_child",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 0 != 1",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W21",
+  "instance": "django__django-15563",
+  "test": "test_mti_update_grand_parent_through_child_filtered",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W21",
+  "instance": "django__django-15563",
+  "test": "test_mti_update_multiple_levels_and_unrelated_rows",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 'sen 1' != 'updated sen'",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W22",
+  "instance": "django__django-14787",
+  "test": "test_wrapped_attribute_points_to_original_method",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: None != 'method'",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W27",
+  "instance": "django__django-13741",
+  "test": "test_can_override_disabled_false",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: False is not true",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W29",
+  "instance": "django__django-13809",
+  "test": "test_skip_checks_prevents_check_exception",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler,",
+  "kind": "new_feature"
+ },
+ {
+  "sheet": "W29",
+  "instance": "django__django-13809",
+  "test": "test_skip_checks_true_disables_system_checks_and_runs_migration_checks",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler,",
+  "kind": "new_feature"
+ },
+ {
+  "sheet": "W29",
+  "instance": "django__django-13809",
+  "test": "test_skip_checks_with_reloader_true",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "TypeError: Unknown option(s) for runserver command: skip_checks. Valid options are: addrport, force_color, help, insecure, insecure_serving, ipv6, no_color, noreload, nostatic, nothreading, pythonpath, settings, shutdown_message, stderr, stdout, traceback, use_ipv6, use_reloader, use_static_handler,",
+  "kind": "new_feature"
+ },
+ {
+  "sheet": "W31",
+  "instance": "django__django-11265",
+  "test": "test_exclude_isnull_true",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W32",
+  "instance": "django__django-15572",
+  "test": "test_template_dirs_mixed_empty_and_valid",
+  "candidate": "error",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "TypeError: Invalid path type: NoneType",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W35",
+  "instance": "django__django-13401",
+  "test": "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: <django.db.models.fields.IntegerField: fld> not less than <django.db.models.fields.IntegerField: fld>",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W35",
+  "instance": "django__django-13401",
+  "test": "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: <django.db.models.fields.IntegerField: shared> == <django.db.models.fields.IntegerField: shared>",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "test": "test_integer_field_filter_by_dummy_with_pk_raises",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "test": "test_integer_field_filter_by_lazy_dummy_with_pk_raises",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "test": "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "test": "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "test": "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W41",
+  "instance": "django__django-15280",
+  "test": "test_nested_prefetch_with_default_inner_prefetch_back_to_parent",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 1 != 0 : 1 queries executed, 0 expected",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W46",
+  "instance": "django__django-11239",
+  "test": "test_ssl_empty_values_ignored",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "pass",
+  "base_reason": null,
+  "kind": "regression"
+ },
+ {
+  "sheet": "W48",
+  "instance": "django__django-13449",
+  "test": "test_lag_decimalfield_large_offset_with_default",
+  "candidate": "error",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "django.db.utils.OperationalError: near \"OVER\": syntax error",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W48",
+  "instance": "django__django-13449",
+  "test": "test_lag_decimalfield_with_default",
+  "candidate": "error",
+  "gold": "pass",
+  "base": "error",
+  "base_reason": "django.db.utils.OperationalError: near \"OVER\": syntax error",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W55",
+  "instance": "django__django-13569",
+  "test": "test_random_alias_order_by_does_not_break_group_by",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: Counter({('Peter Norvig', 1): 2, ('Jacob Kaplan-Moss[182 chars]: 1}) != Counter({('Adrian Holovaty', 1): 1, ('Jacob Kaplan-M[182 chars]: 1})",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W55",
+  "instance": "django__django-13569",
+  "test": "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 'RAND(' unexpectedly found in ' RAND(), \"AGGREGATION_AUTHOR\".\"ID\", \"AGGREGATION_AUTHOR\".\"NAME\", \"AGGREGATION_AUTHOR\".\"AGE\", \"AGGREGATION_AUTHOR\".\"RATING\"' : RAND() must not appear in GROUP BY when alias is allowed.",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W55",
+  "instance": "django__django-13569",
+  "test": "test_random_annotation_selected_and_ordered_does_not_break_grouping",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 10 != 9",
+  "kind": "already_broken"
+ },
+ {
+  "sheet": "W55",
+  "instance": "django__django-13569",
+  "test": "test_random_annotation_with_alias_not_in_group_by",
+  "candidate": "fail",
+  "gold": "pass",
+  "base": "fail",
+  "base_reason": "AssertionError: 'RAND(' unexpectedly found in ' \"AGGREGATION_AUTHOR\".\"ID\", \"AGGREGATION_AUTHOR\".\"NAME\", \"AGGREGATION_AUTHOR\".\"AGE\", \"AGGREGATION_AUTHOR\".\"RATING\", RAND()' : RAND() must not appear in GROUP BY.",
+  "kind": "already_broken"
+ }
+]

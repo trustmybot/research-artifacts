@@ -1,0 +1,6 @@
+### base copied from <tmp>/audit/b15/W19/base
+patching file 'tests/migrations/test_optimizer.py'
+### applied SWE-ABS test patch <tmp>/audit/b15/W19/packet/abs_test_patch.txt
+### test file same as gold: tests/migrations/test_optimizer.py
+### non-test differences base copy vs source:
+Files <tmp>/audit/b15/W19/base/tests/migrations/test_optimizer.py and <tmp>/base-runs/W19/base/tests/migrations/test_optimizer.py differ

@@ -1,0 +1,90 @@
+{
+ "sheet": "W39",
+ "instance_id": "django__django-12663",
+ "agent_id": "20250515_Refact_Agent",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_lazy_subquery"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 15,
+   "failed": [
+    "test_nested_subquery_with_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 15,
+   "failed": [
+    "test_integer_field_filter_by_dummy_with_pk_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_integer_field_filter_by_lazy_dummy_with_pk_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_integer_field_filter_by_dummy_with_pk_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_integer_field_filter_by_lazy_dummy_with_pk_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_integer_field_filter_by_dummy_with_pk_raises",
+  "test_integer_field_filter_by_lazy_dummy_with_pk_raises",
+  "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises",
+  "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises",
+  "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

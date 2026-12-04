@@ -1,0 +1,34 @@
+### tree=<tmp>/audit/b11/t14376/gold labels=dbshell.test_mysql
+test_get_connection_params_database_and_password (dbshell.test_mysql.MySqlBackendConnectionParamsTestCase) ... ok
+test_get_connection_params_unix_socket_and_missing_password (dbshell.test_mysql.MySqlBackendConnectionParamsTestCase) ... ok
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_database_option_used_when_name_empty (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+If NAME is empty, database option should still be used as the database ... ok
+test_db_option_used_when_database_missing (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+Backwards compatibility: 'db' option still used when 'database' isn't ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_missing_database_uses_name (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+If neither 'database' nor 'db' is provided in OPTIONS, the NAME setting ... ok
+test_options_charset (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_non_deprecated_keys_preferred (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+When both new and deprecated option keys are provided, the new ones ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+OPTIONS should override settings for db/database, user, passwd/password, ... ok
+test_options_passwd_only_overrides_env (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+Backwards compatibility: OPTIONS['passwd'] should still override ... ok
+test_options_password_only_overrides_env (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+Providing OPTIONS['password'] should override settings.PASSWORD for the ... ok
+test_parameters (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.006s
+
+OK
+Testing against Django installed in '<tmp>/audit/b11/t14376/gold/django'
+Importing application dbshell
+Found 15 tests.
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0

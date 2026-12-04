@@ -1,0 +1,50 @@
+{
+ "sheet": "P19",
+ "instance_id": "django__django-13297",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "generic_views.test_lazy_url_kwargs"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_charfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_integerfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_integerfield_filtering_with_lazy_str_numeric_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_slugfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

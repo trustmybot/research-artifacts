@@ -1,0 +1,73 @@
+{
+ "sheet": "W30",
+ "instance_id": "django__django-15554",
+ "agent_id": "20251215_livesweagent_claude-opus-4-5",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "filtered_relation.test_multiple_filters"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_alias_without_match_is_null (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)",
+    "test_case_when_fallback_on_same_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)",
+    "test_nested_multiple_filtered_relation_same_path (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_alias_reuse_order_affects_sql_join_chain (filtered_relation.test_multiple_filters.FilteredRelationAliasReuseOrderTests)",
+    "test_m2m_multiple_filtered_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)",
+    "test_nested_multiple_filtered_relation_same_path (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_alias_reuse_order_affects_sql_join_chain (filtered_relation.test_multiple_filters.FilteredRelationAliasReuseOrderTests)",
+   "doc": "Build a queryset that:",
+   "base": "pass"
+  },
+  {
+   "test": "test_m2m_multiple_filtered_relation (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)",
+   "doc": "Multiple FilteredRelation on ManyToMany relation 'favorite_books' with distinct filters.",
+   "base": "pass"
+  },
+  {
+   "test": "test_nested_multiple_filtered_relation_same_path (filtered_relation.test_multiple_filters.MultipleFilteredRelationTests)",
+   "doc": "Multiple FilteredRelation on nested path 'book__reservation' with different states.",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_alias_reuse_order_affects_sql_join_chain",
+  "test_m2m_multiple_filtered_relation",
+  "test_nested_multiple_filtered_relation_same_path"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

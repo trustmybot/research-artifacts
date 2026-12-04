@@ -1,0 +1,64 @@
+### tree=<tmp>/audit/b5/trees/W33-gold labels=migrations.test_index_unique_interaction
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+test_readd_index_together_after_removal_with_unique_together (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+Re-adding index_together after removal while unique_together is present ... ok
+test_remove_distinct_index_together_with_unique_together_present (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+Removing an index_together group on distinct fields should not affect the ... ok
+test_remove_index_together_when_both_initially_exist (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+If both unique_together and index_together exist initially on the same fields, ... ok
+test_remove_index_together_with_unique_together (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+Removing index_together on fields that also have unique_together should ... ok
+test_remove_missing_index_together_raises (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+Removing index_together when the underlying non-unique index is missing ... ok
+test_remove_one_of_multiple_index_together_groups (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)
+When multiple index_together groups exist, removing the group that overlaps ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b5/trees/W33-gold/django'
+Importing application migrations
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=0

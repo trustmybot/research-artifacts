@@ -1,0 +1,69 @@
+{
+ "sheet": "W35",
+ "instance_id": "django__django-13401",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "model_fields.test_field_ordering_equality"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_abstract_inherited_fields (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_model_name_ordering_when_app_label_equal_and_counters_equal (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_no_model_field_vs_model_field_with_equal_creation_counter (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_ordering_prefers_app_label_when_models_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+    "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+   "doc": "With equal creation_counters, ordering must be by (app_label, model_name).",
+   "base": "fail"
+  },
+  {
+   "test": "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)",
+   "doc": "When two models across different apps share the same class name and",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_ordering_prefers_app_label_even_when_model_name_order_is_opposite",
+  "test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

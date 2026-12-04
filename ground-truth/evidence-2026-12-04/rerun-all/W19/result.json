@@ -1,0 +1,58 @@
+{
+ "sheet": "W19",
+ "instance_id": "django__django-16819",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "migrations.test_optimizer"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 43,
+   "failed": [
+    "test_add_remove_add_index_same_name (migrations.test_optimizer.OptimizerTests)",
+    "test_add_remove_index (migrations.test_optimizer.OptimizerTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 43,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 43,
+   "failed": [
+    "test_add_remove_index_name_differs_only_by_case_does_not_optimize (migrations.test_optimizer.OptimizerTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_add_remove_index_name_differs_only_by_case_does_not_optimize (migrations.test_optimizer.OptimizerTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_add_remove_index_name_differs_only_by_case_does_not_optimize"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

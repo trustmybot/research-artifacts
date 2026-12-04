@@ -1,0 +1,54 @@
+{
+ "sheet": "P01",
+ "instance_id": "django__django-11749",
+ "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "user_commands.test_mutually_exclusive_groups"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 12,
+   "failed": [
+    "test_call_command_with_command_object (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_empty_string_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_get_commands_returns_instance (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_invalid_int_value_none (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_id (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_kwargs_with_default_nargs_option_in_required_group (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)",
+    "test_with_additional_options (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

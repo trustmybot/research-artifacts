@@ -1,0 +1,24 @@
+### tree=<tmp>/audit/b5/trees/W36-gold labels=expressions.test_expression_wrapper_group_by
+test_aggregate_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_case_when_all_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_case_when_with_constant_then (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_cast_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_coalesce_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_combined_expression_with_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_nested_wrappers_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_nested_wrappers_function (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_non_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_value_none_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_value_string_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+Testing against Django installed in '<tmp>/audit/b5/trees/W36-gold/django'
+Importing application expressions
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0

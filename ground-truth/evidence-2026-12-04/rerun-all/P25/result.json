@@ -1,0 +1,53 @@
+{
+ "sheet": "P25",
+ "instance_id": "django__django-13590",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_namedtuple_lookups"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_in_lookup_namedtuple (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

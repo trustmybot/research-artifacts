@@ -1,0 +1,59 @@
+{
+ "sheet": "W33",
+ "instance_id": "django__django-12708",
+ "agent_id": "20250819_ACoder",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "migrations.test_index_unique_interaction"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_readd_index_together_after_removal_with_unique_together (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)",
+    "test_remove_index_together_with_unique_together (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)",
+    "test_remove_one_of_multiple_index_together_groups (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_remove_missing_index_together_raises (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_remove_missing_index_together_raises (migrations.test_index_unique_interaction.IndexUniqueInteractionTests)",
+   "doc": "Removing index_together when the underlying non-unique index is missing",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_remove_missing_index_together_raises"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

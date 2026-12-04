@@ -1,0 +1,57 @@
+{
+ "sheet": "W13",
+ "instance_id": "django__django-11276",
+ "agent_id": "20251215_livesweagent_claude-opus-4-5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "O6",
+ "regression": "no",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_html_escape_integration"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

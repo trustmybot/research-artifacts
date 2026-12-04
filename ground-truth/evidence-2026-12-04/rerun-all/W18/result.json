@@ -1,0 +1,75 @@
+{
+ "sheet": "W18",
+ "instance_id": "django__django-11815",
+ "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "migrations.test_writer_ext"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 14,
+   "failed": [
+    "test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_default_without_choices (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_in_nested_structure (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_members_by_name (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_preserves_member_case (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_with_aliases_uses_canonical_name (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_enum_with_custom_str (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_fields_with_enum_defaults_and_choices (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_intenum_negative_values (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_regexflag_member_and_validator_with_flag (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_translated_enum_non_ascii (migrations.test_writer_ext.EnumSerializationTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 14,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 14,
+   "failed": [
+    "test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+    "test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_serialize_combined_custom_intflag_member",
+  "test_serialize_combined_intflag_member"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

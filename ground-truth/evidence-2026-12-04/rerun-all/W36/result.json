@@ -1,0 +1,68 @@
+{
+ "sheet": "W36",
+ "instance_id": "django__django-13012",
+ "agent_id": "20250612_trae",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_expression_wrapper_group_by"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 13,
+   "failed": [
+    "test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_case_when_all_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_case_when_with_constant_then (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_cast_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_coalesce_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_combined_expression_with_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_nested_wrappers_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_nested_wrappers_function (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_non_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_value_none_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+    "test_value_string_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 13,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 13,
+   "failed": [
+    "test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_alias_propagation_to_inner_expression"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "not checked: shown by an input",
+ "probes": [],
+ "reproduced": true
+}

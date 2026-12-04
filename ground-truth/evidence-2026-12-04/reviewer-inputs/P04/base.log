@@ -1,0 +1,7 @@
+issue case: authors__in=<queryset> OR count>1 -> OperationalError: sub-select returns 2 columns - expected 1
+exact: authors=<queryset> OR count>1 -> ValueError: The QuerySet value for an exact lookup must be limited to one result using slicing.
+exact: authors=<queryset[:1]> OR count>1 -> OperationalError: sub-select returns 2 columns - expected 1
+exact: authors=<queryset>, no aggregate -> ValueError: The QuerySet value for an exact lookup must be limited to one result using slicing.
+exact: authors=<queryset.values("pk")> OR count>1 -> ValueError: The QuerySet value for an exact lookup must be limited to one result using slicing.
+exact: authors=<instance> OR count>1 -> ['b1', 'b3', 'b3']
+exact: publisher=<queryset> OR count>1 -> ValueError: The QuerySet value for an exact lookup must be limited to one result using slicing.

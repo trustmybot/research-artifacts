@@ -1,0 +1,6 @@
+python (3, 7) sqlite 3.33.0 titles 16500 variable limit engine default
+filter(wanted__isnull=False) -> ['Alice'], bound parameters=16500
+exclude(wanted__isnull=False) -> FieldError: Cannot resolve keyword 'wanted' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+python (3, 11) sqlite 3.50.4 titles 500 variable limit set to 999
+filter(wanted__isnull=False) -> ['Alice'], bound parameters=500
+exclude(wanted__isnull=False) -> FieldError: Cannot resolve keyword 'wanted' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id

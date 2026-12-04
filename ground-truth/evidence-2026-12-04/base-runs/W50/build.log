@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b10/trees/W50-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/ordering/test_groupby_meta_ordering.py
+### non-test differences base copy vs source:

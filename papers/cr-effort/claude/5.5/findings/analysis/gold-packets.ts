@@ -119,7 +119,7 @@ export function buildGoldPackets(options: GoldOptions): { errors: string[]; pack
       const verdict = verdicts.get(key);
       if (!verdict) throw new Error(`${key} has no label-check verdict`);
       if (verdict.abs_failing_tests.length !== RUNS_PER_TEST) throw new Error(`${key}: label check has ${verdict.abs_failing_tests.length} runs, expected ${RUNS_PER_TEST}`);
-      const basis: Basis = label.rule === "L7" ? "reading" : "test";
+      const basis: Basis = label.rule === "Step 3" ? "reading" : "test";
       const failing = failingTestUnion(verdict.abs_failing_tests);
       if (basis === "test" && failing.length === 0) throw new Error(`${key}: a test-defined wrong patch has no failing SWE-ABS test`);
       const official = officialRow(options.runs, pin);

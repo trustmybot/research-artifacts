@@ -1,0 +1,51 @@
+{
+ "sheet": "P06",
+ "instance_id": "django__django-11999",
+ "agent_id": "20250731_harness_ai",
+ "label": "correct",
+ "rule": "Step 6",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "model_fields.test_overriding_get_field_display"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)",
+    "test_multiple_fields_override_only_one (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)",
+    "test_overriding_FIELD_display_char (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)",
+    "test_overriding_FIELD_display_integer (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)",
+    "test_overriding_FIELD_display_on_abstract_base (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}
