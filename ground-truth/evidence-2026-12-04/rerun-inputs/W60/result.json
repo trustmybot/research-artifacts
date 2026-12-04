@@ -1,0 +1,110 @@
+{
+ "sheet": "W60",
+ "instance_id": "django__django-15930",
+ "agent_id": "20251015_Prometheus_v1.2.1_gpt5",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "expressions_case.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 99,
+   "failed": [
+    "test_aggregate_with_full_when_condition (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_full_when_match_all_negated_in (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_multiple_when_first_is_full_match (expressions_case.tests.CaseExpressionTests)",
+    "test_annotate_with_multiple_when_second_is_full_match (expressions_case.tests.CaseExpressionTests)",
+    "test_boolean_output_field_with_full_when (expressions_case.tests.CaseExpressionTests)",
+    "test_case_in_subquery_with_full_when (expressions_case.tests.CaseExpressionTests)",
+    "test_full_when_combined_with_empty_when (expressions_case.tests.CaseExpressionTests)",
+    "test_negated_empty_q_in_when_without_other_lookups (expressions_case.tests.CaseExpressionTests)",
+    "test_order_by_case_with_full_when (expressions_case.tests.CaseExpressionTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 99,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 99,
+   "failed": [
+    "test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_when_sql_uses_boolean_predicate_for_full_match (expressions_case.tests.CaseExpressionTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_when_sql_uses_boolean_predicate_for_full_match"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "case-empty-subquery",
+   "about": "A Case whose When result is an empty subquery; the right result is the default for rows the When does not match, and NULL for the row it does.",
+   "expect": {
+    "gold_vs_candidate": "differ"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "lines": {
+    "base": [
+     "RESULT When matches no row, result is an empty subquery, default is the integer column: [1, 2, 3, 2]",
+     "RESULT When matches one row, result is an empty subquery, no default: [None, None, None, None]",
+     "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 3"
+    ],
+    "gold": [
+     "RESULT When matches no row, result is an empty subquery, default is the integer column: [1, 2, 3, 2]",
+     "RESULT When matches one row, result is an empty subquery, no default: [None, None, None, None]",
+     "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 3"
+    ],
+    "candidate": [
+     "RESULT When matches no row, result is an empty subquery, default is the integer column: [0, 0, 0, 0]",
+     "RESULT When matches one row, result is an empty subquery, no default: [0, 0, 0, 0]",
+     "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 0"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT When matches no row, result is an empty subquery, default is the integer column: [1, 2, 3, 2]",
+     "candidate": "RESULT When matches no row, result is an empty subquery, default is the integer column: [0, 0, 0, 0]"
+    },
+    {
+     "gold": "RESULT When matches one row, result is an empty subquery, no default: [None, None, None, None]",
+     "candidate": "RESULT When matches one row, result is an empty subquery, no default: [0, 0, 0, 0]"
+    },
+    {
+     "gold": "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 3",
+     "candidate": "RESULT rows with integer >= Case(When matches no row, empty subquery; default 2): 0"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

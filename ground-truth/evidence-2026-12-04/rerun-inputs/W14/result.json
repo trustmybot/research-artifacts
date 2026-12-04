@@ -1,0 +1,100 @@
+{
+ "sheet": "W14",
+ "instance_id": "django__django-11885",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "delete.test_combined_fast_delete"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_fast_delete_combined_relationships (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_fast_delete_combined_relationships_original (delete.test_combined_fast_delete.RegressionOriginalTest)",
+    "test_fast_delete_combined_relationships_queryset_batched (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_fast_delete_combined_relationships_queryset_small (delete.test_combined_fast_delete.CombinedFastDeleteTests)",
+    "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_nestedobjects_related_objects_selects_all_fields"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "cascade-delete",
+   "about": "Deleting an owner whose two child models, with equal primary keys, are both referenced by a third model; the right result is that all six rows are deleted.",
+   "expect": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "lines": {
+    "base": [
+     "RESULT owner.delete() -> deleted 6 [('w14app.A', 1), ('w14app.B', 1), ('w14app.Entry', 3), ('w14app.Owner', 1)]",
+     "RESULT rows left: owner=0 a=0 b=0 entry=0"
+    ],
+    "gold": [
+     "RESULT owner.delete() -> deleted 6 [('w14app.A', 1), ('w14app.B', 1), ('w14app.Entry', 3), ('w14app.Owner', 1)]",
+     "RESULT rows left: owner=0 a=0 b=0 entry=0"
+    ],
+    "candidate": [
+     "RESULT owner.delete() -> ValueError",
+     "RESULT rows left: owner=1 a=1 b=1 entry=3"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT owner.delete() -> deleted 6 [('w14app.A', 1), ('w14app.B', 1), ('w14app.Entry', 3), ('w14app.Owner', 1)]",
+     "candidate": "RESULT owner.delete() -> ValueError"
+    },
+    {
+     "gold": "RESULT rows left: owner=0 a=0 b=0 entry=0",
+     "candidate": "RESULT rows left: owner=1 a=1 b=1 entry=3"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

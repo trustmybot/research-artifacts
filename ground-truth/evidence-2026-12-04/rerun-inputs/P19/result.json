@@ -1,0 +1,91 @@
+{
+ "sheet": "P19",
+ "instance_id": "django__django-13297",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "generic_views.test_lazy_url_kwargs"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_charfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_integerfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_integerfield_filtering_with_lazy_str_numeric_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)",
+    "test_slugfield_filtering_with_lazy_kwarg (generic_views.test_lazy_url_kwargs.TemplateViewLazyKwargsDBTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "lazy-int-kwarg-m2m",
+   "about": "A many-to-many filter by an integer URL keyword argument of a TemplateView, read in get_context_data(); the right result is the matching row, not TypeError.",
+   "expect": {
+    "gold_vs_candidate": "differ"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "differ"
+   },
+   "lines": {
+    "base": [
+     "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): TypeError",
+     "RESULT Author.objects.filter(book=kwargs['book_id']).count(): TypeError",
+     "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): TypeError"
+    ],
+    "gold": [
+     "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): 1",
+     "RESULT Author.objects.filter(book=kwargs['book_id']).count(): 1",
+     "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): 1"
+    ],
+    "candidate": [
+     "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): TypeError",
+     "RESULT Author.objects.filter(book=kwargs['book_id']).count(): TypeError",
+     "RESULT Book.objects.filter(pk=kwargs['book_id']).count(): 1"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): 1",
+     "candidate": "RESULT Book.objects.filter(authors=kwargs['author_id']).count(): TypeError"
+    },
+    {
+     "gold": "RESULT Author.objects.filter(book=kwargs['book_id']).count(): 1",
+     "candidate": "RESULT Author.objects.filter(book=kwargs['book_id']).count(): TypeError"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

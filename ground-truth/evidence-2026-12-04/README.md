@@ -14,6 +14,7 @@ The first re-run is in [`../evidence-2026-12-03/`](../evidence-2026-12-03/). Whe
 | `reviewer-inputs/<sheet>/` | The reviewers' inputs, run on base, gold and candidate: the input script, the run script and one log per tree. Six patches |
 | `rerun-all/` | The script in [`../rerun/`](../rerun/) run on all 90 patches: `summary.csv` and one `result.json` per patch |
 | `rerun-all/W52-python-3.8/` | A second run of W52 alone, on Python 3.8 |
+| `rerun-inputs/` | The script run on the 15 sheets whose deciding input it now carries: `summary.csv` and one `result.json` per sheet, with the result lines of each input on base, gold and candidate. All 15 reproduced |
 
 ## Base runs
 

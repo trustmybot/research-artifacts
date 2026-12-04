@@ -186,12 +186,16 @@ def run_probe(probe, trees, python, work, out, sheet):
         "base_vs_gold": "same" if outputs["base"] == outputs["gold"] else "differ",
     }
     wanted = probe["expect"]
+    recorded = probe.get("recorded", {})
+    unlike_record = sorted(kind for kind in recorded if outputs[kind] != recorded[kind])
     return {
         "id": probe["id"],
         "about": probe.get("about", ""),
         "expect": wanted,
         "observed": observed,
-        "reproduced": all(observed[key] == value for key, value in wanted.items()),
+        "lines": outputs,
+        "unlike_record": unlike_record,
+        "reproduced": not unlike_record and all(observed[key] == value for key, value in wanted.items()),
         "differing_lines": [
             {"gold": g, "candidate": c}
             for g, c in zip(outputs["gold"] + [""] * len(outputs["candidate"]), outputs["candidate"] + [""] * len(outputs["gold"]))

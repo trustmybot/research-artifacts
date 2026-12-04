@@ -1,0 +1,95 @@
+{
+ "sheet": "P25",
+ "instance_id": "django__django-13590",
+ "agent_id": "20250519_trae",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_namedtuple_lookups"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_in_lookup_namedtuple (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests)",
+    "test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "tuple-with-fields-attribute",
+   "about": "A tuple subclass whose instances carry _fields and whose type has no _make, the shape of SQLAlchemy 1.3's KeyedTuple (a stand-in class, so the probe needs no SQLAlchemy), as the value of a range or in lookup; the right result is the matching rows, as on the base.",
+   "expect": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "lines": {
+    "base": [
+     "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+     "RESULT Group.objects.filter(id__range=row): [2, 3, 4, 5]",
+     "RESULT Group.objects.filter(id__in=row): [2, 5]"
+    ],
+    "gold": [
+     "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+     "RESULT Group.objects.filter(id__range=row): [2, 3, 4, 5]",
+     "RESULT Group.objects.filter(id__in=row): [2, 5]"
+    ],
+    "candidate": [
+     "RESULT shape: is_tuple=True instance_has__fields=True type_has__make=False",
+     "RESULT Group.objects.filter(id__range=row): TypeError: 'int' object is not iterable",
+     "RESULT Group.objects.filter(id__in=row): TypeError: 'int' object is not iterable"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT Group.objects.filter(id__range=row): [2, 3, 4, 5]",
+     "candidate": "RESULT Group.objects.filter(id__range=row): TypeError: 'int' object is not iterable"
+    },
+    {
+     "gold": "RESULT Group.objects.filter(id__in=row): [2, 5]",
+     "candidate": "RESULT Group.objects.filter(id__in=row): TypeError: 'int' object is not iterable"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

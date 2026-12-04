@@ -1,0 +1,104 @@
+{
+ "sheet": "W23",
+ "instance_id": "django__django-14855",
+ "agent_id": "20250603_Refact_Agent_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "admin_views.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 345,
+   "failed": [
+    "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 345,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 345,
+   "failed": [
+    "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_readonly_foreignkey_links_custom_admin_site"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "custom-site-link",
+   "about": "A read-only foreign key on an admin site named staff, alone and next to an app with app_name staff under another namespace; the right result is a link to the custom site.",
+   "expect": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "differ"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "differ"
+   },
+   "lines": {
+    "base": [
+     "RESULT admin sites only: system checks -> []",
+     "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: system checks -> []",
+     "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>"
+    ],
+    "gold": [
+     "RESULT admin sites only: system checks -> []",
+     "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: system checks -> []",
+     "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>"
+    ],
+    "candidate": [
+     "RESULT admin sites only: system checks -> []",
+     "RESULT admin sites only: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT admin sites only: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: system checks -> []",
+     "RESULT with an app named staff under another namespace: /admin/ change page -> 200, read-only author field: <a href=\"/admin/library/author/1/change/\">Ann</a>",
+     "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: Ann"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: <a href=\"/staff-admin/library/author/1/change/\">Ann</a>",
+     "candidate": "RESULT with an app named staff under another namespace: /staff-admin/ change page -> 200, read-only author field: Ann"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

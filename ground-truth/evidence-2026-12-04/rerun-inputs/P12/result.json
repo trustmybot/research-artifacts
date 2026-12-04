@@ -1,0 +1,98 @@
+{
+ "sheet": "P12",
+ "instance_id": "django__django-12663",
+ "agent_id": "20250731_harness_ai",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions.test_lazy_subquery"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 15,
+   "failed": [
+    "test_nested_subquery_with_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_nested_subquery_with_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance (expressions.test_lazy_subquery.LazySubqueryTests)",
+    "test_subquery_filter_by_lazy_instance_on_id_field_raises (expressions.test_lazy_subquery.LazySubqueryTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "model-instance-as-number",
+   "about": "An integer or float field filtered by a model instance of an unrelated model; the right result is TypeError, as on the base, not a silent match on the instance's primary key.",
+   "expect": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "lines": {
+    "base": [
+     "RESULT Measure.objects.filter(count=<Owner instance>).count(): TypeError",
+     "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): TypeError",
+     "RESULT IntegerField().get_prep_value(<Owner instance>): TypeError"
+    ],
+    "gold": [
+     "RESULT Measure.objects.filter(count=<Owner instance>).count(): TypeError",
+     "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): TypeError",
+     "RESULT IntegerField().get_prep_value(<Owner instance>): TypeError"
+    ],
+    "candidate": [
+     "RESULT Measure.objects.filter(count=<Owner instance>).count(): 1",
+     "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): 1",
+     "RESULT IntegerField().get_prep_value(<Owner instance>): 1"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT Measure.objects.filter(count=<Owner instance>).count(): TypeError",
+     "candidate": "RESULT Measure.objects.filter(count=<Owner instance>).count(): 1"
+    },
+    {
+     "gold": "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): TypeError",
+     "candidate": "RESULT Measure.objects.filter(ratio=<Owner instance>).count(): 1"
+    },
+    {
+     "gold": "RESULT IntegerField().get_prep_value(<Owner instance>): TypeError",
+     "candidate": "RESULT IntegerField().get_prep_value(<Owner instance>): 1"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}

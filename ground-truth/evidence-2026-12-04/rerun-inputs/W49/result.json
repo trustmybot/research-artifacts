@@ -1,0 +1,92 @@
+{
+ "sheet": "W49",
+ "instance_id": "django__django-13112",
+ "agent_id": "20250915_JoyCode",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "migrations.test_mixed_case_app_label"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with patch -p1",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_reference_mixed_case_app_label (migrations.test_mixed_case_app_label.MixedCaseAppLabelTests)",
+    "test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)",
+   "doc": "A string reference with multiple dots (e.g., 'App.Sub.Model') should be",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_unbound_fk_multi_dotted_string_raises_value_error"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [
+  {
+   "id": "rename-foreign-key",
+   "about": "Renaming a foreign key whose migration state says to='testapp.Author'; the right result is RenameField and AlterField, which keep the column data.",
+   "expect": {
+    "gold_vs_candidate": "differ"
+   },
+   "observed": {
+    "gold_vs_candidate": "differ",
+    "base_vs_gold": "same"
+   },
+   "lines": {
+    "base": [
+     "RESULT rename foreign key, state says to='testapp.Author': ['RenameField', 'AlterField']",
+     "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+    ],
+    "gold": [
+     "RESULT rename foreign key, state says to='testapp.Author': ['RenameField', 'AlterField']",
+     "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+    ],
+    "candidate": [
+     "RESULT rename foreign key, state says to='testapp.Author': ['RemoveField', 'AddField']",
+     "RESULT rename foreign key, state says to='testapp.author': ['RenameField', 'AlterField']"
+    ]
+   },
+   "unlike_record": [],
+   "reproduced": true,
+   "differing_lines": [
+    {
+     "gold": "RESULT rename foreign key, state says to='testapp.Author': ['RenameField', 'AlterField']",
+     "candidate": "RESULT rename foreign key, state says to='testapp.Author': ['RemoveField', 'AddField']"
+    }
+   ]
+  }
+ ],
+ "reproduced": true
+}
