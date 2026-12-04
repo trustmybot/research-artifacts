@@ -18,7 +18,7 @@ This repository holds the data, analysis code, figures and supplements for Trust
 
 Each release is an immutable tag `<paper>-v<N>`, where `<paper>` is the paper's folder under `papers/`. The tags `cr-effort-v1.0`, `cr-effort-v1.1` and `cr-effort-v1.2` are aliases of `cr-effort-claude-5.5-v1.0`, `cr-effort-claude-5.5-v1.1` and `cr-effort-claude-5.5-v1.2`, on the same commits; their trees use the folder `papers/cr-effort-claude-5.5/`.
 
-The ground truth has tags of its own. `ground-truth-v1.0` holds the labels after the reviewer round of 2026-12-04 (51 wrong, 39 correct), the re-run script and the evidence. `ground-truth-v1.1` holds the same labels and evidence, with the label rules in `LABELS.md` brought up to date and a flowchart of their steps.
+The ground truth has its own releases, tagged `ground-truth-v<N>`; each release's notes say what changed.
 
 ## Running
 
