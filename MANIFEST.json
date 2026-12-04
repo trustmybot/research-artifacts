@@ -11,7 +11,8 @@
     },
     {
       "path": "LABELS.md",
-      "sha256": "2134b08b7e2e5ab2f5613b61966430de1acb96c47b5b5581a743be3b91835942"
+      "sha256": "cdcab3c5868a9b94bc523f3d09e2dd87dc0b3acfb7f02e4702ec91d223cec5cf",
+      "sourceCommit": "afe276a755c9f3467fb04f535735c230d368988e"
     },
     {
       "path": "LICENSE",
@@ -25,8 +26,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "29dbe7b352e3284d6ef8c54815d2c371399f3c04e5ea7a5303f2ef52027c3733",
+      "sha256": "ccaf05b837da1df45a70feef49ce95157b8515d4af01a3bb9b3d6ab4a96e5b2d",
       "source": "public-export/README.md"
+    },
+    {
+      "path": "assets/figures/labels/label-steps-flowchart.svg",
+      "sha256": "ab4c6ed64f3b12cce24d14e7ed044c6635ebce3ea12fc2033e836135373f8973",
+      "sourceCommit": "afe276a755c9f3467fb04f535735c230d368988e"
     },
     {
       "path": "harness/README.md",
