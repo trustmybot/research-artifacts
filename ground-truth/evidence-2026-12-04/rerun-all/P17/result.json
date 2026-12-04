@@ -1,0 +1,55 @@
+{
+ "sheet": "P17",
+ "instance_id": "django__django-14089",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_orderedset_reversed"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_multiple_reversed_iterators_independent (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_after_mutations (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_empty (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_exhaustion (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_iterator_type (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_matches_python_reversal_of_forward_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_raises_on_size_change_during_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_singleton (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "test_reversed_with_duplicates_in_init (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

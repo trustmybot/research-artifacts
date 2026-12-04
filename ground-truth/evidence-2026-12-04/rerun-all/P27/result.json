@@ -1,0 +1,55 @@
+{
+ "sheet": "P27",
+ "instance_id": "django__django-14122",
+ "agent_id": "20250522_tools_claude-4-opus",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "ordering.test_groupby_meta_ordering"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with patch -p1",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 13,
+   "failed": [
+    "test_group_by_annotated_expression_upper_author_name (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_counts_using_count_on_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_having_gt_one (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_author_name_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_resolves_string_references_in_group_by (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_group_by_second_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_having_on_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "test_having_on_non_aggregate_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 13,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 13,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

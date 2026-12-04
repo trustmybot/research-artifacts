@@ -1,0 +1,73 @@
+=== tree W36-gold
+issue: wrapped Value(3), values(e, name)                GROUP BY "probe_author"."name"
+                                                          rows=[('x', 3, 1), ('y', 3, 2), ('z', 3, 5)]
+wrapped correlated Subquery (same value every row)      GROUP BY "e"
+                                                          rows=[('t', 8)]
+wrapped correlated Subquery on OuterRef                 GROUP BY "e", "probe_author"."id"
+                                                          rows=[(None, 5), ('t', 1), ('t', 2)]
+unwrapped correlated Subquery on OuterRef (reference)   GROUP BY "e"
+                                                          rows=[(None, 5), ('t', 3)]
+wrapped Exists                                          GROUP BY "e", "probe_author"."id"
+                                                          rows=[(False, 1), (True, 1), (True, 1)]
+unwrapped Exists (reference)                            GROUP BY "e"
+                                                          rows=[(False, 1), (True, 2)]
+wrapped Q(num__gt=1)                                    GROUP BY "probe_author"."num"
+                                                          rows=[(False, 1), (True, 2), (True, 5)]
+wrapped Lower(Value(f)), values(e,name)                 FieldError: Cannot resolve expression type, unknown output_field
+wrapped Value(3)+Value(4)                               FieldError: Cannot resolve expression type, unknown output_field
+wrapped F(num)+F(dec) mixed types                       FieldError: Expression contains mixed types: IntegerField, DecimalField. You must set output_field.
+wrapped F(num)+F(flt) mixed types                       FieldError: Expression contains mixed types: IntegerField, FloatField. You must set output_field.
+wrapped F(num)*2                                        GROUP BY ("probe_author"."num" * 2)
+                                                          rows=[(2, 1), (4, 1), (10, 1)]
+wrapped Lower(name) values(e)                           GROUP BY LOWER("probe_author"."name")
+                                                          rows=[('x', 1), ('y', 1), ('z', 1)]
+=== tree W36-candidate
+issue: wrapped Value(3), values(e, name)                GROUP BY "probe_author"."name"
+                                                          rows=[('x', 3, 1), ('y', 3, 2), ('z', 3, 5)]
+wrapped correlated Subquery (same value every row)      GROUP BY -
+                                                          rows=[('t', 8)]
+wrapped correlated Subquery on OuterRef                 GROUP BY "probe_author"."id"
+                                                          rows=[(None, 5), ('t', 1), ('t', 2)]
+unwrapped correlated Subquery on OuterRef (reference)   GROUP BY "e"
+                                                          rows=[(None, 5), ('t', 3)]
+wrapped Exists                                          GROUP BY "probe_author"."id"
+                                                          rows=[(False, 1), (True, 1), (True, 1)]
+unwrapped Exists (reference)                            GROUP BY "e"
+                                                          rows=[(False, 1), (True, 2)]
+wrapped Q(num__gt=1)                                    GROUP BY "probe_author"."num"
+                                                          rows=[(False, 1), (True, 2), (True, 5)]
+wrapped Lower(Value(f)), values(e,name)                 FieldError: Cannot resolve expression type, unknown output_field
+wrapped Value(3)+Value(4)                               FieldError: Cannot resolve expression type, unknown output_field
+wrapped F(num)+F(dec) mixed types                       FieldError: Expression contains mixed types: IntegerField, DecimalField. You must set output_field.
+wrapped F(num)+F(flt) mixed types                       FieldError: Expression contains mixed types: IntegerField, FloatField. You must set output_field.
+wrapped F(num)*2                                        GROUP BY ("probe_author"."num" * 2)
+                                                          rows=[(2, 1), (4, 1), (10, 1)]
+wrapped Lower(name) values(e)                           GROUP BY LOWER("probe_author"."name")
+                                                          rows=[('x', 1), ('y', 1), ('z', 1)]
+=== tree W36-base
+issue: wrapped Value(3), values(e, name)                GROUP BY "probe_author"."name", 3
+                                                          rows=[('x', 3, 1), ('y', 3, 2), ('z', 3, 5)]
+wrapped correlated Subquery (same value every row)      GROUP BY (SELECT U0."tag" FROM "probe_book" U0 WHERE U0."tag" = t LIMIT 1)
+                                                          rows=[('t', 8)]
+wrapped correlated Subquery on OuterRef                 GROUP BY (SELECT U0."tag" FROM "probe_book" U0 WHERE U0."author_id" = "probe_author"."id" LIMIT 1)
+                                                          rows=[(None, 5), ('t', 3)]
+unwrapped correlated Subquery on OuterRef (reference)   GROUP BY "e"
+                                                          rows=[(None, 5), ('t', 3)]
+wrapped Exists                                          GROUP BY EXISTS(SELECT U0."id", U0."author_id", U0."tag" FROM "probe_book" U0 WHERE U0."author_id" = "probe_author"."id
+                                                          rows=[(False, 1), (True, 2)]
+unwrapped Exists (reference)                            GROUP BY "e"
+                                                          rows=[(False, 1), (True, 2)]
+wrapped Q(num__gt=1)                                    GROUP BY "probe_author"."num" > 1
+                                                          rows=[(False, 1), (True, 7)]
+wrapped Lower(Value(f)), values(e,name)                 GROUP BY "probe_author"."name", LOWER(f)
+                                                          rows=[('x', 'f', 1), ('y', 'f', 2), ('z', 'f', 5)]
+wrapped Value(3)+Value(4)                               GROUP BY "probe_author"."name", (3 + 4)
+                                                          rows=[('x', 7, 1), ('y', 7, 2), ('z', 7, 5)]
+wrapped F(num)+F(dec) mixed types                       GROUP BY ("probe_author"."num" + "probe_author"."dec")
+                                                          rows=[(Decimal('2'), 1), (Decimal('4'), 1), (Decimal('8'), 1)]
+wrapped F(num)+F(flt) mixed types                       GROUP BY ("probe_author"."num" + "probe_author"."flt")
+                                                          rows=[(1.5, 1), (3.5, 1), (7.5, 1)]
+wrapped F(num)*2                                        GROUP BY ("probe_author"."num" * 2)
+                                                          rows=[(2, 1), (4, 1), (10, 1)]
+wrapped Lower(name) values(e)                           GROUP BY LOWER("probe_author"."name")
+                                                          rows=[('x', 1), ('y', 1), ('z', 1)]

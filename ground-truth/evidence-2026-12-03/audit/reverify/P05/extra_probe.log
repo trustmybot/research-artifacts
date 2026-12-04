@@ -1,0 +1,19 @@
+===== P05 gold
+related manager extra: [(1, 'm')]
+PROBE python -> {'extra': [1], 'deep': [1], 'nodes': [2]}
+PROBE json -> [{"model": "auth.holder", "pk": 1, "fields": {"extra": [1], "deep": [1], "nodes": [2]}}]
+PROBE xml -> <?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0"><object model="auth.holder" pk="1"><field name="extra" rel="ManyToManyRel" to="auth.tagextra"><object pk="1"></object></field><field name="deep" rel="ManyToManyRel" to="auth.tagdeep"><object pk="1"></object></field><field name="nodes" rel="ManyToManyRel" to="auth.node"><object pk="2"></object></field></object></django-objects>
+PROBE python natural keys -> {'extra': [1], 'deep': [1], 'nodes': [2]}
+===== P05 candidate
+related manager extra: [(1, 'm')]
+PROBE python -> EXC OperationalError: no such column: auth_master.name
+PROBE json -> EXC OperationalError: no such column: auth_master.name
+PROBE xml -> EXC OperationalError: no such column: auth_master.name
+PROBE python natural keys -> EXC OperationalError: no such column: auth_master.name
+===== P05 base
+related manager extra: [(1, 'm')]
+PROBE python -> EXC FieldError: Field TagExtra.master cannot be both deferred and traversed using select_related at the same time.
+PROBE json -> EXC FieldError: Field TagExtra.master cannot be both deferred and traversed using select_related at the same time.
+PROBE xml -> EXC FieldError: Field TagExtra.master cannot be both deferred and traversed using select_related at the same time.
+PROBE python natural keys -> EXC FieldError: Field TagExtra.master cannot be both deferred and traversed using select_related at the same time.

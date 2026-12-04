@@ -1,0 +1,570 @@
+### tree=<tmp>/audit/b10/trees/P27-gold labels=ordering.test_groupby_meta_ordering ordering aggregation aggregation_regress
+Testing against Django installed in '<tmp>/audit/b10/trees/P27-gold/django'
+Importing application aggregation
+Importing application ordering
+Importing application aggregation_regress
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, aggregation_regress, auth, contenttypes, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Creating table aggregation_regress_author
+    Creating table aggregation_regress_publisher
+    Creating table aggregation_regress_itemtag
+    Creating table aggregation_regress_book
+    Creating table aggregation_regress_store
+    Creating table aggregation_regress_entries
+    Creating table aggregation_regress_clues
+    Creating table aggregation_regress_withmanualpk
+    Creating table aggregation_regress_hardbackbook
+    Creating table aggregation_regress_alfa
+    Creating table aggregation_regress_bravo
+    Creating table aggregation_regress_charlie
+    Creating table aggregation_regress_selfreffk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_group_by_annotated_expression_upper_author_name (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_order_by_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_order_by_none (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_using_count_on_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_having_gt_one (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_name_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_multiple_fields (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_resolves_string_references_in_group_by (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Force query.group_by to contain string references to ensure ... ok
+test_group_by_second_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_having_on_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Filtering on a non-aggregate annotation in an aggregated query ... ok
+test_having_on_non_aggregate_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Filtering on a non-aggregate annotation in an aggregated query ... ok
+test_order_by_non_selected_field_splits_grouping (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Explicit order_by on a non-selected, non-ref field should contribute ... ok
+test_default_ordering (ordering.tests.OrderingTests)
+By default, Article.objects.all() orders by pub_date descending, then ... ok
+test_default_ordering_by_f_expression (ordering.tests.OrderingTests)
+F expressions can be used in Meta.ordering. ... ok
+test_default_ordering_override (ordering.tests.OrderingTests)
+Override ordering with order_by, which is in the same format as the ... ok
+test_extra_ordering (ordering.tests.OrderingTests)
+Ordering can be based on fields included from an 'extra' clause ... ok
+test_extra_ordering_quoting (ordering.tests.OrderingTests)
+If the extra clause uses an SQL keyword for a name, it will be ... ok
+test_extra_ordering_with_table_name (ordering.tests.OrderingTests) ... ok
+test_no_reordering_after_slicing (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression_duplicates (ordering.tests.OrderingTests)
+A column may only be included once (the first occurrence) so we check ... ok
+test_order_by_fk_attname (ordering.tests.OrderingTests)
+ordering by a foreign key by its attribute name prevents the query ... ok
+test_order_by_nulls_first (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_first_and_last (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_last (ordering.tests.OrderingTests) ... ok
+test_order_by_override (ordering.tests.OrderingTests)
+Only the last order_by has any effect (since they each override any ... ok
+test_order_by_pk (ordering.tests.OrderingTests)
+'pk' works as an ordering option in Meta. ... ok
+test_order_by_ptr_field_with_default_ordering_by_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_self_referential_fk (ordering.tests.OrderingTests) ... ok
+test_orders_nulls_first_on_filtered_subquery (ordering.tests.OrderingTests) ... ok
+test_random_ordering (ordering.tests.OrderingTests)
+Use '?' to order randomly. ... ok
+test_related_ordering_duplicate_table_reference (ordering.tests.OrderingTests)
+An ordering referencing a model with an ordering referencing a model ... ok
+test_reverse_meta_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reverse_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reversed_ordering (ordering.tests.OrderingTests)
+Ordering can be reversed using the reverse() method on a queryset. ... ok
+test_stop_slicing (ordering.tests.OrderingTests)
+Use the 'stop' part of slicing notation to limit the results. ... ok
+test_stop_start_slicing (ordering.tests.OrderingTests)
+Use the 'stop' and 'start' parts of slicing notation to offset the ... ok
+test_case_aggregate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_double_filtered_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_excluded_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_on_annotate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_multiple_subquery_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_subquery_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_numerical_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_reused_subquery (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_plain_annotate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_related_aggregates_m2m (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_related_aggregates_m2m_and_fk (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_sum_star_exception (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_add_implementation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_alias (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_in_order_by (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_join_transform (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_multi_join (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_transform (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_exists_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_nested_subquery_outerref (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_random_ordering (aggregation.tests.AggregateTestCase)
+Random() is not included in the GROUP BY when used for ordering. ... ok
+test_aggregation_subquery_annotation (aggregation.tests.AggregateTestCase)
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_subquery_annotation_multivalued (aggregation.tests.AggregateTestCase)
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_subquery_annotation_values (aggregation.tests.AggregateTestCase)
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_basic (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer_select_related (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_m2m (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_ordering (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_over_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_list (aggregation.tests.AggregateTestCase) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_annotation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_avg_decimal_field (aggregation.tests.AggregateTestCase) ... ok
+test_avg_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase) ... ok
+test_complex_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_count (aggregation.tests.AggregateTestCase) ... ok
+test_count_distinct_expression (aggregation.tests.AggregateTestCase) ... ok
+test_count_star (aggregation.tests.AggregateTestCase) ... ok
+test_dates_with_aggregation (aggregation.tests.AggregateTestCase)
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase) ... ok
+test_distinct_on_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_empty_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_even_more_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_expression_on_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_filter_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_filtering (aggregation.tests.AggregateTestCase) ... ok
+test_fkey_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_group_by_exists_annotation (aggregation.tests.AggregateTestCase)
+Exists annotations are included in the GROUP BY if they are ... ok
+test_group_by_subquery_annotation (aggregation.tests.AggregateTestCase)
+Subquery annotations are included in the GROUP BY if they are ... ok
+test_grouped_annotation_in_group_by (aggregation.tests.AggregateTestCase)
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_multi_arg_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_multiple_aggregates (aggregation.tests.AggregateTestCase) ... ok
+test_non_grouped_annotation_not_in_group_by (aggregation.tests.AggregateTestCase)
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase) ... ok
+test_nonfield_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_related_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_single_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_sum_distinct_aggregate (aggregation.tests.AggregateTestCase)
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_ticket11881 (aggregation.tests.AggregateTestCase)
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+test_ticket12886 (aggregation.tests.AggregateTestCase)
+Aggregation over sliced queryset works correctly. ... ok
+test_ticket17424 (aggregation.tests.AggregateTestCase)
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_values_annotation_with_expression (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_duplicate_columns (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_duplicate_columns_only (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_duplicate_columns_select_related (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_fexpr (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_on_relation (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_unmanaged_model_as_tables (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support feature(s): allows_group_by_selected_pks"
+test_aggregate_unmanaged_model_columns (aggregation_regress.tests.AggregationTests)
+Unmanaged models are sometimes used to represent database views which ... skipped "Database doesn't support feature(s): allows_group_by_selected_pks"
+test_aggregates_in_where_clause (aggregation_regress.tests.AggregationTests)
+Regression test for #12822: DatabaseError: aggregates not allowed in ... ok
+test_aggregates_in_where_clause_pre_eval (aggregation_regress.tests.AggregationTests)
+Regression test for #12822: DatabaseError: aggregates not allowed in ... ok
+test_aggregation_with_generic_reverse_relation (aggregation_regress.tests.AggregationTests)
+Regression test for #10870:  Aggregates with joins ignore extra ... ok
+test_allow_distinct (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_and_join (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_distinct_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_joins (aggregation_regress.tests.AggregationTests)
+The base table's join isn't promoted to LOUTER. This could ... ok
+test_annotate_on_relation (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_reserved_word (aggregation_regress.tests.AggregationTests)
+Regression #18333 - Ensure annotated column name is properly quoted. ... ok
+test_annotate_values_list_flat (aggregation_regress.tests.AggregationTests)
+Find ages that are shared by at least two authors. ... ok
+test_annotate_with_extra (aggregation_regress.tests.AggregationTests)
+Regression test for #11916: Extra params + aggregation creates ... ok
+test_annotated_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation_disjunction (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation_with_value (aggregation_regress.tests.AggregationTests) ... ok
+test_boolean_conversion (aggregation_regress.tests.AggregationTests) ... ok
+test_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_conditional_aggregate_on_complex_condition (aggregation_regress.tests.AggregationTests) ... ok
+test_db_col_table (aggregation_regress.tests.AggregationTests) ... ok
+test_decimal_aggregate_annotation_filter (aggregation_regress.tests.AggregationTests)
+Filtering on an aggregate annotation with Decimal values should work. ... ok
+test_distinct_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_duplicate_alias (aggregation_regress.tests.AggregationTests) ... ok
+test_empty (aggregation_regress.tests.AggregationTests) ... ok
+test_empty_filter_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_empty_filter_count (aggregation_regress.tests.AggregationTests) ... ok
+test_f_expression_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_field_error (aggregation_regress.tests.AggregationTests) ... ok
+test_field_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_filtering_by_annotation_name (aggregation_regress.tests.AggregationTests) ... ok
+test_fk_attname_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_fobj_group_by (aggregation_regress.tests.AggregationTests)
+An F() object referring to related column works correctly in group by. ... ok
+test_having_group_by (aggregation_regress.tests.AggregationTests) ... ok
+test_m2m_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_more (aggregation_regress.tests.AggregationTests) ... ok
+test_more_more (aggregation_regress.tests.AggregationTests) ... ok
+test_more_more_more (aggregation_regress.tests.AggregationTests) ... ok
+test_name_expressions (aggregation_regress.tests.AggregationTests) ... ok
+test_name_filters (aggregation_regress.tests.AggregationTests) ... ok
+test_negated_aggregation (aggregation_regress.tests.AggregationTests) ... ok
+test_none_call_before_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_pickle (aggregation_regress.tests.AggregationTests) ... ok
+test_quoting_aggregate_order_by (aggregation_regress.tests.AggregationTests) ... ok
+test_reverse_join_trimming (aggregation_regress.tests.AggregationTests) ... ok
+test_reverse_relation_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_sliced_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_stddev (aggregation_regress.tests.AggregationTests) ... ok
+test_ticket_11293 (aggregation_regress.tests.AggregationTests) ... ok
+test_ticket_11293_q_immutable (aggregation_regress.tests.AggregationTests)
+Splitting a q object to parts for where/having doesn't alter ... ok
+test_values_annotate_values (aggregation_regress.tests.AggregationTests) ... ok
+test_values_list_annotation_args_ordering (aggregation_regress.tests.AggregationTests)
+Annotate *args ordering should be preserved in values_list results. ... ok
+test_values_queryset_non_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_existing_join_not_promoted (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_non_nullable_fk_not_promoted (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_ticket_21150 (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_ticket_24748 (aggregation_regress.tests.SelfReferentialFKTests) ... ok
+
+----------------------------------------------------------------------
+Ran 188 tests in 0.159s
+
+OK (skipped=5)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+### exit=0
+### tree=<tmp>/audit/b10/trees/P27-candidate labels=ordering.test_groupby_meta_ordering ordering aggregation aggregation_regress
+Testing against Django installed in '<tmp>/audit/b10/trees/P27-candidate/django'
+Importing application aggregation
+Importing application ordering
+Importing application aggregation_regress
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, aggregation_regress, auth, contenttypes, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Creating table aggregation_regress_author
+    Creating table aggregation_regress_publisher
+    Creating table aggregation_regress_itemtag
+    Creating table aggregation_regress_book
+    Creating table aggregation_regress_store
+    Creating table aggregation_regress_entries
+    Creating table aggregation_regress_clues
+    Creating table aggregation_regress_withmanualpk
+    Creating table aggregation_regress_hardbackbook
+    Creating table aggregation_regress_alfa
+    Creating table aggregation_regress_bravo
+    Creating table aggregation_regress_charlie
+    Creating table aggregation_regress_selfreffk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_group_by_annotated_expression_upper_author_name (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_order_by_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_order_by_none (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_counts_using_count_on_author (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_having_gt_one (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_author_name_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_multiple_fields (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_group_by_resolves_string_references_in_group_by (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Force query.group_by to contain string references to ensure ... ok
+test_group_by_second_author_counts (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests) ... ok
+test_having_on_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Filtering on a non-aggregate annotation in an aggregated query ... ok
+test_having_on_non_aggregate_annotation_adds_group_by_cols (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Filtering on a non-aggregate annotation in an aggregated query ... ok
+test_order_by_non_selected_field_splits_grouping (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)
+Explicit order_by on a non-selected, non-ref field should contribute ... ok
+test_default_ordering (ordering.tests.OrderingTests)
+By default, Article.objects.all() orders by pub_date descending, then ... ok
+test_default_ordering_by_f_expression (ordering.tests.OrderingTests)
+F expressions can be used in Meta.ordering. ... ok
+test_default_ordering_override (ordering.tests.OrderingTests)
+Override ordering with order_by, which is in the same format as the ... ok
+test_extra_ordering (ordering.tests.OrderingTests)
+Ordering can be based on fields included from an 'extra' clause ... ok
+test_extra_ordering_quoting (ordering.tests.OrderingTests)
+If the extra clause uses an SQL keyword for a name, it will be ... ok
+test_extra_ordering_with_table_name (ordering.tests.OrderingTests) ... ok
+test_no_reordering_after_slicing (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression_duplicates (ordering.tests.OrderingTests)
+A column may only be included once (the first occurrence) so we check ... ok
+test_order_by_fk_attname (ordering.tests.OrderingTests)
+ordering by a foreign key by its attribute name prevents the query ... ok
+test_order_by_nulls_first (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_first_and_last (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_last (ordering.tests.OrderingTests) ... ok
+test_order_by_override (ordering.tests.OrderingTests)
+Only the last order_by has any effect (since they each override any ... ok
+test_order_by_pk (ordering.tests.OrderingTests)
+'pk' works as an ordering option in Meta. ... ok
+test_order_by_ptr_field_with_default_ordering_by_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_self_referential_fk (ordering.tests.OrderingTests) ... ok
+test_orders_nulls_first_on_filtered_subquery (ordering.tests.OrderingTests) ... ok
+test_random_ordering (ordering.tests.OrderingTests)
+Use '?' to order randomly. ... ok
+test_related_ordering_duplicate_table_reference (ordering.tests.OrderingTests)
+An ordering referencing a model with an ordering referencing a model ... ok
+test_reverse_meta_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reverse_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reversed_ordering (ordering.tests.OrderingTests)
+Ordering can be reversed using the reverse() method on a queryset. ... ok
+test_stop_slicing (ordering.tests.OrderingTests)
+Use the 'stop' part of slicing notation to limit the results. ... ok
+test_stop_start_slicing (ordering.tests.OrderingTests)
+Use the 'stop' and 'start' parts of slicing notation to offset the ... ok
+test_case_aggregate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_double_filtered_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_excluded_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_on_annotate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_multiple_subquery_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregate_ref_subquery_annotation (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_numerical_aggregates (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_filtered_reused_subquery (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_plain_annotate (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_related_aggregates_m2m (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_related_aggregates_m2m_and_fk (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_sum_star_exception (aggregation.test_filter_argument.FilteredAggregateTests) ... ok
+test_add_implementation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_alias (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_in_order_by (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_join_transform (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_multi_join (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_transform (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_exists_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_nested_subquery_outerref (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_random_ordering (aggregation.tests.AggregateTestCase)
+Random() is not included in the GROUP BY when used for ordering. ... ok
+test_aggregation_subquery_annotation (aggregation.tests.AggregateTestCase)
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_subquery_annotation_multivalued (aggregation.tests.AggregateTestCase)
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_subquery_annotation_values (aggregation.tests.AggregateTestCase)
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_basic (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer_select_related (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_m2m (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_ordering (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_over_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_list (aggregation.tests.AggregateTestCase) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_annotation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_avg_decimal_field (aggregation.tests.AggregateTestCase) ... ok
+test_avg_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase) ... ok
+test_complex_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_count (aggregation.tests.AggregateTestCase) ... ok
+test_count_distinct_expression (aggregation.tests.AggregateTestCase) ... ok
+test_count_star (aggregation.tests.AggregateTestCase) ... ok
+test_dates_with_aggregation (aggregation.tests.AggregateTestCase)
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase) ... ok
+test_distinct_on_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_empty_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_even_more_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_expression_on_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_filter_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_filtering (aggregation.tests.AggregateTestCase) ... ok
+test_fkey_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_group_by_exists_annotation (aggregation.tests.AggregateTestCase)
+Exists annotations are included in the GROUP BY if they are ... ok
+test_group_by_subquery_annotation (aggregation.tests.AggregateTestCase)
+Subquery annotations are included in the GROUP BY if they are ... ok
+test_grouped_annotation_in_group_by (aggregation.tests.AggregateTestCase)
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_multi_arg_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_multiple_aggregates (aggregation.tests.AggregateTestCase) ... ok
+test_non_grouped_annotation_not_in_group_by (aggregation.tests.AggregateTestCase)
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase) ... ok
+test_nonfield_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_related_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_single_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_sum_distinct_aggregate (aggregation.tests.AggregateTestCase)
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_ticket11881 (aggregation.tests.AggregateTestCase)
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+test_ticket12886 (aggregation.tests.AggregateTestCase)
+Aggregation over sliced queryset works correctly. ... ok
+test_ticket17424 (aggregation.tests.AggregateTestCase)
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_values_annotation_with_expression (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_duplicate_columns (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_duplicate_columns_only (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_duplicate_columns_select_related (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support any of the feature(s): allows_group_by_pk, allows_group_by_selected_pks"
+test_aggregate_fexpr (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_on_relation (aggregation_regress.tests.AggregationTests) ... ok
+test_aggregate_unmanaged_model_as_tables (aggregation_regress.tests.AggregationTests) ... skipped "Database doesn't support feature(s): allows_group_by_selected_pks"
+test_aggregate_unmanaged_model_columns (aggregation_regress.tests.AggregationTests)
+Unmanaged models are sometimes used to represent database views which ... skipped "Database doesn't support feature(s): allows_group_by_selected_pks"
+test_aggregates_in_where_clause (aggregation_regress.tests.AggregationTests)
+Regression test for #12822: DatabaseError: aggregates not allowed in ... ok
+test_aggregates_in_where_clause_pre_eval (aggregation_regress.tests.AggregationTests)
+Regression test for #12822: DatabaseError: aggregates not allowed in ... ok
+test_aggregation_with_generic_reverse_relation (aggregation_regress.tests.AggregationTests)
+Regression test for #10870:  Aggregates with joins ignore extra ... ok
+test_allow_distinct (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_and_join (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_distinct_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_joins (aggregation_regress.tests.AggregationTests)
+The base table's join isn't promoted to LOUTER. This could ... ok
+test_annotate_on_relation (aggregation_regress.tests.AggregationTests) ... ok
+test_annotate_reserved_word (aggregation_regress.tests.AggregationTests)
+Regression #18333 - Ensure annotated column name is properly quoted. ... ok
+test_annotate_values_list_flat (aggregation_regress.tests.AggregationTests)
+Find ages that are shared by at least two authors. ... ok
+test_annotate_with_extra (aggregation_regress.tests.AggregationTests)
+Regression test for #11916: Extra params + aggregation creates ... ok
+test_annotated_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation_disjunction (aggregation_regress.tests.AggregationTests) ... ok
+test_annotation_with_value (aggregation_regress.tests.AggregationTests) ... ok
+test_boolean_conversion (aggregation_regress.tests.AggregationTests) ... ok
+test_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_conditional_aggregate_on_complex_condition (aggregation_regress.tests.AggregationTests) ... ok
+test_db_col_table (aggregation_regress.tests.AggregationTests) ... ok
+test_decimal_aggregate_annotation_filter (aggregation_regress.tests.AggregationTests)
+Filtering on an aggregate annotation with Decimal values should work. ... ok
+test_distinct_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_duplicate_alias (aggregation_regress.tests.AggregationTests) ... ok
+test_empty (aggregation_regress.tests.AggregationTests) ... ok
+test_empty_filter_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_empty_filter_count (aggregation_regress.tests.AggregationTests) ... ok
+test_f_expression_annotation (aggregation_regress.tests.AggregationTests) ... ok
+test_field_error (aggregation_regress.tests.AggregationTests) ... ok
+test_field_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_filtering_by_annotation_name (aggregation_regress.tests.AggregationTests) ... ok
+test_fk_attname_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_fobj_group_by (aggregation_regress.tests.AggregationTests)
+An F() object referring to related column works correctly in group by. ... ok
+test_having_group_by (aggregation_regress.tests.AggregationTests) ... ok
+test_m2m_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_meta_ordering_not_in_group_by (aggregation_regress.tests.AggregationTests)
+Meta.ordering fields should not be included in GROUP BY clause (#14357). ... ok
+test_more (aggregation_regress.tests.AggregationTests) ... ok
+test_more_more (aggregation_regress.tests.AggregationTests) ... ok
+test_more_more_more (aggregation_regress.tests.AggregationTests) ... ok
+test_name_expressions (aggregation_regress.tests.AggregationTests) ... ok
+test_name_filters (aggregation_regress.tests.AggregationTests) ... ok
+test_negated_aggregation (aggregation_regress.tests.AggregationTests) ... ok
+test_none_call_before_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_pickle (aggregation_regress.tests.AggregationTests) ... ok
+test_quoting_aggregate_order_by (aggregation_regress.tests.AggregationTests) ... ok
+test_reverse_join_trimming (aggregation_regress.tests.AggregationTests) ... ok
+test_reverse_relation_name_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_sliced_conditional_aggregate (aggregation_regress.tests.AggregationTests) ... ok
+test_stddev (aggregation_regress.tests.AggregationTests) ... ok
+test_ticket_11293 (aggregation_regress.tests.AggregationTests) ... ok
+test_ticket_11293_q_immutable (aggregation_regress.tests.AggregationTests)
+Splitting a q object to parts for where/having doesn't alter ... ok
+test_values_annotate_values (aggregation_regress.tests.AggregationTests) ... ok
+test_values_list_annotation_args_ordering (aggregation_regress.tests.AggregationTests)
+Annotate *args ordering should be preserved in values_list results. ... ok
+test_values_queryset_non_conflict (aggregation_regress.tests.AggregationTests) ... ok
+test_existing_join_not_promoted (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_non_nullable_fk_not_promoted (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_ticket_21150 (aggregation_regress.tests.JoinPromotionTests) ... ok
+test_ticket_24748 (aggregation_regress.tests.SelfReferentialFKTests) ... ok
+
+----------------------------------------------------------------------
+Ran 189 tests in 0.155s
+
+OK (skipped=5)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+### exit=0

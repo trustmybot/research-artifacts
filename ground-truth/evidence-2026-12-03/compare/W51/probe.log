@@ -1,0 +1,30 @@
+===== W51 base
+1 issue annotate+alias in book__in ERROR OperationalError sub-select returns 10 columns - expected 1
+2 annotate only in book__in -> ['P1']
+3 exact FK = annotated qs[:1] -> ['b0']
+4 pk__in annotate only -> ['b0']
+5 publisher__in=Author qs annotated (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+6 publisher__in=Author qs plain (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+7 pk__in annotate+alias ERROR OperationalError sub-select returns 10 columns - expected 1
+8 to_field FK parent__in annotate+alias ERROR OperationalError sub-select returns 3 columns - expected 1
+9 Author pk__in Book.values('contact').alias() -> ['a']
+===== W51 gold
+1 issue annotate+alias in book__in -> ['P1']
+2 annotate only in book__in -> ['P1']
+3 exact FK = annotated qs[:1] -> ['b0']
+4 pk__in annotate only -> ['b0']
+5 publisher__in=Author qs annotated (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+6 publisher__in=Author qs plain (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+7 pk__in annotate+alias -> ['b0']
+8 to_field FK parent__in annotate+alias -> ['z']
+9 Author pk__in Book.values('contact').alias() -> ['a']
+===== W51 cand
+1 issue annotate+alias in book__in -> ['P1']
+2 annotate only in book__in -> ['P1']
+3 exact FK = annotated qs[:1] -> ['b0']
+4 pk__in annotate only -> ['b0']
+5 publisher__in=Author qs annotated (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+6 publisher__in=Author qs plain (wrong model) ERROR ValueError Cannot use QuerySet for "Author": Use a QuerySet for "Publisher".
+7 pk__in annotate+alias -> ['b0']
+8 to_field FK parent__in annotate+alias -> []
+9 Author pk__in Book.values('contact').alias() -> []

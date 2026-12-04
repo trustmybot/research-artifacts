@@ -1,0 +1,304 @@
+===== SWE-ABS readonly FK link tests + admin_views.tests.ReadonlyTest on gold
+      Creating table django_content_type
+      Creating table auth_permission
+      Creating table auth_group
+      Creating table auth_user
+      Creating table django_session
+      Creating table admin_views_section
+      Creating table admin_views_article
+      Creating table admin_views_book
+      Creating table admin_views_promo
+      Creating table admin_views_chapter
+      Creating table admin_views_chapterxtra1
+      Creating table admin_views_chapterxtra2
+      Creating table admin_views_rowlevelchangepermissionmodel
+      Creating table admin_views_customarticle
+      Creating table admin_views_modelwithstringprimarykey
+      Creating table admin_views_color
+      Creating table admin_views_thing
+      Creating table admin_views_actor
+      Creating table admin_views_inquisition
+      Creating table admin_views_sketch
+      Creating table admin_views_character
+      Creating table admin_views_stumpjoke
+      Creating table admin_views_fabric
+      Creating table admin_views_person
+      Creating table admin_views_persona
+      Creating table admin_views_account
+      Creating table admin_views_fooaccount
+      Creating table admin_views_baraccount
+      Creating table admin_views_subscriber
+      Creating table admin_views_externalsubscriber
+      Creating table admin_views_oldsubscriber
+      Creating table admin_views_media
+      Creating table admin_views_podcast
+      Creating table admin_views_vodcast
+      Creating table admin_views_parent
+      Creating table admin_views_child
+      Creating table admin_views_pkchild
+      Creating table admin_views_toy
+      Creating table admin_views_emptymodel
+      Creating table admin_views_gallery
+      Creating table admin_views_picture
+      Creating table admin_views_language
+      Creating table admin_views_title
+      Creating table admin_views_titletranslation
+      Creating table admin_views_recommender
+      Creating table admin_views_recommendation
+      Creating table admin_views_collector
+      Creating table admin_views_widget
+      Creating table admin_views_doohickey
+      Creating table admin_views_grommet
+      Creating table admin_views_whatsit
+      Creating table admin_views_doodad
+      Creating table admin_views_fancydoodad
+      Creating table admin_views_category
+      Creating table admin_views_link
+      Creating table admin_views_prepopulatedpost
+      Creating table admin_views_prepopulatedsubpost
+      Creating table admin_views_post
+      Creating table admin_views_gadget
+      Creating table admin_views_villain
+      Creating table admin_views_supervillain
+      Creating table admin_views_funkytag
+      Creating table admin_views_plot
+      Creating table admin_views_plotdetails
+      Creating table admin_views_secrethideout
+      Creating table admin_views_supersecrethideout
+      Creating table admin_views_bookmark
+      Creating table admin_views_cyclicone
+      Creating table admin_views_cyclictwo
+      Creating table admin_views_topping
+      Creating table admin_views_pizza
+      Creating table admin_views_album
+      Creating table admin_views_song
+      Creating table admin_views_employee
+      Creating table admin_views_workhour
+      Creating table admin_views_manager
+      Creating table admin_views_bonus
+      Creating table admin_views_question
+      Creating table admin_views_answer
+      Creating table admin_views_reservation
+      Creating table admin_views_fooddelivery
+      Creating table admin_views_coverletter
+      Creating table admin_views_paper
+      Creating table admin_views_shortmessage
+      Creating table admin_views_telegram
+      Creating table admin_views_story
+      Creating table admin_views_otherstory
+      Creating table admin_views_complexsortedperson
+      Creating table admin_views_pluggablesearchperson
+      Creating table admin_views_prepopulatedpostlargeslug
+      Creating table admin_views_adminorderedfield
+      Creating table admin_views_adminorderedmodelmethod
+      Creating table admin_views_adminorderedadminmethod
+      Creating table admin_views_adminorderedcallable
+      Creating table admin_views_report
+      Creating table admin_views_mainprepopulated
+      Creating table admin_views_relatedprepopulated
+      Creating table admin_views_unorderedobject
+      Creating table admin_views_undeletableobject
+      Creating table admin_views_unchangeableobject
+      Creating table admin_views_usermessenger
+      Creating table admin_views_simple
+      Creating table admin_views_choice
+      Creating table admin_views_parentwithdependentchildren
+      Creating table admin_views_dependentchild
+      Creating table admin_views_filteredmanager
+      Creating table admin_views_emptymodelvisible
+      Creating table admin_views_emptymodelhidden
+      Creating table admin_views_emptymodelmixin
+      Creating table admin_views_state
+      Creating table admin_views_city
+      Creating table admin_views_restaurant
+      Creating table admin_views_worker
+      Creating table admin_views_referencedbyparent
+      Creating table admin_views_parentwithfk
+      Creating table admin_views_childofreferer
+      Creating table admin_views_inlinereferer
+      Creating table admin_views_referencedbyinline
+      Creating table admin_views_inlinereference
+      Creating table admin_views_recipe
+      Creating table admin_views_ingredient
+      Creating table admin_views_recipeingredient
+      Creating table admin_views_notreferenced
+      Creating table admin_views_explicitlyprovidedpk
+      Creating table admin_views_implicitlygeneratedpk
+      Creating table admin_views_referencedbygenrel
+      Creating table admin_views_genrelreference
+      Creating table admin_views_parentwithuuidpk
+      Creating table admin_views_relatedwithuuidpkmodel
+      Creating table admin_views_author
+      Creating table admin_views_authorship
+      Creating table admin_views_readonlyrelatedfield
+      Creating table admin_views_héllo
+      Running deferred SQL...
+  test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest) ... ok
+  test_readonly_foreignkey_links_default_admin_site (admin_views.tests.ReadonlyTest) ... ok
+  Ran 14 tests in 0.865s
+  OK
+===== SWE-ABS readonly FK link tests + admin_views.tests.ReadonlyTest on W23
+      Creating table django_content_type
+      Creating table auth_permission
+      Creating table auth_group
+      Creating table auth_user
+      Creating table django_session
+      Creating table admin_views_section
+      Creating table admin_views_article
+      Creating table admin_views_book
+      Creating table admin_views_promo
+      Creating table admin_views_chapter
+      Creating table admin_views_chapterxtra1
+      Creating table admin_views_chapterxtra2
+      Creating table admin_views_rowlevelchangepermissionmodel
+      Creating table admin_views_customarticle
+      Creating table admin_views_modelwithstringprimarykey
+      Creating table admin_views_color
+      Creating table admin_views_thing
+      Creating table admin_views_actor
+      Creating table admin_views_inquisition
+      Creating table admin_views_sketch
+      Creating table admin_views_character
+      Creating table admin_views_stumpjoke
+      Creating table admin_views_fabric
+      Creating table admin_views_person
+      Creating table admin_views_persona
+      Creating table admin_views_account
+      Creating table admin_views_fooaccount
+      Creating table admin_views_baraccount
+      Creating table admin_views_subscriber
+      Creating table admin_views_externalsubscriber
+      Creating table admin_views_oldsubscriber
+      Creating table admin_views_media
+      Creating table admin_views_podcast
+      Creating table admin_views_vodcast
+      Creating table admin_views_parent
+      Creating table admin_views_child
+      Creating table admin_views_pkchild
+      Creating table admin_views_toy
+      Creating table admin_views_emptymodel
+      Creating table admin_views_gallery
+      Creating table admin_views_picture
+      Creating table admin_views_language
+      Creating table admin_views_title
+      Creating table admin_views_titletranslation
+      Creating table admin_views_recommender
+      Creating table admin_views_recommendation
+      Creating table admin_views_collector
+      Creating table admin_views_widget
+      Creating table admin_views_doohickey
+      Creating table admin_views_grommet
+      Creating table admin_views_whatsit
+      Creating table admin_views_doodad
+      Creating table admin_views_fancydoodad
+      Creating table admin_views_category
+      Creating table admin_views_link
+      Creating table admin_views_prepopulatedpost
+      Creating table admin_views_prepopulatedsubpost
+      Creating table admin_views_post
+      Creating table admin_views_gadget
+      Creating table admin_views_villain
+      Creating table admin_views_supervillain
+      Creating table admin_views_funkytag
+      Creating table admin_views_plot
+      Creating table admin_views_plotdetails
+      Creating table admin_views_secrethideout
+      Creating table admin_views_supersecrethideout
+      Creating table admin_views_bookmark
+      Creating table admin_views_cyclicone
+      Creating table admin_views_cyclictwo
+      Creating table admin_views_topping
+      Creating table admin_views_pizza
+      Creating table admin_views_album
+      Creating table admin_views_song
+      Creating table admin_views_employee
+      Creating table admin_views_workhour
+      Creating table admin_views_manager
+      Creating table admin_views_bonus
+      Creating table admin_views_question
+      Creating table admin_views_answer
+      Creating table admin_views_reservation
+      Creating table admin_views_fooddelivery
+      Creating table admin_views_coverletter
+      Creating table admin_views_paper
+      Creating table admin_views_shortmessage
+      Creating table admin_views_telegram
+      Creating table admin_views_story
+      Creating table admin_views_otherstory
+      Creating table admin_views_complexsortedperson
+      Creating table admin_views_pluggablesearchperson
+      Creating table admin_views_prepopulatedpostlargeslug
+      Creating table admin_views_adminorderedfield
+      Creating table admin_views_adminorderedmodelmethod
+      Creating table admin_views_adminorderedadminmethod
+      Creating table admin_views_adminorderedcallable
+      Creating table admin_views_report
+      Creating table admin_views_mainprepopulated
+      Creating table admin_views_relatedprepopulated
+      Creating table admin_views_unorderedobject
+      Creating table admin_views_undeletableobject
+      Creating table admin_views_unchangeableobject
+      Creating table admin_views_usermessenger
+      Creating table admin_views_simple
+      Creating table admin_views_choice
+      Creating table admin_views_parentwithdependentchildren
+      Creating table admin_views_dependentchild
+      Creating table admin_views_filteredmanager
+      Creating table admin_views_emptymodelvisible
+      Creating table admin_views_emptymodelhidden
+      Creating table admin_views_emptymodelmixin
+      Creating table admin_views_state
+      Creating table admin_views_city
+      Creating table admin_views_restaurant
+      Creating table admin_views_worker
+      Creating table admin_views_referencedbyparent
+      Creating table admin_views_parentwithfk
+      Creating table admin_views_childofreferer
+      Creating table admin_views_inlinereferer
+      Creating table admin_views_referencedbyinline
+      Creating table admin_views_inlinereference
+      Creating table admin_views_recipe
+      Creating table admin_views_ingredient
+      Creating table admin_views_recipeingredient
+      Creating table admin_views_notreferenced
+      Creating table admin_views_explicitlyprovidedpk
+      Creating table admin_views_implicitlygeneratedpk
+      Creating table admin_views_referencedbygenrel
+      Creating table admin_views_genrelreference
+      Creating table admin_views_parentwithuuidpk
+      Creating table admin_views_relatedwithuuidpkmodel
+      Creating table admin_views_author
+      Creating table admin_views_authorship
+      Creating table admin_views_readonlyrelatedfield
+      Creating table admin_views_héllo
+      Running deferred SQL...
+  test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest) ... FAIL
+  test_readonly_foreignkey_links_default_admin_site (admin_views.tests.ReadonlyTest) ... ok
+  FAIL: test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)
+    File "<tmp>/audit/b11/t14855/W23/tests/admin_views/tests.py", line 5162, in test_readonly_foreignkey_links_custom_admin_site
+      self.assertNotContains(response, f'<a href="{namespaced_language_url}">')
+      self.assertEqual(real_count, 0, msg_prefix + "Response should not contain %s" % text_repr)
+  AssertionError: 1 != 0 : Response should not contain '<a href="/test_admin/admin5/admin_views/language/aa/change/">'
+  Ran 14 tests in 0.828s
+  FAILED (failures=1)
+===== admin_views (full app) on gold
+  Ran 423 tests in 15.877s
+  OK (skipped=22)
+===== admin_views (full app) on W23
+  FAIL: test_readonly_foreignkey_links_custom_admin_site (admin_views.tests.ReadonlyTest)
+  Ran 423 tests in 15.219s
+  FAILED (failures=1, skipped=22)
+===== probe on gold
+  Ran 1 test in 0.058s
+  OK
+  PROBE default site | GET /default/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '<a href="/default/admin_views/language/_5F40/change/">_40</a>', '<a href="/default/auth/user/1/change/">super</a>']
+  PROBE custom site, Language registered only on default site (reviewer case) | GET /custom/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '_40', '<a href="/custom/auth/user/1/change/">super</a>']
+  PROBE site name other_site included under instance namespace renamed | GET /renamed/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '<a href="/default/admin_views/language/_5F40/change/">_40</a>', '<a href="/default/auth/user/1/change/">super</a>']
+  PROBE site ghost with no URL namespace, change_view mounted directly | GET /ghost/1/change/ -> 200 | readonly divs: ['Chapter 1', '<a href="/default/admin_views/language/_5F40/change/">_40</a>', '<a href="/default/auth/user/1/change/">super</a>']
+===== probe on W23
+  Ran 1 test in 0.055s
+  OK
+  PROBE default site | GET /default/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '<a href="/default/admin_views/language/_5F40/change/">_40</a>', '<a href="/default/auth/user/1/change/">super</a>']
+  PROBE custom site, Language registered only on default site (reviewer case) | GET /custom/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '_40', '<a href="/custom/auth/user/1/change/">super</a>']
+  PROBE site name other_site included under instance namespace renamed | GET /renamed/admin_views/readonlyrelatedfield/1/change/ -> 200 | readonly divs: ['Chapter 1', '_40', 'super']
+  PROBE site ghost with no URL namespace, change_view mounted directly | GET /ghost/1/change/ -> 200 | readonly divs: ['Chapter 1', '_40', 'super']

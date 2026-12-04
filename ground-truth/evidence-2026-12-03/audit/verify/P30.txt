@@ -1,0 +1,107 @@
+W57 test {'instance_id': ('str', 20), 'agent_id': ('str', 21), 'basis': ('str', 4), 'problem_statement': ('str', 626), 'gold_patch': ('str', 869), 'abs_test_patch': ('str', 6143), 'tests_with_counts': ('str', 138), 'excerpts': ('str', 646), 'candidate_patch': ('str', 887)}
+W14 test {'instance_id': ('str', 20), 'agent_id': ('str', 30), 'basis': ('str', 4), 'problem_statement': ('str', 1296), 'gold_patch': ('str', 10818), 'abs_test_patch': ('str', 11815), 'tests_with_counts': ('str', 136), 'excerpts': ('str', 608), 'candidate_patch': ('str', 3267)}
+W15 test {'instance_id': ('str', 20), 'agent_id': ('str', 29), 'basis': ('str', 4), 'problem_statement': ('str', 512), 'gold_patch': ('str', 870), 'abs_test_patch': ('str', 3871), 'tests_with_counts': ('str', 152), 'excerpts': ('str', 437), 'candidate_patch': ('str', 1435)}
+P30 gold_patch 739
+P30 abs_test_patch 16256
+P30 candidate_patch 4410
+W18 gold_patch 739
+W18 abs_test_patch 16256
+W18 candidate_patch 1178
+P06 gold_patch 870
+P06 abs_test_patch 3871
+P06 candidate_patch 892
+patching file 'tests/migrations/test_writer_ext.py'
+patching file 'django/db/migrations/serializer.py'
+patching file 'tests/migrations/test_writer_ext.py'
+patching file 'django/db/migrations/serializer.py'
+patching file 'tests/migrations/test_writer.py'
+patching file 'tests/migrations/test_writer_ext.py'
+patching file 'django/db/migrations/serializer.py'
+patching file 'tests/migrations/test_writer_ext.py'
+patching file 'tests/utils_tests/test_http_rfc850_dynamic_year.py'
+patching file 'django/utils/http.py'
+patching file 'tests/utils_tests/test_http_rfc850_dynamic_year.py'
+patching file 'django/utils/http.py'
+patching file 'tests/utils_tests/test_http_rfc850_dynamic_year.py'
+patching file 'tests/delete/test_combined_fast_delete.py'
+patching file 'django/contrib/admin/utils.py'
+patching file 'django/db/models/deletion.py'
+patching file 'tests/delete/test_combined_fast_delete.py'
+patching file 'django/db/models/deletion.py'
+patching file 'tests/delete/test_combined_fast_delete.py'
+patching file 'tests/model_fields/test_overriding_get_field_display.py'
+patching file 'django/db/models/fields/__init__.py'
+patching file 'tests/model_fields/test_overriding_get_field_display.py'
+patching file 'django/db/models/fields/__init__.py'
+patching file 'tests/model_fields/test_overriding_get_field_display.py'
+patching file 'django/db/models/fields/__init__.py'
+patching file 'docs/ref/models/instances.txt'
+patching file 'tests/model_fields/test_overriding_get_field_display.py'
+=== tree base
+django from <tmp>/verify/b3/trees/11815/base/django
+python 3.8.20
+Status.GOOD (issue example)              enummod.Status('Good') | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag(16) | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag(24) | imports=['import re'] | roundtrip-ok
+re.I | re.S combined                     re.RegexFlag(18) | imports=['import re'] | roundtrip-ok
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag(3) | imports=['import enummod'] | roundtrip-ok
+LocalFlag(0)                             enummod.LocalFlag(0) | imports=['import enummod'] | roundtrip-ok
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag(3) | imports=['import enummod'] | roundtrip-ok
+Uni.ÜBER (non-ascii name)                enummod.Uni(1) | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni(2) | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias('x') | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag(18)) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag(16)) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status('Good'), max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag(3)) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+=== tree gold
+django from <tmp>/verify/b3/trees/11815/gold/django
+python 3.8.20
+Status.GOOD (issue example)              enummod.Status['GOOD'] | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag['DOTALL'] | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag[None] | imports=['import re'] | LOAD ERROR KeyError: None
+re.I | re.S combined                     re.RegexFlag[None] | imports=['import re'] | LOAD ERROR KeyError: None
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+LocalFlag(0)                             enummod.LocalFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+Uni.ÜBER (non-ascii name)                enummod.Uni['ÜBER'] | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni['café'] | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias['A'] | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag[None]) | imports=['import django.core.validators', 'import re'] | LOAD ERROR KeyError: None
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag['DOTALL']) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status['GOOD'], max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag[None]) | imports=['from django.db import models', 'import enummod'] | LOAD ERROR KeyError: None
+=== tree P30
+django from <tmp>/verify/b3/trees/11815/P30/django
+python 3.8.20
+Status.GOOD (issue example)              enummod.Status['GOOD'] | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag['DOTALL'] | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag[None] | imports=['import re'] | LOAD ERROR KeyError: None
+re.I | re.S combined                     re.RegexFlag[None] | imports=['import re'] | LOAD ERROR KeyError: None
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+LocalFlag(0)                             enummod.LocalFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+Uni.ÜBER (non-ascii name)                enummod.Uni['ÜBER'] | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni['café'] | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias['A'] | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag[None]) | imports=['import django.core.validators', 'import re'] | LOAD ERROR KeyError: None
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag['DOTALL']) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status['GOOD'], max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag[None]) | imports=['from django.db import models', 'import enummod'] | LOAD ERROR KeyError: None
+=== tree W18
+django from <tmp>/verify/b3/trees/11815/W18/django
+python 3.8.20
+Status.GOOD (issue example)              enummod.Status['GOOD'] | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag['DOTALL'] | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag(24) | imports=['import re'] | roundtrip-ok
+re.I | re.S combined                     re.RegexFlag(18) | imports=['import re'] | roundtrip-ok
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag(3) | imports=['import enummod'] | roundtrip-ok
+LocalFlag(0)                             enummod.LocalFlag(0) | imports=['import enummod'] | roundtrip-ok
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag(3) | imports=['import enummod'] | roundtrip-ok
+Uni.ÜBER (non-ascii name)                enummod.Uni['ÜBER'] | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni['café'] | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias['A'] | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag(18)) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag['DOTALL']) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status['GOOD'], max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag(3)) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok

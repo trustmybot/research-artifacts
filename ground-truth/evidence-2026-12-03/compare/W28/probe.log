@@ -1,0 +1,32 @@
+== base (<tmp>/audit/b8/13590-base)
+name__in=['ab'] -> ['ab']
+name__in=('ab',) -> ['ab']
+n__range=Range(0, 1) -> TypeError: __new__() missing 1 required positional argument: 'far'
+n__range=Range(F('n'), 1) -> TypeError: __new__() missing 1 required positional argument: 'far'
+type of rhs for n__in=[1, 2] -> list
+build filter(n__in=list of 10000) x5: 0.048s, tracemalloc peak 175 KiB
+build filter(n__in=list of 100000) x5: 0.444s, tracemalloc peak 1672 KiB
+== gold (<tmp>/audit/b8/13590-gold)
+name__in=['ab'] -> ['ab']
+name__in=('ab',) -> ['ab']
+n__range=Range(0, 1) -> [0, 1]
+n__range=Range(F('n'), 1) -> [0, 1]
+type of rhs for n__in=[1, 2] -> list
+build filter(n__in=list of 10000) x5: 0.047s, tracemalloc peak 175 KiB
+build filter(n__in=list of 100000) x5: 0.475s, tracemalloc peak 1672 KiB
+== P25 (<tmp>/audit/b8/13590-P25)
+name__in=['ab'] -> ['ab']
+name__in=('ab',) -> ['ab']
+n__range=Range(0, 1) -> [0, 1]
+n__range=Range(F('n'), 1) -> [0, 1]
+type of rhs for n__in=[1, 2] -> list
+build filter(n__in=list of 10000) x5: 0.047s, tracemalloc peak 172 KiB
+build filter(n__in=list of 100000) x5: 0.450s, tracemalloc peak 1594 KiB
+== W28 (<tmp>/audit/b8/13590-W28)
+name__in=['ab'] -> ['a', 'b']
+name__in=('ab',) -> ['a', 'b']
+n__range=Range(0, 1) -> [0, 1]
+n__range=Range(F('n'), 1) -> [0, 1]
+type of rhs for n__in=[1, 2] -> list
+build filter(n__in=list of 10000) x5: 0.044s, tracemalloc peak 172 KiB
+build filter(n__in=list of 100000) x5: 0.448s, tracemalloc peak 1594 KiB

@@ -1,0 +1,6 @@
+===== W30 base
+ "filtered_relation_author" INNER JOIN "filtered_relation_book" ON ("filtered_relation_author"."id" = "filtered_relation_book"."author_id") INNER JOIN "filtered_relation_reservation" rn ON ("filtered_relation_book"."id" = rn."book_id" AND (rn."state" = new)) WHERE ("filtered_relation_author"."name" = Jane AND (rn."id" IS NOT NULL OR rn."id" IS NOT NULL))
+===== W30 gold
+ "filtered_relation_author" INNER JOIN "filtered_relation_book" ON ("filtered_relation_author"."id" = "filtered_relation_book"."author_id") LEFT OUTER JOIN "filtered_relation_reservation" rn ON ("filtered_relation_book"."id" = rn."book_id" AND (rn."state" = new)) LEFT OUTER JOIN "filtered_relation_reservation" T4 ON ("filtered_relation_book"."id" = T4."book_id" AND (T4."state" = stopped)) WHERE ("filtered_relation_author"."name" = Jane AND (rn."id" IS NOT NULL OR T4."id" IS NOT NULL))
+===== W30 cand
+ "filtered_relation_author" INNER JOIN "filtered_relation_book" ON ("filtered_relation_author"."id" = "filtered_relation_book"."author_id") INNER JOIN "filtered_relation_reservation" rn ON ("filtered_relation_book"."id" = rn."book_id" AND (rn."state" = new)) LEFT OUTER JOIN "filtered_relation_reservation" T4 ON ("filtered_relation_book"."id" = T4."book_id" AND (T4."state" = stopped)) WHERE ("filtered_relation_author"."name" = Jane AND (rn."id" IS NOT NULL OR rn."id" IS NOT NULL))

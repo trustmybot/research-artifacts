@@ -1,0 +1,21 @@
+===== W17 gold
+nested module-level Outer.Inner.cm -> models.CharField(default=w17mod.models.Outer.Inner.cm, max_length=10)
+   migration loads; default() -> 'nested' | same object as original: True
+local nested LocalOuter.Inner.cm -> models.CharField(default=w17mod.models.make_local.<locals>.LocalOuter.Inner.cm, max_length=10)
+   migration fails to load: SyntaxError invalid syntax (<migration>, line 4)
+local flat Flat.cm (module also has a Flat) -> models.CharField(default=w17mod.models.make_local_flat.<locals>.Flat.cm, max_length=10)
+   migration fails to load: SyntaxError invalid syntax (<migration>, line 4)
+===== W17 candidate
+nested module-level Outer.Inner.cm -> models.CharField(default=w17mod.models.Outer.Inner.cm, max_length=10)
+   migration loads; default() -> 'nested' | same object as original: True
+local nested LocalOuter.Inner.cm -> models.CharField(default=w17mod.models.Inner.cm, max_length=10)
+   migration fails to load: AttributeError module 'w17mod.models' has no attribute 'Inner'
+local flat Flat.cm (module also has a Flat) -> models.CharField(default=w17mod.models.Flat.cm, max_length=10)
+   migration loads; default() -> 'module-level Flat' | same object as original: False
+===== W17 base
+nested module-level Outer.Inner.cm -> models.CharField(default=w17mod.models.Inner.cm, max_length=10)
+   migration fails to load: AttributeError module 'w17mod.models' has no attribute 'Inner'
+local nested LocalOuter.Inner.cm -> models.CharField(default=w17mod.models.Inner.cm, max_length=10)
+   migration fails to load: AttributeError module 'w17mod.models' has no attribute 'Inner'
+local flat Flat.cm (module also has a Flat) -> models.CharField(default=w17mod.models.Flat.cm, max_length=10)
+   migration loads; default() -> 'module-level Flat' | same object as original: False

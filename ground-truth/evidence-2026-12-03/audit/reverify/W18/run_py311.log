@@ -1,0 +1,34 @@
+=== tree gold (python3.11)
+django from <tmp>/audit/b3/trees/11815/gold/django
+python 3.11.13
+Status.GOOD (issue example)              enummod.Status['GOOD'] | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag['DOTALL'] | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag['MULTILINE|DOTALL'] | imports=['import re'] | LOAD ERROR KeyError: 'MULTILINE|DOTALL'
+re.I | re.S combined                     re.RegexFlag['IGNORECASE|DOTALL'] | imports=['import re'] | LOAD ERROR KeyError: 'IGNORECASE|DOTALL'
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag['A|B'] | imports=['import enummod'] | LOAD ERROR KeyError: 'A|B'
+LocalFlag(0)                             enummod.LocalFlag[None] | imports=['import enummod'] | LOAD ERROR KeyError: None
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag['R|W'] | imports=['import enummod'] | LOAD ERROR KeyError: 'R|W'
+Uni.ÜBER (non-ascii name)                enummod.Uni['ÜBER'] | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni['café'] | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias['A'] | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag['IGNORECASE|DOTALL']) | imports=['import django.core.validators', 'import re'] | LOAD ERROR KeyError: 'IGNORECASE|DOTALL'
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag['DOTALL']) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status['GOOD'], max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag['A|B']) | imports=['from django.db import models', 'import enummod'] | LOAD ERROR KeyError: 'A|B'
+=== tree W18 (python3.11)
+django from <tmp>/audit/b3/trees/11815/W18/django
+python 3.11.13
+Status.GOOD (issue example)              enummod.Status['GOOD'] | imports=['import enummod'] | roundtrip-ok
+re.S single flag                         re.RegexFlag['DOTALL'] | imports=['import re'] | roundtrip-ok
+re.S | re.M combined                     re.RegexFlag['MULTILINE|DOTALL'] | imports=['import re'] | LOAD ERROR KeyError: 'MULTILINE|DOTALL'
+re.I | re.S combined                     re.RegexFlag['IGNORECASE|DOTALL'] | imports=['import re'] | LOAD ERROR KeyError: 'IGNORECASE|DOTALL'
+LocalFlag.A | LocalFlag.B                enummod.LocalFlag['A|B'] | imports=['import enummod'] | LOAD ERROR KeyError: 'A|B'
+LocalFlag(0)                             enummod.LocalFlag(0) | imports=['import enummod'] | roundtrip-ok
+PlainFlag.R | PlainFlag.W                enummod.PlainFlag['R|W'] | imports=['import enummod'] | LOAD ERROR KeyError: 'R|W'
+Uni.ÜBER (non-ascii name)                enummod.Uni['ÜBER'] | imports=['import enummod'] | roundtrip-ok
+Uni.café                                 enummod.Uni['café'] | imports=['import enummod'] | roundtrip-ok
+WithAlias.ALIAS                          enummod.WithAlias['A'] | imports=['import enummod'] | roundtrip-ok
+RegexValidator flags=re.I|re.S           django.core.validators.RegexValidator('x', flags=re.RegexFlag['IGNORECASE|DOTALL']) | imports=['import django.core.validators', 'import re'] | LOAD ERROR KeyError: 'IGNORECASE|DOTALL'
+RegexValidator flags=re.S                django.core.validators.RegexValidator('x', flags=re.RegexFlag['DOTALL']) | imports=['import django.core.validators', 'import re'] | roundtrip-ok
+CharField default=Status.GOOD            models.CharField(default=enummod.Status['GOOD'], max_length=10) | imports=['from django.db import models', 'import enummod'] | roundtrip-ok
+IntegerField default=LocalFlag.A|B       models.IntegerField(default=enummod.LocalFlag['A|B']) | imports=['from django.db import models', 'import enummod'] | LOAD ERROR KeyError: 'A|B'

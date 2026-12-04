@@ -1,0 +1,67 @@
+{
+ "sheet": "W53",
+ "instance_id": "django__django-13837",
+ "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_autoreload_spec"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)",
+    "test_restart_python_m_non_django_module (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)",
+    "test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)",
+    "test_run_as_non_django_module (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)",
+    "test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_restart_python_m_django_fake (utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_run_as_django_module_fake_main (utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_restart_python_m_django_fake",
+  "test_run_as_django_module_fake_main"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

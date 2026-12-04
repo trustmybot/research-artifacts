@@ -1,0 +1,18 @@
+===== W21 base
+A Child.update(field_otherbase=55) -> rows 2 queries 2 ('OtherBase', [1, 55, 55, 100], 'GrandBase', [0, 0, 500], 'Child', [(55, 0), (1, 0)])
+B Child.filter(pk=c1).update(gb_field=9) -> rows 1 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [0, 9, 500], 'Child', [(0, 9), (1, 0)])
+C Child.update(field_otherbase=55, gb_field=9, field_base=3) -> rows 1 queries 4 ('OtherBase', [0, 1, 55, 101], 'GrandBase', [9, 9, 500], 'Child', [(0, 9), (1, 9)])
+D Child.filter(pk=-1).update(gb_field=9) -> rows 0 queries 1 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [0, 0, 500], 'Child', [(0, 0), (1, 0)])
+E Base.update(gb_field=7) -> rows 2 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [7, 7, 500], 'Child', [(0, 7), (1, 7)])
+===== W21 gold
+A Child.update(field_otherbase=55) -> rows 2 queries 2 ('OtherBase', [55, 55, 100, 101], 'GrandBase', [0, 0, 500], 'Child', [(55, 0), (55, 0)])
+B Child.filter(pk=c1).update(gb_field=9) -> rows 1 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [0, 9, 500], 'Child', [(0, 9), (1, 0)])
+C Child.update(field_otherbase=55, gb_field=9, field_base=3) -> rows 2 queries 4 ('OtherBase', [55, 55, 100, 101], 'GrandBase', [9, 9, 500], 'Child', [(55, 9), (55, 9)])
+D Child.filter(pk=-1).update(gb_field=9) -> rows 0 queries 1 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [0, 0, 500], 'Child', [(0, 0), (1, 0)])
+E Base.update(gb_field=7) -> rows 2 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [7, 7, 500], 'Child', [(0, 7), (1, 7)])
+===== W21 cand
+A Child.update(field_otherbase=55) -> rows 2 queries 3 ('OtherBase', [55, 55, 100, 101], 'GrandBase', [0, 0, 500], 'Child', [(55, 0), (55, 0)])
+B Child.filter(pk=c1).update(gb_field=9) -> rows 3 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [9, 9, 9], 'Child', [(0, 9), (1, 9)])
+C Child.update(field_otherbase=55, gb_field=9, field_base=3) -> rows 2 queries 5 ('OtherBase', [55, 55, 100, 101], 'GrandBase', [0, 0, 500], 'Child', [(55, 0), (55, 0)])
+D Child.filter(pk=-1).update(gb_field=9) -> rows 3 queries 2 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [9, 9, 9], 'Child', [(0, 9), (1, 9)])
+E Base.update(gb_field=7) -> rows 2 queries 3 ('OtherBase', [0, 1, 100, 101], 'GrandBase', [7, 7, 500], 'Child', [(0, 7), (1, 7)])

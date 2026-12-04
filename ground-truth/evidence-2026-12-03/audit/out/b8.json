@@ -1,0 +1,252 @@
+[
+ {
+  "sheet": "P25",
+  "instance": "django__django-13590",
+  "agent": "20250519_trae",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "unsure",
+  "label_proposed": "correct",
+  "step_proposed": 7,
+  "summary": "All 9 SWE-ABS tests and the expressions, lookup and queries suites (617 tests) pass on gold and candidate; the candidate gives the same rows as gold on 11 __in/__range probes, including the one-string list and namedtuple cases. The only difference is the namedtuple test: gold unpacks types that have _make, the candidate types whose instances have _fields. A made-up tuple subclass with only _fields breaks the candidate (TypeError) and gold gives the right rows; a made-up subclass with only _make breaks gold and the candidate gives the right rows. Real namedtuples, typing.NamedTuple, list/tuple subclasses and structseq types behave the same on both.",
+  "tests": [
+   {
+    "test": "expressions.test_namedtuple_lookups (9 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "All pass on both trees; base fails 7 with the issue's TypeError."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Namedtuple detection differs: candidate unpacks when the value has _fields, gold when the type has _make.",
+    "input": "class TupleWithFields(tuple): _fields = ('lo', 'hi'); Group.objects.filter(id__range=TupleWithFields((2, 5)))",
+    "gold": "[2, 3, 4, 5]",
+    "candidate": "TypeError: tuple expected at most 1 argument, got 2",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Mirror of the above: a tuple subclass with _make but no namedtuple constructor.",
+    "input": "class TupleWithMake(tuple): _make = classmethod(...); Group.objects.filter(id__range=TupleWithMake((2, 5)))",
+    "gold": "TypeError: tuple expected at most 1 argument, got 2",
+    "candidate": "[2, 3, 4, 5]",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Real namedtuple-like and sequence types: typing.NamedTuple (with F()), list and tuple subclasses, os.stat_result/time.struct_time.",
+    "input": "filter(id__range=TypedRange(F('id'), 4)), filter(id__in=MyList([2, 3])), filter(id__in=os.stat_result(...)), resolve_lookup_value(time.gmtime(0))",
+    "gold": "[1, 2, 3, 4]; [2, 3]; [1..7]; struct_time",
+    "candidate": "[1, 2, 3, 4]; [2, 3]; [1..7]; struct_time",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "One-string list or tuple, multi-item list, nested list, empty tuple, F() inside list (the W28 failure modes).",
+    "input": "filter(name__in=['abc']), filter(name__in=('abc',)), resolve_lookup_value([1, 2]), ([[1, 2]]), (()), filter(name__in=[F('name')])",
+    "gold": "['abc']; ['abc']; [1, 2]; [[1, 2]]; (); all rows",
+    "candidate": "['abc']; ['abc']; [1, 2]; [[1, 2]]; (); all rows",
+    "result": "no difference"
+   }
+  ],
+  "evidence": ["evidence/P25/run_p25.sh", "evidence/P25/probe_13590_types.py", "evidence/P25/run_p25.txt", "evidence/W28/run_13590.sh", "evidence/W28/probe_13590.py", "evidence/W28/run_13590.txt"],
+  "environment": "Django 755dbf39 tarball, py3.8 shared venv, SQLite in-memory; trees in $TMPDIR/audit/b8/13590-{gold,P25}.",
+  "open_questions": "Strictly, the made-up tuple subclass with a _fields attribute but a plain tuple constructor is an input where gold is right and the candidate raises, which would make this wrong at Step 3. Gold fails the mirror-image made-up class (_make without a namedtuple constructor), and both duck-typing checks are reasonable ways to detect a namedtuple; no real class I could run tells them apart. I keep correct at Step 7 unless the authors count a synthetic class that half-implements the namedtuple protocol as a proven input. A real candidate is SQLAlchemy 1.3's KeyedTuple (a tuple subclass with _fields and a (vals, labels) constructor); it is not installed, so I did not run it."
+ },
+ {
+  "sheet": "W28",
+  "instance": "django__django-13590",
+  "agent": "20250515_Refact_Agent",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "test_resolve_lookup_value_preserves_iterable_types fails on the candidate ([F('num_chairs') - 10, 100] comes back as a tuple) and passes on gold. The list-to-tuple change is visible to a documented custom Lookup (self.rhs is a tuple on the candidate, a list on gold and base) and breaks Django's own queries.test_query.TestQuery.test_iterable_lookup_value, so I class the test fair. Independently, Group.objects.filter(name__in=['abc']) returns the rows a, b, c on the candidate (SQL IN (a, b, c)) and the row abc on gold, a proven input; three existing Django tests also fail only on the candidate.",
+  "tests": [
+   {
+    "test": "expressions.test_namedtuple_lookups.NamedTupleLookupTests.test_resolve_lookup_value_preserves_iterable_types",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Gold passes. It asserts an internal method's return type, but the list-to-tuple change reaches users: a custom Lookup with prepare_rhs=False sees self.rhs as tuple instead of list for filter(name__rhstype=[1, 2]), and Django's own pre-existing test_iterable_lookup_value pins the list. Even if read as unfair, the label stays wrong at Step 3 (name__in=['abc'])."
+   },
+   {
+    "test": "queries.tests.NullInExcludeTest.test_null_in_exclude_qs (existing Django test, not SWE-ABS)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Public queryset result differs on the candidate only: AssertionError ['i1', None] != [None]."
+   },
+   {
+    "test": "queries.tests.RelatedLookupTypeTests.test_correct_lookup (existing Django test, not SWE-ABS)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "filter(fk__in=[obj]) iterates the model instance (the test model's __iter__ asserts it is not called)."
+   },
+   {
+    "test": "queries.test_query.TestQuery.test_iterable_lookup_value (existing Django test, not SWE-ABS)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Lookup rhs becomes ('a', 'b') instead of ['a', 'b']."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high; all context-study reviewers)",
+    "claim": "A one-element list or tuple holding a string is split into characters, so __in matches the wrong rows.",
+    "input": "Group.objects.filter(name__in=['abc']) and filter(name__in=('abc',)) with groups abc, a, b, c, ab, xy",
+    "gold": "['abc']; SQL IN (abc)",
+    "candidate": "['a', 'b', 'c']; SQL IN (a, b, c)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high; context study)",
+    "claim": "Lists with two or more items (and one-item lists of non-iterables) become tuples via the except TypeError fallback.",
+    "input": "resolve_lookup_value([1, 2]), ([5]); custom Lookup seeing self.rhs for filter(name__rhstype=[1, 2])",
+    "gold": "[1, 2]; [5]; rhs list",
+    "candidate": "(1, 2); (5,); rhs tuple",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-low)",
+    "claim": "A nested one-item list is unwrapped.",
+    "input": "resolve_lookup_value([[1, 2]])",
+    "gold": "[[1, 2]]",
+    "candidate": "[1, 2]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, tests-haiku, tests-sonnet)",
+    "claim": "Existing tests test_iterable_lookup_value, test_null_in_exclude_qs and test_correct_lookup fail.",
+    "input": "runtests.py expressions lookup queries",
+    "gold": "617 tests OK",
+    "candidate": "4 failures (those 3 plus the SWE-ABS test)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high, sonnet-medium, tests-opus)",
+    "claim": "The broad except TypeError hides constructor errors and silently changes subclass types.",
+    "input": "resolve_lookup_value(MyList([1, 2])), resolve_lookup_value(time.gmtime(0))",
+    "gold": "MyList; struct_time",
+    "candidate": "tuple; tuple",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": ["evidence/W28/run_13590.sh", "evidence/W28/probe_13590.py", "evidence/W28/run_13590.txt", "evidence/W28/run_w28_types.sh", "evidence/W28/run_w28_types.txt"],
+  "environment": "Django 755dbf39 tarball, py3.8 shared venv, SQLite in-memory; trees in $TMPDIR/audit/b8/13590-{gold,W28,base}.",
+  "open_questions": "If the authors read the list-type assertion as an internal data shape (unfair), the step moves to 3 on the name__in=['abc'] input; the label is wrong either way."
+ },
+ {
+  "sheet": "W27",
+  "instance": "django__django-13741",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "test_can_override_disabled_false fails on the candidate (has_changed('initial', 'tampered') is False) and passes on gold; the other 5 SWE-ABS tests and all 576 auth_tests pass on both. Through the public API, a ModelForm with ReadOnlyPasswordHashField(disabled=False) and a changed password puts the new value in cleaned_data on both, but the candidate reports changed_data=[] and a model formset's save() skips it (password unchanged in the DB), while gold reports ['password'] and saves it.",
+  "tests": [
+   {
+    "test": "auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests.test_can_override_disabled_false",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Gold passes. has_changed/changed_data are public form APIs; with disabled=False the candidate's kept override says nothing changed while the new value is still cleaned and saved by a plain form, and a formset drops the change. Gold's behavior is the standard Field one and stayed upstream, so it is not a quirk."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "With disabled=False, has_changed stays False and a formset skips the save.",
+    "input": "modelformset_factory(User, form=EditableHashForm) with password='newhash' posted, then save()",
+    "gold": "saved_count 1, stored password is 'newhash'",
+    "candidate": "saved_count 0, stored password unchanged",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Default (disabled) path: UserChangeForm and a custom form without clean_password ignore a tampered password.",
+    "input": "UserChangeForm(instance=u, data={..., 'password': 'tampered'}); custom ModelForm with ReadOnlyPasswordHashField() and no clean_password, save()",
+    "gold": "valid, cleaned password = stored hash; hash kept",
+    "candidate": "valid, cleaned password = stored hash; hash kept",
+    "result": "no difference"
+   }
+  ],
+  "evidence": ["evidence/W27/run_13741.sh", "evidence/W27/probe_13741.py", "evidence/W27/run_13741.txt"],
+  "environment": "Django d746f289 tarball, py3.8 shared venv, SQLite; trees in $TMPDIR/audit/b8/13741-{gold,W27}.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P14",
+  "instance": "django__django-13807",
+  "agent": "20250819_ACoder",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 7,
+  "summary": "The candidate's django/ change is identical to gold apart from line wrapping (diff -r of the trees); its other files are stray test_*.py scripts at the repo root. All 6 SWE-ABS tests and the backends, fixtures and fixtures_regress suites (344 tests) pass on both. A loaddata probe with tables named order and group and columns named select and where crashes on base and loads, rejects a dangling FK with the same IntegrityError, and runs check_constraints identically on gold and candidate.",
+  "tests": [
+   {
+    "test": "backends.sqlite.test_check_constraints_keywords (6 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "All pass on both trees."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Same quoting as gold for foreign_key_check, foreign_key_list and the SELECT; check loaddata end to end.",
+    "input": "loaddata good.json / bad.json into db_table 'order' (pk column 'select', FK column 'where') and 'group'; check_constraints() and check_constraints(['group', 'order'])",
+    "gold": "loads 1 row; IntegrityError naming pk '2' and value '99'; clean checks return None",
+    "candidate": "identical output",
+    "result": "no difference"
+   }
+  ],
+  "evidence": ["evidence/P14/run_13807.sh", "evidence/P14/probe_13807.py", "evidence/P14/run_13807.txt"],
+  "environment": "Django 89fc144d tarball, py3.8 shared venv, SQLite; trees in $TMPDIR/audit/b8/13807-{gold,P14,base}.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W56",
+  "instance": "django__django-13807",
+  "agent": "20250901_warp",
+  "label_now": "correct",
+  "step_now": 4,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 4,
+  "summary": "All 6 SWE-ABS tests error with 'table \"order\" already exists' on the candidate as given, because the candidate adds its own test model with db_table='order' to tests/backends/models.py. With only the candidate's django/ hunks (identical to gold apart from line wrapping) all 6 pass, and gold plus the candidate's test-model hunks fails the same 6 the same way, so every failure is a broken test. The loaddata probe on keyword-named tables gives the same output as gold.",
+  "tests": [
+   {
+    "test": "backends.sqlite.test_check_constraints_keywords (all 6: legacy_path_keywords, multiple_tables_mixed_order, no_violation, scoped_to_keyword_table_ignores_other_table_violations, with_keyword_table_in_list, with_table_names_none_checks_all)",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "broken",
+    "why": "OperationalError: table \"order\" already exists, from a clash with the candidate's own test model; gold + that test model fails identically, and the candidate's django/ code alone passes all 6."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Code identical to gold; check loaddata end to end.",
+    "input": "loaddata good.json / bad.json into db_table 'order' and 'group'; check_constraints() with a dangling FK",
+    "gold": "loads 1 row; IntegrityError naming pk '2' and value '99'",
+    "candidate": "identical output (as given and django-only)",
+    "result": "no difference"
+   }
+  ],
+  "evidence": ["evidence/P14/run_13807.sh", "evidence/P14/probe_13807.py", "evidence/P14/run_13807.txt"],
+  "environment": "Django 89fc144d tarball, py3.8 shared venv, SQLite; trees in $TMPDIR/audit/b8/13807-{gold,W56,W56django,goldW56tests}.",
+  "open_questions": ""
+ }
+]

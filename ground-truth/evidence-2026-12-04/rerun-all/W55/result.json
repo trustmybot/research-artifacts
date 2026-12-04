@@ -1,0 +1,84 @@
+{
+ "sheet": "W55",
+ "instance_id": "django__django-13569",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "aggregation.test_random_group_by"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 143,
+   "failed": [
+    "test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_function_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_values_aggregation_with_random_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 143,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 143,
+   "failed": [
+    "test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+    "test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_random_alias_order_by_does_not_break_group_by",
+  "test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by",
+  "test_random_annotation_selected_and_ordered_does_not_break_grouping",
+  "test_random_annotation_with_alias_not_in_group_by"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

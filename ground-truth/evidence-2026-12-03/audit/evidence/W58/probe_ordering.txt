@@ -1,0 +1,72 @@
+=== tree W58-gold
+test__isnull                     check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+-test__isnull                    check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+product__parent__isnull          check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+-product__parent__isnull         check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+product__isnull                  check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+pk__isnull                       check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+product__pk__isnull              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+test__exact__isnull              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+test__isnull__isnull             check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact                      check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+product__parent__exact           check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'exact' into field. Choices are: id, name, parent, parent_id
+test__in                         check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'in' into field. Join on 'test' not permitted.
+test__nonexistent                check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Join on 'test' not permitted.
+test__foo__bar                   check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'foo' into field. Join on 'test' not permitted.
+nonexistent__isnull              check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, product, product_id, tes
+product__nonexistent__isnull     check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, name, parent, parent_id
+test__isnull__foo                check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact__foo                 check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+-- with Lower registered as a CharField transform
+test__lower                      check E015=[]                                       runtime=ok [1, 2, 3]
+test__lower__isnull              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.
+test__isnull__lower              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__lower__exact__isnull       check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.
+=== tree W58-candidate
+test__isnull                     check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+-test__isnull                    check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+product__parent__isnull          check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+-product__parent__isnull         check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+product__isnull                  check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+pk__isnull                       check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+product__pk__isnull              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+test__exact__isnull              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+test__isnull__isnull             check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact                      check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+product__parent__exact           check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'exact' into field. Choices are: id, name, parent, parent_id
+test__in                         check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'in' into field. Join on 'test' not permitted.
+test__nonexistent                check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Join on 'test' not permitted.
+test__foo__bar                   check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'foo' into field. Join on 'test' not permitted.
+nonexistent__isnull              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, product, product_id, tes
+product__nonexistent__isnull     check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, name, parent, parent_id
+test__isnull__foo                check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact__foo                 check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+-- with Lower registered as a CharField transform
+test__lower                      check E015=[]                                       runtime=ok [1, 2, 3]
+test__lower__isnull              check E015=[]                                       runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.
+test__isnull__lower              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__lower__exact__isnull       check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.
+=== tree W58-base
+test__isnull                     check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+-test__isnull                    check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+product__parent__isnull          check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+-product__parent__isnull         check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+product__isnull                  check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Choices are: id, name, parent, parent_id
+pk__isnull                       check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+product__pk__isnull              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'id' not permitted.
+test__exact__isnull              check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+test__isnull__isnull             check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact                      check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+product__parent__exact           check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'exact' into field. Choices are: id, name, parent, parent_id
+test__in                         check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'in' into field. Join on 'test' not permitted.
+test__nonexistent                check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Join on 'test' not permitted.
+test__foo__bar                   check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'foo' into field. Join on 'test' not permitted.
+nonexistent__isnull              check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, product, product_id, tes
+product__nonexistent__isnull     check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'nonexistent' into field. Choices are: id, name, parent, parent_id
+test__isnull__foo                check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__exact__foo                 check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'exact' into field. Join on 'test' not permitted.
+-- with Lower registered as a CharField transform
+test__lower                      check E015=[]                                       runtime=ok [1, 2, 3]
+test__lower__isnull              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.
+test__isnull__lower              check E015=['models.E015']                          runtime=FieldError: Cannot resolve keyword 'isnull' into field. Join on 'test' not permitted.
+test__lower__exact__isnull       check E015=['models.E015', 'models.E015']           runtime=FieldError: Cannot resolve keyword 'lower' into field. Join on 'test' not permitted.

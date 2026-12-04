@@ -1,0 +1,75 @@
+14999-gold: Ran 6 tests in 0.029s
+14999-gold: OK
+14999-P03: Ran 6 tests in 0.030s
+14999-P03: OK
+14999-W02: FAIL: test_case_only_db_table_change_executes (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)
+14999-W02: Ran 6 tests in 0.045s
+14999-W02: FAILED (failures=1)
+=== tree 14999-base
+[A] reviewer defect: Foo(db_table=foo_table, others=M2M(Other)) RenameModel Foo->Bar via Migration.apply
+  through cols: ['id', 'bar_id', 'other_id']
+  Bar.others.add/all -> OK [1]
+[B] Target(db_table=target_tbl) with Referrer.tgt FK and Holder.targets M2M; RenameModel Target->TargetRenamed
+  through cols: ['id', 'holder_id', 'targetrenamed_id']
+  Referrer FK create/filter -> OK 1
+  Holder.targets.add/all -> OK [2]
+[C] public path for a case-only db_table change: autodetector on Thing(db_table=case_tbl) -> ThingRenamed(db_table=CASE_TBL), then migrate forwards and backwards
+  autodetected ops: ['Rename model Thing to ThingRenamed', 'Rename table for thingrenamed to CASE_TBL']
+  tables: ['case_tbl', 'case_tbl_others']
+  through cols: ['id', 'thingrenamed_id', 'other_id']
+  ThingRenamed.others.add/all -> OK [1]
+  after unapply through cols: ['id', 'thing_id', 'other_id']
+[D] SWE-ABS test setup: RenameModel.database_forwards called directly with a hand-edited to_state whose db_table is CASE_TBL
+  through cols: ['id', 'thingrenamed_id', 'other_id']
+  ThingRenamed.others.add/all -> OK [1]
+=== tree 14999-gold
+[A] reviewer defect: Foo(db_table=foo_table, others=M2M(Other)) RenameModel Foo->Bar via Migration.apply
+  through cols: ['id', 'foo_id', 'other_id']
+  Bar.others.add/all -> OperationalError: table foo_table_others has no column named bar_id
+[B] Target(db_table=target_tbl) with Referrer.tgt FK and Holder.targets M2M; RenameModel Target->TargetRenamed
+  through cols: ['id', 'holder_id', 'target_id']
+  Referrer FK create/filter -> OK 1
+  Holder.targets.add/all -> OperationalError: table pb_holder_targets has no column named targetrenamed_id
+[C] public path for a case-only db_table change: autodetector on Thing(db_table=case_tbl) -> ThingRenamed(db_table=CASE_TBL), then migrate forwards and backwards
+  autodetected ops: ['Rename model Thing to ThingRenamed', 'Rename table for thingrenamed to CASE_TBL']
+  tables: ['case_tbl', 'case_tbl_others']
+  through cols: ['id', 'thing_id', 'other_id']
+  ThingRenamed.others.add/all -> OperationalError: table CASE_TBL_others has no column named thingrenamed_id
+  after unapply through cols: ['id', 'thing_id', 'other_id']
+[D] SWE-ABS test setup: RenameModel.database_forwards called directly with a hand-edited to_state whose db_table is CASE_TBL
+  through cols: ['id', 'thingrenamed_id', 'other_id']
+  ThingRenamed.others.add/all -> OK [1]
+=== tree 14999-P03
+[A] reviewer defect: Foo(db_table=foo_table, others=M2M(Other)) RenameModel Foo->Bar via Migration.apply
+  through cols: ['id', 'foo_id', 'other_id']
+  Bar.others.add/all -> OperationalError: table foo_table_others has no column named bar_id
+[B] Target(db_table=target_tbl) with Referrer.tgt FK and Holder.targets M2M; RenameModel Target->TargetRenamed
+  through cols: ['id', 'holder_id', 'target_id']
+  Referrer FK create/filter -> OK 1
+  Holder.targets.add/all -> OperationalError: table pb_holder_targets has no column named targetrenamed_id
+[C] public path for a case-only db_table change: autodetector on Thing(db_table=case_tbl) -> ThingRenamed(db_table=CASE_TBL), then migrate forwards and backwards
+  autodetected ops: ['Rename model Thing to ThingRenamed', 'Rename table for thingrenamed to CASE_TBL']
+  tables: ['case_tbl', 'case_tbl_others']
+  through cols: ['id', 'thing_id', 'other_id']
+  ThingRenamed.others.add/all -> OperationalError: table CASE_TBL_others has no column named thingrenamed_id
+  after unapply through cols: ['id', 'thing_id', 'other_id']
+[D] SWE-ABS test setup: RenameModel.database_forwards called directly with a hand-edited to_state whose db_table is CASE_TBL
+  through cols: ['id', 'thingrenamed_id', 'other_id']
+  ThingRenamed.others.add/all -> OK [1]
+=== tree 14999-W02
+[A] reviewer defect: Foo(db_table=foo_table, others=M2M(Other)) RenameModel Foo->Bar via Migration.apply
+  through cols: ['id', 'foo_id', 'other_id']
+  Bar.others.add/all -> OperationalError: table foo_table_others has no column named bar_id
+[B] Target(db_table=target_tbl) with Referrer.tgt FK and Holder.targets M2M; RenameModel Target->TargetRenamed
+  through cols: ['id', 'holder_id', 'target_id']
+  Referrer FK create/filter -> OK 1
+  Holder.targets.add/all -> OperationalError: table pb_holder_targets has no column named targetrenamed_id
+[C] public path for a case-only db_table change: autodetector on Thing(db_table=case_tbl) -> ThingRenamed(db_table=CASE_TBL), then migrate forwards and backwards
+  autodetected ops: ['Rename model Thing to ThingRenamed', 'Rename table for thingrenamed to CASE_TBL']
+  tables: ['case_tbl', 'case_tbl_others']
+  through cols: ['id', 'thing_id', 'other_id']
+  ThingRenamed.others.add/all -> OperationalError: table CASE_TBL_others has no column named thingrenamed_id
+  after unapply through cols: ['id', 'thing_id', 'other_id']
+[D] SWE-ABS test setup: RenameModel.database_forwards called directly with a hand-edited to_state whose db_table is CASE_TBL
+  through cols: ['id', 'thing_id', 'other_id']
+  ThingRenamed.others.add/all -> OperationalError: table CASE_TBL2_others has no column named thingrenamed_id

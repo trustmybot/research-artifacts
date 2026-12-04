@@ -1,0 +1,82 @@
+### tree=<tmp>/base-runs/W22/base labels=decorators
+test_preserves_basic_wrapper_assignments_single_decorator (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... FAIL
+test_preserves_wrapper_assignments_with_multiple_decorators (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... FAIL
+test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... FAIL
+test_wrapper_assignments_available_in_exception_handling (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests) ... FAIL
+test_cache_control_decorator_http_request (decorators.tests.CacheControlDecoratorTest) ... ok
+test_argumented (decorators.tests.MethodDecoratorTests) ... ok
+test_bad_iterable (decorators.tests.MethodDecoratorTests) ... ok
+test_class_decoration (decorators.tests.MethodDecoratorTests)
+@method_decorator can be used to decorate a class and its methods. ... ok
+test_descriptors (decorators.tests.MethodDecoratorTests) ... ok
+test_invalid_method_name_to_decorate (decorators.tests.MethodDecoratorTests)
+@method_decorator on a nonexistent method raises an error. ... ok
+test_invalid_non_callable_attribute_decoration (decorators.tests.MethodDecoratorTests)
+@method_decorator on a non-callable attribute raises an error. ... ok
+test_new_attribute (decorators.tests.MethodDecoratorTests)
+A decorator that sets a new attribute on the method. ... ok
+test_preserve_attributes (decorators.tests.MethodDecoratorTests) ... ok
+test_preserve_signature (decorators.tests.MethodDecoratorTests) ... ok
+test_tuple_of_decorators (decorators.tests.MethodDecoratorTests)
+@method_decorator can accept a tuple of decorators. ... ok
+test_never_cache_decorator (decorators.tests.NeverCacheDecoratorTest) ... ok
+test_never_cache_decorator_http_request (decorators.tests.NeverCacheDecoratorTest) ... ok
+test_attributes (decorators.tests.DecoratorsTest)
+Built-in decorators set certain attributes of the wrapped function. ... ok
+test_cache_page (decorators.tests.DecoratorsTest) ... ok
+test_require_safe_accepts_only_safe_methods (decorators.tests.DecoratorsTest)
+Test for the require_safe decorator. ... ok
+test_user_passes_test_composition (decorators.tests.DecoratorsTest)
+The user_passes_test decorator can be applied multiple times (#9474). ... ok
+test_deny_decorator (decorators.tests.XFrameOptionsDecoratorsTests)
+Ensures @xframe_options_deny properly sets the X-Frame-Options header. ... ok
+test_exempt_decorator (decorators.tests.XFrameOptionsDecoratorsTests)
+Ensures @xframe_options_exempt properly instructs the ... ok
+test_sameorigin_decorator (decorators.tests.XFrameOptionsDecoratorsTests)
+Ensures @xframe_options_sameorigin properly sets the X-Frame-Options ... ok
+
+======================================================================
+FAIL: test_preserves_basic_wrapper_assignments_single_decorator (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W22/base/tests/decorators/test_method_decorator_wrapper_assignments.py", line 31, in test_preserves_basic_wrapper_assignments_single_decorator
+    self.assertEqual(captured[0]['name'], 'method')
+AssertionError: None != 'method'
+
+======================================================================
+FAIL: test_preserves_wrapper_assignments_with_multiple_decorators (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W22/base/tests/decorators/test_method_decorator_wrapper_assignments.py", line 69, in test_preserves_wrapper_assignments_with_multiple_decorators
+    self.assertEqual(captured1[0]['name'], 'method')
+AssertionError: 'inner' != 'method'
+- inner
++ method
+
+
+======================================================================
+FAIL: test_wrapped_attribute_points_to_original_method (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W22/base/tests/decorators/test_method_decorator_wrapper_assignments.py", line 116, in test_wrapped_attribute_points_to_original_method
+    self.assertEqual(captured_wrapped_name, 'method')
+AssertionError: None != 'method'
+
+======================================================================
+FAIL: test_wrapper_assignments_available_in_exception_handling (decorators.test_method_decorator_wrapper_assignments.MethodDecoratorWrapperAssignmentsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W22/base/tests/decorators/test_method_decorator_wrapper_assignments.py", line 95, in test_wrapper_assignments_available_in_exception_handling
+    self.assertEqual(captured.get('name'), 'method')
+AssertionError: None != 'method'
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+FAILED (failures=4)
+Testing against Django installed in '<tmp>/base-runs/W22/base/django'
+Importing application decorators
+Found 24 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1

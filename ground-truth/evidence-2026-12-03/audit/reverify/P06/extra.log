@@ -1,0 +1,10 @@
+=== tree 11999/gold
+property override get_s_display                              'prop'
+mixin listed after models.Model                              'mixin-after'
+falsy callable override                                      'falsy-callable'
+two fields, override one: a / b                              ('A!', 'two')
+=== tree 11999/P06
+property override get_s_display                              'prop'
+mixin listed after models.Model                              'mixin-after'
+falsy callable override                                      'Ay'
+two fields, override one: a / b                              ('A!', 'two')

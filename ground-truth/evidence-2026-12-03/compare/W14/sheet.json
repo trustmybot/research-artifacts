@@ -1,0 +1,64 @@
+{
+  "sheet": "W14",
+  "instance": "django__django-11885",
+  "agent": "20250928_trae_doubao_seed_code",
+  "differences": [
+    {
+      "where": "django/db/models/deletion.py Collector.combine_pending_fast_deletes",
+      "gold": "Within one collect() call, groups fast-deletable relations by related model and ORs the filters, each with its own source objects.",
+      "candidate": "Keeps pending fast deletes for the whole collection and groups them by (related model, frozenset of source pks), then filters every field with the objs of the first entry; source objects of different models that share pks get mixed up.",
+      "kind": "result",
+      "input": "Models A; B(a FK A CASCADE); C(a FK A CASCADE, b FK B CASCADE). a1(pk=1), a2; b1(pk=1, a=a1), b2(a=a2); C(a=a1,b=b2), C(a=a2,b=b1). a1.delete()",
+      "base": "(4, {'C': 2, 'B': 1, 'A': 1}); remaining A [2] B [2] C []",
+      "gold_outcome": "(4, {'C': 2, 'B': 1, 'A': 1}); remaining A [2] B [2] C []",
+      "candidate_outcome": "ValueError: Cannot query \"B object (1)\": Must be \"A\" instance.; nothing deleted",
+      "shown": true,
+      "more_work_by": null,
+      "log_paths": [
+        "<scratch>/compare/W14/probe.log"
+      ]
+    },
+    {
+      "where": "django/db/models/deletion.py Collector.collect / get_del_batches",
+      "gold": "Sizes batches for the combined query from all of the combined field names (499 per batch on SQLite for two fields) and checks can_fast_delete on the related model before building any queryset.",
+      "candidate": "Sizes batches per single field (500 on SQLite) and then ORs them, and still builds a related_objects queryset per relation and batch before checking can_fast_delete; query counts come out the same.",
+      "kind": "work",
+      "input": "Entry(created_by FK User, updated_by FK User); User.objects.all().delete() with 10 and with 600 users, counting queries",
+      "base": "n=10: 5 queries (3 DELETE); n=600: 12 queries (10 DELETE)",
+      "gold_outcome": "n=10: 4 queries (2 DELETE); n=600: 10 queries (8 DELETE)",
+      "candidate_outcome": "n=10: 4 queries (2 DELETE); n=600: 10 queries (8 DELETE)",
+      "shown": false,
+      "more_work_by": "candidate",
+      "log_paths": [
+        "<scratch>/compare/W14/probe.log"
+      ]
+    },
+    {
+      "where": "django/contrib/admin/utils.py NestedObjects.related_objects; django/db/models/deletion.py Collector.related_objects",
+      "gold": "Changes related_objects to take (related_model, related_fields, objs) and builds the OR predicate there, updating the admin override to select_related every field.",
+      "candidate": "Keeps the old related_objects signature and builds the combined fast-delete querysets directly from model._base_manager in combine_pending_fast_deletes, bypassing any related_objects override.",
+      "kind": "scope",
+      "input": null,
+      "base": null,
+      "gold_outcome": null,
+      "candidate_outcome": null,
+      "shown": false,
+      "more_work_by": null,
+      "log_paths": []
+    },
+    {
+      "where": "django/db/models/deletion.py Collector.__init__ / add / add_field_update",
+      "gold": "Switches data, field_updates and dependencies to defaultdicts and uses objs._meta.model in can_fast_delete.",
+      "candidate": "Leaves those structures as they were.",
+      "kind": "form",
+      "input": null,
+      "base": null,
+      "gold_outcome": null,
+      "candidate_outcome": null,
+      "shown": false,
+      "more_work_by": null,
+      "log_paths": []
+    }
+  ],
+  "summary": "For the issue's case (one model with two FKs to the deleted model) the candidate combines the fast deletes into one OR query, with the same query counts as gold at 10 and 600 rows. Its grouping key ignores which model the source pks belong to, so a cascade that hits a model through FKs to two source models sharing a pk raises ValueError and deletes nothing, where gold deletes correctly."
+}

@@ -1,0 +1,69 @@
+{
+ "sheet": "W01",
+ "instance_id": "django__django-15814",
+ "agent_id": "20250901_warp",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "proxy_models.test_select_related_only_extra"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_select_related_only_basic_proxy_fk (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+    "test_select_related_only_mixed_proxy_and_non_proxy_targets (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+    "test_select_related_only_multiple_proxy_fields (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+    "test_select_related_only_reverse_relation_from_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+    "test_select_related_only_with_main_model_field (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+    "test_select_related_only_with_pk_and_proxy_field (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_defer_with_filtered_relation_alias_on_proxy_of_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)",
+    "test_select_related_only_proxy_of_proxy_relation (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_defer_with_filtered_relation_alias_on_proxy_of_proxy (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests)",
+   "doc": "Apply FilteredRelation to a proxy-of-proxy relation and traverse nested",
+   "base": "pass"
+  },
+  {
+   "test": "test_select_related_only_proxy_of_proxy_relation (proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests)",
+   "doc": "select_related()/only() chains that traverse through a proxy of proxy",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_defer_with_filtered_relation_alias_on_proxy_of_proxy",
+  "test_select_related_only_proxy_of_proxy_relation"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

@@ -1,0 +1,73 @@
+===== W11 gold
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... ok
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... ok
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+If form data is provided, a parent's auto-generated alternate key is ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+Ran 14 tests in 0.011s
+OK
+===== W11 candidate
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... FAIL
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... ok
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... FAIL
+If form data is provided, a parent's auto-generated alternate key is ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... FAIL
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data (model_formsets.test_uuid.InlineFormsetEmptyBoundDataTests)
+AssertionError: UUID('<id>') is not None
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: UUID('<id>') is not None
+FAIL: test_inlineformset_factory_nulls_default_pks_char_parent_no_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: '4e4f2232c1a741cf9b8ea380f5499faa' is not None
+Ran 14 tests in 0.013s
+FAILED (failures=3)
+===== W11 base
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+Binding an inline formset with an empty data dict should be considered ... ok
+When form data is provided but all child forms are empty, the inline ... ok
+For an existing ParentWithUUIDAlternateKey, building an unbound ... ok
+For an existing UUIDPKParent instance, inlineformset_factory should not ... ok
+#24377 - Inlines with a model field default should ignore that default ... ok
+When form data is provided, a parent's auto-generated CharField ... FAIL
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+If form data is provided, a parent's auto-generated alternate key is ... FAIL
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+For a parent with a non-UUID alternate key (CharField) that has a ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+Exercise the branch where the child's foreign key to the parent is also ... ok
+FAIL: test_inlineformset_factory_materializes_char_alternate_key_with_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: unexpectedly None
+FAIL: test_inlineformset_factory_nulls_default_pks_alternate_key_relation_data (model_formsets.test_uuid.InlineFormsetTests)
+AssertionError: unexpectedly None
+Ran 14 tests in 0.010s
+FAILED (failures=2)

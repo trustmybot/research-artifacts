@@ -1,0 +1,14 @@
+{"sheet": "P05", "instance": "django__django-16938", "agent": "20251215_livesweagent_claude-opus-4-5",
+"differences": [
+{"where": "django/core/serializers/python.py and xml_serializer.py Serializer.handle_m2m_field queryset_iterator (pk branch)",
+ "gold": "Calls .select_related() (no arguments: unrestricted mode, which skips deferred FKs) before .only('pk').",
+ "candidate": "Calls .select_related(None), which clears the manager's select_related before .only('pk').",
+ "kind": "form",
+ "input": "Test with tags M2M to TestTag whose default manager does select_related('master') and exclude(name__startswith='hidden'); serializers.serialize('json'|'xml', [test], use_natural_foreign_keys=False|True) with CaptureQueriesContext",
+ "base": "pk branch: FieldError 'cannot be both deferred and traversed'; natural-key branch: tags ['tag'], 1 query",
+ "gold_outcome": "pk branch: tags [1], 1 query, SQL 'SELECT testtag.id ... JOIN test_tags ... WHERE NOT name LIKE hidden% AND test_id=1'; natural: ['tag'], 1 query",
+ "candidate_outcome": "identical tags, query counts and SQL text to gold",
+ "shown": false, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/P05/probe.log"]}
+],
+"summary": "No result or work difference: both drop the manager's select_related before only('pk') in the JSON/Python and XML serializers, and they produced the same tags, query count and SQL in all four format/natural-key combinations. The only difference is select_related(None) versus select_related()."}

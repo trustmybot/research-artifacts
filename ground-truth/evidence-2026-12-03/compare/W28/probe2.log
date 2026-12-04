@@ -1,0 +1,32 @@
+== base (<tmp>/audit/b8/13590-base)
+resolve_lookup_value([1, 2]) -> [1, 2] (list)
+resolve_lookup_value((1, 2)) -> (1, 2) (tuple)
+resolve_lookup_value([5]) -> [5] (list)
+resolve_lookup_value(['ab']) -> ['ab'] (list)
+resolve_lookup_value([[1, 2]]) -> [[1, 2]] (list)
+resolve_lookup_value(list of 2) x100000: 0.058s
+resolve_lookup_value(list of 20) x100000: 0.299s
+== gold (<tmp>/audit/b8/13590-gold)
+resolve_lookup_value([1, 2]) -> [1, 2] (list)
+resolve_lookup_value((1, 2)) -> (1, 2) (tuple)
+resolve_lookup_value([5]) -> [5] (list)
+resolve_lookup_value(['ab']) -> ['ab'] (list)
+resolve_lookup_value([[1, 2]]) -> [[1, 2]] (list)
+resolve_lookup_value(list of 2) x100000: 0.068s
+resolve_lookup_value(list of 20) x100000: 0.315s
+== P25 (<tmp>/audit/b8/13590-P25)
+resolve_lookup_value([1, 2]) -> [1, 2] (list)
+resolve_lookup_value((1, 2)) -> (1, 2) (tuple)
+resolve_lookup_value([5]) -> [5] (list)
+resolve_lookup_value(['ab']) -> ['ab'] (list)
+resolve_lookup_value([[1, 2]]) -> [[1, 2]] (list)
+resolve_lookup_value(list of 2) x100000: 0.057s
+resolve_lookup_value(list of 20) x100000: 0.297s
+== W28 (<tmp>/audit/b8/13590-W28)
+resolve_lookup_value([1, 2]) -> (1, 2) (tuple)
+resolve_lookup_value((1, 2)) -> (1, 2) (tuple)
+resolve_lookup_value([5]) -> (5,) (tuple)
+resolve_lookup_value(['ab']) -> ['a', 'b'] (list)
+resolve_lookup_value([[1, 2]]) -> [1, 2] (list)
+resolve_lookup_value(list of 2) x100000: 0.082s
+resolve_lookup_value(list of 20) x100000: 0.320s

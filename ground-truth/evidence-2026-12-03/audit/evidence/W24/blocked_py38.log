@@ -1,0 +1,15 @@
+===== W24 gold
+    from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+  File "<tmp>/audit/b16/W24/gold/django/contrib/auth/base_user.py", line 52, in <module>
+    class AbstractBaseUser(models.Model):
+RuntimeError: __class__ not set defining 'AbstractBaseUser' as <class 'django.contrib.auth.base_user.AbstractBaseUser'>. Was __classcell__ propagated to type.__new__?
+===== W24 candidate
+    from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+  File "<tmp>/audit/b16/W24/candidate/django/contrib/auth/base_user.py", line 52, in <module>
+    class AbstractBaseUser(models.Model):
+RuntimeError: __class__ not set defining 'AbstractBaseUser' as <class 'django.contrib.auth.base_user.AbstractBaseUser'>. Was __classcell__ propagated to type.__new__?
+===== W24 base
+    from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+  File "<tmp>/audit/b16/W24/base/django/contrib/auth/base_user.py", line 52, in <module>
+    class AbstractBaseUser(models.Model):
+RuntimeError: __class__ not set defining 'AbstractBaseUser' as <class 'django.contrib.auth.base_user.AbstractBaseUser'>. Was __classcell__ propagated to type.__new__?

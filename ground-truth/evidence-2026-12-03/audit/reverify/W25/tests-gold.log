@@ -1,0 +1,32 @@
+### W25-gold: template_tests.filter_tests.test_floatformat_decimal_precision_extended template_tests.filter_tests.test_floatformat
+test_decimal_long_fraction_no_precision_loss (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_decimal_scientific_notation_small_number (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_decimal_string_input_precision (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_grouping_with_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_infinite_values_return_input_val (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_negative_values_and_fixed_precision (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_non_integer_arg_returns_input_val (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_object_with_str_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_rounding_half_up_on_decimal (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests) ... ok
+test_decimal_more_than_28_fractional_digits_preserved (template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionHighPrecisionTests) ... ok
+test_floatformat01 (template_tests.filter_tests.test_floatformat.FloatformatTests) ... ok
+test_floatformat02 (template_tests.filter_tests.test_floatformat.FloatformatTests) ... ok
+test_float_dunder_method (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_force_grouping (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_low_decimal_precision (template_tests.filter_tests.test_floatformat.FunctionTests)
+#15789 ... ok
+test_negative_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.017s
+
+OK
+Testing against Django installed in '<tmp>/audit/b14/trees/W25-gold/django'
+Importing application template_tests
+Found 20 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).

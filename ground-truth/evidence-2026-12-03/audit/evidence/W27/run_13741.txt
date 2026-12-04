@@ -1,0 +1,45 @@
+built <tmp>/audit/b8/13741-gold from d746f28949c009251a8741ba03d156964050717f + <tmp>/audit/b8/pk13741/gold_patch.txt <tmp>/audit/b8/pk13741/abs_test_patch.txt
+built <tmp>/audit/b8/13741-W27 from d746f28949c009251a8741ba03d156964050717f + <tmp>/audit/b8/pk13741/candidate_patch.txt <tmp>/audit/b8/pk13741/abs_test_patch.txt
+=================== gold: SWE-ABS file
+ok
+test_password_field_disabled_and_ignores_tampering_unusable_password (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldInUserChangeFormTests) ... ok
+test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+test_default_disabled_true (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+test_has_changed_false_when_disabled_even_if_values_differ (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+test_standalone_form_ignores_tampered_post_and_reports_no_change (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+Ran 6 tests in 0.006s
+OK
+=================== gold: auth_tests + admin_views summary
+Ran 576 tests in 7.291s
+OK
+=================== gold: probe
+disabled=False has_changed('initial','tampered')             True
+disabled=False has_changed('same','same')                    False
+default has_changed('a','b')                                 False
+ModelForm disabled=False, POST new password: valid/changed   (True, ['password'], True, 'newhash')
+modelformset disabled=False, POST new password, save()       {'valid': True, 'saved_count': 1, 'stored_is_new': True, 'stored_unchanged': False}
+UserChangeForm default, tampered password                    (True, None, True, ['is_active', 'date_joined'])
+custom form w/o clean_password keeps hash on tamper          True
+=================== W27: SWE-ABS file
+test_password_field_disabled_and_ignores_tampering (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldInUserChangeFormTests) ... ok
+test_password_field_disabled_and_ignores_tampering_unusable_password (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldInUserChangeFormTests) ... ok
+test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... FAIL
+test_default_disabled_true (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+test_has_changed_false_when_disabled_even_if_values_differ (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+test_standalone_form_ignores_tampered_post_and_reports_no_change (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests) ... ok
+FAIL: test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)
+AssertionError: False is not true
+Ran 6 tests in 0.007s
+FAILED (failures=1)
+=================== W27: auth_tests + admin_views summary
+FAIL: test_can_override_disabled_false (auth_tests.test_readonly_password_disabled.ReadOnlyPasswordHashFieldDisabledUnitTests)
+Ran 576 tests in 7.086s
+FAILED (failures=1)
+=================== W27: probe
+disabled=False has_changed('initial','tampered')             False
+disabled=False has_changed('same','same')                    False
+default has_changed('a','b')                                 False
+ModelForm disabled=False, POST new password: valid/changed   (True, [], False, 'newhash')
+modelformset disabled=False, POST new password, save()       {'valid': True, 'saved_count': 0, 'stored_is_new': False, 'stored_unchanged': True}
+UserChangeForm default, tampered password                    (True, None, True, ['is_active', 'date_joined'])
+custom form w/o clean_password keeps hash on tamper          True

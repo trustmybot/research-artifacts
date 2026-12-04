@@ -1,0 +1,24 @@
+######## base (<tmp>/audit/b5/trees/W07-base)
+1 issue: same app
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['CreateModel:Book', 'RemoveField:title']
+2 subclass in another app
+   app 0002_remove_readable_title deps [('app', '0001_initial')] ops ['RemoveField:title']
+   other 0002_book deps [('app', '0002_remove_readable_title'), ('other', '0001_initial')] ops ['CreateModel:Book']
+3 same app plus an unrelated new model
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['CreateModel:Author', 'CreateModel:Book', 'RemoveField:title']
+######## gold (<tmp>/audit/b5/trees/W07-gold)
+1 issue: same app
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['RemoveField:title', 'CreateModel:Book']
+2 subclass in another app
+   app 0002_remove_readable_title deps [('app', '0001_initial')] ops ['RemoveField:title']
+   other 0002_book deps [('app', '0002_remove_readable_title'), ('other', '0001_initial')] ops ['CreateModel:Book']
+3 same app plus an unrelated new model
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['CreateModel:Author', 'RemoveField:title', 'CreateModel:Book']
+######## candidate (<tmp>/audit/b5/trees/W07-candidate)
+1 issue: same app
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['RemoveField:title', 'CreateModel:Book']
+2 subclass in another app
+   app 0002_remove_readable_title deps [('app', '0001_initial'), ('other', '0001_initial')] ops ['RemoveField:title']
+   other 0002_book deps [('app', '0002_remove_readable_title'), ('other', '0001_initial')] ops ['CreateModel:Book']
+3 same app plus an unrelated new model
+   app 0002_auto_20261203_1154 deps [('app', '0001_initial')] ops ['RemoveField:title', 'CreateModel:Author', 'CreateModel:Book']

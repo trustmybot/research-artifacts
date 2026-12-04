@@ -1,0 +1,49 @@
+{
+ "sheet": "P05",
+ "instance_id": "django__django-16938",
+ "agent_id": "20251215_livesweagent_claude-opus-4-5",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "serializers.test_m2m_select_related_manager"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_m2m_query_only_pk_selected_despite_manager_select_related (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests)",
+    "test_serialize_m2m_with_select_related_manager_no_error (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests)",
+    "test_serializer_m2m_queryset_select_related_arguments_preserved (serializers.test_m2m_select_related_manager.M2MSerializeSelectRelatedManagerTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

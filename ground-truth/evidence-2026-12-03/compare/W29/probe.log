@@ -1,0 +1,22 @@
+== base (<tmp>/audit/b9/trees/13809-base)
+usage: manage.py runserver [-h] [--ipv6] [--nothreading] [--noreload]
+                           [--version] [-v {0,1,2,3}] [--settings SETTINGS]
+                           [--pythonpath PYTHONPATH] [--traceback]
+                           [--no-color] [--force-color]
+                           [addrport]
+manage.py runserver: error: unrecognized arguments: --skip-checks
+manage.py runserver --noreload: system-checks-msg=True unapplied-migrations-msg=True
+manage.py runserver --noreload --skip-checks: error SystemExit: 2
+Command.inner_run() with options lacking skip_checks: ok, checks message=True
+== gold (<tmp>/audit/b9/trees/13809-gold)
+manage.py runserver --noreload: system-checks-msg=True unapplied-migrations-msg=True
+manage.py runserver --noreload --skip-checks: system-checks-msg=False unapplied-migrations-msg=True
+Command.inner_run() with options lacking skip_checks: KeyError 'skip_checks'
+== P23 (<tmp>/audit/b9/trees/13809-P23)
+manage.py runserver --noreload: system-checks-msg=True unapplied-migrations-msg=True
+manage.py runserver --noreload --skip-checks: system-checks-msg=False unapplied-migrations-msg=True
+Command.inner_run() with options lacking skip_checks: ok, checks message=True
+== W29 (<tmp>/audit/b9/trees/13809-W29)
+manage.py runserver --noreload: system-checks-msg=True unapplied-migrations-msg=True
+manage.py runserver --noreload --skip-checks: system-checks-msg=False unapplied-migrations-msg=False
+Command.inner_run() with options lacking skip_checks: ok, checks message=True

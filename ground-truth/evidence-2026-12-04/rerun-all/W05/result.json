@@ -1,0 +1,62 @@
+{
+ "sheet": "W05",
+ "instance_id": "django__django-11333",
+ "agent_id": "20250522_tools_claude-4-sonnet",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "urlpatterns.test_resolver_cache"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with patch -p1",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_clear_url_caches_resets_resolver_identity (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "test_default_resolver_changes_when_root_urlconf_changes (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "test_falsy_non_none_urlconf_values_are_distinct_cache_keys (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "test_get_resolver_with_get_urlconf_before_set_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "test_resolver_cache_default__root_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+    "test_resolver_cache_explicit_none_equals_default_and_root (urlpatterns.test_resolver_cache.ResolverCacheTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_thread_local_urlconf_different_from_root"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

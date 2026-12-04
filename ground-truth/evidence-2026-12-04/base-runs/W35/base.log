@@ -1,0 +1,85 @@
+### tree=<tmp>/base-runs/W35/base labels=model_fields.test_field_ordering_equality
+test_abstract_inherited_fields (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+Field instances from abstract models are not equal across different ... FAIL
+test_eq_true_for_same_field_instance (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+__eq__ should return True when comparing two references to the same ... ok
+test_eq_with_non_field_returns_not_equal (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+__eq__ should return NotImplemented for non-Field types, which Python ... ok
+test_model_name_ordering_when_app_label_equal_and_counters_equal (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+With equal creation_counters and identical app_label, fields are ordered ... FAIL
+test_no_model_field_vs_model_field_with_equal_creation_counter (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+If creation_counters are equal but only one field has a model attribute, ... FAIL
+test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+With equal creation_counters, ordering must be by (app_label, model_name). ... FAIL
+test_ordering_prefers_app_label_when_models_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+When creation_counters are equal and both fields have a model, __lt__ ... FAIL
+test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+When two models across different apps share the same class name and ... FAIL
+test_total_ordering_respects_creation_counter_first (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+For fields with different creation_counters, ordering should be driven ... ok
+test_unbound_fields_both_no_model_equal_counters (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+When both fields have no model and equal creation_counters, __lt__ ... ok
+
+======================================================================
+FAIL: test_abstract_inherited_fields (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+Field instances from abstract models are not equal across different
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 29, in test_abstract_inherited_fields
+    self.assertNotEqual(abstract_model_field, inherit1_model_field)
+AssertionError: <django.db.models.fields.IntegerField: field> == <django.db.models.fields.IntegerField: field>
+
+======================================================================
+FAIL: test_model_name_ordering_when_app_label_equal_and_counters_equal (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+With equal creation_counters and identical app_label, fields are ordered
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 181, in test_model_name_ordering_when_app_label_equal_and_counters_equal
+    self.assertLess(f_alpha, f_beta)
+AssertionError: <django.db.models.fields.IntegerField: v> not less than <django.db.models.fields.IntegerField: v>
+
+======================================================================
+FAIL: test_no_model_field_vs_model_field_with_equal_creation_counter (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+If creation_counters are equal but only one field has a model attribute,
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 116, in test_no_model_field_vs_model_field_with_equal_creation_counter
+    self.assertNotEqual(f_free, f_bound)
+AssertionError: <django.db.models.fields.IntegerField> == <django.db.models.fields.IntegerField: bound>
+
+======================================================================
+FAIL: test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+With equal creation_counters, ordering must be by (app_label, model_name).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 287, in test_ordering_prefers_app_label_even_when_model_name_order_is_opposite
+    self.assertLess(f_aaa, f_zzz)
+AssertionError: <django.db.models.fields.IntegerField: fld> not less than <django.db.models.fields.IntegerField: fld>
+
+======================================================================
+FAIL: test_ordering_prefers_app_label_when_models_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+When creation_counters are equal and both fields have a model, __lt__
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 89, in test_ordering_prefers_app_label_when_models_differ
+    self.assertNotEqual(f_aaa, f_zzz)
+AssertionError: <django.db.models.fields.IntegerField: shared> == <django.db.models.fields.IntegerField: shared>
+
+======================================================================
+FAIL: test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+When two models across different apps share the same class name and
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W35/base/tests/model_fields/test_field_ordering_equality.py", line 241, in test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ
+    self.assertNotEqual(f_aaa, f_zzz)
+AssertionError: <django.db.models.fields.IntegerField: shared> == <django.db.models.fields.IntegerField: shared>
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+FAILED (failures=6)
+Testing against Django installed in '<tmp>/base-runs/W35/base/django'
+Importing application model_fields
+Skipping setup of unused database(s): default, other.
+System check identified no issues (3 silenced).
+### exit=1

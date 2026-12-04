@@ -1,0 +1,12 @@
+=== tree W07-gold
+library 0002_remove_readable_title deps= [('library', '0001_initial')] ops= ['RemoveField']
+store 0001_initial deps= [('library', '0002_remove_readable_title')] ops= ['CreateModel']
+plan: [('library', '0001_initial'), ('library', '0002_remove_readable_title'), ('store', '0001_initial')]
+=== tree W07-candidate
+library 0002_remove_readable_title deps= [('store', '__first__'), ('library', '0001_initial')] ops= ['RemoveField']
+store 0001_initial deps= [('library', '0002_remove_readable_title')] ops= ['CreateModel']
+plan error: CircularDependencyError store.0001_initial, library.0002_remove_readable_title
+=== tree W07-base
+library 0002_remove_readable_title deps= [('library', '0001_initial')] ops= ['RemoveField']
+store 0001_initial deps= [('library', '0002_remove_readable_title')] ops= ['CreateModel']
+plan: [('library', '0001_initial'), ('library', '0002_remove_readable_title'), ('store', '0001_initial')]

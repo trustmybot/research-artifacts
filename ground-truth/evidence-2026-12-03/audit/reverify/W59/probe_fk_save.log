@@ -1,0 +1,33 @@
+=== tree 13964-base
+R1 to_field FK, cached parent.name edited (unsaved)          -> stored parent_id='a'
+R2 cached parent.pk changed (unsaved), child saved           -> stored reporter_id=1 (original 1)
+R3 copy related object (pk=None, save), then child.save      -> stored reporter_id=2 (original 2, copy 3)
+R4 explicit FK id assignment after relation cached           -> stored reporter_id=5 (wanted r2=5), a.reporter='r2'
+R5 StrPK(name=None) assigned, then name='' and saved         -> stored parent_id='' (parent row pk '' exists=True)
+P1 issue case: unsaved str-pk parent, pk set later           -> stored parent_id=''
+P2 to_field FK, unsaved parent (name=''), name set later     -> stored parent_id='' (parent name 'tf', parent pk 2); raised IntegrityError: FOREIGN KEY constraint failed
+P3 SWE-ABS decimal 0 -> parent pk changed to 1               -> stored parent_id=Decimal('0')
+P4 plain reassignment to a saved parent                      -> stored reporter_id=7 (r2 7)
+=== exit 0
+=== tree 13964-gold
+R1 to_field FK, cached parent.name edited (unsaved)          -> stored parent_id='a'
+R2 cached parent.pk changed (unsaved), child saved           -> stored reporter_id=1 (original 1)
+R3 copy related object (pk=None, save), then child.save      -> stored reporter_id=2 (original 2, copy 3)
+R4 explicit FK id assignment after relation cached           -> stored reporter_id=5 (wanted r2=5), a.reporter='r2'
+R5 StrPK(name=None) assigned, then name='' and saved         -> stored parent_id='' (parent row pk '' exists=True)
+P1 issue case: unsaved str-pk parent, pk set later           -> stored parent_id='foo'
+P2 to_field FK, unsaved parent (name=''), name set later     -> (no value); raised KeyError: 'parent'
+P3 SWE-ABS decimal 0 -> parent pk changed to 1               -> stored parent_id=Decimal('0')
+P4 plain reassignment to a saved parent                      -> stored reporter_id=7 (r2 7)
+=== exit 0
+=== tree 13964-W59
+R1 to_field FK, cached parent.name edited (unsaved)          -> stored parent_id='b'; raised IntegrityError: FOREIGN KEY constraint failed
+R2 cached parent.pk changed (unsaved), child saved           -> stored reporter_id=9999 (original 1); raised IntegrityError: FOREIGN KEY constraint failed
+R3 copy related object (pk=None, save), then child.save      -> stored reporter_id=2 (original 1, copy 2)
+R4 explicit FK id assignment after relation cached           -> stored reporter_id=4 (wanted r2=4), a.reporter='r2'
+R5 StrPK(name=None) assigned, then name='' and saved         -> stored parent_id=None (parent row pk '' exists=True)
+P1 issue case: unsaved str-pk parent, pk set later           -> stored parent_id='foo'
+P2 to_field FK, unsaved parent (name=''), name set later     -> stored parent_id='tf' (parent name 'tf', parent pk 1)
+P3 SWE-ABS decimal 0 -> parent pk changed to 1               -> stored parent_id=Decimal('1')
+P4 plain reassignment to a saved parent                      -> stored reporter_id=6 (r2 6)
+=== exit 0

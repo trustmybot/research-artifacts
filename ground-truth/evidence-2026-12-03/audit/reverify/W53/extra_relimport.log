@@ -1,0 +1,9 @@
+=== tree 13837-base
+ARGS ["<py>", "-Wignore", "<tmp>/w53rel.c2qTvO/relpkg/cli.py", "runserver"]
+child rc 1 out  err ['ImportError: attempted relative import with no known parent package']
+=== tree 13837-gold
+ARGS ["<py>", "-Wignore", "-m", "relpkg", "runserver"]
+child rc 0 out CHILD ran relpkg.__main__ (not cli) err []
+=== tree 13837-W53
+ARGS ["<py>", "-Wignore", "<tmp>/w53rel.NxjUBG/relpkg/cli.py", "runserver"]
+child rc 1 out  err ['ImportError: attempted relative import with no known parent package']

@@ -1,0 +1,512 @@
+
+################ SWE-ABS aggregation.test_random_group_by on gold
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_add_implementation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_alias (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_in_order_by (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_multi_join (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_exists_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_basic (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer_select_related (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_m2m (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_ordering (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_over_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_list (aggregation.tests.AggregateTestCase) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_annotation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_avg_decimal_field (aggregation.tests.AggregateTestCase) ... ok
+test_avg_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase) ... ok
+test_complex_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_count (aggregation.tests.AggregateTestCase) ... ok
+test_count_distinct_expression (aggregation.tests.AggregateTestCase) ... ok
+test_count_star (aggregation.tests.AggregateTestCase) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase) ... ok
+test_distinct_on_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_empty_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_even_more_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_expression_on_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_filter_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_filtering (aggregation.tests.AggregateTestCase) ... ok
+test_fkey_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_multi_arg_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_multiple_aggregates (aggregation.tests.AggregateTestCase) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase) ... ok
+test_nonfield_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_related_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_single_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.tests.AggregateTestCase) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_values_annotation_with_expression (aggregation.tests.AggregateTestCase) ... ok
+test_add_implementation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_alias (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_in_order_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_multi_join (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_complex_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_exists_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_basic (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer_select_related (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_m2m (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_over_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_list (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_arguments_must_be_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_decimal_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_backwards_m2m_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_combine_different_types (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_aggregations_require_kwarg (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_distinct_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_star (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_distinct_on_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_empty_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_even_more_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_expression_on_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filter_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filtering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_fkey_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multi_arg_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multiple_aggregates (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_nonfield_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_order_of_precedence (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_function_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_ordering_uses_random_function_in_sql (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_with_related_field_ordering_breaks_grouping_only_due_to_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_related_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_reverse_fkey_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_single_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_values_aggregation_with_random_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_values_annotation_with_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Ran 143 tests in 0.239s
+OK
+
+################ SWE-ABS aggregation.test_random_group_by on W55
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_add_implementation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_alias (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_in_order_by (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_multi_join (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_exists_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_basic (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer_select_related (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_m2m (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_ordering (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_over_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_list (aggregation.tests.AggregateTestCase) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_annotation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_avg_decimal_field (aggregation.tests.AggregateTestCase) ... ok
+test_avg_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase) ... ok
+test_complex_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_count (aggregation.tests.AggregateTestCase) ... ok
+test_count_distinct_expression (aggregation.tests.AggregateTestCase) ... ok
+test_count_star (aggregation.tests.AggregateTestCase) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase) ... ok
+test_distinct_on_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_empty_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_even_more_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_expression_on_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_filter_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_filtering (aggregation.tests.AggregateTestCase) ... ok
+test_fkey_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_multi_arg_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_multiple_aggregates (aggregation.tests.AggregateTestCase) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase) ... ok
+test_nonfield_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_related_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_single_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.tests.AggregateTestCase) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_values_annotation_with_expression (aggregation.tests.AggregateTestCase) ... ok
+test_add_implementation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_alias (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_in_order_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_multi_join (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_complex_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_exists_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_basic (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer_select_related (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_m2m (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_over_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_list (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_arguments_must_be_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_decimal_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_backwards_m2m_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_combine_different_types (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_aggregations_require_kwarg (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_distinct_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_star (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_distinct_on_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_empty_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_even_more_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_expression_on_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filter_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filtering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_fkey_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multi_arg_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multiple_aggregates (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_nonfield_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_order_of_precedence (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_function_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_ordering_uses_random_function_in_sql (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_with_related_field_ordering_breaks_grouping_only_due_to_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_related_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_reverse_fkey_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_single_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_values_aggregation_with_random_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_values_annotation_with_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+AssertionError: Counter({('Peter Norvig', 1): 2, ('Jeffrey Forcier',[182 chars]: 1}) != Counter({('Adrian Holovaty', 1): 1, ('Jacob Kaplan-M[182 chars]: 1})
+AssertionError: 'RAND(' unexpectedly found in ' RAND(), "AGGREGATION_AUTHOR"."ID", "AGGREGATION_AUTHOR"."NAME", "AGGREGATION_AUTHOR"."AGE", "AGGREGATION_AUTHOR"."RATING"' : RAND() must not appear in GROUP BY when alias is allowed.
+AssertionError: 10 != 9
+AssertionError: 'RAND(' unexpectedly found in ' "AGGREGATION_AUTHOR"."ID", "AGGREGATION_AUTHOR"."NAME", "AGGREGATION_AUTHOR"."AGE", "AGGREGATION_AUTHOR"."RATING", RAND()' : RAND() must not appear in GROUP BY.
+Ran 143 tests in 0.197s
+FAILED (failures=4)
+
+################ SWE-ABS aggregation.test_random_group_by on base
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_add_implementation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_alias (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_in_order_by (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_multi_join (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_exists_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.tests.AggregateTestCase) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_basic (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_defer_select_related (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_m2m (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_ordering (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_over_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotate_values_list (aggregation.tests.AggregateTestCase) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_annotation_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase) ... ok
+test_avg_decimal_field (aggregation.tests.AggregateTestCase) ... ok
+test_avg_duration_field (aggregation.tests.AggregateTestCase) ... ok
+test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase) ... ok
+test_complex_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_count (aggregation.tests.AggregateTestCase) ... ok
+test_count_distinct_expression (aggregation.tests.AggregateTestCase) ... ok
+test_count_star (aggregation.tests.AggregateTestCase) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase) ... ok
+test_distinct_on_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_empty_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_even_more_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_expression_on_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_filter_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_filtering (aggregation.tests.AggregateTestCase) ... ok
+test_fkey_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_multi_arg_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_multiple_aggregates (aggregation.tests.AggregateTestCase) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase) ... ok
+test_nonfield_annotation (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_related_aggregate (aggregation.tests.AggregateTestCase) ... ok
+test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase) ... ok
+test_single_aggregate (aggregation.tests.AggregateTestCase) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.tests.AggregateTestCase) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.tests.AggregateTestCase) ... ok
+test_values_annotation_with_expression (aggregation.tests.AggregateTestCase) ... ok
+test_add_implementation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_alias (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_in_order_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_multi_join (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregate_over_complex_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_exists_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_aggregation_order_by_not_selected_annotation_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations are excluded from the GROUP BY if they are ... ok
+test_aggregation_subquery_annotation_exists (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations must be included in the GROUP BY if they use ... ok
+test_aggregation_subquery_annotation_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subquery annotations and external aliases are excluded from the GROUP ... ok
+test_aggregation_subquery_annotation_values_collision (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_basic (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_defer_select_related (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_m2m (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_over_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotate_values_list (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotated_aggregate_over_annotated_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_annotation_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_arguments_must_be_expressions (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_decimal_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_avg_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_backwards_m2m_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_combine_different_types (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_aggregations_require_kwarg (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_complex_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_distinct_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_count_star (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+.dates() returns a distinct set of dates when applied to a ... ok
+test_decimal_max_digits_has_no_effect (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_distinct_on_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_empty_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_even_more_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_expression_on_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filter_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_filtering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_fkey_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Exists annotations are included in the GROUP BY if they are ... ok
+Subquery annotations are included in the GROUP BY if they are ... ok
+An annotation included in values() before an aggregate should be ... ok
+test_more_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multi_arg_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_multiple_aggregates (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+An annotation not included in values() before an aggregate should be ... ok
+test_nonaggregate_aggregation_throws (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_nonfield_annotation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_order_of_precedence (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_function_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_ordering_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_random_ordering_uses_random_function_in_sql (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_random_with_related_field_ordering_breaks_grouping_only_due_to_related_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_related_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_reverse_fkey_annotate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_single_aggregate (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Sum on a distinct() QuerySet should aggregate only the distinct items. ... ok
+test_sum_duration_field (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+Subqueries do not needlessly contain ORDER BY, SELECT FOR UPDATE or ... ok
+Aggregation over sliced queryset works correctly. ... ok
+Doing exclude() on a foreign model after annotate() doesn't crash. ... ok
+test_values_aggregation (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+test_values_aggregation_with_random_ordering (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... FAIL
+test_values_annotation_with_expression (aggregation.test_random_group_by.RandomOrderByAggregationTests) ... ok
+AssertionError: Counter({('Peter Norvig', 1): 2, ('Paul Bissex', 1):[182 chars]: 1}) != Counter({('Adrian Holovaty', 1): 1, ('Jacob Kaplan-M[182 chars]: 1})
+AssertionError: 'RAND(' unexpectedly found in ' RAND(), "AGGREGATION_AUTHOR"."ID", "AGGREGATION_AUTHOR"."NAME", "AGGREGATION_AUTHOR"."AGE", "AGGREGATION_AUTHOR"."RATING"' : RAND() must not appear in GROUP BY when alias is allowed.
+AssertionError: 10 != 9
+AssertionError: 'RAND(' unexpectedly found in ' "AGGREGATION_AUTHOR"."ID", "AGGREGATION_AUTHOR"."NAME", "AGGREGATION_AUTHOR"."AGE", "AGGREGATION_AUTHOR"."RATING", RAND()' : RAND() must not appear in GROUP BY.
+AssertionError: Counter({('Peter Norvig', 1): 2, ('Stuart Russell', [182 chars]: 1}) != Counter({('Adrian Holovaty', 1): 1, ('Jacob Kaplan-M[182 chars]: 1})
+AssertionError: Counter({('Peter Norvig', 1): 2, ('Wesley J. Chun', [182 chars]: 1}) != Counter({('Adrian Holovaty', 1): 1, ('Jacob Kaplan-M[182 chars]: 1})
+AssertionError: 10 != 9
+Ran 143 tests in 0.285s
+FAILED (failures=7)
+
+################ existing suites aggregation aggregation_regress ordering expressions db_functions queries on gold
+Ran 1106 tests in 1.969s
+OK (skipped=32, expected failures=2)
+
+################ existing suites aggregation aggregation_regress ordering expressions db_functions queries on W55
+FAIL: test_random_alias_order_by_does_not_break_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)
+FAIL: test_random_annotation_alias_set_group_by_allows_aliases_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)
+FAIL: test_random_annotation_selected_and_ordered_does_not_break_grouping (aggregation.test_random_group_by.RandomOrderByAggregationTests)
+FAIL: test_random_annotation_with_alias_not_in_group_by (aggregation.test_random_group_by.RandomOrderByAggregationTests)
+Ran 1106 tests in 1.610s
+FAILED (failures=4, skipped=32, expected failures=2)
+
+################ probe_13569.py on base
+issue: order_by('?')                       instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+order_by(Random())                         instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+order_by(Random().desc())                  instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+order_by('?', 'name')                      instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+annotate(rnd=Random()) no order_by         instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=True
+annotate(rnd=Random()).order_by('rnd')     instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+alias(rnd=Random()) order_by(rnd)          instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+order_by(Random() * 2)                     instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+values('id').annotate(rc).order_by('?')    instances=None values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+
+################ probe_13569.py on gold
+issue: order_by('?')                       instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random())                         instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random().desc())                  instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by('?', 'name')                      instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+annotate(rnd=Random()) no order_by         instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+annotate(rnd=Random()).order_by('rnd')     instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+alias(rnd=Random()) order_by(rnd)          instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random() * 2)                     instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+values('id').annotate(rc).order_by('?')    instances=None values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+
+################ probe_13569.py on W55
+issue: order_by('?')                       instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random())                         instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random().desc())                  instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by('?', 'name')                      instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+annotate(rnd=Random()) no order_by         instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=True
+annotate(rnd=Random()).order_by('rnd')     instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=True
+alias(rnd=Random()) order_by(rnd)          instances=[(1, 3), (2, 1)] values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False
+order_by(Random() * 2)                     instances=[(1, 1), (1, 1), (1, 1), (2, 1)] values(id,rc)=[(1, 1), (1, 1), (1, 1), (2, 1)] random-in-group-by=True
+values('id').annotate(rc).order_by('?')    instances=None values(id,rc)=[(1, 3), (2, 1)] random-in-group-by=False

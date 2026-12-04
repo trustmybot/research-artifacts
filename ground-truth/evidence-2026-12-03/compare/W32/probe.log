@@ -1,0 +1,12 @@
+===== W32 base
+["'  '", "'<cwd>'", "'valid_dir'"]
+cwd in dirs: True
+template_changed(cwd/'app.py'): None
+===== W32 gold
+["'  '", "'valid_dir'"]
+cwd in dirs: False
+template_changed(cwd/'app.py'): None
+===== W32 cand
+["'valid_dir'"]
+cwd in dirs: False
+template_changed(cwd/'app.py'): None

@@ -1,0 +1,80 @@
+=== tree 11265-gold
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Nobook'] | expected ['Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice'] | expected ['Alice'] | OK | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC OperationalError: no such column: U5.title | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC OperationalError: no such column: U5.name | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | OK | queries=1
+=== tree 11265-P28
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Nobook'] | expected ['Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice'] | expected ['Alice'] | OK | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC OperationalError: no such column: U5.title | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC OperationalError: no such column: U5.name | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | OK | queries=1
+=== tree 11265-W31
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Alice', 'Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | WRONG | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Alice', 'Nobook'] | expected ['Nobook'] | WRONG | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Alice', 'Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | WRONG | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | ['Echo', 'Poem by Alice', 'The book by Alice'] | expected ['Echo', 'Poem by Alice', 'The book by Alice'] | OK | queries=1
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['Echo', 'Poem by Alice', 'The book by Alice', 'The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | WRONG | queries=1
+=== tree 11265-base
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+FK filter(~Q(br__isnull=True))                                                   | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Nobook']
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Jane']
+FK exclude(br__title=F("name")) [cond state=available]                           | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Jane', 'Nobook']
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+FK exclude(br__isnull=False) [cond editor=eb]                                    | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Nobook']
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Nobook']
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC FieldError: Cannot resolve keyword 'pa' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | EXC FieldError: Cannot resolve keyword 'pa' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred | expected ['The book by Jane A', 'The book by Jane B']

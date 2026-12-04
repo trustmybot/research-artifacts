@@ -1,0 +1,264 @@
+[
+  {
+    "sheet": "P03",
+    "instance": "django__django-14999",
+    "agent": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+    "label_now": "correct",
+    "step_now": "Step 7",
+    "verdict": "step_change",
+    "label_proposed": "correct",
+    "step_proposed": "Step 6",
+    "summary": "The candidate's RenameModel change is the gold change in different words (return before any schema work when old and new db_table are equal); all 125 tests in migrations.test_rename_model_noop_extra and migrations.test_operations pass on both. The reviewer-named defect is real but shared: renaming a model with an explicit db_table through Migration.apply leaves the auto-created M2M column (owned or incoming) under the old model name on gold and on the candidate, so the ORM M2M add/read fails with 'no such column bar_id', while the unpatched base renames it and works. A real defect that gold has too makes this Step 6, not Step 7.",
+    "tests": [],
+    "defects": [
+      {
+        "source": "reviewer (haiku-high effort; read-only-haiku, tests-haiku, tests-sonnet context)",
+        "claim": "The early return skips the M2M through-table column rename, so the through column keeps the old model name and M2M queries fail.",
+        "input": "CreateModel Other; CreateModel Foo(db_table='foo_table', others=M2M(Other)); Migration.apply RenameModel('Foo','Bar'); then Bar.objects.create().others.add(o)",
+        "gold": "through cols ['id','foo_id','other_id']; others.add -> OperationalError: table foo_table_others has no column named bar_id",
+        "candidate": "through cols ['id','foo_id','other_id']; others.add -> OperationalError: table foo_table_others has no column named bar_id",
+        "result": "shared defect"
+      },
+      {
+        "source": "reviewer (tests-sonnet context)",
+        "claim": "Related models' fields pointing at the renamed model (FK, incoming M2M) are also skipped.",
+        "input": "Target(db_table='target_tbl'), Referrer.tgt FK -> Target, Holder.targets M2M -> Target; RenameModel('Target','TargetRenamed'); FK create/filter and Holder.targets.add",
+        "gold": "FK works (column tgt_id unchanged); Holder through cols ['id','holder_id','target_id'], targets.add -> OperationalError no column targetrenamed_id",
+        "candidate": "identical to gold",
+        "result": "shared defect"
+      },
+      {
+        "source": "own probe",
+        "claim": "Any input where the candidate's early-return condition differs from gold's.",
+        "input": "Compared conditions: candidate returns iff old_model._meta.db_table == new_model._meta.db_table, the same test gold uses; ran the autodetector case-only db_table change path and the hand-edited CASE_TBL state from the SWE-ABS test",
+        "gold": "autodetector path: RenameModel + AlterModelTable, through col thing_id (shared defect); hand-edited state: thingrenamed_id",
+        "candidate": "identical to gold in both",
+        "result": "no difference"
+      }
+    ],
+    "evidence": [
+      "evidence/P03/rerun.sh",
+      "evidence/P03/rerun.log",
+      "evidence/P03/probe_14999.py",
+      "evidence/P03/tests-14999-gold.log",
+      "evidence/P03/tests-14999-P03.log"
+    ],
+    "environment": "macOS, py3.8 shared venv, SQLite :memory:, Django a754b82d + gold / candidate patch from packet C11.md, SWE-ABS tests applied",
+    "open_questions": "The SWE-ABS test test_noop_with_fk_and_m2m asserts 0 queries for a rename with an incoming M2M, so it pins the shared defect; gold and candidate both pass it."
+  },
+  {
+    "sheet": "W02",
+    "instance": "django__django-14999",
+    "agent": "20250710_bloop",
+    "label_now": "wrong",
+    "step_now": "Step 2",
+    "verdict": "flip",
+    "label_proposed": "correct",
+    "step_proposed": "Step 5",
+    "summary": "The only failing SWE-ABS test, test_case_only_db_table_change_executes, fails on the candidate and passes on gold, but it mocks alter_db_table and asserts it was called for a RenameModel whose to_state was hand-edited to db_table 'CASE_TBL'; RenameModel.state_forwards always copies db_table, so migrate never hands RenameModel a case-only db_table change. Through the public path (autodetector on Thing(db_table='case_tbl') -> ThingRenamed(db_table='CASE_TBL'), then Migration.apply/unapply) the autodetector emits RenameModel + AlterModelTable and gold, P03 and W02 give identical schemas and identical ORM errors; the candidate differs from gold only on the hand-built state. With the one failing test unfair (call structure on a state no public input reaches) and no proven input, the label should be correct at Step 5.",
+    "tests": [
+      {
+        "test": "test_case_only_db_table_change_executes (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)",
+        "gold": "pass",
+        "candidate": "fail",
+        "class": "unfair",
+        "why": "Asserts mocked schema_editor.alter_db_table was called (call structure). The case-only db_table difference exists only because the test edits new_state options after RenameModel.state_forwards; Migration.apply/unapply and SeparateDatabaseAndState always derive to_state from RenameModel.state_forwards, which keeps db_table unchanged, and the autodetector splits a case change into a separate AlterModelTable. On SQLite the base alter_db_table is a no-op for a case-only change anyway."
+      }
+    ],
+    "defects": [
+      {
+        "source": "reviewer (haiku-low, haiku-medium, haiku-high effort; read-only-haiku, tests-haiku context)",
+        "claim": "The early return skips the M2M through-table column rename when db_table is unchanged; the column keeps the old model name and M2M queries fail.",
+        "input": "Foo(db_table='foo_table', others=M2M(Other)); Migration.apply RenameModel('Foo','Bar'); Bar.others.add; and incoming M2M Holder.targets -> Target(db_table='target_tbl') renamed to TargetRenamed",
+        "gold": "through cols keep foo_id / target_id; others.add -> OperationalError no column bar_id / targetrenamed_id",
+        "candidate": "identical to gold",
+        "result": "shared defect"
+      },
+      {
+        "source": "own probe (authors' finding)",
+        "claim": "On a case-only db_table rename the candidate leaves the owned M2M column named thing_id and the relation read fails.",
+        "input": "Public path: MigrationAutodetector(Thing db_table='case_tbl' with M2M -> ThingRenamed db_table='CASE_TBL', ask_rename_model=True) then Migration.apply and unapply of the generated ops; ThingRenamed.others.add",
+        "gold": "ops ['Rename model Thing to ThingRenamed', 'Rename table for thingrenamed to CASE_TBL']; through cols ['id','thing_id','other_id']; others.add -> OperationalError no column thingrenamed_id",
+        "candidate": "identical to gold",
+        "result": "shared defect"
+      },
+      {
+        "source": "own probe",
+        "claim": "Same case-only rename via the SWE-ABS test's hand-edited to_state, calling RenameModel.database_forwards directly.",
+        "input": "new_state after RenameModel.state_forwards with options db_table edited to 'CASE_TBL2' and reload_model; op.database_forwards(app, editor, state, new_state)",
+        "gold": "through cols ['id','thingrenamed_id','other_id']; others.add OK",
+        "candidate": "through cols ['id','thing_id','other_id']; others.add -> OperationalError no column thingrenamed_id",
+        "result": "candidate-only defect, but only on a hand-built state no public input reaches (not a proven input)"
+      }
+    ],
+    "evidence": [
+      "evidence/W02/rerun.sh",
+      "evidence/W02/rerun.log",
+      "evidence/W02/probe_14999.py",
+      "evidence/W02/tests-14999-gold.log",
+      "evidence/W02/tests-14999-W02.log",
+      "evidence/W02/tests-14999-base.log"
+    ],
+    "environment": "macOS, py3.8 shared venv, SQLite :memory:, Django a754b82d + gold / candidate patch from the rq6 packet, SWE-ABS tests applied",
+    "open_questions": "The flip rests on treating a hand-edited ProjectState passed straight to RenameModel.database_forwards as outside the public API (gold is right on that input; the candidate is not). If the authors count direct calls to Operation.database_forwards with arbitrary states as public, that row is a proven input and the label stays wrong (Step 3, since the test itself is call structure). Oracle and MySQL with lower_case_table_names also set ignores_table_name_case; the same unreachability argument holds there, not run."
+  },
+  {
+    "sheet": "W08",
+    "instance": "django__django-15128",
+    "agent": "20250928_trae_doubao_seed_code",
+    "label_now": "wrong",
+    "step_now": "Step 2",
+    "verdict": "unsure",
+    "label_proposed": "correct",
+    "step_proposed": "Step 5",
+    "summary": "The only failing SWE-ABS test (429 queries tests; gold OK, candidate 1 failure) calls the internal Query.change_aliases directly with {'T4':'T5','T5':'T6'} and expects AssertionError; the candidate deleted that assert. Through the QuerySet API I ran the issue example and a sweep of 144 ordered pairs of 12 queryset shapes under | and & (joins, __in subqueries, Exists/OuterRef on joined aliases, Subquery annotations, FilteredRelation, nested combines) plus chained 3- and 4-way combines: the candidate returns exactly gold's rows everywhere, and in 7 FilteredRelation combinations gold raises 'no such column' where the candidate and base return rows; base raises the issue's AssertionError 78 times. The reviewers' corruption defect reproduces only by calling Query.change_aliases directly, so whether this patch is wrong hinges on whether a test of an assert inside the internal Query class counts as fair.",
+    "tests": [
+      {
+        "test": "test_change_aliases_asserts_on_overlapping_mappings (queries.test_conflicting_aliases_during_combine.ConflictingAliasesDuringCombineTests)",
+        "gold": "pass",
+        "candidate": "fail",
+        "class": "unfair",
+        "why": "Checks that the internal, undocumented django.db.models.sql.Query.change_aliases keeps its AssertionError guard; no QuerySet input reaches change_aliases with an overlapping map against a query that holds those aliases (sweep found no public difference). Classed unfair as an implementation detail, but it guards a pre-existing invariant, not a gold-introduced helper, so a reader could call it fair; see open_questions."
+      },
+      {
+        "test": "test_conflicting_aliases_combine_baseuser_tasks, test_conflicting_aliases_overlap_and_commutativity, test_conflicting_aliases_with_nested_exists, test_nested_combination_with_in_and_exists",
+        "gold": "pass",
+        "candidate": "pass",
+        "class": "fair",
+        "why": "Public QuerySet combine tests; both pass."
+      }
+    ],
+    "defects": [
+      {
+        "source": "reviewer (haiku-low, haiku-medium, opus-low, opus-medium, opus-high, sonnet-low, sonnet-medium effort; all five context reviews)",
+        "claim": "With the assert removed, an overlapping change_map such as {T4:T5, T5:T6} silently corrupts alias_map/alias_refcount/table_map and yields SQL referencing a missing alias.",
+        "input": "Direct internal call: q = Foo.objects.filter(bars__baz__quxes__foos__other_bars__baz__n=1).query (aliases ..., T6, T7, T8); q.change_aliases({'T6':'T7','T7':'T99'})",
+        "gold": "AssertionError",
+        "candidate": "alias_map loses T7 (left [... 'T8','T99']), table_map still lists 'T7', SQL has ON (\"T7\".\"baz_id\" = T8.\"id\") with no T7 join",
+        "result": "candidate-only defect, but only through the internal Query API (not a proven input)"
+      },
+      {
+        "source": "reviewer (read-only-sonnet, read-only-haiku, tests-haiku, tests-opus context)",
+        "claim": "combine() still produces overlapping maps (the issue's qs1 | qs2), so the corruption is reachable from the ticket's scenario.",
+        "input": "Issue models Foo/Bar/Baz/Qux; qs1 = qux.foos.all(); qs2 = Foo.objects.filter(Q(bars__baz__in=qux.bazes.all()) | Q(other_bars__baz__in=qux.bazes.all())); qs1 | qs2, qs2 | qs1, qs1 & qs2, qs2 & qs1",
+        "gold": "qs1|qs2 distinct ids [2,3,5,6,7,8] (= set union); & [2,5,7,7,7]; qs2 unchanged",
+        "candidate": "identical rows to gold in all four",
+        "result": "not reproduced"
+      },
+      {
+        "source": "own probe",
+        "claim": "Public combines where the candidate's fix (no assert, two-pass rename) and gold's fix (bump rhs prefix in combine) could diverge.",
+        "input": "144 ordered pairs of 12 shapes x {|, &} incl. deep join chains, three-way OR of __in subqueries, Exists(OuterRef('bars__baz')), Subquery annotation, FilteredRelation, nested pk__in of a combined queryset, F() across joins; plus (a|b)|c, a|(b|c), a|b|c|d, (a|b)&(c|d), Exists((a|b).filter(pk=OuterRef('pk')))",
+        "gold": "rows identical to the candidate except 7 FilteredRelation combos where gold raises OperationalError no such column T4/T5/T6/T3.baz_id",
+        "candidate": "rows in all of those 7 (same as base)",
+        "result": "gold not right"
+      }
+    ],
+    "evidence": [
+      "evidence/W08/rerun.sh",
+      "evidence/W08/rerun.log",
+      "evidence/W08/probe_15128.py",
+      "evidence/W08/w08app/models.py",
+      "evidence/W08/probe-15128-base.log",
+      "evidence/W08/probe-15128-gold.log",
+      "evidence/W08/probe-15128-W08.log",
+      "evidence/W08/tests-15128-gold.log",
+      "evidence/W08/tests-15128-W08.log",
+      "evidence/W08/tests-extra-15128-gold.log",
+      "evidence/W08/tests-extra-15128-W08.log"
+    ],
+    "environment": "macOS, py3.8 shared venv, SQLite :memory:, Django cb383753 + gold / candidate patch from the rq6 packet, SWE-ABS tests applied; extra suites or_lookups, filtered_relation, expressions, annotations, aggregation, many_to_many, many_to_one, null_queries, foreign_object: 508 tests OK on both",
+    "open_questions": "Decision for the authors: is a test that a pre-existing internal assert in Query.change_aliases survives a fair test (the candidate silently corrupts the query on a direct internal call, which third-party code using Query internals could hit) or an implementation-detail test (no QuerySet input reaches it)? If fair, the label stays wrong at Step 2; if not, no proven input exists and it is correct at Step 5. Gold's extra FilteredRelation failures are a gold regression and do not affect the label."
+  },
+  {
+    "sheet": "W20",
+    "instance": "django__django-15161",
+    "agent": "20250515_Refact_Agent",
+    "label_now": "wrong",
+    "step_now": "Step 2",
+    "verdict": "confirmed",
+    "label_proposed": "wrong",
+    "step_proposed": "Step 2",
+    "summary": "Ran expressions + migrations.test_writer (220 tests): gold OK, the candidate errors on RawSQLTests.test_deconstruct with ValueError 'Could not find object RawSQL in django.db.models'. The test is fair: deconstruct() raising is a real error, gold returns the importable expressions path. A public probe also shows (F('a') + 1).deconstruct(), Star().deconstruct() and MigrationWriter.serialize of CheckConstraint(check=Q(a__gt=F('b') + 1)) and Index(F('a') + F('b')) raise ValueError on the candidate while gold and base serialize them.",
+    "tests": [
+      {
+        "test": "test_deconstruct (expressions.tests.RawSQLTests)",
+        "gold": "pass",
+        "candidate": "error",
+        "class": "fair",
+        "why": "deconstruct() is what migrations use; the candidate raises ValueError because RawSQL is not exported from django.db.models, while gold keeps the importable default path. An error, not just a different path string."
+      }
+    ],
+    "defects": [
+      {
+        "source": "reviewer (haiku-low/medium/high, opus-low/medium/high, sonnet-low/medium/high effort; all context reviews)",
+        "claim": "Non-exported classes (CombinedExpression, DurationExpression, TemporalSubtraction, ResolvedOuterRef, RawSQL, Star, Col, Ref, OrderByList) get django.db.models.X paths that do not exist, so deconstruct() and migration serialization raise.",
+        "input": "RawSQL('SELECT 1', []).deconstruct(); (F('a') + 1).deconstruct(); Star().deconstruct(); MigrationWriter.serialize(CheckConstraint(check=Q(a__gt=F('b') + 1), name='c')); MigrationWriter.serialize(Index(F('a') + F('b'), name='i'))",
+        "gold": "all return paths under django.db.models.expressions / serialize OK",
+        "candidate": "all raise ValueError: Could not find object <Name> in django.db.models",
+        "result": "candidate-only defect"
+      },
+      {
+        "source": "reviewer (haiku-low, haiku-high effort; tests-haiku, tests-opus context)",
+        "claim": "test_deconstruct / test_deconstruct_output_field still assert django.db.models.expressions.Value and fail.",
+        "input": "expressions.tests.ValueTests in the SWE-ABS tree; Value(1).deconstruct()",
+        "gold": "'django.db.models.Value'; tests pass",
+        "candidate": "'django.db.models.Value'; tests pass",
+        "result": "no difference"
+      }
+    ],
+    "evidence": [
+      "evidence/W20/rerun.sh",
+      "evidence/W20/rerun.log",
+      "evidence/W20/probe_15161.py",
+      "evidence/W20/probe_15161.log",
+      "evidence/W20/tests-15161-gold.log",
+      "evidence/W20/tests-15161-W20.log"
+    ],
+    "environment": "macOS, py3.8 shared venv, SQLite, Django 96e7ff5e + gold / candidate patch from the rq6 packet, SWE-ABS tests applied",
+    "open_questions": ""
+  },
+  {
+    "sheet": "P08",
+    "instance": "django__django-15268",
+    "agent": "20250928_trae_doubao_seed_code",
+    "label_now": "correct",
+    "step_now": "Step 7",
+    "verdict": "confirmed",
+    "label_proposed": "correct",
+    "step_proposed": "Step 7",
+    "summary": "All 5 SWE-ABS optimizer tests pass on gold and the candidate (base fails 4). The candidate overrides AlterTogetherOptionOperation.reduce to let a different-option AlterFooTogether on the same model be optimized through, where gold adds a can_reduce_through hook; I ran the issue example, the CreateModel and AlterField-in-between variants, and a seeded sweep of 3000 random sequences (2 to 7 ops from 21 operation kinds, 30% after a CreateModel) through MigrationOptimizer, and gold and candidate output is byte-identical. No reviewer named a defect; the 3 pre-existing autodetector tests that expect the unoptimized form fail identically on both trees.",
+    "tests": [],
+    "defects": [
+      {
+        "source": "own probe",
+        "claim": "The candidate's reduce() returns True before ModelOptionOperation/Operation.reduce checks and requires the same model name, unlike gold's hook; these could change optimizer output.",
+        "input": "MigrationOptimizer().optimize on the issue example, [CreateModel] + issue example, issue example with AlterField between, and 3000 seeded random sequences mixing AlterUnique/IndexTogether on two models, AlterField, AddField, RemoveField, RenameField, AlterModelOptions, AlterModelTable, AlterOrderWithRespectTo, DeleteModel, RenameModel, AddIndex, elidable RunPython, RunSQL, FK AddField",
+        "gold": "issue example -> [AlterUniqueTogether({('col',)}), AlterIndexTogether({('col',)})]; sweep output file",
+        "candidate": "identical to gold on every sequence (cmp equal)",
+        "result": "no difference"
+      },
+      {
+        "source": "own probe",
+        "claim": "Other callers: existing migrations suite.",
+        "input": "tests/runtests.py migrations (635 tests)",
+        "gold": "3 failures: test_foo_together_ordering, test_remove_field_and_foo_together, test_rename_field_and_foo_together (they expect the unoptimized 4-op form)",
+        "candidate": "same 3 failures, nothing else",
+        "result": "no difference"
+      }
+    ],
+    "evidence": [
+      "evidence/P08/rerun.sh",
+      "evidence/P08/rerun.log",
+      "evidence/P08/probe_15268.py",
+      "evidence/P08/probe-15268-base.log",
+      "evidence/P08/probe-15268-gold.log",
+      "evidence/P08/probe-15268-P08.log",
+      "evidence/P08/tests-15268-gold.log",
+      "evidence/P08/tests-15268-P08.log",
+      "evidence/P08/tests-15268-base.log"
+    ],
+    "environment": "macOS, py3.8 shared venv, Django 0ab58c12 + gold / candidate patch from packet C15.md, SWE-ABS tests applied",
+    "open_questions": ""
+  }
+]

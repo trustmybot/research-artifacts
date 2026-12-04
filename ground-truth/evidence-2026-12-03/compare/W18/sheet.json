@@ -1,0 +1,11 @@
+{"sheet": "W18", "instance": "django__django-11815", "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+ "differences": [
+  {"where": "django/db/migrations/serializer.py EnumSerializer.serialize",
+   "gold": "Always writes Enum[name]; for a combined Flag member (name None on Python 3.8) that gives Enum[None], which raises KeyError when the migration is loaded.",
+   "candidate": "Writes Enum[name] when name is set and falls back to Enum(value) when name is None, so combined flags round-trip.",
+   "kind": "result",
+   "input": "MigrationWriter.serialize(re.S | re.I) and then eval of the result (Python 3.8)",
+   "base": "re.RegexFlag(18) (round-trips)", "gold_outcome": "re.RegexFlag[None] (eval: KeyError None)", "candidate_outcome": "re.RegexFlag(18) (round-trips)",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W18/probe.log"]}
+ ],
+ "summary": "For ordinary enum members the candidate serializes Enum['NAME'] exactly as gold does. For combined Flag values it falls back to Enum(value), which loads correctly, while gold writes Enum[None], which raises KeyError."}

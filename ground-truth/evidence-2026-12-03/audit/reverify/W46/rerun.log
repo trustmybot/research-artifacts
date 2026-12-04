@@ -1,0 +1,278 @@
+### tree=11239-gold labels=dbshell
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort quries. ... ok
+test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_sigint_handler_passthrough_preserved (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+Ensure SIGINT is ignored during run and restored after. ... ok
+test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.016s
+
+OK (skipped=2)
+Testing against Django installed in '<tmp>/audit/b1/trees/11239-gold/django'
+Importing application dbshell
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11239-P15 labels=dbshell
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort quries. ... ok
+test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_sigint_handler_passthrough_preserved (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+Ensure SIGINT is ignored during run and restored after. ... ok
+test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.016s
+
+OK (skipped=2)
+Testing against Django installed in '<tmp>/audit/b1/trees/11239-P15/django'
+Importing application dbshell
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11239-W46 labels=dbshell
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort quries. ... ok
+test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_sigint_handler_passthrough_preserved (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+Ensure SIGINT is ignored during run and restored after. ... ok
+test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+
+======================================================================
+FAIL: test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-W46/tests/dbshell/test_postgresql_ssl.py", line 121, in test_ssl_empty_values_ignored
+    self._assert_pg_env_not_contains(pg_env, ['PGPASSWORD', 'PGSSLMODE', 'PGSSLROOTCERT', 'PGSSLCERT', 'PGSSLKEY'])
+  File "<tmp>/audit/b1/trees/11239-W46/tests/dbshell/test_postgresql_ssl.py", line 39, in _assert_pg_env_not_contains
+    self.assertNotIn(k, env)
+AssertionError: 'PGSSLMODE' unexpectedly found in {'PGSSLMODE': '', 'PGSSLCERT': '', 'PGSSLKEY': '', 'PGSSLROOTCERT': ''}
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.012s
+
+FAILED (failures=1, skipped=2)
+Testing against Django installed in '<tmp>/audit/b1/trees/11239-W46/django'
+Importing application dbshell
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1
+### tree=11239-base labels=dbshell
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Oracle tests'
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort quries. ... ok
+test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_sigint_handler_passthrough_preserved (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+Ensure SIGINT is ignored during run and restored after. ... ok
+test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... ok
+test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest) ... FAIL
+
+======================================================================
+FAIL: test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 157, in test_preserve_preexisting_pg_env
+    self._assert_pg_env_contains(pg_env, {'PGSSLMODE': 'require'})
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {'PGTZ': 'UTC', 'PGPASSFILE': '/tmp/pgpass'}
+
+======================================================================
+FAIL: test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 53, in test_ssl_certificate_all_vars_no_password
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+======================================================================
+FAIL: test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 74, in test_ssl_certificate_with_password
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {'PGPASSWORD': 'somepassword'}
+
+======================================================================
+FAIL: test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 104, in test_ssl_partial_only_cert_key
+    self._assert_pg_env_contains(pg_env, {'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'k.key'})
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLCERT' not found in {}
+
+======================================================================
+FAIL: test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 91, in test_ssl_partial_only_mode
+    self._assert_pg_env_contains(pg_env, {'PGSSLMODE': 'verify-full'})
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+======================================================================
+FAIL: test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 136, in test_ssl_unicode_paths
+    self._assert_pg_env_contains(pg_env, {
+  File "<tmp>/audit/b1/trees/11239-base/tests/dbshell/test_postgresql_ssl.py", line 34, in _assert_pg_env_contains
+    self.assertIn(k, env)
+AssertionError: 'PGSSLMODE' not found in {}
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.017s
+
+FAILED (failures=6, skipped=2)
+Testing against Django installed in '<tmp>/audit/b1/trees/11239-base/django'
+Importing application dbshell
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1
+=== tree 11239-gold
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-W46
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key', 'PGSSLROOTCERT': 'ca.crt'}
+clean env                                               | all four empty  | {'PGSSLMODE': '', 'PGSSLCERT': '', 'PGSSLKEY': '', 'PGSSLROOTCERT': ''}
+clean env                                               | all four None   | {'PGSSLMODE': 'None', 'PGSSLCERT': 'None', 'PGSSLKEY': 'None', 'PGSSLROOTCERT': 'None'}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': '', 'PGSSLROOTCERT': '', 'PGSSLCERT': '', 'PGSSLKEY': ''}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'None', 'PGSSLROOTCERT': 'None', 'PGSSLCERT': 'None', 'PGSSLKEY': 'None'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: invalid sslmode value: ""
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-P15
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {'PGSSLMODE': 'require'}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'verify-ca', 'PGSSLROOTCERT': 'ca.crt', 'PGSSLCERT': 'c.crt', 'PGSSLKEY': 'c.key'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+=== tree 11239-base
+--- A: env passed to psql via connection.client.runshell()
+clean env                                               | all four set    | {}
+clean env                                               | all four empty  | {}
+clean env                                               | all four None   | {}
+clean env                                               | only sslmode    | {}
+clean env                                               | none            | {}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four set    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four empty  | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | all four None   | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | only sslmode    | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt    | none            | {'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}
+--- B: real psql (/opt/homebrew/opt/postgresql@18/bin/psql) via DatabaseClient.runshell_db
+  sslmode empty
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  no ssl options
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?
+  sslmode=require
+    rc=2 stderr=psql: error: connection to server on socket "/nonexistent-socket-dir/.s.PGSQL.5432" failed: No such file or directory / 	Is the server running locally and accepting connections on that socket?

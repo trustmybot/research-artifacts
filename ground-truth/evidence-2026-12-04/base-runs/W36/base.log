@@ -1,0 +1,214 @@
+### tree=<tmp>/base-runs/W36/base labels=expressions.test_expression_wrapper_group_by
+test_aggregate_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... ok
+test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_case_when_all_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_case_when_with_constant_then (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_cast_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_coalesce_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_combined_expression_with_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_nested_wrappers_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_nested_wrappers_function (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_non_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_value_none_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+test_value_string_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests) ... FAIL
+
+======================================================================
+FAIL: test_alias_propagation_to_inner_expression (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 108, in test_alias_propagation_to_inner_expression
+    self.assertEqual(cols, [])
+AssertionError: Lists differ: [ExpressionWrapper(<expressions.test_expre[123 chars]f0>)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+ExpressionWrapper(<expressions.test_expression_wrapper_group_by.ExpressionWrapperTests.test_alias_propagation_to_inner_expression.<locals>.Probe object at 0x1098fe7f0>)
+
+- [ExpressionWrapper(<expressions.test_expression_wrapper_group_by.ExpressionWrapperTests.test_alias_propagation_to_inner_expression.<locals>.Probe object at 0x1098fe7f0>)]
++ []
+
+======================================================================
+FAIL: test_case_when_all_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 65, in test_case_when_all_constants
+    self.assertEqual(wrapped.get_group_by_cols(alias=None), inner.get_group_by_cols(alias=None))
+AssertionError: Lists differ: [ExpressionWrapper(CASE WHEN Value(True) THEN Value(1), ELSE Value(0))] != [<Case: CASE WHEN Value(True) THEN Value(1), ELSE Value(0)>]
+
+First differing element 0:
+ExpressionWrapper(CASE WHEN Value(True) THEN Value(1), ELSE Value(0))
+<Case: CASE WHEN Value(True) THEN Value(1), ELSE Value(0)>
+
+- [ExpressionWrapper(CASE WHEN Value(True) THEN Value(1), ELSE Value(0))]
+?  ^^^^ ^^^^^^^^^^^^^                                                  ^
+
++ [<Case: CASE WHEN Value(True) THEN Value(1), ELSE Value(0)>]
+?  ^^^^ ^^                                                  ^
+
+
+======================================================================
+FAIL: test_case_when_with_constant_then (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 75, in test_case_when_with_constant_then
+    self.assertEqual(wrapped.get_group_by_cols(alias=None), inner.get_group_by_cols(alias=None))
+AssertionError: Lists differ: [ExpressionWrapper(CASE WHEN Value(False) THEN Value(5), ELSE Value(0))] != [<Case: CASE WHEN Value(False) THEN Value(5), ELSE Value(0)>]
+
+First differing element 0:
+ExpressionWrapper(CASE WHEN Value(False) THEN Value(5), ELSE Value(0))
+<Case: CASE WHEN Value(False) THEN Value(5), ELSE Value(0)>
+
+- [ExpressionWrapper(CASE WHEN Value(False) THEN Value(5), ELSE Value(0))]
+?  ^^^^ ^^^^^^^^^^^^^                                                   ^
+
++ [<Case: CASE WHEN Value(False) THEN Value(5), ELSE Value(0)>]
+?  ^^^^ ^^                                                   ^
+
+
+======================================================================
+FAIL: test_cast_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 85, in test_cast_constant
+    self.assertEqual(wrapped.get_group_by_cols(alias=None), inner.get_group_by_cols(alias=None))
+AssertionError: Lists differ: [ExpressionWrapper(Cast(Value(42)))] != [Cast(Value(42))]
+
+First differing element 0:
+ExpressionWrapper(Cast(Value(42)))
+Cast(Value(42))
+
+- [ExpressionWrapper(Cast(Value(42)))]
++ [Cast(Value(42))]
+
+======================================================================
+FAIL: test_coalesce_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 80, in test_coalesce_constants
+    self.assertEqual(wrapped.get_group_by_cols(alias=None), inner.get_group_by_cols(alias=None))
+AssertionError: Lists differ: [ExpressionWrapper(Coalesce(Value(None), Value(7)))] != [Coalesce(Value(None), Value(7))]
+
+First differing element 0:
+ExpressionWrapper(Coalesce(Value(None), Value(7)))
+Coalesce(Value(None), Value(7))
+
+- [ExpressionWrapper(Coalesce(Value(None), Value(7)))]
+?  ------------------                               -
+
++ [Coalesce(Value(None), Value(7))]
+
+======================================================================
+FAIL: test_combined_expression_with_constants (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 54, in test_combined_expression_with_constants
+    self.assertEqual(wrapped.get_group_by_cols(alias=None), inner.get_group_by_cols(alias=None))
+AssertionError: Lists differ: [ExpressionWrapper(Value(2) + Value(3))] != [<CombinedExpression: Value(2) + Value(3)>]
+
+First differing element 0:
+ExpressionWrapper(Value(2) + Value(3))
+<CombinedExpression: Value(2) + Value(3)>
+
+- [ExpressionWrapper(Value(2) + Value(3))]
++ [<CombinedExpression: Value(2) + Value(3)>]
+
+======================================================================
+FAIL: test_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 21, in test_empty_group_by
+    self.assertEqual(expr.get_group_by_cols(alias=None), [])
+AssertionError: Lists differ: [ExpressionWrapper(Value(3))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+ExpressionWrapper(Value(3))
+
+- [ExpressionWrapper(Value(3))]
++ []
+
+======================================================================
+FAIL: test_nested_wrappers_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 40, in test_nested_wrappers_constant
+    self.assertEqual(wrapped_twice.get_group_by_cols(alias=None), [])
+AssertionError: Lists differ: [ExpressionWrapper(ExpressionWrapper(Value(10)))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+ExpressionWrapper(ExpressionWrapper(Value(10)))
+
+- [ExpressionWrapper(ExpressionWrapper(Value(10)))]
++ []
+
+======================================================================
+FAIL: test_nested_wrappers_function (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 48, in test_nested_wrappers_function
+    self.assertEqual(wrapped_twice.get_group_by_cols(alias=None), [inner])
+AssertionError: Lists differ: [ExpressionWrapper(ExpressionWrapper(Lower(Value(X))))] != [Lower(Value(X))]
+
+First differing element 0:
+ExpressionWrapper(ExpressionWrapper(Lower(Value(X))))
+Lower(Value(X))
+
+- [ExpressionWrapper(ExpressionWrapper(Lower(Value(X))))]
++ [Lower(Value(X))]
+
+======================================================================
+FAIL: test_non_empty_group_by (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 26, in test_non_empty_group_by
+    self.assertEqual(expr.get_group_by_cols(alias=None), [expr.expression])
+AssertionError: Lists differ: [ExpressionWrapper(Lower(Value(f)))] != [Lower(Value(f))]
+
+First differing element 0:
+ExpressionWrapper(Lower(Value(f)))
+Lower(Value(f))
+
+- [ExpressionWrapper(Lower(Value(f)))]
++ [Lower(Value(f))]
+
+======================================================================
+FAIL: test_value_none_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 34, in test_value_none_constant
+    self.assertEqual(expr.get_group_by_cols(alias=None), [])
+AssertionError: Lists differ: [ExpressionWrapper(Value(None))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+ExpressionWrapper(Value(None))
+
+- [ExpressionWrapper(Value(None))]
++ []
+
+======================================================================
+FAIL: test_value_string_constant (expressions.test_expression_wrapper_group_by.ExpressionWrapperTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W36/base/tests/expressions/test_expression_wrapper_group_by.py", line 30, in test_value_string_constant
+    self.assertEqual(expr.get_group_by_cols(alias=None), [])
+AssertionError: Lists differ: [ExpressionWrapper(Value(abc))] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+ExpressionWrapper(Value(abc))
+
+- [ExpressionWrapper(Value(abc))]
++ []
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+FAILED (failures=12)
+Testing against Django installed in '<tmp>/base-runs/W36/base/django'
+Importing application expressions
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1

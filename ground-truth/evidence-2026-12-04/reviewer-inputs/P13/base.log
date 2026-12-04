@@ -1,0 +1,24 @@
+collectstatic verbosity=1 -> RuntimeError: Max post-process passes exceeded.
+    files in STATIC_ROOT: ['plain.1cb251ec0d56.txt', 'plain.txt', 'x.8ab8c609596f.css', 'x.css', 'y.b75e3ddcedba.css', 'y.css']
+Post-processing 'All' failed!
+
+Post-processing 'All' failed!
+
+collectstatic verbosity=2 -> RuntimeError: Max post-process passes exceeded.
+    stdout: Copying '<work>/src/y.css'
+    stdout: Copying '<work>/src/x.css'
+    stdout: Copying '<work>/src/plain.txt'
+    stdout: Post-processed 'y.css' as 'y.931bfc63e7fe.css'
+    stdout: Post-processed 'x.css' as 'x.1bd950f12b4f.css'
+    stdout: Post-processed 'plain.txt' as 'plain.1cb251ec0d56.txt'
+    stdout: Post-processed 'y.css' as 'y.3fb3aa1f45f4.css'
+    stdout: Post-processed 'x.css' as 'x.f69303563f62.css'
+    stdout: Post-processed 'y.css' as 'y.d3fe6b27cd67.css'
+    stdout: Post-processed 'x.css' as 'x.a2ba6cecbcd9.css'
+    stdout: Post-processed 'y.css' as 'y.33c798c05e4c.css'
+    stdout: Post-processed 'x.css' as 'x.10b5ba7e74c7.css'
+    stdout: Post-processed 'y.css' as 'y.7e640b6b5557.css'
+    stdout: Post-processed 'x.css' as 'x.8f7c8ee85391.css'
+    stdout: Post-processed 'y.css' as 'y.b75e3ddcedba.css'
+    stdout: Post-processed 'x.css' as 'x.8ab8c609596f.css'
+    files in STATIC_ROOT: ['plain.1cb251ec0d56.txt', 'plain.txt', 'x.8ab8c609596f.css', 'x.css', 'y.b75e3ddcedba.css', 'y.css']

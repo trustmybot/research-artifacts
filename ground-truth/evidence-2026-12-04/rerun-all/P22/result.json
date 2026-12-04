@@ -1,0 +1,48 @@
+{
+ "sheet": "P22",
+ "instance_id": "django__django-13112",
+ "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "migrations.test_mixed_case_app_label"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_reference_mixed_case_app_label (migrations.test_mixed_case_app_label.MixedCaseAppLabelTests)",
+    "test_unbound_fk_multi_dotted_string_raises_value_error (migrations.test_mixed_case_app_label.MixedCaseAppLabelInvalidReferenceTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

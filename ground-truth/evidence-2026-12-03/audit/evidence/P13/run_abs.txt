@@ -1,0 +1,30 @@
+### tree=14053-base labels=staticfiles_tests
+post_processing behaves correctly. ... FAIL
+Running collectstatic multiple times doesn't accumulate duplicates. ... FAIL
+Limiting max_post_process_passes does not introduce duplicate yields. ... FAIL
+post_processing behaves correctly. ... FAIL
+Running collectstatic multiple times doesn't accumulate duplicates. ... FAIL
+Limiting max_post_process_passes does not introduce duplicate yields. ... FAIL
+FAIL: test_post_processing (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+AssertionError: Element counts were not equal:
+FAIL: test_post_processing_unique_across_multiple_runs (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+AssertionError: Element counts were not equal:
+FAIL: test_post_processing_unique_with_reduced_pass_limit (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+AssertionError: Element counts were not equal:
+FAIL: test_post_processing (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)
+AssertionError: Element counts were not equal:
+FAIL: test_post_processing_unique_across_multiple_runs (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)
+AssertionError: Element counts were not equal:
+FAIL: test_post_processing_unique_with_reduced_pass_limit (staticfiles_tests.test_storage.TestPostProcessFinalYieldNames)
+AssertionError: Element counts were not equal:
+Ran 173 tests in 3.150s
+FAILED (failures=6)
+### exit=1
+### tree=14053-gold labels=staticfiles_tests
+Ran 173 tests in 3.535s
+OK
+### exit=0
+### tree=14053-P13 labels=staticfiles_tests
+Ran 173 tests in 3.998s
+OK
+### exit=0

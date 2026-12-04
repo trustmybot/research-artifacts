@@ -1,0 +1,92 @@
+=== tree P04-base
+## Case/When __in flag, grouped by flag
+result: ["{'flag': 0, 'c': 3}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## Case/When to_field __in flag grouped
+result: ["{'flag': 0, 'c': 2}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## combined | with __in side
+result: ['b1', 'b3', 'b4']
+queries: 1
+## combined | aggregated
+error: OperationalError sub-select returns 2 columns - expected 1
+## nested __in of __in
+error: FieldError Cannot resolve keyword 'book' into field. Choices are: code, id
+## nested to_field in aggregated
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs annotated with having
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs with only()
+error: OperationalError sub-select returns 2 columns - expected 1
+## rhs ordered by annotation
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## same rhs qs object in two filters
+error: OperationalError sub-select returns 2 columns - expected 1
+## filter then further filter chain
+error: OperationalError sub-select returns 2 columns - expected 1
+## aggregate() over __in OR
+error: OperationalError sub-select returns 2 columns - expected 1
+=== tree P04-gold
+## Case/When __in flag, grouped by flag
+result: ["{'flag': 0, 'c': 3}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## Case/When to_field __in flag grouped
+result: ["{'flag': 0, 'c': 2}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## combined | with __in side
+result: ['b1', 'b3', 'b4']
+queries: 1
+## combined | aggregated
+result: ['b1', 'b3', 'b3', 'b4']
+queries: 1
+## nested __in of __in
+error: FieldError Cannot resolve keyword 'book' into field. Choices are: code, id
+## nested to_field in aggregated
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs annotated with having
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs with only()
+result: ['b1', 'b2', 'b3', 'b4']
+queries: 1
+## rhs ordered by annotation
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## same rhs qs object in two filters
+error: FieldError Cannot resolve keyword 'book' into field. Choices are: code, id
+## filter then further filter chain
+result: []
+queries: 1
+## aggregate() over __in OR
+result: ["{'id__count': 1}"]
+queries: 1
+=== tree P04-candidate
+## Case/When __in flag, grouped by flag
+result: ["{'flag': 0, 'c': 3}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## Case/When to_field __in flag grouped
+result: ["{'flag': 0, 'c': 2}", "{'flag': 1, 'c': 2}"]
+queries: 1
+## combined | with __in side
+result: ['b1', 'b3', 'b4']
+queries: 1
+## combined | aggregated
+result: ['b1', 'b3', 'b3', 'b4']
+queries: 1
+## nested __in of __in
+error: FieldError Cannot resolve keyword 'book' into field. Choices are: code, id
+## nested to_field in aggregated
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs annotated with having
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## rhs with only()
+result: ['b1', 'b2', 'b3', 'b4']
+queries: 1
+## rhs ordered by annotation
+error: FieldError Cannot resolve keyword 'books' into field. Choices are: id, name
+## same rhs qs object in two filters
+error: FieldError Cannot resolve keyword 'book' into field. Choices are: code, id
+## filter then further filter chain
+result: ['b1']
+queries: 1
+## aggregate() over __in OR
+result: ["{'id__count': 2}"]
+queries: 1

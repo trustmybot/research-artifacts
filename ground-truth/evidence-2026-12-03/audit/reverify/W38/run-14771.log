@@ -1,0 +1,54 @@
+===== SWE-ABS utils_tests.test_autoreload_xoptions + utils_tests.test_autoreload on gold
+  test_cpython_includes_true_and_value_xoptions_for_script (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_non_cpython_ignores_xoptions (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_order_warn_then_xoptions_then_script_args (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_includes_xoptions_on_cpython (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_uses_spec_name_when_not_main_suffix (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  Ran 85 tests in 0.453s
+  OK (skipped=20)
+===== SWE-ABS utils_tests.test_autoreload_xoptions + utils_tests.test_autoreload on P26
+  test_cpython_includes_true_and_value_xoptions_for_script (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_non_cpython_ignores_xoptions (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_order_warn_then_xoptions_then_script_args (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_includes_xoptions_on_cpython (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_uses_spec_name_when_not_main_suffix (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  Ran 85 tests in 0.441s
+  OK (skipped=20)
+===== SWE-ABS utils_tests.test_autoreload_xoptions + utils_tests.test_autoreload on W38
+  test_cpython_includes_true_and_value_xoptions_for_script (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_non_cpython_ignores_xoptions (utils_tests.test_autoreload_xoptions.TestXOptions) ... FAIL
+  test_order_warn_then_xoptions_then_script_args (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_includes_xoptions_on_cpython (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  test_run_as_module_uses_spec_name_when_not_main_suffix (utils_tests.test_autoreload_xoptions.TestXOptions) ... ok
+  FAIL: test_non_cpython_ignores_xoptions (utils_tests.test_autoreload_xoptions.TestXOptions)
+    File "<tmp>/audit/b11/t14771/W38/tests/utils_tests/test_autoreload_xoptions.py", line 58, in test_non_cpython_ignores_xoptions
+  AssertionError: False is not true
+  Ran 85 tests in 0.434s
+  FAILED (failures=1, skipped=20)
+===== probe on gold (python -X utf8 -X foo=bar -W ignore::DeprecationWarning)
+parent implementation=cpython _xoptions={'utf8': True, 'foo': 'bar'} warnoptions=['ignore::DeprecationWarning']
+real cpython, script -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '<tmp>/tmpbf0bqynl/child.py', 'runserver']
+real child run: child _xoptions={'utf8': True, 'foo': 'bar'} utf8_mode=1 argv=['runserver'] 
+mocked pypy with _xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpbf0bqynl/child.py', 'runserver']
+mocked implementation without sys._xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpbf0bqynl/child.py', 'runserver']
+cpython, empty _xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpbf0bqynl/child.py', 'runserver']
+cpython, values with = and empty string -> ['-Wignore::DeprecationWarning', '-Xa=b=c', '-Xe=', '<tmp>/tmpbf0bqynl/child.py', 'runserver']
+real cpython, python -m django -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '-m', 'django', 'runserver']
+===== probe on P26 (python -X utf8 -X foo=bar -W ignore::DeprecationWarning)
+parent implementation=cpython _xoptions={'utf8': True, 'foo': 'bar'} warnoptions=['ignore::DeprecationWarning']
+real cpython, script -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '<tmp>/tmpa4nu210x/child.py', 'runserver']
+real child run: child _xoptions={'utf8': True, 'foo': 'bar'} utf8_mode=1 argv=['runserver'] 
+mocked pypy with _xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpa4nu210x/child.py', 'runserver']
+mocked implementation without sys._xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpa4nu210x/child.py', 'runserver']
+cpython, empty _xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmpa4nu210x/child.py', 'runserver']
+cpython, values with = and empty string -> ['-Wignore::DeprecationWarning', '-Xa=b=c', '-Xe=', '<tmp>/tmpa4nu210x/child.py', 'runserver']
+real cpython, python -m django -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '-m', 'django', 'runserver']
+===== probe on W38 (python -X utf8 -X foo=bar -W ignore::DeprecationWarning)
+parent implementation=cpython _xoptions={'utf8': True, 'foo': 'bar'} warnoptions=['ignore::DeprecationWarning']
+real cpython, script -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '<tmp>/tmp4mnfeedf/child.py', 'runserver']
+real child run: child _xoptions={'utf8': True, 'foo': 'bar'} utf8_mode=1 argv=['runserver'] 
+mocked pypy with _xoptions -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '<tmp>/tmp4mnfeedf/child.py', 'runserver']
+mocked implementation without sys._xoptions -> ERROR AttributeError: module 'sys' has no attribute '_xoptions'
+cpython, empty _xoptions -> ['-Wignore::DeprecationWarning', '<tmp>/tmp4mnfeedf/child.py', 'runserver']
+cpython, values with = and empty string -> ['-Wignore::DeprecationWarning', '-Xa=b=c', '-Xe=', '<tmp>/tmp4mnfeedf/child.py', 'runserver']
+real cpython, python -m django -> ['-Wignore::DeprecationWarning', '-Xutf8', '-Xfoo=bar', '-m', 'django', 'runserver']

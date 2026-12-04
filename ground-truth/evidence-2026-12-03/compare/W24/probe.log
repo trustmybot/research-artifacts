@@ -1,0 +1,30 @@
+===== W24 base
+calls=15
+   ('w24app', 'ContentType')
+   ('w24app', 'Pony')
+   ('w24app', 'Rider_ponies')
+   ('w24app', 'Rider')
+   ('w24app', 'Barn')
+   ('contenttypes', 'ContentType')
+   ('contenttypes', 'Pony')
+   ('contenttypes', 'Rider_ponies')
+   ('contenttypes', 'Rider')
+   ('contenttypes', 'Barn')
+   ('w24other', 'ContentType')
+   ('w24other', 'Pony')
+   ('w24other', 'Rider_ponies')
+   ('w24other', 'Rider')
+   ('w24other', 'Barn')
+===== W24 gold
+calls=4
+   ('w24other', 'Barn')
+   ('w24app', 'Pony')
+   ('w24app', 'Rider')
+   ('contenttypes', 'ContentType')
+===== W24 cand
+calls=5
+   ('w24other', 'barn')
+   ('contenttypes', 'contenttype')
+   ('w24app', 'pony')
+   ('w24app', 'rider_ponies')
+   ('w24app', 'rider')

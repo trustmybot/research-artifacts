@@ -1,0 +1,22 @@
+=== gold
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          [2, 3, 4, 5]
+tuple subclass with _make only, range (2, 5)            'EXC TypeError: tuple expected at most 1 argument, got 2'
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'MyList'
+resolve structseq type                                  'struct_time'
+=== W28
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          [2, 3, 4, 5]
+tuple subclass with _make only, range (2, 5)            [2, 3, 4, 5]
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'tuple'
+resolve structseq type                                  'tuple'

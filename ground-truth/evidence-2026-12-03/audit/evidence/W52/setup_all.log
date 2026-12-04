@@ -1,0 +1,18 @@
+built <tmp>/audit/b15/W52/gold from 88e67a54b7ed0210c11523a337b498aadb2f5187 + <tmp>/audit/b15/W52/packet/gold_patch.txt <tmp>/audit/b15/W52/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W52/cand from 88e67a54b7ed0210c11523a337b498aadb2f5187 + <tmp>/audit/b15/W52/packet/candidate_patch.txt <tmp>/audit/b15/W52/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W52/base from 88e67a54b7ed0210c11523a337b498aadb2f5187 + 
+built <tmp>/audit/b15/W60/gold from 63884829acd207404f2a5c3cc1d6b4cd0a822b70 + <tmp>/audit/b15/W60/packet/gold_patch.txt <tmp>/audit/b15/W60/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W60/cand from 63884829acd207404f2a5c3cc1d6b4cd0a822b70 + <tmp>/audit/b15/W60/packet/candidate_patch.txt <tmp>/audit/b15/W60/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W60/base from 63884829acd207404f2a5c3cc1d6b4cd0a822b70 + 
+built <tmp>/audit/b15/W51/gold from 0c3981eb5094419fe200eb46c71b5376a2266166 + <tmp>/audit/b15/W51/packet/gold_patch.txt <tmp>/audit/b15/W51/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W51/cand from 0c3981eb5094419fe200eb46c71b5376a2266166 + <tmp>/audit/b15/W51/packet/candidate_patch.txt <tmp>/audit/b15/W51/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W51/base from 0c3981eb5094419fe200eb46c71b5376a2266166 + 
+built <tmp>/audit/b15/W40/gold from bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31 + <tmp>/audit/b15/W40/packet/gold_patch.txt <tmp>/audit/b15/W40/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W40/cand from bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31 + <tmp>/audit/b15/W40/packet/candidate_patch.txt <tmp>/audit/b15/W40/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W40/base from bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31 + 
+built <tmp>/audit/b15/W06/gold from 51c9bb7cd16081133af4f0ab6d06572660309730 + <tmp>/audit/b15/W06/packet/gold_patch.txt <tmp>/audit/b15/W06/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W06/cand from 51c9bb7cd16081133af4f0ab6d06572660309730 + <tmp>/audit/b15/W06/packet/candidate_patch.txt <tmp>/audit/b15/W06/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W06/base from 51c9bb7cd16081133af4f0ab6d06572660309730 + 
+built <tmp>/audit/b15/W19/gold from 0b0998dc151feb77068e2387c34cc50ef6b356ae + <tmp>/audit/b15/W19/packet/gold_patch.txt <tmp>/audit/b15/W19/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W19/cand from 0b0998dc151feb77068e2387c34cc50ef6b356ae + <tmp>/audit/b15/W19/packet/candidate_patch.txt <tmp>/audit/b15/W19/packet/abs_test_patch.txt
+built <tmp>/audit/b15/W19/base from 0b0998dc151feb77068e2387c34cc50ef6b356ae + 

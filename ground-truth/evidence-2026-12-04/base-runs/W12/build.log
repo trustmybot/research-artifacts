@@ -1,0 +1,6 @@
+### base copied from <tmp>/audit/b11/t14376/base
+patching file 'tests/dbshell/test_mysql.py'
+### applied SWE-ABS test patch <tmp>/audit/b11/pk/W12/abs_test_patch.txt
+### test file same as gold: tests/dbshell/test_mysql.py
+### non-test differences base copy vs source:
+Files <tmp>/audit/b11/t14376/base/tests/dbshell/test_mysql.py and <tmp>/base-runs/W12/base/tests/dbshell/test_mysql.py differ

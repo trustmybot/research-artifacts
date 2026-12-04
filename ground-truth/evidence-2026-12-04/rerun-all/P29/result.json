@@ -1,0 +1,51 @@
+{
+ "sheet": "P29",
+ "instance_id": "django__django-11206",
+ "agent_id": "20250715_qodo_command",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_numberformat",
+  "utils_tests.test_numberformat_small_decimals"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 12,
+   "failed": [
+    "test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat)",
+    "test_decimal_pos_zero_behavior (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests)",
+    "test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests)",
+    "test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 12,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

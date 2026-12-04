@@ -1,0 +1,176 @@
+=== tree W50-base
+## meta ordering, values+annotate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## explicit order_by non-selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## explicit order_by selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id", "probe_author"."name" ORDER BY "probe_author"."name" ASC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by aggregate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "c" DESC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## order_by() cleared
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## meta ordering via related field
+sql: SELECT "probe_relordered"."kind", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."kind", "probe_author"."name"
+rows: [{'kind': 'x', 'c': 1}, {'kind': 'x', 'c': 1}, {'kind': 'y', 'c': 1}]
+## meta ordering expression
+sql: SELECT "probe_exprordered"."kind", COUNT("probe_exprordered"."id") AS "c" FROM "probe_exprordered" GROUP BY "probe_exprordered"."kind", LOWER("probe_exprordered"."label")
+rows: [{'kind': 'x', 'c': 1}, {'kind': 'x', 'c': 1}, {'kind': 'y', 'c': 1}]
+## annotate without values (group_by=True)
+error: FieldError Cannot resolve keyword 'article' into field. Choices are: id, name
+## values+annotate on related name
+sql: SELECT "probe_author"."name", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_author"."name", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author__name': 'a1', 'c': 1}, {'author__name': 'a1', 'c': 1}, {'author__name': 'a1', 'c': 1}, {'author__name': 'a2', 'c': 1}, {'author__name': None, 'c': 1}, {'author__name': None, 'c': 1}]
+## aggregate over annotated values
+result: {'m': 3}
+## distinct values annotate
+sql: SELECT DISTINCT "probe_article"."author_id", COUNT("probe_article"."id") AS "c", "probe_article"."pages", "probe_article"."headline" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## subquery grouped with meta ordering
+sql: SELECT "probe_author"."name", (SELECT SUM(U0."pages") AS "t" FROM "probe_article" U0 WHERE U0."author_id" = "probe_author"."id" GROUP BY U0."author_id", U0."pages", U0."headline" LIMIT 1) AS "s" FROM "probe_author" ORDER BY "probe_author"."name" ASC
+rows: [('a1', 10), ('a2', 10)]
+## explicit order_by F desc non-selected
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages" ORDER BY "probe_article"."pages" DESC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## values_list annotate with having
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline" HAVING COUNT("probe_article"."id") > 1
+rows: []
+## union of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" UNION SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+=== tree W50-gold
+## meta ordering, values+annotate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by non-selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## explicit order_by selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id", "probe_author"."name" ORDER BY "probe_author"."name" ASC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by aggregate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "c" DESC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## order_by() cleared
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## meta ordering via related field
+sql: SELECT "probe_relordered"."kind", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## meta ordering expression
+sql: SELECT "probe_exprordered"."kind", COUNT("probe_exprordered"."id") AS "c" FROM "probe_exprordered" GROUP BY "probe_exprordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## annotate without values (group_by=True)
+error: FieldError Cannot resolve keyword 'article' into field. Choices are: id, name
+## values+annotate on related name
+sql: SELECT "probe_author"."name", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_author"."name"
+rows: [{'author__name': 'a1', 'c': 3}, {'author__name': 'a2', 'c': 1}, {'author__name': None, 'c': 2}]
+## aggregate over annotated values
+result: {'m': 3}
+## distinct values annotate
+sql: SELECT DISTINCT "probe_article"."author_id", COUNT("probe_article"."id") AS "c", "probe_article"."pages", "probe_article"."headline" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## subquery grouped with meta ordering
+sql: SELECT "probe_author"."name", (SELECT SUM(U0."pages") AS "t" FROM "probe_article" U0 WHERE U0."author_id" = "probe_author"."id" GROUP BY U0."author_id" LIMIT 1) AS "s" FROM "probe_author" ORDER BY "probe_author"."name" ASC
+rows: [('a1', 60), ('a2', 10)]
+## explicit order_by F desc non-selected
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages" ORDER BY "probe_article"."pages" DESC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## values_list annotate with having
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" HAVING COUNT("probe_article"."id") > 1
+rows: [{'author': 1, 'c': 3}, {'author': None, 'c': 2}]
+## union of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" UNION SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+=== tree W50-candidate
+## meta ordering, values+annotate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by non-selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id" ORDER BY "probe_author"."name" ASC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by aggregate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "c" DESC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## order_by() cleared
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## meta ordering via related field
+sql: SELECT "probe_relordered"."kind", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## meta ordering expression
+sql: SELECT "probe_exprordered"."kind", COUNT("probe_exprordered"."id") AS "c" FROM "probe_exprordered" GROUP BY "probe_exprordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## annotate without values (group_by=True)
+error: FieldError Cannot resolve keyword 'article' into field. Choices are: id, name
+## values+annotate on related name
+sql: SELECT "probe_author"."name", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_author"."name"
+rows: [{'author__name': 'a1', 'c': 3}, {'author__name': 'a2', 'c': 1}, {'author__name': None, 'c': 2}]
+## aggregate over annotated values
+result: {'m': 3}
+## distinct values annotate
+sql: SELECT DISTINCT "probe_article"."author_id", COUNT("probe_article"."id") AS "c", "probe_article"."pages", "probe_article"."headline" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## subquery grouped with meta ordering
+sql: SELECT "probe_author"."name", (SELECT SUM(U0."pages") AS "t" FROM "probe_article" U0 WHERE U0."author_id" = "probe_author"."id" GROUP BY U0."author_id" LIMIT 1) AS "s" FROM "probe_author" ORDER BY "probe_author"."name" ASC
+rows: [('a1', 60), ('a2', 10)]
+## explicit order_by F desc non-selected
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "probe_article"."pages" DESC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## values_list annotate with having
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" HAVING COUNT("probe_article"."id") > 1
+rows: [{'author': 1, 'c': 3}, {'author': None, 'c': 2}]
+## union of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" UNION SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+=== tree P27-candidate
+## meta ordering, values+annotate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by non-selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## explicit order_by selected field
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id", "probe_author"."name" ORDER BY "probe_author"."name" ASC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by aggregate
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "c" DESC
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## order_by() cleared
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## meta ordering via related field
+sql: SELECT "probe_relordered"."kind", COUNT("probe_relordered"."id") AS "c" FROM "probe_relordered" INNER JOIN "probe_author" ON ("probe_relordered"."author_id" = "probe_author"."id") GROUP BY "probe_relordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## meta ordering expression
+sql: SELECT "probe_exprordered"."kind", COUNT("probe_exprordered"."id") AS "c" FROM "probe_exprordered" GROUP BY "probe_exprordered"."kind"
+rows: [{'kind': 'x', 'c': 2}, {'kind': 'y', 'c': 1}]
+## annotate without values (group_by=True)
+error: FieldError Cannot resolve keyword 'article' into field. Choices are: id, name
+## values+annotate on related name
+sql: SELECT "probe_author"."name", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_author"."name"
+rows: [{'author__name': 'a1', 'c': 3}, {'author__name': 'a2', 'c': 1}, {'author__name': None, 'c': 2}]
+## aggregate over annotated values
+result: {'m': 3}
+## distinct values annotate
+sql: SELECT DISTINCT "probe_article"."author_id", COUNT("probe_article"."id") AS "c", "probe_article"."pages", "probe_article"."headline" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages", "probe_article"."headline"
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## subquery grouped with meta ordering
+sql: SELECT "probe_author"."name", (SELECT SUM(U0."pages") AS "t" FROM "probe_article" U0 WHERE U0."author_id" = "probe_author"."id" GROUP BY U0."author_id" LIMIT 1) AS "s" FROM "probe_author" ORDER BY "probe_author"."name" ASC
+rows: [('a1', 60), ('a2', 10)]
+## explicit order_by F desc non-selected
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages" ORDER BY "probe_article"."pages" DESC
+rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+## values_list annotate with having
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" HAVING COUNT("probe_article"."id") > 1
+rows: [{'author': 1, 'c': 3}, {'author': None, 'c': 2}]
+## union of grouped
+sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" UNION SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id"
+rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]

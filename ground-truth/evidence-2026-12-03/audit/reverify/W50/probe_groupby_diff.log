@@ -1,0 +1,16 @@
+W50-gold vs W50-candidate: 15 cases, 3 differ
+## explicit order_by non-selected field
+  W50-gold: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."headline" ORDER BY "probe_article"."headline" ASC
+    rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+  W50-candidate: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "probe_article"."headline" ASC
+    rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by selected field
+  W50-gold: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id", "probe_author"."name" ORDER BY "probe_author"."name" ASC
+    rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+  W50-candidate: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" LEFT OUTER JOIN "probe_author" ON ("probe_article"."author_id" = "probe_author"."id") GROUP BY "probe_article"."author_id" ORDER BY "probe_author"."name" ASC
+    rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]
+## explicit order_by F desc non-selected
+  W50-gold: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id", "probe_article"."pages" ORDER BY "probe_article"."pages" DESC
+    rows: [{'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 1, 'c': 1}, {'author': 2, 'c': 1}, {'author': None, 'c': 1}, {'author': None, 'c': 1}]
+  W50-candidate: sql: SELECT "probe_article"."author_id", COUNT("probe_article"."id") AS "c" FROM "probe_article" GROUP BY "probe_article"."author_id" ORDER BY "probe_article"."pages" DESC
+    rows: [{'author': 1, 'c': 3}, {'author': 2, 'c': 1}, {'author': None, 'c': 2}]

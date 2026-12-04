@@ -1,0 +1,11 @@
+15268-gold: Ran 5 tests in 0.000s
+15268-gold: OK
+15268-P08: Ran 5 tests in 0.000s
+15268-P08: OK
+-- issue example
+["AlterUniqueTogether(name='mymodel',unique_together=[('col',)])", "AlterIndexTogether(index_together=[('col',)],name='mymodel')"]
+-- issue example after CreateModel
+["CreateModel(name='mymodel',options={'unique_together': {('col',)}, 'index_together': {('col',)}})"]
+-- issue example with AlterField in the middle
+["AlterUniqueTogether(name='mymodel',unique_together=[])", "AlterIndexTogether(index_together=[],name='mymodel')", "AlterField(model_name='mymodel',name='col')", "AlterUniqueTogether(name='mymodel',unique_together=[('col',)])", "AlterIndexTogether(index_together=[('col',)],name='mymodel')"]
+gold and P08 optimizer outputs identical on all sequences

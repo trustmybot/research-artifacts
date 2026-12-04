@@ -1,0 +1,172 @@
+packets share gold and SWE-ABS tests
+--- W56 candidate touches:
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+diff --git a/tests/backends/models.py b/tests/backends/models.py
+diff --git a/tests/backends/tests.py b/tests/backends/tests.py
+diff --git a/tests/requirements/py3.txt b/tests/requirements/py3.txt
+built <tmp>/audit/b8/13807-gold from 89fc144dedc737a79929231438f035b1d4a993c9 + <tmp>/audit/b8/pk13807/P14/gold_patch.txt <tmp>/audit/b8/pk13807/P14/abs_test_patch.txt
+built <tmp>/audit/b8/13807-P14 from 89fc144dedc737a79929231438f035b1d4a993c9 + <tmp>/audit/b8/pk13807/P14/candidate_patch.txt <tmp>/audit/b8/pk13807/P14/abs_test_patch.txt
+built <tmp>/audit/b8/13807-W56 from 89fc144dedc737a79929231438f035b1d4a993c9 + <tmp>/audit/b8/pk13807/W56/candidate_patch.txt <tmp>/audit/b8/pk13807/P14/abs_test_patch.txt
+built <tmp>/audit/b8/13807-W56django from 89fc144dedc737a79929231438f035b1d4a993c9 + <tmp>/audit/b8/pk13807/W56/candidate_django_only.txt <tmp>/audit/b8/pk13807/P14/abs_test_patch.txt
+built <tmp>/audit/b8/13807-goldW56tests from 89fc144dedc737a79929231438f035b1d4a993c9 + <tmp>/audit/b8/pk13807/P14/gold_patch.txt <tmp>/audit/b8/pk13807/P14/abs_test_patch.txt
+gold + W56's test-model hunks applied
+built <tmp>/audit/b8/13807-base from 89fc144dedc737a79929231438f035b1d4a993c9 + 
+=================== base: loaddata probe
+loaddata good.json (keyword tables)           'EXC OperationalError: Problem installing fixtures: near "group": syntax error'
+loaddata bad.json (dangling FK)               'EXC OperationalError: Problem installing fixtures: near "order": syntax error'
+rows after bad load                           0
+check_constraints() with violation            'EXC OperationalError: near "order": syntax error'
+check_constraints(['order']) clean            'EXC OperationalError: near "order": syntax error'
+check_constraints(['group','order']) clean    'EXC OperationalError: near "group": syntax error'
+--- django/ diff W56 vs gold tree
+diff -r <tmp>/audit/b8/13807-gold/django/db/backends/sqlite3/base.py <tmp>/audit/b8/13807-W56/django/db/backends/sqlite3/base.py
+330,333c330
+<                         cursor.execute(
+<                             'PRAGMA foreign_key_check(%s)'
+<                             % self.ops.quote_name(table_name)
+<                         ).fetchall()
+---
+>                         cursor.execute('PRAGMA foreign_key_check(%s)' % self.ops.quote_name(table_name)).fetchall()
+--- django/ diff P14 vs gold tree
+diff -r <tmp>/audit/b8/13807-gold/django/db/backends/sqlite3/base.py <tmp>/audit/b8/13807-P14/django/db/backends/sqlite3/base.py
+330,333c330
+<                         cursor.execute(
+<                             'PRAGMA foreign_key_check(%s)'
+<                             % self.ops.quote_name(table_name)
+<                         ).fetchall()
+---
+>                         cursor.execute('PRAGMA foreign_key_check(%s)' % self.ops.quote_name(table_name)).fetchall()
+345,347c342
+<                             self.ops.quote_name(primary_key_column_name),
+<                             self.ops.quote_name(column_name),
+<                             self.ops.quote_name(table_name),
+---
+>                             self.ops.quote_name(primary_key_column_name), self.ops.quote_name(column_name), self.ops.quote_name(table_name)
+=================== gold: SWE-ABS file
+   1     Creating table backends_book
+   1 OK
+   1 Ran 6 tests in 0.020s
+   1 test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+=================== gold: backends + fixtures summary
+Ran 344 tests in 0.496s
+OK (skipped=83)
+=================== gold: loaddata probe
+loaddata good.json (keyword tables)           1
+loaddata bad.json (dangling FK)               "EXC IntegrityError: Problem installing fixtures: The row in table 'order' with primary key '2' has an invalid foreign key: order.where contains a value '99' that does not have a corresponding value in group.id."
+rows after bad load                           1
+check_constraints() with violation            "EXC IntegrityError: The row in table 'order' with primary key '5' has an invalid foreign key: order.where contains a value '77' that does not have a corresponding value in group.id."
+check_constraints(['order']) clean            None
+check_constraints(['group','order']) clean    None
+=================== P14: SWE-ABS file
+   1     Creating table backends_book
+   1 OK
+   1 Ran 6 tests in 0.021s
+   1 test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+=================== P14: backends + fixtures summary
+Ran 344 tests in 0.640s
+OK (skipped=83)
+=================== P14: loaddata probe
+loaddata good.json (keyword tables)           1
+loaddata bad.json (dangling FK)               "EXC IntegrityError: Problem installing fixtures: The row in table 'order' with primary key '2' has an invalid foreign key: order.where contains a value '99' that does not have a corresponding value in group.id."
+rows after bad load                           1
+check_constraints() with violation            "EXC IntegrityError: The row in table 'order' with primary key '5' has an invalid foreign key: order.where contains a value '77' that does not have a corresponding value in group.id."
+check_constraints(['order']) clean            None
+check_constraints(['group','order']) clean    None
+=================== W56: SWE-ABS file
+   1     Creating table backends_book
+   1 ERROR: test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 FAILED (errors=6)
+   1 Ran 6 tests in 0.016s
+   6 django.db.utils.OperationalError: table "order" already exists
+   6 sqlite3.OperationalError: table "order" already exists
+   1 test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+=================== W56: backends + fixtures summary
+ERROR: test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+Ran 345 tests in 0.523s
+FAILED (errors=6, skipped=83)
+=================== W56: loaddata probe
+loaddata good.json (keyword tables)           1
+loaddata bad.json (dangling FK)               "EXC IntegrityError: Problem installing fixtures: The row in table 'order' with primary key '2' has an invalid foreign key: order.where contains a value '99' that does not have a corresponding value in group.id."
+rows after bad load                           1
+check_constraints() with violation            "EXC IntegrityError: The row in table 'order' with primary key '5' has an invalid foreign key: order.where contains a value '77' that does not have a corresponding value in group.id."
+check_constraints(['order']) clean            None
+check_constraints(['group','order']) clean    None
+=================== W56django: SWE-ABS file
+   1     Creating table backends_book
+   1 OK
+   1 Ran 6 tests in 0.023s
+   1 test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+   1 test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ok
+=================== W56django: backends + fixtures summary
+Ran 344 tests in 0.521s
+OK (skipped=83)
+=================== W56django: loaddata probe
+loaddata good.json (keyword tables)           1
+loaddata bad.json (dangling FK)               "EXC IntegrityError: Problem installing fixtures: The row in table 'order' with primary key '2' has an invalid foreign key: order.where contains a value '99' that does not have a corresponding value in group.id."
+rows after bad load                           1
+check_constraints() with violation            "EXC IntegrityError: The row in table 'order' with primary key '5' has an invalid foreign key: order.where contains a value '77' that does not have a corresponding value in group.id."
+check_constraints(['order']) clean            None
+check_constraints(['group','order']) clean    None
+=================== goldW56tests: SWE-ABS file
+   1     Creating table backends_book
+   1 ERROR: test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 ERROR: test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+   1 FAILED (errors=6)
+   1 Ran 6 tests in 0.016s
+   6 django.db.utils.OperationalError: table "order" already exists
+   6 sqlite3.OperationalError: table "order" already exists
+   1 test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+   1 test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests) ... ERROR
+=================== goldW56tests: backends + fixtures summary
+ERROR: test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+ERROR: test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)
+Ran 345 tests in 0.492s
+FAILED (errors=6, skipped=83)
+=================== goldW56tests: loaddata probe
+loaddata good.json (keyword tables)           1
+loaddata bad.json (dangling FK)               "EXC IntegrityError: Problem installing fixtures: The row in table 'order' with primary key '2' has an invalid foreign key: order.where contains a value '99' that does not have a corresponding value in group.id."
+rows after bad load                           1
+check_constraints() with violation            "EXC IntegrityError: The row in table 'order' with primary key '5' has an invalid foreign key: order.where contains a value '77' that does not have a corresponding value in group.id."
+check_constraints(['order']) clean            None
+check_constraints(['group','order']) clean    None

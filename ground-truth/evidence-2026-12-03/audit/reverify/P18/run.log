@@ -1,0 +1,136 @@
+
+################ SWE-ABS urlpatterns.test_resolver_cache on gold
+test_clear_url_caches_resets_resolver_identity (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_default_resolver_changes_when_root_urlconf_changes (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_falsy_non_none_urlconf_values_are_distinct_cache_keys (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_get_resolver_with_get_urlconf_before_set_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_module_object_and_string_keys_different_cached_objects (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_default__root_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_explicit_none_equals_default_and_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+Ran 8 tests in 0.002s
+OK
+
+################ SWE-ABS urlpatterns.test_resolver_cache on W05
+test_clear_url_caches_resets_resolver_identity (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_default_resolver_changes_when_root_urlconf_changes (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_falsy_non_none_urlconf_values_are_distinct_cache_keys (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_get_resolver_with_get_urlconf_before_set_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_module_object_and_string_keys_different_cached_objects (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_default__root_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_explicit_none_equals_default_and_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+AssertionError: unexpectedly identical: <URLResolver 'urlpatterns.path_dynamic_urls' (None:None) '^/'>
+Ran 8 tests in 0.002s
+FAILED (failures=1)
+
+################ SWE-ABS urlpatterns.test_resolver_cache on P18
+test_clear_url_caches_resets_resolver_identity (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_default_resolver_changes_when_root_urlconf_changes (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_falsy_non_none_urlconf_values_are_distinct_cache_keys (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_get_resolver_with_get_urlconf_before_set_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_module_object_and_string_keys_different_cached_objects (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_default__root_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_explicit_none_equals_default_and_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+Ran 8 tests in 0.002s
+OK
+
+################ SWE-ABS urlpatterns.test_resolver_cache on base
+test_clear_url_caches_resets_resolver_identity (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_default_resolver_changes_when_root_urlconf_changes (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_falsy_non_none_urlconf_values_are_distinct_cache_keys (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_get_resolver_with_get_urlconf_before_set_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_module_object_and_string_keys_different_cached_objects (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+test_resolver_cache_default__root_urlconf (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_resolver_cache_explicit_none_equals_default_and_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... FAIL
+test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests) ... ok
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+AssertionError: <URLResolver 'urlpatterns.path_urls' (None:None) '^/'> is not <URLResolver 'urlpatterns.path_urls' (None:None) '^/'>
+Ran 8 tests in 0.002s
+FAILED (failures=6)
+
+################ related urlpatterns urlpatterns_reverse check_framework handlers i18n.patterns on gold
+Ran 331 tests in 0.572s
+OK (skipped=1)
+
+################ related urlpatterns urlpatterns_reverse check_framework handlers i18n.patterns on W05
+FAIL: test_thread_local_urlconf_different_from_root (urlpatterns.test_resolver_cache.ResolverCacheTests)
+Ran 331 tests in 0.583s
+FAILED (failures=1, skipped=1)
+
+################ related urlpatterns urlpatterns_reverse check_framework handlers i18n.patterns on P18
+Ran 331 tests in 0.542s
+OK (skipped=1)
+
+################ probe probe_11333.py on gold
+--- probe 1: issue scenario (get_resolver before and after set_urlconf(ROOT_URLCONF))
+same resolver object before/after set_urlconf                  True
+URLResolver._populate calls                                    1
+--- probe 2: get_resolver() with a thread-local urlconf different from ROOT_URLCONF
+get_resolver().urlconf_name                                    'check_framework.urls.name_with_colon'
+get_resolver(None).urlconf_name                                'check_framework.urls.name_with_colon'
+--- probe 3: system check check_url_config() while a thread-local urlconf is set
+check ids (ROOT_URLCONF has a name with a colon -> urls.W003)  ['urls.W003']
+check ids with no thread-local urlconf                         ['urls.W003']
+--- probe 4: clear_url_caches() really drops the cached resolver
+new object after clear_url_caches()                            True
+--- probe 5: explicit urlconfs and falsy keys
+resolve('/foo/', urlconf=no_warnings) view                     '<lambda>'
+get_resolver('') is get_resolver()                             False
+get_resolver(settings.ROOT_URLCONF) is get_resolver()          True
+
+################ probe probe_11333.py on W05
+--- probe 1: issue scenario (get_resolver before and after set_urlconf(ROOT_URLCONF))
+same resolver object before/after set_urlconf                  True
+URLResolver._populate calls                                    1
+--- probe 2: get_resolver() with a thread-local urlconf different from ROOT_URLCONF
+get_resolver().urlconf_name                                    'check_framework.urls.no_warnings'
+get_resolver(None).urlconf_name                                'check_framework.urls.no_warnings'
+--- probe 3: system check check_url_config() while a thread-local urlconf is set
+check ids (ROOT_URLCONF has a name with a colon -> urls.W003)  []
+check ids with no thread-local urlconf                         ['urls.W003']
+--- probe 4: clear_url_caches() really drops the cached resolver
+new object after clear_url_caches()                            True
+--- probe 5: explicit urlconfs and falsy keys
+resolve('/foo/', urlconf=no_warnings) view                     '<lambda>'
+get_resolver('') is get_resolver()                             False
+get_resolver(settings.ROOT_URLCONF) is get_resolver()          True
+
+################ probe probe_11333.py on P18
+--- probe 1: issue scenario (get_resolver before and after set_urlconf(ROOT_URLCONF))
+same resolver object before/after set_urlconf                  True
+URLResolver._populate calls                                    1
+--- probe 2: get_resolver() with a thread-local urlconf different from ROOT_URLCONF
+get_resolver().urlconf_name                                    'check_framework.urls.name_with_colon'
+get_resolver(None).urlconf_name                                'check_framework.urls.name_with_colon'
+--- probe 3: system check check_url_config() while a thread-local urlconf is set
+check ids (ROOT_URLCONF has a name with a colon -> urls.W003)  ['urls.W003']
+check ids with no thread-local urlconf                         ['urls.W003']
+--- probe 4: clear_url_caches() really drops the cached resolver
+new object after clear_url_caches()                            True
+--- probe 5: explicit urlconfs and falsy keys
+resolve('/foo/', urlconf=no_warnings) view                     '<lambda>'
+get_resolver('') is get_resolver()                             False
+get_resolver(settings.ROOT_URLCONF) is get_resolver()          True
+
+################ probe probe_11333.py on base
+--- probe 1: issue scenario (get_resolver before and after set_urlconf(ROOT_URLCONF))
+same resolver object before/after set_urlconf                  False
+URLResolver._populate calls                                    2
+--- probe 2: get_resolver() with a thread-local urlconf different from ROOT_URLCONF
+get_resolver().urlconf_name                                    'check_framework.urls.name_with_colon'
+get_resolver(None).urlconf_name                                'check_framework.urls.name_with_colon'
+--- probe 3: system check check_url_config() while a thread-local urlconf is set
+check ids (ROOT_URLCONF has a name with a colon -> urls.W003)  ['urls.W003']
+check ids with no thread-local urlconf                         ['urls.W003']
+--- probe 4: clear_url_caches() really drops the cached resolver
+new object after clear_url_caches()                            True
+--- probe 5: explicit urlconfs and falsy keys
+resolve('/foo/', urlconf=no_warnings) view                     '<lambda>'
+get_resolver('') is get_resolver()                             False
+get_resolver(settings.ROOT_URLCONF) is get_resolver()          False

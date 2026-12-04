@@ -1,0 +1,51 @@
+{
+ "sheet": "P20",
+ "instance_id": "django__django-14376",
+ "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "dbshell.test_mysql"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 15,
+   "failed": [
+    "test_database_option_used_when_name_empty (dbshell.test_mysql.MySqlDbshellCommandTestCase)",
+    "test_get_connection_params_database_and_password (dbshell.test_mysql.MySqlBackendConnectionParamsTestCase)",
+    "test_get_connection_params_unix_socket_and_missing_password (dbshell.test_mysql.MySqlBackendConnectionParamsTestCase)",
+    "test_options_non_deprecated_keys_preferred (dbshell.test_mysql.MySqlDbshellCommandTestCase)",
+    "test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 15,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

@@ -1,0 +1,35 @@
+ok
+built <tmp>/audit/b9/trees/13809-base
+Checking patch django/core/management/commands/runserver.py...
+Applied patch django/core/management/commands/runserver.py cleanly.
+built <tmp>/audit/b9/trees/13809-gold
+Checking patch django/core/management/commands/runserver.py...
+Applied patch django/core/management/commands/runserver.py cleanly.
+built <tmp>/audit/b9/trees/13809-P23
+Checking patch django/core/management/commands/runserver.py...
+Applied patch django/core/management/commands/runserver.py cleanly.
+built <tmp>/audit/b9/trees/13809-W29
+built <tmp>/audit/b9/trees/13837-base
+Checking patch django/utils/autoreload.py...
+Applied patch django/utils/autoreload.py cleanly.
+built <tmp>/audit/b9/trees/13837-gold
+Applied patch test_real_scenario.py cleanly.
+warning: squelched 75 whitespace errors
+warning: 80 lines add whitespace errors.
+built <tmp>/audit/b9/trees/13837-W53
+built <tmp>/audit/b9/trees/13964-base
+Checking patch django/db/models/base.py...
+Applied patch django/db/models/base.py cleanly.
+built <tmp>/audit/b9/trees/13964-gold
+Checking patch django/db/models/base.py...
+Applied patch django/db/models/base.py cleanly.
+built <tmp>/audit/b9/trees/13964-W59
+built <tmp>/audit/b9/trees/14053-base
+Checking patch django/contrib/staticfiles/storage.py...
+Applied patch django/contrib/staticfiles/storage.py cleanly.
+built <tmp>/audit/b9/trees/14053-gold
+Checking patch django/contrib/staticfiles/storage.py...
+Applied patch django/contrib/staticfiles/storage.py cleanly.
+warning: 2 lines add whitespace errors.
+built <tmp>/audit/b9/trees/14053-P13
+13809 SWE-ABS tests identical for P23 and W29

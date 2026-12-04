@@ -1,0 +1,159 @@
+=================== gold: SWE-ABS + existing suites
+A ValueError is raised when the incorrect object type is passed to a ... ok
+A ValueError is raised when the incorrect object type is passed to a ... ok
+Ran 617 tests in 1.218s
+OK (skipped=17, expected failures=2)
+=================== W28: SWE-ABS + existing suites
+test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... FAIL
+test_null_in_exclude_qs (queries.tests.NullInExcludeTest) ... FAIL
+When passing proxy model objects, child objects, or parent objects, ... FAIL
+A ValueError is raised when the incorrect object type is passed to a ... ok
+A ValueError is raised when the incorrect object type is passed to a ... ok
+test_iterable_lookup_value (queries.test_query.TestQuery) ... FAIL
+FAIL: test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+AssertionError: (<CombinedExpression: Col(expressions_company, expressions.Company.num_chairs) - Value(10)>, 100) is not an instance of <class 'list'>
+FAIL: test_null_in_exclude_qs (queries.tests.NullInExcludeTest)
+AssertionError: Lists differ: ['i1', None] != [None]
+FAIL: test_correct_lookup (queries.tests.RelatedLookupTypeTests)
+AssertionError: type checking should happen without calling model __iter__
+FAIL: test_iterable_lookup_value (queries.test_query.TestQuery)
+AssertionError: "('a', 'b')" != "['a', 'b']"
+Ran 617 tests in 0.985s
+FAILED (failures=4, skipped=17, expected failures=2)
+=================== P25: SWE-ABS + existing suites
+A ValueError is raised when the incorrect object type is passed to a ... ok
+A ValueError is raised when the incorrect object type is passed to a ... ok
+Ran 617 tests in 0.841s
+OK (skipped=17, expected failures=2)
+=================== base: SWE-ABS + existing suites
+test_in_lookup_namedtuple (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests) ... ERROR
+A ValueError is raised when the incorrect object type is passed to a ... ok
+A ValueError is raised when the incorrect object type is passed to a ... ok
+ERROR: test_in_lookup_namedtuple (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'second'
+ERROR: test_range_lookup_namedtuple_basic (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'maximum'
+ERROR: test_range_lookup_namedtuple_reversed_bounds (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'maximum'
+ERROR: test_range_lookup_namedtuple_with_F_expressions (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'maximum'
+ERROR: test_resolve_lookup_value_preserves_iterable_types (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'maximum'
+ERROR: test_resolve_lookup_value_preserves_namedtuple_three_elements (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 2 required positional arguments: 'second' and 'third'
+ERROR: test_time_range_namedtuple_and_join_behavior (expressions.test_namedtuple_lookups.NamedTupleLookupTests)
+TypeError: __new__() missing 1 required positional argument: 'end'
+Ran 617 tests in 0.911s
+FAILED (errors=7, skipped=17, expected failures=2)
+=================== gold: probe
+name__in=['abc']                              ['abc']
+name__in=('abc',)                             ['abc']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        ['a', 'ab', 'abc', 'b']
+name__in=R('abc','xy')                        ['abc', 'xy']
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'list'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['abc']
+resolve_lookup_value([1, 2])                  [1, 2]
+resolve_lookup_value([5])                     [5]
+resolve_lookup_value([[1, 2]])                [[1, 2]]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (abc)
+=================== W28: probe
+name__in=['abc']                              ['a', 'b', 'c']
+name__in=('abc',)                             ['a', 'b', 'c']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        ['a', 'ab', 'abc', 'b']
+name__in=R('abc','xy')                        ['abc', 'xy']
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'tuple'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['a', 'b', 'c']
+resolve_lookup_value([1, 2])                  (1, 2)
+resolve_lookup_value([5])                     (5,)
+resolve_lookup_value([[1, 2]])                [1, 2]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (a, b, c)
+=================== P25: probe
+name__in=['abc']                              ['abc']
+name__in=('abc',)                             ['abc']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        ['a', 'ab', 'abc', 'b']
+name__in=R('abc','xy')                        ['abc', 'xy']
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'list'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['abc']
+resolve_lookup_value([1, 2])                  [1, 2]
+resolve_lookup_value([5])                     [5]
+resolve_lookup_value([[1, 2]])                [[1, 2]]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (abc)
+=================== base: probe
+name__in=['abc']                              ['abc']
+name__in=('abc',)                             ['abc']
+name__in=['ab','xy']                          ['ab', 'xy']
+name__range=('a','b')                         ['a', 'ab', 'abc', 'b']
+name__range=R('a','b')                        "EXC TypeError: __new__() missing 1 required positional argument: 'hi'"
+name__in=R('abc','xy')                        "EXC TypeError: __new__() missing 1 required positional argument: 'hi'"
+id__in=[pk of abc]                            ['abc']
+id__range=[F('id'), 100]                      ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[F('name')]                          ['a', 'ab', 'abc', 'b', 'c', 'xy']
+name__in=[]                                   []
+name__in=['abc','abc'] single dup             ['abc']
+custom lookup sees rhs type for [1, 2]        'list'
+custom lookup sees rhs type for ['x']         'list'
+custom lookup sees rhs type for (1, 2)        'tuple'
+resolve_lookup_value(['abc'])                 ['abc']
+resolve_lookup_value([1, 2])                  [1, 2]
+resolve_lookup_value([5])                     [5]
+resolve_lookup_value([[1, 2]])                [[1, 2]]
+resolve_lookup_value(())                      ()
+SQL name__in=['abc']: SELECT "auth_group"."id", "auth_group"."name" FROM "auth_group" WHERE "auth_group"."name" IN (abc)
+=== gold types
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          [2, 3, 4, 5]
+tuple subclass with _make only, range (2, 5)            'EXC TypeError: tuple expected at most 1 argument, got 2'
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'MyList'
+resolve structseq type                                  'struct_time'
+=== W28 types
+typing.NamedTuple range (2, 4)                          [2, 3, 4]
+typing.NamedTuple range (F('id'), 4)                    [1, 2, 3, 4]
+MyList in [2, 3]                                        [2, 3]
+MyTuple range (2, 5)                                    [2, 3, 4, 5]
+tuple subclass with _fields only, range (2, 5)          [2, 3, 4, 5]
+tuple subclass with _make only, range (2, 5)            [2, 3, 4, 5]
+os.stat_result (structseq) in                           [1, 2, 3, 4, 5, 6, 7]
+resolve typing.NamedTuple type                          'TypedRange'
+resolve MyList type                                     'tuple'
+resolve structseq type                                  'tuple'

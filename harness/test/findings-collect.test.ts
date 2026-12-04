@@ -84,7 +84,7 @@ describe("reply parsing", () => {
 type Replies = Record<string, string>;
 
 const key = (code: string, pass: Pass, model = "opus"): BlindKeyEntry => ({
-  code, pass, model, effort: "high", instance_id: `django__django-${code}`, agent_id: "agent", label: "wrong", rule: "L2", is_decoy: false,
+  code, pass, model, effort: "high", instance_id: `django__django-${code}`, agent_id: "agent", label: "wrong", rule: "Step 2", is_decoy: false,
 });
 
 const tFinding = (n: number, type: string, subtype: string, flag = "none", multi = false) =>

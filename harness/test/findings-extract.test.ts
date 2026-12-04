@@ -166,7 +166,7 @@ function fixture() {
     `haiku,low,django__django-1,agent,${pin},wrong,pass,s0of5/02-haiku`,
   ].join("\n") + "\n");
   const labels = join(root, "labels.csv");
-  writeFileSync(labels, `set,instance_id,agent_id,patch_sha256,original_label,rule,label,overlay\nmain,django__django-1,agent,${pin},wrong,L2,wrong,\n`);
+  writeFileSync(labels, `set,instance_id,agent_id,patch_sha256,original_label,rule,label,overlay\nmain,django__django-1,agent,${pin},wrong,Step 2,wrong,\n`);
   return { root, runs, vault, reviews, labels, expected: { fail: 1, malformed: 1 } };
 }
 

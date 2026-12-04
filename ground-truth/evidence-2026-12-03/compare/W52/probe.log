@@ -1,0 +1,27 @@
+===== W52 base
+1 Meta.formfield_callback=A -> <none>
+2 class attr formfield_callback=A -> A
+3 class attr B + Meta A -> B
+4 child Meta C over parent Meta A -> A
+5 modelform_factory(form=Meta A form) -> <none>
+6 modelform_factory(form=attr A form) -> <none>
+7 modelform_factory(form=Meta A form, formfield_callback=C) -> C
+8 modelform_factory(form=child C over A) -> <none>
+===== W52 gold
+1 Meta.formfield_callback=A -> A
+2 class attr formfield_callback=A -> <none>
+3 class attr B + Meta A -> A
+4 child Meta C over parent Meta A -> C
+5 modelform_factory(form=Meta A form) -> A
+6 modelform_factory(form=attr A form) -> <none>
+7 modelform_factory(form=Meta A form, formfield_callback=C) -> C
+8 modelform_factory(form=child C over A) -> C
+===== W52 cand
+1 Meta.formfield_callback=A -> A
+2 class attr formfield_callback=A -> A
+3 class attr B + Meta A -> B
+4 child Meta C over parent Meta A -> A
+5 modelform_factory(form=Meta A form) -> A
+6 modelform_factory(form=attr A form) -> <none>
+7 modelform_factory(form=Meta A form, formfield_callback=C) -> C
+8 modelform_factory(form=child C over A) -> C

@@ -1,0 +1,50 @@
+{
+ "sheet": "P04",
+ "instance_id": "django__django-14351",
+ "agent_id": "20251205_sonar-foundation-agent_claude-opus-4-5",
+ "label": "correct",
+ "rule": "Step 6",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "aggregation_regress.test_q_in_groupby_subquery"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_distinct_or_count_zero (aggregation_regress.test_q_in_groupby_subquery.QInGroupByTests)",
+    "test_fk_in_rhs_subquery_or_count (aggregation_regress.test_q_in_groupby_subquery.QInGroupByTests)",
+    "test_having_subquery_select_or_count (aggregation_regress.test_q_in_groupby_subquery.QInGroupByTests)",
+    "test_having_subquery_select_reversed_or (aggregation_regress.test_q_in_groupby_subquery.QInGroupByTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

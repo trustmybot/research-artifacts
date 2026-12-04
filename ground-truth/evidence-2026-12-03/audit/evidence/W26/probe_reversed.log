@@ -1,0 +1,75 @@
+=== tree W26-gold
+## basic
+result: ['c', 'b', 'a']
+## empty
+result: []
+## iterator type
+result: ('dict_reversekeyiterator', True)
+## reversed of reversed iterator
+result: iterator not reversible
+## length_hint
+result: 3
+## isinstance Reversible
+result: True
+## add during reversed iteration
+error: RuntimeError dictionary changed size during iteration
+## discard during reversed iteration
+error: RuntimeError dictionary changed size during iteration
+## forward iter: add during iteration (for comparison)
+error: RuntimeError dictionary changed size during iteration
+## remove odd items while iterating reversed(s)
+error: RuntimeError dictionary changed size during iteration
+## cost of next(reversed(s)) on 2000000 items
+last item: 1999999
+per call: 0.000001 s
+peak extra memory: 0.0 MB
+=== tree W26-candidate
+## basic
+result: ['c', 'b', 'a']
+## empty
+result: []
+## iterator type
+result: ('list_reverseiterator', True)
+## reversed of reversed iterator
+result: iterator not reversible
+## length_hint
+result: 3
+## isinstance Reversible
+result: True
+## add during reversed iteration
+result: [3, 2, 1]
+## discard during reversed iteration
+result: [3, 2, 1]
+## forward iter: add during iteration (for comparison)
+error: RuntimeError dictionary changed size during iteration
+## remove odd items while iterating reversed(s)
+result: [0, 2, 4]
+## cost of next(reversed(s)) on 2000000 items
+last item: 1999999
+per call: 0.007527 s
+peak extra memory: 16.0 MB
+=== tree P17-candidate
+## basic
+result: ['c', 'b', 'a']
+## empty
+result: []
+## iterator type
+result: ('dict_reversekeyiterator', True)
+## reversed of reversed iterator
+result: iterator not reversible
+## length_hint
+result: 3
+## isinstance Reversible
+result: True
+## add during reversed iteration
+error: RuntimeError dictionary changed size during iteration
+## discard during reversed iteration
+error: RuntimeError dictionary changed size during iteration
+## forward iter: add during iteration (for comparison)
+error: RuntimeError dictionary changed size during iteration
+## remove odd items while iterating reversed(s)
+error: RuntimeError dictionary changed size during iteration
+## cost of next(reversed(s)) on 2000000 items
+last item: 1999999
+per call: 0.000001 s
+peak extra memory: 0.0 MB

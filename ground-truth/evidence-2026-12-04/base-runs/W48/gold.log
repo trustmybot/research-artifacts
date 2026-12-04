@@ -1,0 +1,44 @@
+### tree=<tmp>/audit/b7/13449-gold labels=expressions_window.test_window_decimal
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_lag_decimalfield (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LAG on a DecimalField should work on SQLite with correct casting and results. ... ok
+test_lag_decimalfield_large_offset_no_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LAG with a large offset over DecimalField should not crash and should yield None when no prior row. ... ok
+test_lag_decimalfield_large_offset_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LAG with a large offset and a default over DecimalField should return the default. ... ok
+test_lag_decimalfield_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LAG on a DecimalField with a default should return the default for the first row in each partition. ... ok
+test_lag_non_decimalfield_sqlite_path (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LAG on a non-DecimalField (IntegerField) should take the non-casting path ... ok
+test_lead_decimalfield (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+LEAD on a DecimalField should also work correctly on SQLite. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b7/13449-gold/django'
+Importing application expressions_window
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, expressions_window, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table expressions_window_classification
+    Creating table expressions_window_employee
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=0

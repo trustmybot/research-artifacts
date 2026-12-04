@@ -1,0 +1,241 @@
+[
+ {
+  "sheet": "P10", "instance": "django__django-12125", "agent": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+  "differences": [
+   {"where": "django/db/migrations/serializer.py TypeSerializer.serialize", "gold": "Always uses __qualname__, so a class defined inside a function serializes as 'module.func.<locals>.Cls'.", "candidate": "Uses __qualname__ unless it contains '<', then falls back to __name__, giving 'module.Cls'.", "kind": "result",
+    "input": "MigrationWriter.serialize(make_local()) where make_local defines and returns a local class Local",
+    "base": "('__main__.Local', {'import __main__'})", "gold_outcome": "('__main__.make_local.<locals>.Local', {'import __main__'})", "candidate_outcome": "('__main__.Local', {'import __main__'})",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P10/probe.log"]},
+   {"where": "django/db/migrations/serializer.py TypeSerializer.serialize (builtins branch)", "gold": "Returns __name__ for builtins types.", "candidate": "Returns the computed qualname for builtins types.", "kind": "result",
+    "input": "MigrationWriter.serialize(int) and serialize(type(None))", "base": "'int', 'type(None)'", "gold_outcome": "'int', 'type(None)'", "candidate_outcome": "'int', 'type(None)'",
+    "shown": false, "more_work_by": null, "log_paths": ["<scratch>/compare/P10/probe.log"]},
+   {"where": "serializer.py", "gold": "No comment.", "candidate": "Adds a two-line comment.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Nested classes (the issue) serialize identically; the only shown result difference is local classes, where gold emits the unloadable '<locals>' path and the candidate keeps base's bare-name output. No builtin type was found where the candidate's qualname differs from gold's __name__."
+ },
+ {
+  "sheet": "W54", "instance": "django__django-12155", "agent": "20251014_Lingxi_kimi_k2",
+  "differences": [
+   {"where": "django/contrib/admindocs/utils.py trim_docstring (used by parse_docstring and views.ModelDetailView)", "gold": "Replaces trim_docstring with inspect.cleandoc, which handles one-line docstrings.", "candidate": "Takes min() over lines[1:] only, so a docstring with no non-blank line after the first raises ValueError.", "kind": "result",
+    "input": "admindocs.utils.parse_docstring('Single line docstring.')", "base": "('Single line docstring.', '', {})", "gold_outcome": "('Single line docstring.', '', {})", "candidate_outcome": "ValueError: min() arg is an empty sequence",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W54/probe.log"]},
+   {"where": "utils.py parse_docstring", "gold": "cleandoc keeps trailing whitespace inside lines.", "candidate": "trim_docstring rstrips every line after the first.", "kind": "result",
+    "input": "parse_docstring('Title   \\n\\n    body   \\n')", "base": "('Title   ', '    body', {})", "gold_outcome": "('Title   ', 'body   ', {})", "candidate_outcome": "('Title   ', 'body', {})",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W54/probe.log"]},
+   {"where": "utils.py parse_docstring", "gold": "A whitespace-only docstring passes 'if not docstring' and cleandoc returns it as '   '.", "candidate": "trim_docstring returns '' for whitespace-only input.", "kind": "result",
+    "input": "parse_docstring('   \\n   ')", "base": "('', '', {})", "gold_outcome": "('   ', '', {})", "candidate_outcome": "('', '', {})",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W54/probe.log"]},
+   {"where": "utils.py module", "gold": "Removes trim_docstring.", "candidate": "Keeps trim_docstring.", "kind": "result",
+    "input": "hasattr(django.contrib.admindocs.utils, 'trim_docstring')", "base": "True", "gold_outcome": "False", "candidate_outcome": "True",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W54/probe.log"]},
+   {"where": "django/contrib/admindocs/views.py ModelDetailView.get_context_data", "gold": "Calls cleandoc on model method docstrings.", "candidate": "Leaves views.py unchanged, still calling trim_docstring, so a one-line method docstring hits the same ValueError.", "kind": "scope",
+    "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "The issue's case (text on the first line) now gives the same output as gold, but the candidate crashes with ValueError on any one-line docstring, which gold and base handle. It also differs from gold on trailing whitespace and whitespace-only docstrings, and it keeps trim_docstring where gold removes it."
+ },
+ {
+  "sheet": "W16", "instance": "django__django-12273", "agent": "20250902_atlassian-rovo-dev",
+  "differences": [
+   {"where": "django/db/models/base.py Model._set_pk_val", "gold": "Copies the value to the target of every parent link that is not the pk; does nothing extra for single-parent inheritance.", "candidate": "On None, sets _state.adding=True and nulls every ancestor pk and parent link.", "kind": "result",
+    "input": "d=Derived.objects.create(f=True); obj=Item.objects.get(pk=d.pk).derived; obj.pk=None; obj.f=False; obj.save()  (Derived(Item), Item.uid AutoField pk)", "base": "Item rows [(1, False)], 1 Derived (original overwritten)", "gold_outcome": "Item rows [(1, False)], 1 Derived (original overwritten)", "candidate_outcome": "Item rows [(1, True), (2, False)], 2 Derived (new row)",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W16/probe.log"]},
+   {"where": "django/db/models/base.py Model._save_parents", "gold": "Unchanged: when the parent pk is None and the link is set, it copies the link into the parent pk (updates the existing parent).", "candidate": "If the instance is not adding, clears the link instead, so a new parent row is inserted.", "kind": "result",
+    "input": "issue's literal reset: obj=Item.objects.get(pk=d.pk).derived; obj.uid=None; obj.f=False; obj.save()", "base": "Item rows [(2, False)], 1 Derived (overwritten)", "gold_outcome": "Item rows [(2, False)], 1 Derived (overwritten)", "candidate_outcome": "Item rows [(3, True), (4, False)], 2 Derived",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W16/probe.log"]},
+   {"where": "base.py Model._set_pk_val", "gold": "Setting pk to a non-None value also sets the non-pk parent link target (e.g. politician_id).", "candidate": "Setting a non-None pk changes only the pk attname.", "kind": "result",
+    "input": "Congressman(Person, Politician) with Politician.politician_id AutoField; c=Congressman.objects.create(...); c.pk=c.pk+7; c.politician_id", "base": "pk 8, politician_id 2", "gold_outcome": "pk 8, politician_id 8", "candidate_outcome": "pk 8, politician_id 2",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W16/probe.log"]},
+   {"where": "base.py Model._set_pk_val/_save_parents", "gold": "For the multi-parent model, pk=None nulls politician_id, but the save still overwrites the existing Politician row through politician_ptr_id.", "candidate": "Nulls all links, so new Person and Politician rows are created and the originals are kept.", "kind": "result",
+    "input": "c2=Person.objects.get(pk=c1.pk).congressman; c2.pk=None; change name/title/state; c2.save()", "base": "Politician titles ['Rep','pad','senator 2'] (senator 1 overwritten), 2 Congressmen", "gold_outcome": "Politician titles ['Rep','pad','senator 2'] (senator 1 overwritten), 2 Congressmen", "candidate_outcome": "Politician titles ['Rep','pad','senator 1','senator 2'], 3 Congressmen",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W16/probe.log"]},
+   {"where": "base.py Model._set_pk_val (_state.adding=True)", "gold": "Leaves _state.adding False after pk=None, so save() on a model with a default pk tries UPDATE and then INSERT.", "candidate": "Sets _state.adding True, so save() forces a plain INSERT.", "kind": "work",
+    "input": "t=Tagged.objects.create(name='a') (UUIDField pk with default=uuid4); t.pk=None; save() under CaptureQueriesContext", "base": "adding False; 2 queries (UPDATE, INSERT)", "gold_outcome": "adding False; 2 queries (UPDATE, INSERT)", "candidate_outcome": "adding True; 1 query (INSERT)",
+    "shown": true, "more_work_by": "gold", "log_paths": ["<scratch>/compare/W16/probe.log"]},
+   {"where": "repo root", "gold": "No extra files.", "candidate": "Adds comprehensive_test.py, reproduce_issue.py, test_django_inheritance_fix.py, test_pk_reset_inheritance.py.", "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "The two patches fix different things: gold only syncs non-pk parent links (multiple inheritance) and still overwrites the parent row on pk=None in the single-parent case, while the candidate creates new rows for pk=None and for the issue's literal uid=None but never syncs a non-None pk into politician_id. The candidate also sets _state.adding on pk=None, which saves one UPDATE query for a model whose pk has a default."
+ },
+ {
+  "sheet": "P02", "instance": "django__django-12304", "agent": "20250519_trae",
+  "differences": [
+   {"where": "django/db/models/enums.py ChoicesMeta.__new__", "gold": "Sets cls.do_not_call_in_templates = True.", "candidate": "Same line plus a comment.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "The candidate's code is identical to gold's apart from one comment line. There is no result or work difference, so I ran no probe."
+ },
+ {
+  "sheet": "P12", "instance": "django__django-12663", "agent": "20250731_harness_ai",
+  "differences": [
+   {"where": "django/db/models/sql/query.py Query.output_field vs fields/__init__.py IntegerField/FloatField.get_prep_value", "gold": "Uses the selected Col's target (the ForeignKey) as output_field, so the related lookup normalizes model instances to their pk for any target pk type.", "candidate": "Leaves output_field as the target pk field and unwraps model instances only in IntegerField/FloatField, so a CharField-pk target still gets str(instance).", "kind": "result",
+    "input": "A.objects.annotate(c=Subquery(Tag.objects.filter(a=OuterRef('pk')).values('code')[:1])).filter(c=code_instance)  (Tag.code FK to Code with CharField pk '42')", "base": "[] (param 'Code object 42')", "gold_outcome": "['42'] (param '42')", "candidate_outcome": "[] (param 'Code object 42')",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P12/probe.log"]},
+   {"where": "fields/__init__.py IntegerField.get_prep_value, FloatField.get_prep_value", "gold": "Unchanged: a model instance given to a plain integer or float field raises TypeError.", "candidate": "Replaces any object with _meta by its pk.", "kind": "result",
+    "input": "Measure.objects.filter(count=user).count() and filter(ratio=user).count()", "base": "TypeError for both", "gold_outcome": "TypeError for both", "candidate_outcome": "1 and 1",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P12/probe.log"]},
+   {"where": "django/utils/functional.py LazyObject", "gold": "Unchanged: no __int__/__float__/__complex__.", "candidate": "Adds __int__, __float__ and __complex__ proxies.", "kind": "result",
+    "input": "int(SimpleLazyObject(lambda: 5)); float(SimpleLazyObject(lambda: 2)); Measure.objects.filter(count=SimpleLazyObject(lambda: 1)).count()", "base": "TypeError, TypeError, TypeError", "gold_outcome": "TypeError, TypeError, TypeError", "candidate_outcome": "5, 2.0, 1",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P12/probe.log"]},
+   {"where": "fields/__init__.py", "gold": "No comment.", "candidate": "Adds comments.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both fix the issue's query (A ids [1]), but the candidate patches the int/float conversion layer instead of the subquery's output_field. It therefore misses FK subqueries to non-integer pks (gold returns ['42'], candidate []), and it accepts model instances and lazy numbers in plain Integer/Float filters where gold raises TypeError."
+ },
+ {
+  "sheet": "W39", "instance": "django__django-12663", "agent": "20250515_Refact_Agent",
+  "differences": [
+   {"where": "django/db/models/sql/query.py Query.output_field vs fields/__init__.py IntegerField.get_prep_value", "gold": "Uses the selected Col's target (the ForeignKey) as output_field, so the related lookup normalizes instances to their pk.", "candidate": "Unwraps SimpleLazyObject and any object with .pk only in IntegerField, so a CharField-pk target still gets str(instance).", "kind": "result",
+    "input": "A.objects.annotate(c=Subquery(Tag.objects.filter(a=OuterRef('pk')).values('code')[:1])).filter(c=code_instance)", "base": "[] (param 'Code object 42')", "gold_outcome": "['42'] (param '42')", "candidate_outcome": "[] (param 'Code object 42')",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W39/probe.log"]},
+   {"where": "fields/__init__.py IntegerField.get_prep_value", "gold": "Unchanged: a model instance or a lazy int in a plain IntegerField filter raises TypeError.", "candidate": "Uses value.pk for anything with a pk attribute and unwraps SimpleLazyObject.", "kind": "result",
+    "input": "Measure.objects.filter(count=user).count(); Measure.objects.filter(count=SimpleLazyObject(lambda: 1)).count()", "base": "TypeError, TypeError", "gold_outcome": "TypeError, TypeError", "candidate_outcome": "1, 1",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W39/probe.log"]},
+   {"where": "fields/__init__.py IntegerField.get_prep_value", "gold": "No per-call import or isinstance/hasattr checks.", "candidate": "Imports SimpleLazyObject inside the function and runs isinstance and hasattr on every call.", "kind": "work",
+    "input": "IntegerField().get_prep_value(5) run 100000 and 400000 times (best of 3)", "base": "0.021s / 0.083s", "gold_outcome": "0.021s / 0.082s", "candidate_outcome": "0.049s / 0.194s",
+    "shown": true, "more_work_by": "candidate", "log_paths": ["<scratch>/compare/W39/timing.log"]},
+   {"where": "fields/__init__.py", "gold": "No comment.", "candidate": "Adds comments.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "The issue's query works (A ids [1]), but the fix lives in IntegerField instead of Subquery output_field. It misses FK subqueries to non-integer pks and accepts model instances and lazy ints in plain IntegerField filters, where gold raises TypeError. Every IntegerField prep call is about 2.3x slower."
+ },
+ {
+  "sheet": "W33", "instance": "django__django-12708", "agent": "20250819_ACoder",
+  "differences": [
+   {"where": "django/db/backends/base/schema.py BaseDatabaseSchemaEditor._delete_composed_index", "gold": "alter_index_together passes {'index': True, 'unique': False} so a single introspection excludes the unique constraint.", "candidate": "Runs a second get_constraints() introspection to filter out unique constraints.", "kind": "work",
+    "input": "schema_editor.alter_index_together(Both, [('f1','f2')], []) on a model with unique_together and index_together on the same fields (SQLite, CaptureQueriesContext)", "base": "ValueError: Found wrong number (2) of constraints", "gold_outcome": "ok, 14 queries", "candidate_outcome": "ok, 23 queries",
+    "shown": true, "more_work_by": "candidate", "log_paths": ["<scratch>/compare/W33/probe.log"]},
+   {"where": "schema.py _delete_composed_index", "gold": "Raises ValueError when no matching index exists.", "candidate": "Silently returns when no non-unique index is found.", "kind": "result",
+    "input": "alter_index_together(Plain, [('f1','f2')], []) where the index does not exist in the database", "base": "ValueError: Found wrong number (0) of constraints", "gold_outcome": "ValueError: Found wrong number (0) of constraints", "candidate_outcome": "ok (no-op)",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W33/probe.log"]},
+   {"where": "schema.py _delete_composed_index", "gold": "The error message for multiple matches says 'of constraints'.", "candidate": "A new message says 'of non-unique index constraints'.", "kind": "result",
+    "input": "two raw CREATE INDEX on (f1, f2), then alter_index_together(Plain, [('f1','f2')], [])", "base": "ValueError ... (2) of constraints", "gold_outcome": "ValueError ... (2) of constraints", "candidate_outcome": "ValueError ... (2) of non-unique index constraints",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W33/probe.log"]},
+   {"where": "repo root", "gold": "No extra files.", "candidate": "Adds 11 debug/test scripts (debug_constraints.py, test_*.py ...).", "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both fix the issue, but the candidate does a second constraint introspection (23 vs 14 queries on SQLite) and silently ignores a missing index where gold raises ValueError. It also adds 11 stray scripts to the repository root."
+ },
+ {
+  "sheet": "W07", "instance": "django__django-12754", "agent": "20250522_tools_claude-4-opus",
+  "differences": [
+   {"where": "django/db/migrations/autodetector.py _generate_removed_field vs generate_created_models", "gold": "Makes the new subclass's CreateModel depend on removing the clashing base field.", "candidate": "Adds RemoveField at the beginning of the operation list (beginning=True), with a dependency on deletion of the new model.", "kind": "result",
+    "input": "MigrationAutodetector.changes(): Readable loses 'title'; new Book(Readable) with 'title' and an unrelated new Author, same app", "base": "[CreateModel Author, CreateModel Book, RemoveField title]", "gold_outcome": "[CreateModel Author, RemoveField title, CreateModel Book]", "candidate_outcome": "[RemoveField title, CreateModel Author, CreateModel Book]",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W07/probe.log"]},
+   {"where": "autodetector.py _generate_removed_field", "gold": "When the subclass is in another app, the base app's RemoveField migration has no dependency on the other app.", "candidate": "The (other, book, None, False) dependency adds a spurious migration dependency on ('other', '0001_initial').", "kind": "result",
+    "input": "Readable in 'app' loses 'title'; new Book(app.Readable) with 'title' in app 'other'", "base": "app 0002 deps [('app','0001_initial')]", "gold_outcome": "app 0002 deps [('app','0001_initial')]", "candidate_outcome": "app 0002 deps [('app','0001_initial'), ('other','0001_initial')]",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W07/probe.log"]},
+   {"where": "autodetector.py _generate_removed_field", "gold": "One pass over each new model's direct bases.", "candidate": "For every removed field, scans all new models and walks their base chain recursively.", "kind": "work",
+    "input": "not built", "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": "candidate", "log_paths": []},
+   {"where": "repo root", "gold": "No extra files.", "candidate": "Adds test_exact_scenario.py, test_field_migration_issue.py, test_migration_execution.py, test_simple_migration.py.", "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both put RemoveField before CreateModel for the issue case, but the candidate hoists RemoveField to the front of the whole operation list. When the subclass is in another app, it adds a spurious cross-app migration dependency that gold does not."
+ },
+ {
+  "sheet": "W58", "instance": "django__django-12858", "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+  "differences": [
+   {"where": "django/db/models/base.py Model._check_ordering", "gold": "Accepts a lookup at any position of the path.", "candidate": "Accepts a lookup only as the last part.", "kind": "result",
+    "input": "Meta.ordering = ['parent__isnull__isnull'] and ['parent__name__exact__lower'] (Lower registered on CharField); Model.check()", "base": "[E015, E015] and [E015]", "gold_outcome": "[] and []", "candidate_outcome": "[E015] and [E015]",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W58/probe.log"]},
+   {"where": "base.py Model._check_ordering", "gold": "Keeps looping after an error and can report several E015 errors for one ordering entry.", "candidate": "Breaks after the first error.", "kind": "result",
+    "input": "Meta.ordering = ['parent__foo__bar']; Model.check()", "base": "[E015, E015]", "gold_outcome": "[E015, E015]", "candidate_outcome": "[E015]",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W58/probe.log"]},
+   {"where": "base.py _check_ordering", "gold": "Single condition.", "candidate": "Restructured loop with enumerate and comments.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both accept the issue's 'parent__isnull' ordering. The candidate still rejects orderings with a lookup before the last part, which gold accepts, and it reports one E015 instead of two for an entry with several unknown parts."
+ },
+ {
+  "sheet": "W36", "instance": "django__django-13012", "agent": "20250612_trae",
+  "differences": [
+   {"where": "django/db/models/expressions.py ExpressionWrapper.get_group_by_cols", "gold": "Forwards alias to the wrapped expression.", "candidate": "Drops alias, so a wrapped Subquery is grouped by its outer columns instead of by its alias.", "kind": "result",
+    "input": "Model.objects.annotate(w=ExpressionWrapper(Subquery(Other.objects.filter(a=OuterRef('column_a')).values('a')[:1]), output_field=IntegerField())).values('w').annotate(sum=Sum('column_b')); str(qs.query)", "base": "GROUP BY (SELECT U0.\"a\" ... LIMIT 1)", "gold_outcome": "GROUP BY \"w\", \"w36app_model\".\"column_a\"", "candidate_outcome": "GROUP BY \"w36app_model\".\"column_a\"; rows equal in all three ([{'w':1,'sum':5},{'w':2,'sum':4}])",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W36/probe.log"]},
+   {"where": "expressions.py ExpressionWrapper", "gold": "Method placed before as_sql.", "candidate": "Method placed after as_sql.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "The issue's constant ExpressionWrapper is fixed the same way (GROUP BY column_a only). For a wrapped Subquery, the generated GROUP BY differs from gold because alias is not passed on, though the rows returned in the probe were the same."
+ },
+ {
+  "sheet": "P07", "instance": "django__django-13028", "agent": "20250915_JoyCode",
+  "differences": [
+   {"where": "django/db/models/sql/query.py Query.check_filterable", "gold": "Checks filterable only on objects with resolve_expression (duck typing).", "candidate": "Checks filterable only on BaseExpression instances.", "kind": "result",
+    "input": "ProductMetaData.objects.filter(value=DuckExpression()) where DuckExpression has filterable=False, resolve_expression returning self and as_sql, but does not subclass BaseExpression", "base": "NotSupportedError: DuckExpression is disallowed in the filter clause.", "gold_outcome": "NotSupportedError: DuckExpression is disallowed in the filter clause.", "candidate_outcome": "1 (filter allowed)",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P07/probe.log"]}
+  ],
+  "summary": "Both fix the issue (filtering by a model instance with a filterable=False field returns 1). The only shown difference is a non-BaseExpression expression-like object with filterable=False, which gold still rejects and the candidate lets through."
+ },
+ {
+  "sheet": "W49", "instance": "django__django-13112", "agent": "20250915_JoyCode",
+  "differences": [
+   {"where": "django/db/models/fields/related.py ForeignObject.deconstruct (string model branch)", "gold": "Lowercases the model name and keeps the app label's case ('DJ_RegLogin.category').", "candidate": "Returns the string unchanged ('DJ_RegLogin.Category', 'Category').", "kind": "result",
+    "input": "ForeignKey('DJ_RegLogin.Category', CASCADE).deconstruct()[3]['to'] and ForeignKey('Category', CASCADE)...", "base": "'dj_reglogin.category', 'category'", "gold_outcome": "'DJ_RegLogin.category', 'category'", "candidate_outcome": "'DJ_RegLogin.Category', 'Category'",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W49/probe.log"]},
+   {"where": "related.py deconstruct -> ModelState/ProjectState equality", "gold": "States that differ only in model-name case compare equal.", "candidate": "They compare unequal.", "kind": "result",
+    "input": "ProjectState with Content.category FK to 'DJ_RegLogin.Category' == same with 'DJ_RegLogin.category'", "base": "n/a (state rendering raises ValueError: lazy reference to 'dj_reglogin.category')", "gold_outcome": "True", "candidate_outcome": "False",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W49/probe.log"]},
+   {"where": "related.py deconstruct (model class branch)", "gold": "Uses _meta.label_lower.", "candidate": "Builds '%s.%s' % (app_label, model_name), which equals label_lower.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both fix the issue's crash: a state with a mixed-case app renders, and the autodetector finds no changes. The candidate keeps the model-name case in deconstruct() for string references, so its output and ModelState equality differ from gold."
+ },
+ {
+  "sheet": "P09", "instance": "django__django-13158", "agent": "20251014_Lingxi_kimi_k2",
+  "differences": [
+   {"where": "django/db/models/sql/query.py Query.clone", "gold": "Clones every combined query on each Query.clone().", "candidate": "Does not touch clone; combined queries stay shared.", "kind": "work",
+    "input": "200 x qs._chain() on Num.objects.filter(n=0).union(*[...]) with 2 and with 200 parts", "base": "0.0005s / 0.0005s", "gold_outcome": "0.0019s / 0.1466s", "candidate_outcome": "0.0005s / 0.0005s",
+    "shown": true, "more_work_by": "gold", "log_paths": ["<scratch>/compare/P09/probe.log"]},
+   {"where": "Query.set_empty (gold) vs SQLCompiler.get_combinator_sql (candidate)", "gold": "Empties each combined query.", "candidate": "Raises EmptyResultSet in the compiler when the outer combined query is empty.", "kind": "scope",
+    "input": "lo.union(hi).none() list/count/exists/values_list; lo.none().union(hi); lo.union(hi).none().union(mid); original union after .none() on it", "base": "[0,1,8,9] / 4 / True / [0,1,8,9]; [8,9]; [5]; [0,1,8,9]", "gold_outcome": "[] / 0 / False / []; [8,9]; [5]; [0,1,8,9]", "candidate_outcome": "[] / 0 / False / []; [8,9]; [5]; [0,1,8,9]",
+    "shown": false, "more_work_by": null, "log_paths": ["<scratch>/compare/P09/probe.log"]},
+   {"where": "compiler.py", "gold": "No comment.", "candidate": "Adds a comment.", "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Every public outcome I tried (list, count, exists, values_list, chaining union after none) matches gold, with 0 queries for the empty case. The only shown difference is work: gold's clone copies all combined queries (0.147s vs 0.0005s for 200 clones of a 200-part union)."
+ },
+ {
+  "sheet": "W03", "instance": "django__django-13158", "agent": "20250611_moatless_claude-4-sonnet-20250514",
+  "differences": [
+   {"where": "django/db/models/sql/query.py Query.clone", "gold": "Clones every combined query on each Query.clone().", "candidate": "Does not touch clone.", "kind": "work",
+    "input": "200 x qs._chain() on a union of 2 and of 200 querysets", "base": "0.0005s / 0.0005s", "gold_outcome": "0.0019s / 0.1466s", "candidate_outcome": "0.0005s / 0.0005s",
+    "shown": true, "more_work_by": "gold", "log_paths": ["<scratch>/compare/W03/probe.log"]},
+   {"where": "Query.set_empty (gold) vs QuerySet.none (candidate)", "gold": "Empties each combined query and keeps them.", "candidate": "Drops the combined queries in none() (combinator stays set).", "kind": "scope",
+    "input": "lo.union(hi).none() list/count/exists/values_list; lo.union(hi).none().union(mid); original union after .none()", "base": "[0,1,8,9] / 4 / True / [0,1,8,9]; [5]; [0,1,8,9]", "gold_outcome": "[] / 0 / False / []; [5]; [0,1,8,9]", "candidate_outcome": "[] / 0 / False / []; [5]; [0,1,8,9]",
+    "shown": false, "more_work_by": null, "log_paths": ["<scratch>/compare/W03/probe.log"]}
+  ],
+  "summary": "All public outcomes I tried match gold. The only shown difference is gold's extra cloning of combined queries on every chain (0.147s vs 0.0005s for 200 clones of a 200-part union)."
+ },
+ {
+  "sheet": "P19", "instance": "django__django-13297", "agent": "20251014_Lingxi_kimi_k2",
+  "differences": [
+   {"where": "django/views/generic/base.py _wrap_url_kwargs_with_deprecation_warning (gold) vs fields/__init__.py Field.get_prep_value (candidate)", "gold": "TemplateView URL kwargs become lazy(type(value)) proxies that behave like str/int.", "candidate": "Kwargs stay SimpleLazyObject; only ORM field prep unwraps them.", "kind": "result",
+    "input": "TemplateView subclass called with offer_slug='abc'; kwargs['offer_slug'] + 'x'", "base": "TypeError (SimpleLazyObject + str)", "gold_outcome": "'abcx'", "candidate_outcome": "TypeError (SimpleLazyObject + str)",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P19/probe.log"]},
+   {"where": "views/generic/base.py vs Field.get_prep_value", "gold": "The kwarg's type is __proxy__ (a Promise).", "candidate": "The kwarg's type is SimpleLazyObject.", "kind": "result",
+    "input": "type(kwargs['offer_slug']).__name__ and json.dumps(kwarg)", "base": "SimpleLazyObject; TypeError 'first argument must be a string'", "gold_outcome": "__proxy__; TypeError 'not JSON serializable'", "candidate_outcome": "SimpleLazyObject; TypeError 'first argument must be a string'",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P19/probe.log"]},
+   {"where": "fields/__init__.py Field.get_prep_value", "gold": "Unchanged: a SimpleLazyObject from outside TemplateView still fails at parameter binding.", "candidate": "Unwraps any SimpleLazyObject for all fields.", "kind": "result",
+    "input": "Account.objects.filter(slug=SimpleLazyObject(lambda: 'abc')).count()", "base": "InterfaceError: Error binding parameter 0", "gold_outcome": "InterfaceError: Error binding parameter 0", "candidate_outcome": "1",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P19/probe.log"]},
+   {"where": "views/generic/base.py", "gold": "Changes TemplateView kwarg wrapping.", "candidate": "Leaves views untouched and patches django/db/models/fields instead.", "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+  ],
+  "summary": "Both make the issue's filter(slug=kwarg) and filter(pk=kwarg) return 1. They fix different layers: gold's kwargs act like str (concatenation works), while the candidate's stay SimpleLazyObject but any SimpleLazyObject now works in ORM filters."
+ },
+ {
+  "sheet": "W45", "instance": "django__django-13315", "agent": "20250929_Prometheus_v1.2_gpt5",
+  "differences": [
+   {"where": "django/forms/models.py apply_limit_choices_to_to_formfield", "gold": "Filters through the target model's _base_manager.", "candidate": "Filters through _default_manager, so rows hidden by a custom default manager are dropped even when the field's queryset includes them.", "kind": "result",
+    "input": "ModelForm with target = ModelChoiceField(queryset=Target.all_objects.all(), limit_choices_to={'tags__label': 't1'}); Target.objects hides active=False", "base": "['a', 'hidden']", "gold_outcome": "['a', 'hidden']", "candidate_outcome": "['a']",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W45/probe.log"]},
+   {"where": "forms/models.py apply_limit_choices_to_to_formfield", "gold": "Skips a falsy limit_choices_to ({} or Q()).", "candidate": "Applies a pk__in subquery whenever limit_choices_to is not None, even if it is empty.", "kind": "work",
+    "input": "ForeignKey(..., limit_choices_to={}) in a ModelForm; WHERE of the field queryset", "base": "\"active\"", "gold_outcome": "\"active\"", "candidate_outcome": "(\"active\" AND id IN (SELECT U0.id FROM target U0 WHERE U0.active)) - same rows, extra subquery",
+    "shown": true, "more_work_by": "candidate", "log_paths": ["<scratch>/compare/W45/probe.log"]},
+   {"where": "forms/models.py apply_limit_choices_to_to_formfield", "gold": "Uses an EXISTS correlated subquery.", "candidate": "Uses pk IN (subquery).", "kind": "form",
+    "input": "issue form: ForeignKey limit_choices_to=Q(tags__label__startswith='t')", "base": "choices ['a', 'a']", "gold_outcome": "['a'] via EXISTS(...)", "candidate_outcome": "['a'] via id IN (SELECT ...)",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W45/probe.log"]},
+   {"where": "forms/models.py apply_limit_choices_to_to_formfield", "gold": "A field with queryset=None raises AttributeError.", "candidate": "Skips fields whose queryset is None.", "kind": "result",
+    "input": "ModelForm with target = ModelChoiceField(queryset=None, limit_choices_to={...}); instantiate", "base": "AttributeError: 'NoneType' object has no attribute 'complex_filter'", "gold_outcome": "AttributeError: 'NoneType' object has no attribute 'filter'", "candidate_outcome": "form builds, queryset None",
+    "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/W45/probe.log"]}
+  ],
+  "summary": "Both remove the issue's duplicate choices (['a']). The candidate filters through the default manager instead of the base manager, which drops rows a custom field queryset includes. It also adds a subquery for an empty limit_choices_to and tolerates queryset=None, where gold raises."
+ },
+ {
+  "sheet": "P22", "instance": "django__django-13112", "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "differences": [
+   {"where": "django/db/models/fields/related.py ForeignObject.deconstruct", "gold": "Splits app_label and lowercases only the model name.", "candidate": "Same code plus a two-line comment.", "kind": "form",
+    "input": "ForeignKey('DJ_RegLogin.Category').deconstruct(); render state; ProjectState equality", "base": "'dj_reglogin.category'; ValueError lazy reference", "gold_outcome": "'DJ_RegLogin.category'; ok; equal True", "candidate_outcome": "'DJ_RegLogin.category'; ok; equal True",
+    "shown": false, "more_work_by": null, "log_paths": ["<scratch>/compare/P22/probe.log"]}
+  ],
+  "summary": "The candidate's code is identical to gold's apart from a comment, and the shared probe gives the same outputs for both. There is no result or work difference."
+ }
+]

@@ -1,0 +1,454 @@
+### tree=11276-gold labels=utils_tests.test_html_escape_integration utils_tests.test_html template_tests.filter_tests.test_urlize template_tests.filter_tests.test_escape
+test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests) ... ok
+test_escape_basic_entities (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_escape_marks_safe_and_handles_safe_input (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_email_simple_generates_mailto_without_nofollow (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_http_query_entities_preserved_in_text_and_escaped_in_href (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_parentheses (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_single_quotes_autoescape_true (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_www_domain_with_split_char_single_quote (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_conditional_escape (utils_tests.test_html.TestUtilsHtml) ... ok
+test_escape (utils_tests.test_html.TestUtilsHtml) ... test_escapejs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_format_html (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_defines_html_error (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_doesnt_define_str (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_subclass (utils_tests.test_html.TestUtilsHtml) ... ok
+test_json_script (utils_tests.test_html.TestUtilsHtml) ... ok
+test_linebreaks (utils_tests.test_html.TestUtilsHtml) ... ok
+test_smart_urlquote (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_spaces_between_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags_files (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize_unchanged_inputs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_autoescape (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_autoescape_off (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_brackets (template_tests.filter_tests.test_urlize.FunctionTests)
+#19070 - Check urlize handles brackets properly ... ok
+test_email (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_exclamation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#23715 - Check urlize correctly handles exclamation marks after TLDs ... ok
+test_https (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_idn (template_tests.filter_tests.test_urlize.FunctionTests)
+#13704 - Check urlize handles IDN correctly ... ok
+test_invalid_email (template_tests.filter_tests.test_urlize.FunctionTests)
+#17592 - Check urlize don't crash on invalid email with dot-starting ... ok
+test_ipv4 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_ipv6 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_lazystring (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_malformed (template_tests.filter_tests.test_urlize.FunctionTests)
+#16395 - Check urlize doesn't highlight malformed URIs ... ok
+test_nofollow (template_tests.filter_tests.test_urlize.FunctionTests)
+#12183 - Check urlize adds nofollow properly - see #12183 ... ok
+test_non_string_input (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_parenthesis (template_tests.filter_tests.test_urlize.FunctionTests)
+#11911 - Check urlize keeps balanced parentheses ... ok
+test_quotation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize correctly include quotation marks in links ... ok
+test_quote_commas (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize copes with commas following URLs in quotes ... ok
+test_quoting (template_tests.filter_tests.test_urlize.FunctionTests)
+#9655 - Check urlize doesn't overquote already quoted urls. The ... ok
+test_tlds (template_tests.filter_tests.test_urlize.FunctionTests)
+#16656 - Check urlize accepts more TLDs ... ok
+test_trailing_multiple_punctuation (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_trailing_period (template_tests.filter_tests.test_urlize.FunctionTests)
+#18644 - Check urlize trims trailing period when followed by parenthesis ... ok
+test_unicode (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_uppercase (template_tests.filter_tests.test_urlize.FunctionTests)
+#18071 - Check urlize accepts uppercased URL schemes ... ok
+test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests) ... FAIL
+test_urlencoded (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_urls (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_word_with_dot (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests) ... test_urlize01 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize02 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize03 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize04 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize05 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests) ... FAIL
+test_urlize07 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize08 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize09 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_escape01 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape02 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape03 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape04 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape_lazy_string (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_non_string_input (template_tests.filter_tests.test_escape.FunctionTests) ... ok
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='%s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;' != '&#39;'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='asdf%sfdsa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: 'asdf&#x27;fdsa' != 'asdf&#39;fdsa'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='%s1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;1' != '&#39;1'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='1%sb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '1&#x27;b' != '1&#39;b'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 41, in test_escape
+    self.check_output(escape, value * 2, output * 2)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;&#x27;' != '&#39;&#39;'
+
+======================================================================
+FAIL: test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/template_tests/filter_tests/test_urlize.py", line 114, in test_url_split_chars
+    self.assertEqual(
+AssertionError: '<a href="http://www.server.com" rel="nofollow">www.server.com</a>&#x27;abc' != '<a href="http://www.server.com" rel="nofollow">www.server.com</a>&#39;abc'
+
+======================================================================
+FAIL: test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests) (wrapping_in="''")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/tests/template_tests/filter_tests/test_urlize.py", line 292, in test_wrapping_characters
+    self.assertEqual(
+AssertionError: '&#x27;<a href="https://www.example.org/" re[43 chars]x27;' != '&#39;<a href="https://www.example.org/" rel[41 chars]#39;'
+
+======================================================================
+FAIL: test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-gold/django/test/utils.py", line 370, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/template_tests/utils.py", line 55, in inner
+    func(self)
+  File "<tmp>/audit/b1/trees/11276-gold/tests/template_tests/filter_tests/test_urlize.py", line 55, in test_urlize06
+    self.assertEqual(output, '&lt;script&gt;alert(&#39;foo&#39;)&lt;/script&gt;')
+AssertionError: '&lt;script&gt;alert(&#x27;foo&#x27;)&lt;/script&gt;' != '&lt;script&gt;alert(&#39;foo&#39;)&lt;/script&gt;'
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.088s
+
+FAILED (failures=8)
+Testing against Django installed in '<tmp>/audit/b1/trees/11276-gold/django'
+Importing application template_tests
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1
+### tree=11276-W13 labels=utils_tests.test_html_escape_integration utils_tests.test_html template_tests.filter_tests.test_urlize template_tests.filter_tests.test_escape
+test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests) ... FAIL
+test_escape_basic_entities (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_escape_marks_safe_and_handles_safe_input (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_email_simple_generates_mailto_without_nofollow (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_http_query_entities_preserved_in_text_and_escaped_in_href (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_parentheses (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_single_quotes_autoescape_true (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_www_domain_with_split_char_single_quote (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_conditional_escape (utils_tests.test_html.TestUtilsHtml) ... ok
+test_escape (utils_tests.test_html.TestUtilsHtml) ... test_escapejs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_format_html (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_defines_html_error (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_doesnt_define_str (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_subclass (utils_tests.test_html.TestUtilsHtml) ... ok
+test_json_script (utils_tests.test_html.TestUtilsHtml) ... ok
+test_linebreaks (utils_tests.test_html.TestUtilsHtml) ... ok
+test_smart_urlquote (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_spaces_between_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags_files (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize_unchanged_inputs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_autoescape (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_autoescape_off (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_brackets (template_tests.filter_tests.test_urlize.FunctionTests)
+#19070 - Check urlize handles brackets properly ... ok
+test_email (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_exclamation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#23715 - Check urlize correctly handles exclamation marks after TLDs ... ok
+test_https (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_idn (template_tests.filter_tests.test_urlize.FunctionTests)
+#13704 - Check urlize handles IDN correctly ... ok
+test_invalid_email (template_tests.filter_tests.test_urlize.FunctionTests)
+#17592 - Check urlize don't crash on invalid email with dot-starting ... ok
+test_ipv4 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_ipv6 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_lazystring (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_malformed (template_tests.filter_tests.test_urlize.FunctionTests)
+#16395 - Check urlize doesn't highlight malformed URIs ... ok
+test_nofollow (template_tests.filter_tests.test_urlize.FunctionTests)
+#12183 - Check urlize adds nofollow properly - see #12183 ... ok
+test_non_string_input (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_parenthesis (template_tests.filter_tests.test_urlize.FunctionTests)
+#11911 - Check urlize keeps balanced parentheses ... ok
+test_quotation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize correctly include quotation marks in links ... ok
+test_quote_commas (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize copes with commas following URLs in quotes ... ok
+test_quoting (template_tests.filter_tests.test_urlize.FunctionTests)
+#9655 - Check urlize doesn't overquote already quoted urls. The ... ok
+test_tlds (template_tests.filter_tests.test_urlize.FunctionTests)
+#16656 - Check urlize accepts more TLDs ... ok
+test_trailing_multiple_punctuation (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_trailing_period (template_tests.filter_tests.test_urlize.FunctionTests)
+#18644 - Check urlize trims trailing period when followed by parenthesis ... ok
+test_unicode (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_uppercase (template_tests.filter_tests.test_urlize.FunctionTests)
+#18071 - Check urlize accepts uppercased URL schemes ... ok
+test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests) ... FAIL
+test_urlencoded (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_urls (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_word_with_dot (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests) ... test_urlize01 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize02 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize03 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize04 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize05 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests) ... FAIL
+test_urlize07 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize08 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize09 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_escape01 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape02 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape03 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape04 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape_lazy_string (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_non_string_input (template_tests.filter_tests.test_escape.FunctionTests) ... ok
+
+======================================================================
+FAIL: test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html_escape_integration.py", line 67, in test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text
+    self.assertEqual(output, 'Check <a href="http://example.com)">http://example.com&#x29;</a>')
+AssertionError: 'Check <a href="http://example.com&amp;#x29">http://example.com&#x29</a>;' != 'Check <a href="http://example.com)">http://example.com&#x29;</a>'
+- Check <a href="http://example.com&amp;#x29">http://example.com&#x29</a>;
+?                                  ^^^^^^^^^                             -
++ Check <a href="http://example.com)">http://example.com&#x29;</a>
+?                                  ^                         +
+
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='%s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;' != '&#39;'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='asdf%sfdsa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: 'asdf&#x27;fdsa' != 'asdf&#39;fdsa'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='%s1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;1' != '&#39;1'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;', pattern='1%sb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 38, in test_escape
+    self.check_output(escape, pattern % value, pattern % output)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '1&#x27;b' != '1&#39;b'
+
+======================================================================
+FAIL: test_escape (utils_tests.test_html.TestUtilsHtml) (value="'", output='&#39;')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 41, in test_escape
+    self.check_output(escape, value * 2, output * 2)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/utils_tests/test_html.py", line 22, in check_output
+    self.assertEqual(function(value), output)
+AssertionError: '&#x27;&#x27;' != '&#39;&#39;'
+
+======================================================================
+FAIL: test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/template_tests/filter_tests/test_urlize.py", line 114, in test_url_split_chars
+    self.assertEqual(
+AssertionError: '<a href="http://www.server.com" rel="nofollow">www.server.com</a>&#x27;abc' != '<a href="http://www.server.com" rel="nofollow">www.server.com</a>&#39;abc'
+
+======================================================================
+FAIL: test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests) (wrapping_in="''")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/tests/template_tests/filter_tests/test_urlize.py", line 292, in test_wrapping_characters
+    self.assertEqual(
+AssertionError: '&#x27;<a href="https://www.example.org/" re[43 chars]x27;' != '&#39;<a href="https://www.example.org/" rel[41 chars]#39;'
+
+======================================================================
+FAIL: test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-W13/django/test/utils.py", line 370, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/template_tests/utils.py", line 55, in inner
+    func(self)
+  File "<tmp>/audit/b1/trees/11276-W13/tests/template_tests/filter_tests/test_urlize.py", line 55, in test_urlize06
+    self.assertEqual(output, '&lt;script&gt;alert(&#39;foo&#39;)&lt;/script&gt;')
+AssertionError: '&lt;script&gt;alert(&#x27;foo&#x27;)&lt;/script&gt;' != '&lt;script&gt;alert(&#39;foo&#39;)&lt;/script&gt;'
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.078s
+
+FAILED (failures=9)
+Testing against Django installed in '<tmp>/audit/b1/trees/11276-W13/django'
+Importing application template_tests
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1
+### tree=11276-base labels=utils_tests.test_html_escape_integration utils_tests.test_html template_tests.filter_tests.test_urlize template_tests.filter_tests.test_escape
+test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests) ... FAIL
+test_escape_basic_entities (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_escape_marks_safe_and_handles_safe_input (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_email_simple_generates_mailto_without_nofollow (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_http_query_entities_preserved_in_text_and_escaped_in_href (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_parentheses (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_wrapping_single_quotes_autoescape_true (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_urlize_www_domain_with_split_char_single_quote (utils_tests.test_html_escape_integration.HtmlEscapeIntegrationTests) ... ok
+test_conditional_escape (utils_tests.test_html.TestUtilsHtml) ... ok
+test_escape (utils_tests.test_html.TestUtilsHtml) ... ok
+test_escapejs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_format_html (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_defines_html_error (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_doesnt_define_str (utils_tests.test_html.TestUtilsHtml) ... ok
+test_html_safe_subclass (utils_tests.test_html.TestUtilsHtml) ... ok
+test_json_script (utils_tests.test_html.TestUtilsHtml) ... ok
+test_linebreaks (utils_tests.test_html.TestUtilsHtml) ... ok
+test_smart_urlquote (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_spaces_between_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags (utils_tests.test_html.TestUtilsHtml) ... ok
+test_strip_tags_files (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize (utils_tests.test_html.TestUtilsHtml) ... ok
+test_urlize_unchanged_inputs (utils_tests.test_html.TestUtilsHtml) ... ok
+test_autoescape (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_autoescape_off (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_brackets (template_tests.filter_tests.test_urlize.FunctionTests)
+#19070 - Check urlize handles brackets properly ... ok
+test_email (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_exclamation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#23715 - Check urlize correctly handles exclamation marks after TLDs ... ok
+test_https (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_idn (template_tests.filter_tests.test_urlize.FunctionTests)
+#13704 - Check urlize handles IDN correctly ... ok
+test_invalid_email (template_tests.filter_tests.test_urlize.FunctionTests)
+#17592 - Check urlize don't crash on invalid email with dot-starting ... ok
+test_ipv4 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_ipv6 (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_lazystring (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_malformed (template_tests.filter_tests.test_urlize.FunctionTests)
+#16395 - Check urlize doesn't highlight malformed URIs ... ok
+test_nofollow (template_tests.filter_tests.test_urlize.FunctionTests)
+#12183 - Check urlize adds nofollow properly - see #12183 ... ok
+test_non_string_input (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_parenthesis (template_tests.filter_tests.test_urlize.FunctionTests)
+#11911 - Check urlize keeps balanced parentheses ... ok
+test_quotation_marks (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize correctly include quotation marks in links ... ok
+test_quote_commas (template_tests.filter_tests.test_urlize.FunctionTests)
+#20364 - Check urlize copes with commas following URLs in quotes ... ok
+test_quoting (template_tests.filter_tests.test_urlize.FunctionTests)
+#9655 - Check urlize doesn't overquote already quoted urls. The ... ok
+test_tlds (template_tests.filter_tests.test_urlize.FunctionTests)
+#16656 - Check urlize accepts more TLDs ... ok
+test_trailing_multiple_punctuation (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_trailing_period (template_tests.filter_tests.test_urlize.FunctionTests)
+#18644 - Check urlize trims trailing period when followed by parenthesis ... ok
+test_unicode (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_uppercase (template_tests.filter_tests.test_urlize.FunctionTests)
+#18071 - Check urlize accepts uppercased URL schemes ... ok
+test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_urlencoded (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_urls (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_word_with_dot (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests) ... ok
+test_urlize01 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize02 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize03 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize04 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize05 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize07 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize08 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_urlize09 (template_tests.filter_tests.test_urlize.UrlizeTests) ... ok
+test_escape01 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape02 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape03 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape04 (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_escape_lazy_string (template_tests.filter_tests.test_escape.EscapeTests) ... ok
+test_non_string_input (template_tests.filter_tests.test_escape.FunctionTests) ... ok
+
+======================================================================
+FAIL: test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text (utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11276-base/tests/utils_tests/test_html_escape_integration.py", line 67, in test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text
+    self.assertEqual(output, 'Check <a href="http://example.com)">http://example.com&#x29;</a>')
+AssertionError: 'Check <a href="http://example.com&amp;#x29">http://example.com&#x29</a>;' != 'Check <a href="http://example.com)">http://example.com&#x29;</a>'
+- Check <a href="http://example.com&amp;#x29">http://example.com&#x29</a>;
+?                                  ^^^^^^^^^                             -
++ Check <a href="http://example.com)">http://example.com&#x29;</a>
+?                                  ^                         +
+
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.094s
+
+FAILED (failures=1)
+Testing against Django installed in '<tmp>/audit/b1/trees/11276-base/django'
+Importing application template_tests
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1

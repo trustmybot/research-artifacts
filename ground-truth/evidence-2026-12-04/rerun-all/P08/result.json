@@ -1,0 +1,50 @@
+{
+ "sheet": "P08",
+ "instance_id": "django__django-15268",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "migrations.test_alter_together_optimizer"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_multiple_groups_collapsed_independently (migrations.test_alter_together_optimizer.AlterTogetherOptimizerTests)",
+    "test_reduce_alter_together_ordering_change (migrations.test_alter_together_optimizer.AlterTogetherOptimizerTests)",
+    "test_reduce_alter_together_remove_then_add (migrations.test_alter_together_optimizer.AlterTogetherOptimizerTests)",
+    "test_reduce_alter_together_remove_then_add_reversed_order (migrations.test_alter_together_optimizer.AlterTogetherOptimizerTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

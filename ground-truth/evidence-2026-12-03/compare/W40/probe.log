@@ -1,0 +1,15 @@
+===== W40 base
+add=True change=True -> show_save_as_new=True
+add=True change=False -> show_save_as_new=False
+add=False change=True -> show_save_as_new=True
+add=False change=False -> show_save_as_new=False
+===== W40 gold
+add=True change=True -> show_save_as_new=True
+add=True change=False -> show_save_as_new=True
+add=False change=True -> show_save_as_new=False
+add=False change=False -> show_save_as_new=False
+===== W40 cand
+add=True change=True -> show_save_as_new=True
+add=True change=False -> show_save_as_new=False
+add=False change=True -> show_save_as_new=False
+add=False change=False -> show_save_as_new=False

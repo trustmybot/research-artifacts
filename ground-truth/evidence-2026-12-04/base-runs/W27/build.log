@@ -1,0 +1,5 @@
+### base extracted from <scratch>/audit/cache/django/django-d746f28949c009251a8741ba03d156964050717f.tar.gz
+patching file 'tests/auth_tests/test_readonly_password_disabled.py'
+### applied SWE-ABS test patch <tmp>/audit/b8/pk13741/abs_test_patch.txt
+### test file same as gold: tests/auth_tests/test_readonly_password_disabled.py
+### non-test differences base copy vs source:

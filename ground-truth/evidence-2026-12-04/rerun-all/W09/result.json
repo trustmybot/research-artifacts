@@ -1,0 +1,66 @@
+{
+ "sheet": "W09",
+ "instance_id": "django__django-14311",
+ "agent_id": "20250715_qodo_command",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "utils_tests.test_autoreload_module_spec"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_non_package_dotted_module_uses_full_name (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+    "test_single_dot_non_package_module_uses_full_name (utils_tests.test_autoreload_module_spec.TestAutoreloadSingleDotNonPackage)",
+    "test_single_module_name_used_as_is (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_single_module_name_used_as_is (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+    "test_top_level_main_with_parent_uses_parent (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_single_module_name_used_as_is (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_top_level_main_with_parent_uses_parent (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_single_module_name_used_as_is",
+  "test_top_level_main_with_parent_uses_parent"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

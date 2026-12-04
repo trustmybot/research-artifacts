@@ -1,0 +1,171 @@
+=== tree P04-base
+## issue: m2m __in qs OR count>1
+error: OperationalError sub-select returns 2 columns - expected 1
+## issue: count=0 OR m2m __in qs, distinct
+error: OperationalError sub-select returns 2 columns - expected 1
+## issue: count via .count()
+error: OperationalError sub-select returns 2 columns - expected 1
+## to_field FK __in qs OR count>1
+error: OperationalError sub-select returns 2 columns - expected 1
+## to_field FK __in qs, no aggregate
+result: ['b1', 'b2']
+queries: 1
+## to_field FK __in qs AND count>=1
+result: ['b1']
+queries: 1
+## o2o pk __in Restaurant qs
+result: ['p1']
+queries: 1
+## o2o place__in Restaurant qs
+result: ['Restaurant object (2)']
+queries: 1
+## o2o place__in OR count
+result: ['Restaurant object (1)', 'Restaurant object (2)']
+queries: 1
+## pk__in plain qs
+result: ['b1', 'b4']
+queries: 1
+## exclude m2m __in qs
+result: ['b2', 'b4']
+queries: 1
+## exclude OR with count
+result: ['b2']
+queries: 1
+## values_list rhs OR count
+result: ['b1', 'b3', 'b3']
+queries: 1
+## values(name) rhs on json key __in
+result: ['b1', 'b3']
+queries: 1
+## sliced rhs
+result: ['b1', 'b3']
+queries: 1
+## union rhs
+error: OperationalError sub-select returns 2 columns - expected 1
+## Exists with inner __in
+result: ['A']
+queries: 1
+## Subquery with inner aggregated __in OR
+error: OperationalError no such column: probe_author.id
+## reuse rhs queryset afterwards
+error: OperationalError sub-select returns 2 columns - expected 1
+## values() group by with __in OR count
+error: OperationalError sub-select returns 2 columns - expected 1
+=== tree P04-gold
+## issue: m2m __in qs OR count>1
+result: ['b1', 'b3', 'b3']
+queries: 1
+## issue: count=0 OR m2m __in qs, distinct
+result: ['b1', 'b3', 'b4']
+queries: 1
+## issue: count via .count()
+result: ['3']
+queries: 1
+## to_field FK __in qs OR count>1
+result: ['b3']
+queries: 1
+## to_field FK __in qs, no aggregate
+result: ['b1', 'b2']
+queries: 1
+## to_field FK __in qs AND count>=1
+result: ['b1']
+queries: 1
+## o2o pk __in Restaurant qs
+result: ['p1']
+queries: 1
+## o2o place__in Restaurant qs
+result: ['Restaurant object (2)']
+queries: 1
+## o2o place__in OR count
+result: ['Restaurant object (1)', 'Restaurant object (2)']
+queries: 1
+## pk__in plain qs
+result: ['b1', 'b4']
+queries: 1
+## exclude m2m __in qs
+result: ['b2', 'b4']
+queries: 1
+## exclude OR with count
+result: ['b2']
+queries: 1
+## values_list rhs OR count
+result: ['b1', 'b3', 'b3']
+queries: 1
+## values(name) rhs on json key __in
+result: ['b1', 'b3']
+queries: 1
+## sliced rhs
+result: ['b1', 'b3']
+queries: 1
+## union rhs
+error: OperationalError sub-select returns 2 columns - expected 1
+## Exists with inner __in
+result: ['A']
+queries: 1
+## Subquery with inner aggregated __in OR
+error: OperationalError no such column: probe_author.id
+## reuse rhs queryset afterwards
+result: ['1', "['A']"]
+queries: 2
+## values() group by with __in OR count
+result: ["{'publisher': 'x', 'c': 1}", "{'publisher': 'z', 'c': 2}", "{'publisher': 'z', 'c': 2}"]
+queries: 1
+=== tree P04-candidate
+## issue: m2m __in qs OR count>1
+result: ['b1', 'b3', 'b3']
+queries: 1
+## issue: count=0 OR m2m __in qs, distinct
+result: ['b1', 'b3', 'b4']
+queries: 1
+## issue: count via .count()
+result: ['3']
+queries: 1
+## to_field FK __in qs OR count>1
+result: ['b1', 'b2', 'b3']
+queries: 1
+## to_field FK __in qs, no aggregate
+result: ['b1', 'b2']
+queries: 1
+## to_field FK __in qs AND count>=1
+result: ['b1']
+queries: 1
+## o2o pk __in Restaurant qs
+result: ['p1']
+queries: 1
+## o2o place__in Restaurant qs
+result: ['Restaurant object (2)']
+queries: 1
+## o2o place__in OR count
+result: ['Restaurant object (1)', 'Restaurant object (2)']
+queries: 1
+## pk__in plain qs
+result: ['b1', 'b4']
+queries: 1
+## exclude m2m __in qs
+result: ['b2', 'b4']
+queries: 1
+## exclude OR with count
+result: ['b2']
+queries: 1
+## values_list rhs OR count
+result: ['b1', 'b3', 'b3']
+queries: 1
+## values(name) rhs on json key __in
+result: ['b1', 'b3']
+queries: 1
+## sliced rhs
+result: ['b1', 'b3']
+queries: 1
+## union rhs
+error: OperationalError sub-select returns 2 columns - expected 1
+## Exists with inner __in
+result: ['A']
+queries: 1
+## Subquery with inner aggregated __in OR
+error: OperationalError no such column: probe_author.id
+## reuse rhs queryset afterwards
+result: ['1', "['A']"]
+queries: 2
+## values() group by with __in OR count
+result: ["{'publisher': 'x', 'c': 1}", "{'publisher': 'z', 'c': 2}", "{'publisher': 'z', 'c': 2}"]
+queries: 1

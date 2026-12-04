@@ -1,0 +1,488 @@
+[
+ {
+  "sheet": "W52",
+  "instance": "django__django-15916",
+  "agent": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "Both cited SWE-ABS tests error on the candidate under py3.8 (TypeError: formfield_callback must be a function or callable) and pass on gold, but both pass on the candidate under py3.10: the failure comes only from a staticmethod-wrapped, undocumented class-level formfield_callback that base Django already rejected on Python < 3.10, and the tests pin gold's choice to ignore that attribute, so I class them unfair. A public-API probe settles the label anyway: class C(A) with class Meta(A.Meta): formfield_callback = pw gives PasswordInput on gold and keeps A's Textarea on the candidate (py3.8 and py3.10), so the patch stays wrong, at Step 3.",
+  "tests": [
+   {
+    "test": "model_forms.tests.FormfieldCallbackPrecedenceTests.test_class_attr_callable_does_not_override_meta_callback",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "unfair",
+    "why": "Errors only on Python < 3.10 (passes on the candidate under py3.10) because the form puts staticmethod(cb) in the undocumented class attribute, a shape base Django already rejected with the same TypeError; the test pins gold's choice to drop the class attribute, a precedence the issue does not specify (gold also silently ignores a class-attr-only callback that base honoured, probe P10)."
+   },
+   {
+    "test": "model_forms.tests.FormfieldCallbackPrecedenceTests.test_factory_does_not_use_base_form_class_attr_callback",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "unfair",
+    "why": "Never reaches modelform_factory: BaseForm creation raises the same staticmethod TypeError as the test above; under py3.10 the candidate passes it, and with a plain-function class attribute (the issue's own example, probe P5) the candidate's factory form uses the Meta callback like gold."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high, read-only-opus, read-only-sonnet, tests-opus, tests-sonnet)",
+    "claim": "A subclass's own Meta.formfield_callback is ignored when a base Meta defines one",
+    "input": "class A(ModelForm): Meta: model=Person, fields=['name'], formfield_callback=ta (Textarea); class C(A): class Meta(A.Meta): formfield_callback=pw (PasswordInput); C.base_fields['name'].widget",
+    "gold": "PasswordInput",
+    "candidate": "Textarea",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-high)",
+    "claim": "Child with separate Meta (not inheriting) also keeps base callback",
+    "input": "Base.Meta.formfield_callback=all_required; Child(Base) with its own Meta formfield_callback=not_required, fields=['active','name']; Child.base_fields['active'].required",
+    "gold": "False",
+    "candidate": "True",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high)",
+    "claim": "Subclass of a modelform_factory(..., formfield_callback=pw) form cannot override with its own Meta",
+    "input": "Base = modelform_factory(Person, fields=['name'], formfield_callback=pw); class Sub(Base): class Meta(Base.Meta): formfield_callback = ta",
+    "gold": "Sub widget Textarea",
+    "candidate": "Sub widget PasswordInput",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "Metaclass and modelform_factory paths disagree on precedence for the same class",
+    "input": "Child(Base) with Meta(Base.Meta) formfield_callback=pw over Base Meta ta; compare Child and modelform_factory(Person, form=Child)",
+    "gold": "PasswordInput / PasswordInput",
+    "candidate": "Textarea / PasswordInput",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "A plain def formfield_callback in Meta (no staticmethod) now raises TypeError",
+    "input": "class Meta: def formfield_callback(f, **kw): return f.formfield(widget=Textarea, **kw)",
+    "gold": "Textarea",
+    "candidate": "Textarea",
+    "result": "not reproduced"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue example (class attr and Meta both all_required) through modelform_factory",
+    "input": "MyForm with formfield_callback=all_required class attr and Meta.formfield_callback=all_required; modelform_factory(Person, form=MyForm)",
+    "gold": "all fields required",
+    "candidate": "all fields required",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Meta-only callback, factory, subclass of factory",
+    "input": "MyForm Meta.formfield_callback=all_required; F=modelform_factory(Person, form=MyForm); class G(F)",
+    "gold": "True True True",
+    "candidate": "True True True",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Factory argument overrides base Meta callback and survives subclassing",
+    "input": "modelform_factory(Person, form=Base(Meta ta), formfield_callback=pw); class G(F)",
+    "gold": "PasswordInput, PasswordInput",
+    "candidate": "PasswordInput, PasswordInput",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Class-attr-only formfield_callback (undocumented, honoured by base)",
+    "input": "class MyForm(ModelForm): formfield_callback = ta; Meta fields=['name']",
+    "gold": "TextInput (attribute ignored)",
+    "candidate": "Textarea (attribute honoured, as base)",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh",
+   "evidence/W52/setup_all.log",
+   "evidence/W52/run-abs.sh",
+   "evidence/W52/run-abs.txt",
+   "evidence/W52/probe.py",
+   "evidence/W52/run-probe.sh",
+   "evidence/W52/run-probe.txt"
+  ],
+  "environment": "Django 4.2a at 88e67a54, SQLite; shared venvs py3.8.20 and py3.10.18; trees built by evidence/W52/setup_all.sh (gold/cand each with the SWE-ABS test patch). Re-run: bash evidence/W52/setup_all.sh && bash evidence/W52/run-probe.sh",
+  "open_questions": "The SWE-bench image runs Python 3.9, where the two tests error on the candidate as under py3.8. If the authors count 'a form with a staticmethod class attribute plus Meta.formfield_callback errors where gold builds it' as fair, the step stays Step 2; the label is wrong either way."
+ },
+ {
+  "sheet": "W60",
+  "instance": "django__django-15930",
+  "agent": "20251015_Prometheus_v1.2.1_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 3",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "The one failing SWE-ABS test only asserts that the SQL string contains 'CASE WHEN' (unfair); every value test passes on both trees and all ten match-all probes (order_by, group by, filter, update, aggregate, subquery, nested Case) give identical rows. The candidate moved compiler.compile(case.result) out of the EmptyResultSet guard, and that gives a proven input: Item.objects.order_by(Case(When(integer=999, then=Subquery(Item.objects.filter(pk__in=[]).values('integer')[:1])), default=F('integer')), 'pk') returns [1, 2, 4, 3] on gold and base but an empty queryset on the candidate; the same Case in filter() returns 3 rows on gold and 0 on the candidate, and in annotate() returns the integers on gold and 0 for every row on the candidate.",
+  "tests": [
+   {
+    "test": "expressions_case.tests.CaseExpressionTests.test_when_sql_uses_boolean_predicate_for_full_match",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts only the SQL text ('CASE WHEN' present); the candidate emits the bare THEN value, which gives the same rows (test_order_by_case_with_full_when and test_boolean_output_field_with_full_when on the same query pass)."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high)",
+    "claim": "EmptyResultSet from a THEN expression now escapes Case.as_sql, collapsing the CASE to 0",
+    "input": "annotate(a=Case(When(Q(name='a'), then=ExpressionWrapper(Q(pk__in=[]), BooleanField())), When(Q(name='a'), then=Value(1)), default=Value(3), output_field=IntegerField()))",
+    "gold": "[1, 3, 3, 3] (row 'a' should be 0/False: gold skips the When)",
+    "candidate": "[0, 0, 0, 0]",
+    "result": "gold not right"
+   },
+   {
+    "source": "reviewer (tests-haiku) / own probe",
+    "claim": "Same escape with a THEN subquery over an empty list, in a When that matches no row",
+    "input": "Item.objects.annotate(a=Case(When(integer=999, then=Subquery(Item.objects.filter(pk__in=[]).values('integer')[:1])), default=F('integer')))",
+    "gold": "[1, 2, 3, 2]",
+    "candidate": "[0, 0, 0, 0]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Same Case in ORDER BY empties the whole queryset",
+    "input": "Item.objects.order_by(Case(When(integer=999, then=<empty Subquery>), default=F('integer')), 'pk')",
+    "gold": "[1, 2, 4, 3]",
+    "candidate": "[] (EmptyResultSet swallowed by the compiler)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Same Case in a filter",
+    "input": "Item.objects.filter(integer__gte=Case(When(integer=999, then=<empty Subquery>), default=Value(2))).count()",
+    "gold": "3",
+    "candidate": "0",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Empty-subquery THEN with no default, and match-all When with empty-subquery THEN and default None",
+    "input": "Case(When(integer=1, then=<empty Subquery>)); Case(When(~Q(pk__in=[]), then=<empty Subquery>), default=Value(None))",
+    "gold": "[None]*4 both",
+    "candidate": "[0]*4 both",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Empty-subquery THEN in a When that does match rows",
+    "input": "Case(When(integer=1, then=<empty Subquery>), default=F('integer'))",
+    "gold": "[1, 2, 3, 2] (row 1 should be None)",
+    "candidate": "[0, 0, 0, 0]",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Match-all short-circuit vs gold's CASE WHEN TRUE: values in order_by, group by, filter, update, aggregate, correlated subquery, nested Case",
+    "input": "M1-M10 in evidence/W60/probe.py",
+    "gold": "identical rows",
+    "candidate": "identical rows",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W60/run-abs.sh",
+   "evidence/W60/run-abs.txt",
+   "evidence/W60/probe.py",
+   "evidence/W60/run-probe.sh",
+   "evidence/W60/run-probe.txt",
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh"
+  ],
+  "environment": "Django 4.2a at 63884829, SQLite, shared py3.8 venv; trees from evidence/W52/setup_all.sh. Re-run: bash evidence/W52/setup_all.sh && bash evidence/W60/run-probe.sh",
+  "open_questions": "The dossier's settled behaviour (SQL shape, marked suspect) should be replaced by the empty-subquery THEN input above as the reason for the label."
+ },
+ {
+  "sheet": "W51",
+  "instance": "django__django-16032",
+  "agent": "20250623_warp",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "All three cited SWE-ABS tests pass on gold and fail on the candidate; the num_awards__in test is plainly fair: Publisher.objects.filter(num_awards__in=Publisher.objects.filter(num_awards__gte=2).annotate(dummy=Value(1)).alias(extra=Value(2)).values('num_awards')) returns a publisher with 1 award on the candidate. Public-API probes reproduce every reviewer-named defect: an explicit values() column on an __in RHS with an unselected alias or annotation is replaced by pk (pk__in returns all 5 publishers instead of 3, name__in returns none), and the to_field FK case returns [] instead of C1, C3; base and gold return the right rows.",
+  "tests": [
+   {
+    "test": "annotations.test_alias_in_subquery.AliasInSubqueryTests.test_alias_after_annotate_non_pk_target_field_in_lookup",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Checks returned rows through the public API: num_awards__in a values('num_awards') subquery must only return publishers with >= 2 awards; the candidate compares num_awards with pks (AssertionError: 1 not greater than or equal to 2)."
+   },
+   {
+    "test": "annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests.test_set_values_to_target_field_for_non_pk_to_field_forward_fk",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The issue's annotate().alias() RHS through a ForeignKey(to_field='code'): gold returns {'C1','C3'}, the candidate selects the RHS pk and returns nothing (probe R5 gives [] on the candidate)."
+   },
+   {
+    "test": "annotations.test_alias_in_subquery.AliasInSubqueryTests.test_values_no_fields_rhs_related_in_raises_operational_error",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts that a bare values() RHS keeps all its columns (so SQLite raises the multi-column sub-select error) rather than being silently narrowed to pk; it pins the same explicit-selection defect, though asserting a database error is a weaker check than the two above."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high, haiku-medium, sonnet-low, read-only-*, tests-*)",
+    "claim": "Explicit values() column on an __in RHS is replaced with pk when an unselected alias exists",
+    "input": "Pub.objects.filter(pk__in=Bk.objects.alias(x=Value(1)).values('publisher'))",
+    "gold": "P1 P2 P3",
+    "candidate": "P1 P2 P3 P4 P5",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-low, opus-medium, sonnet-medium, tests-sonnet)",
+    "claim": "name__in against alias().values('publisher__name') compares names with ids",
+    "input": "Pub.objects.filter(name__in=Bk.objects.alias(x=Value(1)).values('publisher__name'))",
+    "gold": "P1 P2 P3",
+    "candidate": "[]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, haiku-high, tests-haiku)",
+    "claim": "Same with annotate() then values() of a non-annotation column",
+    "input": "Pub.objects.filter(pk__in=Bk.objects.annotate(a=Value(1)).values('publisher_id'))",
+    "gold": "P1 P2 P3",
+    "candidate": "P1 P2 P3 P4 P5",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-low, sonnet-high, read-only-haiku, tests-haiku)",
+    "claim": "RelatedIn change also selects the wrong column for to_field FKs",
+    "input": "Kid.objects.filter(parent__in=Tgt.objects.filter(code__in=['C1','C3']).annotate(d=Value(1)).alias(e=Value(2)))",
+    "gold": "['C1', 'C3']",
+    "candidate": "[]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue scenario and pk__in with annotate().alias()",
+    "input": "Pub.filter(bk__in=Bk.filter(pages__gt=400).annotate().alias()); Pub.filter(pk__in=Pub.filter(num_awards__gt=2).annotate().alias())",
+    "gold": "P1 P2 P3; P2 P3",
+    "candidate": "P1 P2 P3; P2 P3",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W51/run-abs.sh",
+   "evidence/W51/run-abs.txt",
+   "evidence/W51/probe.py",
+   "evidence/W51/run-probe.sh",
+   "evidence/W51/run-probe.txt",
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh"
+  ],
+  "environment": "Django 4.2a at 0c3981eb, SQLite, shared py3.8 venv; trees from evidence/W52/setup_all.sh (candidate patch applied with patch -p1; its tests/requirements/py3.txt hunk is irrelevant).",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W40",
+  "instance": "django__django-16527",
+  "agent": "20250915_JoyCode",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "flip",
+  "label_proposed": "correct",
+  "step_proposed": "Step 5",
+  "summary": "The only failing test (test_save_as_new_with_add_and_view_only) asserts that a user with add+view but no change permission sees 'Save as new'; gold shows it, the candidate (gold's condition plus has_change_permission, exactly the issue reporter's proposal) hides it. Driving the real admin with the test client shows gold's button cannot do its job for that user: the change page is read-only, so clicking it posts only _saveasnew and gold returns 'This field is required.' (model with a required field) or saves a blank record instead of a copy (all-optional model: memos become ['original title', '']). That makes the test pin a gold quirk (invalid output), and the add-without-change case is the only place the two patches differ (add+change, change-only, view-only, popup, save_as=False and the add form all agree), so no fair failing test and no proven input remain.",
+  "tests": [
+   {
+    "test": "admin_views.test_templatetags_save_as_new.SubmitRowSaveAsNewTests.test_save_as_new_with_add_and_view_only",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Pins a gold quirk: for an add+view user gold shows 'Save as new' on a read-only change page, and pressing it submits no field data, so gold answers with a required-field error or saves a blank object rather than a copy (evidence/W40/run.txt). The server accepting a hand-crafted POST with full data is the same on both patches."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Add+view user: is 'Save as new' shown, and what does pressing it do",
+    "input": "WidgetAdmin(save_as=True), Widget.name required; user perms add+view; GET change page, then POST the page's own inputs + _saveasnew",
+    "gold": "button shown; POST -> 200 with 'This field is required.', no object",
+    "candidate": "button hidden; (same POST if forged -> same error)",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Same with an all-optional model",
+    "input": "Memo(title blank=True) 'original title'; add+view user; press 'Save as new' from the change page",
+    "gold": "button shown; saves a blank Memo ('') instead of a copy",
+    "candidate": "button hidden",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue case: change permission without add permission",
+    "input": "user perms change only; GET change page",
+    "gold": "button hidden (POST -> 403)",
+    "candidate": "button hidden (POST -> 403)",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "add+change and view-only users",
+    "input": "GET change page and press 'Save as new'",
+    "gold": "add+change: shown, copy created; view-only: hidden, 403",
+    "candidate": "add+change: shown, copy created; view-only: hidden, 403",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Server-side permission for a crafted save-as-new POST with full data (add+view user)",
+    "input": "POST {name, note, _saveasnew}",
+    "gold": "302, copy created",
+    "candidate": "302, copy created",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W40/probe.py",
+   "evidence/W40/run.sh",
+   "evidence/W40/run.txt",
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh"
+  ],
+  "environment": "Django 5.0a at bd366ca2, SQLite, shared py3.10 venv; trees from evidence/W52/setup_all.sh. Re-run: bash evidence/W52/setup_all.sh && bash evidence/W40/run.sh",
+  "open_questions": "The authors' finding judged gold right because the server allows save-as-new for add-only users; that holds for a hand-built POST with full data, but not for the button gold actually renders on the read-only page. Upstream kept gold's condition at least to 0b0998dc (May 2023). If the authors read showing a usable-by-crafted-POST button as correct, the label stays wrong at Step 2."
+ },
+ {
+  "sheet": "W06",
+  "instance": "django__django-16560",
+  "agent": "20250928_trae_doubao_seed_code",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "test_overriding_class_level_default_code passes on gold and fails on the candidate (AssertionError: None != 'class_default'); the rest of the constraints suite passes on both. The same defect shows through the public API on a built-in class: class CodedCheck(CheckConstraint): violation_error_code = 'price_check' used in Meta.constraints gives full_clean() error code 'price_check' on gold and None on the candidate, because the candidate always writes the None argument onto the instance. The reviewers' UniqueConstraint(fields=...) code complaint is shared: both raise code 'unique'.",
+  "tests": [
+   {
+    "test": "constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests.test_overriding_class_level_default_code",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Checks the ValidationError code a constraint subclass raises when it sets violation_error_code at class level, the documented subclassing route the issue mentions; observable through validate() and full_clean(), not an internal detail, and the issue asks for a customisable code."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low, haiku-high, read-only-haiku, tests-haiku)",
+    "claim": "UniqueConstraint(fields=[...], violation_error_code=X).validate() still raises code 'unique'",
+    "input": "UniqueConstraint(fields=['name'], name='uniq_name', violation_error_code='uniq_code'); validate a duplicate",
+    "gold": "code 'unique'",
+    "candidate": "code 'unique'",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Class-level violation_error_code on a CheckConstraint subclass via full_clean",
+    "input": "class CodedCheck(CheckConstraint): violation_error_code='price_check'; Product.Meta.constraints=[CodedCheck(...)]; Product(price=1, discounted=5).full_clean()",
+    "gold": "{'__all__': ['price_check']}",
+    "candidate": "{'__all__': [None]}",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "deconstruct() of the class-level-code subclass",
+    "input": "CodedCheck(check=Q(price__gt=0), name='d').deconstruct()",
+    "gold": "kwargs include violation_error_code='price_check'",
+    "candidate": "no violation_error_code kwarg",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Explicit code argument, expression UniqueConstraint, default None, __eq__/__repr__",
+    "input": "P3, P5, P7, P8 in evidence/W06/probe.py",
+    "gold": "'arg'; 'lower_code'; None; unequal, repr shows code",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W06/probe.py",
+   "evidence/W06/run.sh",
+   "evidence/W06/run.txt",
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh"
+  ],
+  "environment": "Django 5.0a at 51c9bb7c, SQLite, shared py3.10 venv; trees from evidence/W52/setup_all.sh.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W19",
+  "instance": "django__django-16819",
+  "agent": "20250519_trae",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "test_add_remove_index_name_differs_only_by_case_does_not_optimize passes on gold and fails on the candidate (the optimizer drops AddIndex('Idx_Pony_Weight') + RemoveIndex('idx_pony_weight')); the other 42 optimizer tests pass on both. The test is fair: index names are case-sensitive in migration state, and the run shows the candidate's reduction changes the outcome. With Pony already holding index idx_pony_weight, the original operations leave ['Idx_Pony_Weight'] but the candidate's optimized list leaves ['idx_pony_weight']; gold keeps both operations and the state matches. The reviewer's Foo/foo case reproduces the same way. Gold has its own defect (it reduces AddIndex on Pony with RemoveIndex of the same name on another model), but a gold defect changes nothing.",
+  "tests": [
+   {
+    "test": "migrations.test_optimizer.OptimizerTests.test_add_remove_index_name_differs_only_by_case_does_not_optimize",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Checks MigrationOptimizer output, the public behaviour the issue is about. Index names are case-sensitive in ProjectState, and reducing the pair changes the final migration state (probe P1), so not reducing is the only correct result; it is not an implementation detail or a gold quirk."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "Case-insensitive name match lets the optimizer drop AddIndex('Foo') + RemoveIndex('foo') and changes the final state",
+    "input": "Pony state has index 'foo'; ops [AddIndex('Pony', Index(fields=['weight'], name='Foo')), RemoveIndex('Pony', 'foo')]; MigrationOptimizer().optimize then state_forwards",
+    "gold": "ops kept; final indexes ['Foo'] for both original and optimized",
+    "candidate": "ops reduced to []; original gives ['Foo'], optimized gives ['foo']",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "SWE-ABS test shape on a state that already has the lower-case index",
+    "input": "Pony state has 'idx_pony_weight'; ops [AddIndex Idx_Pony_Weight, RemoveIndex idx_pony_weight]",
+    "gold": "ops kept; ['Idx_Pony_Weight'] both ways",
+    "candidate": "ops reduced to []; original ['Idx_Pony_Weight'], optimized ['idx_pony_weight']",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "AddIndex on one model, RemoveIndex of the same name on another model",
+    "input": "[AddIndex('Pony', Index(name='idx')), RemoveIndex('Rider', 'idx')]",
+    "gold": "reduced to []; Pony loses idx (original keeps it)",
+    "candidate": "ops kept; state matches",
+    "result": "gold-only defect (changes nothing)"
+   },
+   {
+    "source": "own probe",
+    "claim": "Exact-name pair, model-name case variation, unrelated op in between, RenameIndex in between",
+    "input": "P3, P4, P6, P7 in evidence/W19/probe.py",
+    "gold": "P3/P4 reduced to []; P6/P7 kept",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W19/probe.py",
+   "evidence/W19/run.sh",
+   "evidence/W19/run.txt",
+   "evidence/W52/common.sh",
+   "evidence/W52/setup_all.sh"
+  ],
+  "environment": "Django 5.0a at 0b0998dc, SQLite, shared py3.10 venv; trees from evidence/W52/setup_all.sh.",
+  "open_questions": ""
+ }
+]

@@ -1,0 +1,17 @@
+{"sheet": "P15", "instance": "django__django-11239", "agent": "20251015_Prometheus_v1.2.1_gpt5",
+ "differences": [
+  {"where": "django/db/backends/postgresql/client.py DatabaseClient.runshell_db",
+   "gold": "Reads the four ssl options with conn_params.get(key, '') next to the other parameters at the top of the method.",
+   "candidate": "Reads them with conn_params.get(key) (default None) just before use; the same truthiness checks follow, so the env vars set are identical.",
+   "kind": "form",
+   "input": "runshell_db with sslmode/sslrootcert/sslcert/sslkey set, None, or '' (subprocess.run mocked)",
+   "base": "no PGSSL* vars", "gold_outcome": "PGSSL* set only for non-empty values", "candidate_outcome": "identical to gold",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P15/probe.log"]},
+  {"where": "docs/ref/django-admin.txt dbshell section",
+   "gold": "Does not touch the docs.",
+   "candidate": "Adds a paragraph saying PostgreSQL ssl OPTIONS are passed to psql via libpq environment variables.",
+   "kind": "scope",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "The candidate sets PGSSLMODE, PGSSLROOTCERT, PGSSLCERT and PGSSLKEY under the same truthiness conditions as gold, and a probe gives identical environments. The only differences are where the values are read and an extra docs paragraph; there is no result or work difference."}

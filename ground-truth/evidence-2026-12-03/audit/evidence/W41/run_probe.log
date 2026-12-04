@@ -1,0 +1,18 @@
+===== gold probes
+OK
+PROBE deeper_nested_house__rooms_custom_qs: load_queries=4 access_queries=0 value=[(False, 1), (False, 2), (False, 2)]
+PROBE issue_custom_inner_prefetch: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE plain_inner_prefetch_back_to_parent: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+Ran 3 tests in 0.004s
+===== cand_W41 probes
+OK
+PROBE deeper_nested_house__rooms_custom_qs: load_queries=4 access_queries=0 value=[(False, 1), (False, 2), (False, 2)]
+PROBE issue_custom_inner_prefetch: load_queries=3 access_queries=0 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE plain_inner_prefetch_back_to_parent: load_queries=3 access_queries=2 value=['123 Main St', '456 Side St', '456 Side St']
+Ran 3 tests in 0.004s
+===== base probes
+OK
+PROBE deeper_nested_house__rooms_custom_qs: load_queries=4 access_queries=0 value=[(True, 1), (True, 2), (True, 2)]
+PROBE issue_custom_inner_prefetch: load_queries=3 access_queries=2 value=['123 Main St', '456 Side St', '456 Side St']
+PROBE plain_inner_prefetch_back_to_parent: load_queries=3 access_queries=2 value=['123 Main St', '456 Side St', '456 Side St']
+Ran 3 tests in 0.005s

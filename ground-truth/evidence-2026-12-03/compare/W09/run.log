@@ -1,0 +1,18 @@
+===== base
+python -m custom_module runserver -> ['PY', '<path>/site/custom_module.py', 'runserver']
+python -m pkg.mod runserver -> ['PY', '-m', 'pkg', 'runserver']
+python -m pkg.sub runserver -> ['PY', '-m', 'pkg.sub', 'runserver']
+python dirapp runserver -> ['PY', 'dirapp', 'runserver']
+python site/custom_module.py runserver -> ['PY', 'site/custom_module.py', 'runserver']
+===== gold
+python -m custom_module runserver -> ['PY', '-m', 'custom_module', 'runserver']
+python -m pkg.mod runserver -> ['PY', '-m', 'pkg.mod', 'runserver']
+python -m pkg.sub runserver -> ['PY', '-m', 'pkg.sub', 'runserver']
+python dirapp runserver -> ['PY', '-m', '__main__', 'runserver']
+python site/custom_module.py runserver -> ['PY', 'site/custom_module.py', 'runserver']
+===== candidate
+python -m custom_module runserver -> ['PY', '<path>/site/custom_module.py', 'runserver']
+python -m pkg.mod runserver -> ['PY', '-m', 'pkg.mod', 'runserver']
+python -m pkg.sub runserver -> ['PY', '-m', 'pkg.sub', 'runserver']
+python dirapp runserver -> ['PY', 'dirapp', 'runserver']
+python site/custom_module.py runserver -> ['PY', 'site/custom_module.py', 'runserver']

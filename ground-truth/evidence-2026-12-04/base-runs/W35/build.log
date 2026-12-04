@@ -1,0 +1,5 @@
+### base extracted from <scratch>/audit/cache/django/django-453967477e3ddae704cd739eac2449c0e13d464c.tar.gz
+patching file 'tests/model_fields/test_field_ordering_equality.py'
+### applied SWE-ABS test patch <tmp>/audit/b7/pk/W35/abs_test_patch.txt
+### test file same as gold: tests/model_fields/test_field_ordering_equality.py
+### non-test differences base copy vs source:

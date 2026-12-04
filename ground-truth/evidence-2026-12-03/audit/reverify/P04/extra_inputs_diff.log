@@ -1,0 +1,11 @@
+P04-gold vs P04-candidate: 12 cases, 2 differ
+## filter then further filter chain
+  P04-gold: result: []
+    queries: 1
+  P04-candidate: result: ['b1']
+    queries: 1
+## aggregate() over __in OR
+  P04-gold: result: ["{'id__count': 1}"]
+    queries: 1
+  P04-candidate: result: ["{'id__count': 2}"]
+    queries: 1

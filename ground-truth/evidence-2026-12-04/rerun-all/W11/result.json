@@ -1,0 +1,71 @@
+{
+ "sheet": "W11",
+ "instance_id": "django__django-16950",
+ "agent_id": "20250715_qodo_command",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "model_formsets.test_uuid"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 14,
+   "failed": [
+    "test_inlineformset_factory_materializes_char_alternate_key_with_data (model_formsets.test_uuid.InlineFormsetTests)",
+    "test_inlineformset_factory_nulls_default_pks_alternate_key_relation_data (model_formsets.test_uuid.InlineFormsetTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 14,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 14,
+   "failed": [
+    "test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data (model_formsets.test_uuid.InlineFormsetEmptyBoundDataTests)",
+    "test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests)",
+    "test_inlineformset_factory_nulls_default_pks_char_parent_no_data (model_formsets.test_uuid.InlineFormsetTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data (model_formsets.test_uuid.InlineFormsetEmptyBoundDataTests)",
+   "doc": "Binding an inline formset with an empty data dict should be considered",
+   "base": "pass"
+  },
+  {
+   "test": "test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests)",
+   "doc": "#24958 - Variant of test_inlineformset_factory_nulls_default_pks for",
+   "base": "pass"
+  },
+  {
+   "test": "test_inlineformset_factory_nulls_default_pks_char_parent_no_data (model_formsets.test_uuid.InlineFormsetTests)",
+   "doc": "For a parent with a non-UUID alternate key (CharField) that has a",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_inlineformset_factory_nulls_default_pks_alternate_key_empty_bound_data",
+  "test_inlineformset_factory_nulls_default_pks_char_parent_no_data"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

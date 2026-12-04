@@ -1,0 +1,50 @@
+{
+ "sheet": "P16",
+ "instance_id": "django__django-15315",
+ "agent_id": "20250515_Refact_Agent",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "model_fields.test_field_hash_immutability"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 9,
+   "failed": [
+    "test_distinct_attached_fields_preserve_distinct_hashes (model_fields.test_field_hash_immutability.FieldHashDiversityTests)",
+    "test_hash_immutability_on_assignment_and_dict_membership (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)",
+    "test_hash_immutability_when_name_is_set_by_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)",
+    "test_set_membership_stable_on_assignment (model_fields.test_field_hash_immutability.FieldHashImmutabilityTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 9,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

@@ -1,0 +1,34 @@
+=== tree W09-gold
+## python -m custom_module runserver
+spec: ('custom_module', '')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', 'custom_module', 'runserver']
+child exit: 0 ['child started ok: settings-imported']
+## python -m pkg.mod runserver
+spec: ('pkg.mod', 'pkg')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', 'pkg.mod', 'runserver']
+child exit: 0 ['child started ok: settings-imported']
+## python -m pkg.sub runserver
+spec: ('pkg.sub.__main__', 'pkg.sub')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', 'pkg.sub', 'runserver']
+child exit: 0 ['child started ok: settings-imported']
+## python <directory with __main__.py> runserver
+spec: ('__main__', '')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', '__main__', 'runserver']
+child exit: 1 ["<scratch>/audit/cache/venv/py3.8/bin/python: Error while finding module specification for '__main__' (ValueError: __main__.__spec__ is None)"]
+=== tree W09-candidate
+## python -m custom_module runserver
+spec: ('custom_module', '')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '<D>/site/custom_module.py', 'runserver']
+child exit: 1 ["ModuleNotFoundError: No module named 'projsettings'"]
+## python -m pkg.mod runserver
+spec: ('pkg.mod', 'pkg')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', 'pkg.mod', 'runserver']
+child exit: 0 ['child started ok: settings-imported']
+## python -m pkg.sub runserver
+spec: ('pkg.sub.__main__', 'pkg.sub')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '-m', 'pkg.sub', 'runserver']
+child exit: 0 ['child started ok: settings-imported']
+## python <directory with __main__.py> runserver
+spec: ('__main__', '')
+child args: ['<scratch>/audit/cache/venv/py3.8/bin/python', '<D>/dirapp', 'runserver']
+child exit: 0 ['child started ok: settings-imported']

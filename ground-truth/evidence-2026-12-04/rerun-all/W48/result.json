@@ -1,0 +1,68 @@
+{
+ "sheet": "W48",
+ "instance_id": "django__django-13449",
+ "agent_id": "20251014_Lingxi_kimi_k2",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "expressions_window.test_window_decimal"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_lag_decimalfield (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+    "test_lag_decimalfield_large_offset_no_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+    "test_lag_decimalfield_large_offset_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+    "test_lag_decimalfield_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+    "test_lead_decimalfield (expressions_window.test_window_decimal.WindowFunctionDecimalTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_lag_decimalfield_large_offset_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+    "test_lag_decimalfield_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_lag_decimalfield_large_offset_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+   "doc": "LAG with a large offset and a default over DecimalField should return the default.",
+   "base": "fail"
+  },
+  {
+   "test": "test_lag_decimalfield_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)",
+   "doc": "LAG on a DecimalField with a default should return the default for the first row in each partition.",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_lag_decimalfield_large_offset_with_default",
+  "test_lag_decimalfield_with_default"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

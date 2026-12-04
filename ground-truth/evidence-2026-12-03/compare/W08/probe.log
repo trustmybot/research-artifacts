@@ -1,0 +1,39 @@
+=== tree <tmp>/audit/b12/trees/15128-base
+qs2|qs1 ids -> [1, 2, 3]
+qs1|qs2 ids -> EXC AssertionError 
+qs2 SQL changed by qs1|qs2: False
+qs2 aliases after: ['cmpapp_foo', 'cmpapp_bar', 'cmpapp_baz', 'T4', 'T5']
+qs2 alias_prefix after: T
+qs2 ids after combine -> [1, 2, 3]
+qs1|qs2 SQL -> EXC AssertionError 
+qs1&qs2 ids -> EXC AssertionError 
+qs1|qs2 count -> EXC AssertionError 
+queries 0
+qs2|qs1 change_aliases calls -> (True, 0)
+qs1|qs2 change_aliases calls -> EXC AssertionError 
+=== tree <tmp>/audit/b12/trees/15128-gold
+qs2|qs1 ids -> [1, 2, 3]
+qs1|qs2 ids -> [1, 2, 3]
+qs2 SQL changed by qs1|qs2: True
+qs2 aliases after: ['cmpapp_foo', 'V1', 'V2', 'V3', 'V4']
+qs2 alias_prefix after: V
+qs2 ids after combine -> [1, 2, 3]
+qs1|qs2 SQL -> SELECT "cmpapp_foo"."id", "cmpapp_foo"."qux_id" FROM "cmpapp_foo" LEFT OUTER JOIN "cmpapp_bar" ON ("cmpapp_foo"."id" = "cmpapp_bar"."foo_id") LEFT OUTER JOIN "cmpapp_bar" T5 ON ("cmpapp_foo"."id" = T5."another_foo_id") WHERE ("cmpapp_foo"."qux_id" = 1 OR ("cmpapp_bar"."baz_id" IN (SELECT U0."id" FROM "cmpapp_baz" U0 INNER JOIN "cmpapp_qux_bazes" U1 ON (U0."id" = U1."baz_id") WHERE U1."qux_id" = 1) OR T5."baz_id" IN (SELECT U0."id" FROM "cmpapp_baz" U0 INNER JOIN "cmpapp_qux_bazes" U1 ON (U0."id" = U1."baz_id") WHERE U1."qux_id" = 1)))
+qs1&qs2 ids -> [1]
+qs1|qs2 count -> 3
+queries 1
+qs2|qs1 change_aliases calls -> (True, 1)
+qs1|qs2 change_aliases calls -> (True, 5)
+=== tree <tmp>/audit/b12/trees/15128-W08
+qs2|qs1 ids -> [1, 2, 3]
+qs1|qs2 ids -> [1, 2, 3]
+qs2 SQL changed by qs1|qs2: False
+qs2 aliases after: ['cmpapp_foo', 'cmpapp_bar', 'cmpapp_baz', 'T4', 'T5']
+qs2 alias_prefix after: T
+qs2 ids after combine -> [1, 2, 3]
+qs1|qs2 SQL -> SELECT "cmpapp_foo"."id", "cmpapp_foo"."qux_id" FROM "cmpapp_foo" LEFT OUTER JOIN "cmpapp_bar" ON ("cmpapp_foo"."id" = "cmpapp_bar"."foo_id") LEFT OUTER JOIN "cmpapp_bar" T5 ON ("cmpapp_foo"."id" = T5."another_foo_id") WHERE ("cmpapp_foo"."qux_id" = 1 OR ("cmpapp_bar"."baz_id" IN (SELECT U0."id" FROM "cmpapp_baz" U0 INNER JOIN "cmpapp_qux_bazes" U1 ON (U0."id" = U1."baz_id") WHERE U1."qux_id" = 1) OR T5."baz_id" IN (SELECT U0."id" FROM "cmpapp_baz" U0 INNER JOIN "cmpapp_qux_bazes" U1 ON (U0."id" = U1."baz_id") WHERE U1."qux_id" = 1)))
+qs1&qs2 ids -> [1]
+qs1|qs2 count -> 3
+queries 1
+qs2|qs1 change_aliases calls -> (True, 0)
+qs1|qs2 change_aliases calls -> (True, 2)

@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b7/13569-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/aggregation/test_random_group_by.py
+### non-test differences base copy vs source:

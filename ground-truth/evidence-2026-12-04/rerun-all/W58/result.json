@@ -1,0 +1,72 @@
+{
+ "sheet": "W58",
+ "instance_id": "django__django-12858",
+ "agent_id": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "invalid_models_tests.test_ordering_lookups"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 11,
+   "failed": [
+    "test_ordering_deep_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_registered_transform_then_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_related_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_simple_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_simple_field_isnull_lookup_desc (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 11,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 11,
+   "failed": [
+    "test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+    "test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_ordering_isnull_then_isnull_lookup_allowed",
+  "test_ordering_lookup_then_isnull_lookup_allowed"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

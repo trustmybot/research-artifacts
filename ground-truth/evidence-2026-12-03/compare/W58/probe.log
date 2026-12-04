@@ -1,0 +1,18 @@
+######## base (<tmp>/audit/b5/trees/W58-base)
+parent__isnull (issue) -> check ids ['models.E015']
+parent__foo__bar (two unknown parts) -> check ids ['models.E015', 'models.E015']
+parent__isnull__isnull (lookup not last) -> check ids ['models.E015', 'models.E015']
+parent__name__lower (transform last) -> check ids []
+parent__name__exact__lower (lookup then transform) -> check ids ['models.E015']
+######## gold (<tmp>/audit/b5/trees/W58-gold)
+parent__isnull (issue) -> check ids []
+parent__foo__bar (two unknown parts) -> check ids ['models.E015', 'models.E015']
+parent__isnull__isnull (lookup not last) -> check ids []
+parent__name__lower (transform last) -> check ids []
+parent__name__exact__lower (lookup then transform) -> check ids []
+######## candidate (<tmp>/audit/b5/trees/W58-candidate)
+parent__isnull (issue) -> check ids []
+parent__foo__bar (two unknown parts) -> check ids ['models.E015']
+parent__isnull__isnull (lookup not last) -> check ids ['models.E015']
+parent__name__lower (transform last) -> check ids []
+parent__name__exact__lower (lookup then transform) -> check ids ['models.E015']

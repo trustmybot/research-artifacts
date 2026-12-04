@@ -1,0 +1,9 @@
+=== tree base14855
+PROBE twin site: User/ContentType registered only on default site | GET /twin/admin/logentry/1/change/ -> 200 | ['<a href="/admin/auth/user/1/change/">su</a>', '<a href="/admin/contenttypes/contenttype/4/change/">auth | user</a>']
+=== exit 0
+=== tree gold
+PROBE twin site: User/ContentType registered only on default site | GET /twin/admin/logentry/1/change/ -> 200 | ['su', 'auth | user']
+=== exit 0
+=== tree W23
+PROBE twin site: User/ContentType registered only on default site | GET /twin/admin/logentry/1/change/ -> 200 | ['su', 'auth | user']
+=== exit 0

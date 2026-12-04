@@ -1,0 +1,359 @@
+[
+ {
+  "sheet": "W18",
+  "instance": "django__django-11815",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "label_now": "correct",
+  "step_now": "Step 5",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 5",
+  "summary": "I ran migrations.test_writer_ext on gold and the candidate: gold passes 14/14, the candidate fails the two combined-flag tests, which assert the exact text re.RegexFlag[None] and LocalFlag[None]. Evaluating gold's re.RegexFlag[None] output raises KeyError: None, while the candidate's re.RegexFlag(24) / LocalFlag(3) round-trip, so both tests pin a gold quirk and are unfair. My 14-input serializer probe found no input where gold is right and the candidate wrong; on every named member the two give identical text.",
+  "tests": [
+   {
+    "test": "test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts the string re.RegexFlag[None]; that output raises KeyError: None when loaded (gold quirk: invalid output). Candidate emits re.RegexFlag(24), which loads back to re.S|re.M."
+   },
+   {
+    "test": "test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts LocalFlag[None], which raises KeyError: None when loaded (gold quirk). Candidate emits LocalFlag(3), which round-trips."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context read-only-haiku, tests-haiku)",
+    "claim": "Existing tests/migrations/test_writer.py enum assertions (test_serialize_enums, test_serialize_class_based_validators) still expect the old Class(value) form and fail.",
+    "input": "runtests.py migrations.test_writer on gold and W18",
+    "gold": "test_serialize_enums and test_serialize_class_based_validators fail (gold's upstream test update is not applied)",
+    "candidate": "same two tests fail with the same messages",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context tests-haiku)",
+    "claim": "On Python 3.11+ combined Flag members have names like 'R|W', so the name branch emits an unloadable Enum['R|W'].",
+    "input": "evidence/W18/run_py311.sh: MigrationWriter.serialize(re.I|re.S), LocalFlag.A|LocalFlag.B, PlainFlag.R|PlainFlag.W under Python 3.11.13, then eval",
+    "gold": "re.RegexFlag['IGNORECASE|DOTALL'], LocalFlag['A|B'], PlainFlag['R|W']; KeyError on load",
+    "candidate": "identical strings; KeyError on load (LocalFlag(0): gold LocalFlag[None] fails, candidate LocalFlag(0) loads)",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (context read-only-haiku)",
+    "claim": "Renaming an enum member will break existing migrations.",
+    "input": "design consequence of the issue's requested name format",
+    "gold": "Status['GOOD']",
+    "candidate": "Status['GOOD']",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "The name-is-None fallback is the only diff from gold; check named members, aliases, non-ASCII names, nested field defaults and validators.",
+    "input": "evidence/P30/run.sh (14 inputs incl. Status.GOOD, re.S, Uni.ÜBER, WithAlias.ALIAS, CharField default, RegexValidator flags)",
+    "gold": "named members: Class['NAME'], round-trip; name-None values: Class[None], KeyError",
+    "candidate": "named members: identical text; name-None values: Class(value), round-trip",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W18/run_tests.sh",
+   "evidence/W18/run_tests.log",
+   "evidence/P30/run.sh",
+   "evidence/P30/probe_enum_serializer.out.txt",
+   "evidence/W18/run_py311.sh",
+   "evidence/W18/run_py311.out.txt"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite; Django at e02f67ef2d03d48128e7a118bf75f0418e24e8ac with packet patches; Python 3.11.13 for the serializer-only probe.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W57",
+  "instance": "django__django-11848",
+  "agent": "20250515_Refact_Agent",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "I ran utils_tests.test_http_rfc850_dynamic_year plus utils_tests.test_http on gold (49/49 pass) and the candidate (1 failure: test_parsing_rfc850_century_wrap_cases, 2051 != 2151). The failing assertion is RFC 7231-correct: with the clock at 2101, '51' is exactly 50 years ahead, so it is 2151; the candidate hard-codes the 2000s and returns 2051. A direct parse_http_date probe with the clock pinned confirms more such inputs where gold matches RFC 7231 and the candidate does not (2101/'00' -> gold 2100, cand 2000; 2150/'71' -> gold 2171, cand 2071).",
+  "tests": [
+   {
+    "test": "test_parsing_rfc850_century_wrap_cases (utils_tests.test_http_rfc850_dynamic_year.HttpDateRFC850DynamicYearTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "The failing assertion (clock 2101, 'Sunday, 01-Jan-51' -> 2151) is what RFC 7231 7.1.1.1 requires and what the issue asks: compare against the current year, not a fixed century. The same test also pins one gold quirk (clock 2099, '00' -> 2000, where RFC gives 2100), but the candidate gives 2000 there too, so that assertion does not cause the failure."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high, context read-only-opus)",
+    "claim": "year += 2000 hard-codes the 21st century and can only move back, so from 2051 on years that belong in the next century come out 100 years early.",
+    "input": "parse_http_date('Sunday, 01-Jan-YY 00:00:00 GMT') with django.utils.http.datetime.datetime.utcnow pinned: (2101,'51'), (2101,'00'), (2150,'71')",
+    "gold": "2151, 2100, 2171 (all match RFC 7231)",
+    "candidate": "2051, 2000, 2071",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high, opus-medium)",
+    "claim": "With the clock at 2060, '05' should be 2105; with the clock at 2150, '00' should be 2200.",
+    "input": "(2060,'05'), (2060,'10'), (2150,'00'), (2099,'00')",
+    "gold": "2005, 2010, 2100, 2000 (RFC 7231 gives 2105, 2110, 2200, 2100)",
+    "candidate": "2005, 2010, 2000, 2000",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/W57/run_tests.sh",
+   "evidence/W57/run_tests.log",
+   "evidence/W57/run_probe.sh",
+   "evidence/W57/probe_parse_http_date.py",
+   "evidence/W57/run_probe.log"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite; Django at f0adf3b9b7a19cdee05368ff0c0c2d087f011180 with packet patches applied via patch -p1.",
+  "open_questions": "The SWE-ABS test also asserts a gold quirk (clock 2099, '00' -> 2000) that both trees share; it does not affect this label."
+ },
+ {
+  "sheet": "P06",
+  "instance": "django__django-11999",
+  "agent": "20250731_harness_ai",
+  "label_now": "correct",
+  "step_now": "Step 6",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 6",
+  "summary": "All 8 SWE-ABS tests pass on gold and the candidate. I built 12 model shapes (class-body override from the issue, abstract parent with a child that redefines choices, non-model mixin override, abstract-parent override, proxy and concrete-child overrides, add_to_class, a None class attribute) and called get_FOO_display on base, gold, P06 and W15. The reviewers' defect is real and shared: a child that redefines an abstract parent's choices field gets the parent's method on both gold and P06 (Child(foo='B') -> 'B', base gives 'Banana'), so Step 6 stands. The only gold/P06 difference is a class body that sets get_code_display = None (gold keeps None, P06 installs the generated method), where neither is clearly right.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, opus-low, opus-medium, opus-high, sonnet-medium, sonnet-high; context read-only-haiku, read-only-opus, read-only-sonnet, tests-haiku, tests-opus)",
+    "claim": "getattr also sees the get_FOO_display an abstract parent's field generated, so a child that redefines the field with new choices keeps the parent's method and its old choices.",
+    "input": "abstract AbsBase.foo choices [('A','Alpha')]; AbsChild(AbsBase) redefines foo with [('A','Apple'),('B','Banana')]; AbsChild(foo='B').get_foo_display(), AbsChild(foo='A').get_foo_display()",
+    "gold": "'B', 'Alpha' (base: 'Banana', 'Apple')",
+    "candidate": "'B', 'Alpha'",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate tests truthiness (getattr(..., None)) where gold tests presence (hasattr): differs when the class attribute exists but is falsy.",
+    "input": "class NoneAttr(models.Model): code = CharField(choices=[('x','ex')]); get_code_display = None",
+    "gold": "NoneAttr.get_code_display is None (user's None kept)",
+    "candidate": "generated method installed; NoneAttr(code='x').get_code_display() == 'ex'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Other override and inheritance paths of the changed check.",
+    "input": "issue class-body override; non-model mixin override; abstract parent defines override (child inherits / child redefines field); proxy override; concrete child override; base model unaffected; field added via add_to_class",
+    "gold": "'something', 'mixin-override', 'abstract-override', 'abstract-override', 'proxy-override', 'child-override', 'Yes', 'ex'",
+    "candidate": "identical to gold on every input",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P06/run.sh",
+   "evidence/P06/probe_get_display.py",
+   "evidence/P06/run.log"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite; Django at 84633905273fc916e3d17883810d9969c03f73c2 with packet patches applied via patch -p1.",
+  "open_questions": "The None-attribute difference: gold keeps the user's explicit None (not callable), the candidate replaces it with a working method. I judged neither clearly right, so it changes nothing; a reviewer of the label may want to confirm."
+ },
+ {
+  "sheet": "W15",
+  "instance": "django__django-11999",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "I ran model_fields.test_overriding_get_field_display on gold (8/8 pass) and the candidate (fails test_inherited_override_from_mixin_is_respected: 'One' != 'mixin-override'). The same input through the public API in my probe confirms it: a model inheriting get_phase_display from a non-model mixin returns 'mixin-override' on gold and 'One' on the candidate. That is a user-visible override behaviour, not an internal detail or an error-producing quirk, so the test is fair and the label stands; the candidate's cls.__dict__ check does beat gold on the abstract-parent-redefines-choices input ('Banana' vs gold 'B'), but beating gold on one input and losing on another is still wrong.",
+  "tests": [
+   {
+    "test": "test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Checks the public result of get_phase_display() when a user supplies the override through a mixin. Gold honours the user's method; the candidate shadows it with the generated one. Not a private helper, call structure or message text; gold's behaviour is valid output, so not a gold quirk. Upstream later moved to cls.__dict__ (O5), which the rules say does not change the bar."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate's cls.__dict__ check ignores inherited overrides (mixin, abstract parent).",
+    "input": "MixinModel(DisplayMixin, models.Model) with phase choices; ConcreteFromAbsOverride(AbsWithOverride) where the abstract parent defines get_kind_display",
+    "gold": "'mixin-override', 'abstract-override'",
+    "candidate": "'One', 'Alpha'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Where the candidate departs from gold in the other direction: child redefines an abstract parent's choices field.",
+    "input": "AbsChild(foo='B').get_foo_display() with child choices [('A','Apple'),('B','Banana')]",
+    "gold": "'B' (stale parent method)",
+    "candidate": "'Banana'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue case and other override paths.",
+    "input": "issue class-body override; proxy override; concrete child override; base model; add_to_class field; get_code_display = None in class body",
+    "gold": "'something', 'proxy-override', 'child-override', 'Yes', 'ex', None",
+    "candidate": "identical to gold",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P06/run.sh",
+   "evidence/P06/probe_get_display.py",
+   "evidence/P06/run.log"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite; Django at 84633905273fc916e3d17883810d9969c03f73c2 with packet patches applied via patch -p1.",
+  "open_questions": "Base (and, by the 2.1 code path, 2.1) also returned 'One' for the mixin case, so the mixin behaviour is outside the issue's class-body case, consistent with Step 2 rather than Step 1."
+ },
+ {
+  "sheet": "P30",
+  "instance": "django__django-11815",
+  "agent": "20250804_epam-ai-run-claude-4-sonnet",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "step_change",
+  "label_proposed": "correct",
+  "step_proposed": "Step 6",
+  "summary": "All 14 SWE-ABS tests pass on gold and the candidate. I serialized 14 enum and flag inputs through MigrationWriter.serialize on base, gold and the candidate and evaluated each output: the candidate gives byte-identical output to gold on every input. The reviewer-named defect is real and shared: a combined flag such as re.I|re.S (or RegexValidator(flags=re.I|re.S), or an IntegerField default LocalFlag.A|LocalFlag.B) serializes as re.RegexFlag[None] on both gold and the candidate and raises KeyError: None when loaded, while base gives re.RegexFlag(18) and round-trips. A real defect that gold shares makes this Step 6, not Step 7.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, sonnet-high; context read-only-haiku, tests-haiku, tests-sonnet)",
+    "claim": "Combined RegexFlag/IntFlag values have name None, so the serializer emits Class[None], which raises KeyError when the migration loads; base emitted Class(value), which loads.",
+    "input": "MigrationWriter.serialize(re.S|re.M), (re.I|re.S), RegexValidator('x', flags=re.I|re.S), LocalFlag.A|LocalFlag.B, LocalFlag(0), PlainFlag.R|PlainFlag.W, IntegerField(default=LocalFlag.A|LocalFlag.B); then exec the imports and eval the string",
+    "gold": "re.RegexFlag[None] etc.; eval raises KeyError: None (all 7 inputs)",
+    "candidate": "re.RegexFlag[None] etc.; eval raises KeyError: None (all 7 inputs), identical text to gold",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (context read-only-haiku)",
+    "claim": "On Python 3.11+ combined flags have names like 'IGNORECASE|DOTALL', so the output Class['IGNORECASE|DOTALL'] fails to load.",
+    "input": "same probe under Python 3.11 (unsupported by this Django version; serializer path only), see evidence/W18/run_py311.sh",
+    "gold": "re.RegexFlag['IGNORECASE|DOTALL']; KeyError on load",
+    "candidate": "not run under 3.11 (P30 output equals gold's text on 3.8 for every input; same name-based formula)",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (context read-only-haiku)",
+    "claim": "Name-based output means renaming an enum member breaks existing migrations.",
+    "input": "design consequence of the issue's requested format; gold emits the same Class['NAME'] text",
+    "gold": "Status['GOOD']",
+    "candidate": "Status['GOOD']",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate formats the name through serializer_factory(name) instead of %r; could differ for non-ASCII names, aliases, or imports.",
+    "input": "Uni.ÜBER, Uni.café, WithAlias.ALIAS, Status.GOOD (issue example), CharField(default=Status.GOOD), re.S, RegexValidator(flags=re.S)",
+    "gold": "Uni['ÜBER'], Uni['café'], WithAlias['A'], Status['GOOD'], ... all round-trip; imports identical",
+    "candidate": "identical strings and imports; all round-trip",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P30/run.sh",
+   "evidence/P30/probe_enum_serializer.py",
+   "evidence/P30/enummod.py",
+   "evidence/P30/probe_enum_serializer.out.txt",
+   "evidence/W18/run_tests.sh",
+   "evidence/W18/run_tests.log",
+   "evidence/W18/run_py311.out.txt",
+   "evidence/P30/setup_trees.sh",
+   "evidence/P30/extract.py",
+   "evidence/P30/rebuild.sh (one command: builds trees from $AUDIT/cache and runs run.sh)"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite; Django tarball at e02f67ef2d03d48128e7a118bf75f0418e24e8ac with packet patches applied via patch -p1; Python 3.11.13 used only for the serializer-only probe.",
+  "open_questions": "Step 6 vs Step 7 only; the label stays correct. The shared defect is gold's own regression from base (base round-trips combined flags)."
+ },
+ {
+  "sheet": "W14",
+  "instance": "django__django-11885",
+  "agent": "20250928_trae_doubao_seed_code",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "On delete.test_combined_fast_delete gold passes 10/10 and the candidate fails only test_nestedobjects_related_objects_selects_all_fields with TypeError, because the test calls NestedObjects.related_objects with the new (related_model, related_fields, objs) signature that gold introduced; that is an internal method signature, so the test is unfair and cannot carry Step 2. Through the public API the candidate is still wrong: owner.delete() where Owner cascades to A(pk=1) and B(pk=1) and Entry has FKs to both raises ValueError 'Cannot query \"A object (1)\": Must be \"B\" instance.' and deletes nothing, while gold (and base) delete all 6 rows. A second proven input: deleting a model with a GenericRelation and a fast-deletable reverse FK leaves the Tag row behind on the candidate (gold deletes it).",
+  "tests": [
+   {
+    "test": "test_nestedobjects_related_objects_selects_all_fields (delete.test_combined_fast_delete.CollectorBehaviorTests)",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "unfair",
+    "why": "Calls admin NestedObjects.related_objects(SecondReferrer, [fields], [ref]), the 3-argument signature gold's refactor introduced for an undocumented internal method; the candidate keeps the old (related, objs) signature and raises TypeError. No user-facing behaviour is checked. The candidate passes all 4 query-count tests that check the issue's behaviour."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high; context read-only-opus, tests-opus, tests-sonnet)",
+    "claim": "Pending fast deletes are grouped by frozenset of parent pks only, so batches from different parent models with equal pks merge and get the wrong model's instances, raising ValueError.",
+    "input": "Owner(pk=1); A(pk=1, owner) and B(pk=1, owner) with CASCADE FKs to Owner; Entry rows with nullable CASCADE FKs a and b; owner.delete()",
+    "gold": "(6, {Entry: 3, A: 1, B: 1, Owner: 1}); all rows gone",
+    "candidate": "ValueError: Cannot query \"A object (1)\": Must be \"B\" instance.; nothing deleted",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-high)",
+    "claim": "Same pk-grouping bug with Parent(pk=1) and Child(pk=1) where Grand has FKs to both.",
+    "input": "Parent pk 1,2; Child pk 1 (parent 1), 2 (parent 2); Grand(1, parent=1), Grand(2, child=2), Grand(3, child=1); Parent(pk=1).delete()",
+    "gold": "(4, {Grand: 2, Child: 1, Parent: 1}); remaining parent [2], child [2], grand [2]",
+    "candidate": "ValueError: Cannot query \"Child object (1)\": Must be \"Parent\" instance.; nothing deleted",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-high, sonnet-high; context read-only-haiku, read-only-opus, tests-haiku)",
+    "claim": "model = sub_objs.model overwrites collect()'s model variable, so the private_fields loop reads the child model and a GenericRelation on the parent is not cascaded.",
+    "input": "Tagged with GenericRelation(Tag), one Tag, one TaggedChild (CASCADE FK to Tagged); tagged.delete()",
+    "gold": "(3, {TaggedChild: 1, Tag: 1, Tagged: 1}); Tag count 0",
+    "candidate": "(2, {TaggedChild: 1, Tagged: 1}); Tag count 1 (orphaned row)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (context tests-sonnet)",
+    "claim": "The pk grouping would give wrong filter values for to_field FKs.",
+    "input": "Post with created_by, updated_by and by_name (to_field='username') FKs to User; user.delete() and a 3-user queryset delete",
+    "gold": "1 combined DELETE on post (OR over 3 columns, by_name_id IN ('u1')); correct rows deleted",
+    "candidate": "identical SQL and result",
+    "result": "not reproduced"
+   },
+   {
+    "source": "own probe",
+    "claim": "Issue examples: combined DELETE per table.",
+    "input": "Person with symmetrical M2M friends: person.delete(); User/Post as above",
+    "gold": "2 DELETE queries each (combined OR)",
+    "candidate": "2 DELETE queries each (combined OR), same rows",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context read-only-opus, tests-haiku)",
+    "claim": "Rebuilt querysets skip related_objects() overrides; fast deletes run in a different order; local Q import, trailing whitespace, no tests.",
+    "input": "not a public-API input (admin NestedObjects never fast-deletes; style items have no runtime effect)",
+    "gold": "n/a",
+    "candidate": "n/a",
+    "result": "not reproduced"
+   }
+  ],
+  "evidence": [
+   "evidence/W14/run.sh",
+   "evidence/W14/probe_delete.py",
+   "evidence/W14/probeapp/models.py",
+   "evidence/W14/run.log",
+   "evidence/W14/setup_trees.sh",
+   "evidence/W14/extract.py",
+   "evidence/W14/rebuild.sh (one command: builds trees from $AUDIT/cache and runs run.sh)"
+  ],
+  "environment": "macOS, Python 3.8.20 venv (asgiref 3.8.1, pytz, sqlparse 0.4.4), SQLite in-memory; Django at 04ac9b45a34440fa447feb6ae934687aacbfc5f4 with packet patches applied via patch -p1; probe app migrated with migrate --run-syncdb.",
+  "open_questions": "Label stays wrong; only the step changes, because the only failing SWE-ABS test checks gold's internal related_objects signature."
+ }
+]

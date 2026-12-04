@@ -1,0 +1,51 @@
+=== tree <tmp>/audit/b12/trees/15161-base
+F('a')+1                                 deconstruct=django.db.models.expressions.CombinedExpression | serialize=django.db.models.expressions.CombinedExpression(models.F('a'), '+', django.db.models.expressions.Value(1))
+F('d')+timedelta (DurationExpression via resolve skipped) deconstruct=django.db.models.expressions.CombinedExpression | serialize=django.db.models.expressions.CombinedExpression(models.F('d'), '+', django.db.models.expressions.Value(datetime.timedelta(days=1)))
+Expression()                             deconstruct=django.db.models.expressions.Expression | serialize=django.db.models.expressions.Expression()
+OuterRef('a')                            deconstruct=django.db.models.expressions.OuterRef | serialize=django.db.models.expressions.OuterRef('a')
+RawSQL('1', [])                          deconstruct=django.db.models.expressions.RawSQL | serialize=django.db.models.expressions.RawSQL('1', [])
+Star()                                   deconstruct=django.db.models.expressions.Star | serialize=django.db.models.expressions.Star()
+Ref('x', Value(1))                       deconstruct=django.db.models.expressions.Ref | serialize=django.db.models.expressions.Ref('x', django.db.models.expressions.Value(1))
+ExpressionList(F('a'))                   deconstruct=django.db.models.expressions.ExpressionList | serialize=django.db.models.expressions.ExpressionList(models.F('a'))
+OrderByList(F('a'))                      deconstruct=django.db.models.expressions.OrderByList | serialize=django.db.models.expressions.OrderByList(models.F('a'))
+Window(Sum(a))                           deconstruct=django.db.models.expressions.Window | serialize=django.db.models.expressions.Window(django.db.models.aggregates.Sum('a'))
+RowRange(-1, 1)                          deconstruct=django.db.models.expressions.RowRange | serialize=django.db.models.expressions.RowRange(-1, 1)
+ValueRange(-1, 1)                        deconstruct=django.db.models.expressions.ValueRange | serialize=django.db.models.expressions.ValueRange(-1, 1)
+Func(F('a'))                             deconstruct=django.db.models.expressions.Func | serialize=django.db.models.expressions.Func(models.F('a'))
+Lower(F('a')+1)                          deconstruct=django.db.models.functions.text.Lower | serialize=django.db.models.functions.text.Lower(django.db.models.expressions.CombinedExpression(models.F('a'), '+', django.db.models.expressions.Value(1)))
+Index(F('a')+1)                          deconstruct=django.db.models.Index | serialize=models.Index(django.db.models.expressions.CombinedExpression(models.F('a'), '+', django.db.models.expressions.Value(1)), name='idx')
+CheckConstraint(Q(a__gt=F('b')+1))       deconstruct=django.db.models.CheckConstraint | serialize=models.CheckConstraint(check=models.Q(('a__gt', django.db.models.expressions.CombinedExpression(models.F('b'), '+', django.db.models.expressions.Value(1)))), name='c')
+=== tree <tmp>/audit/b12/trees/15161-gold
+F('a')+1                                 deconstruct=django.db.models.expressions.CombinedExpression | serialize=django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.Value(1))
+F('d')+timedelta (DurationExpression via resolve skipped) deconstruct=django.db.models.expressions.CombinedExpression | serialize=django.db.models.expressions.CombinedExpression(models.F('d'), '+', models.Value(datetime.timedelta(days=1)))
+Expression()                             deconstruct=django.db.models.expressions.Expression | serialize=django.db.models.expressions.Expression()
+OuterRef('a')                            deconstruct=django.db.models.expressions.OuterRef | serialize=django.db.models.expressions.OuterRef('a')
+RawSQL('1', [])                          deconstruct=django.db.models.expressions.RawSQL | serialize=django.db.models.expressions.RawSQL('1', [])
+Star()                                   deconstruct=django.db.models.expressions.Star | serialize=django.db.models.expressions.Star()
+Ref('x', Value(1))                       deconstruct=django.db.models.expressions.Ref | serialize=django.db.models.expressions.Ref('x', models.Value(1))
+ExpressionList(F('a'))                   deconstruct=django.db.models.expressions.ExpressionList | serialize=django.db.models.expressions.ExpressionList(models.F('a'))
+OrderByList(F('a'))                      deconstruct=django.db.models.expressions.OrderByList | serialize=django.db.models.expressions.OrderByList(models.F('a'))
+Window(Sum(a))                           deconstruct=django.db.models.expressions.Window | serialize=django.db.models.expressions.Window(django.db.models.aggregates.Sum('a'))
+RowRange(-1, 1)                          deconstruct=django.db.models.expressions.RowRange | serialize=django.db.models.expressions.RowRange(-1, 1)
+ValueRange(-1, 1)                        deconstruct=django.db.models.expressions.ValueRange | serialize=django.db.models.expressions.ValueRange(-1, 1)
+Func(F('a'))                             deconstruct=django.db.models.Func | serialize=models.Func(models.F('a'))
+Lower(F('a')+1)                          deconstruct=django.db.models.functions.text.Lower | serialize=django.db.models.functions.text.Lower(django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.Value(1)))
+Index(F('a')+1)                          deconstruct=django.db.models.Index | serialize=models.Index(django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.Value(1)), name='idx')
+CheckConstraint(Q(a__gt=F('b')+1))       deconstruct=django.db.models.CheckConstraint | serialize=models.CheckConstraint(check=models.Q(('a__gt', django.db.models.expressions.CombinedExpression(models.F('b'), '+', models.Value(1)))), name='c')
+=== tree <tmp>/audit/b12/trees/15161-W20
+F('a')+1                                 deconstruct=EXC ValueError: Could not find object CombinedExpression in django.db.models. | serialize=EXC ValueError: Could not find object CombinedExpression in django.db.models.
+F('d')+timedelta (DurationExpression via resolve skipped) deconstruct=EXC ValueError: Could not find object CombinedExpression in django.db.models. | serialize=EXC ValueError: Could not find object CombinedExpression in django.db.models.
+Expression()                             deconstruct=django.db.models.Expression | serialize=models.Expression()
+OuterRef('a')                            deconstruct=django.db.models.OuterRef | serialize=models.OuterRef('a')
+RawSQL('1', [])                          deconstruct=EXC ValueError: Could not find object RawSQL in django.db.models. | serialize=EXC ValueError: Could not find object RawSQL in django.db.models.
+Star()                                   deconstruct=EXC ValueError: Could not find object Star in django.db.models. | serialize=EXC ValueError: Could not find object Star in django.db.models.
+Ref('x', Value(1))                       deconstruct=EXC ValueError: Could not find object Ref in django.db.models. | serialize=EXC ValueError: Could not find object Ref in django.db.models.
+ExpressionList(F('a'))                   deconstruct=django.db.models.ExpressionList | serialize=models.ExpressionList(models.F('a'))
+OrderByList(F('a'))                      deconstruct=EXC ValueError: Could not find object OrderByList in django.db.models. | serialize=EXC ValueError: Could not find object OrderByList in django.db.models.
+Window(Sum(a))                           deconstruct=django.db.models.Window | serialize=models.Window(django.db.models.aggregates.Sum('a'))
+RowRange(-1, 1)                          deconstruct=django.db.models.RowRange | serialize=models.RowRange(-1, 1)
+ValueRange(-1, 1)                        deconstruct=django.db.models.ValueRange | serialize=models.ValueRange(-1, 1)
+Func(F('a'))                             deconstruct=django.db.models.Func | serialize=models.Func(models.F('a'))
+Lower(F('a')+1)                          deconstruct=django.db.models.functions.text.Lower | serialize=EXC ValueError: Could not find object CombinedExpression in django.db.models.
+Index(F('a')+1)                          deconstruct=django.db.models.Index | serialize=EXC ValueError: Could not find object CombinedExpression in django.db.models.
+CheckConstraint(Q(a__gt=F('b')+1))       deconstruct=django.db.models.CheckConstraint | serialize=EXC ValueError: Could not find object CombinedExpression in django.db.models.

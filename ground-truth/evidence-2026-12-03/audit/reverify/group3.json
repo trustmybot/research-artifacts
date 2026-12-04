@@ -1,0 +1,442 @@
+[
+ {
+  "sheet": "P23",
+  "instance": "django__django-13809",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "W29 evidence run_abs / probe_runserver commands (shared trees 13809-base/gold/P23)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P23/probe_runserver.log",
+   "<scratch>/audit/reverify/P23/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "diff P23 vs gold: only options.get(skip_checks) vs options[skip_checks], reachable only by calling inner_run() directly"
+  ],
+  "note": "P23 has no evidence dir of its own; logs are the shared W29 runs. 16/16 SWE-ABS tests pass."
+ },
+ {
+  "sheet": "W29",
+  "instance": "django__django-13809",
+  "label": "wrong",
+  "step": 2,
+  "status": "reproduced_supports",
+  "basis": "wrong_result",
+  "commands_run": [
+   "evidence/W29 run_abs and probe_runserver commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W29/probe_runserver.log",
+   "<scratch>/audit/reverify/W29/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "3 tests fail (Expected check_migrations...); real runserver --skip-checks prints the unapplied-migrations notice on gold, not on W29."
+ },
+ {
+  "sheet": "W53",
+  "instance": "django__django-13837",
+  "label": "correct",
+  "step": 5,
+  "status": "reproduced_supports",
+  "basis": "tests_unfair",
+  "commands_run": [
+   "evidence/W53 run_abs and probe_child_args commands",
+   "reverify/scripts/w53_relimport.sh"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W53/extra_relimport.log",
+   "<scratch>/audit/reverify/W53/probe_child_args.log",
+   "<scratch>/audit/reverify/W53/run_abs.log"
+  ],
+  "differences_from_record": "base grep output lacks one \"... ERROR\" line seen in the record (cosmetic); otherwise none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "python -m relpkg.cli where cli.py uses a relative import and relpkg has its own __main__: gold relaunches -m relpkg (runs the wrong module); W53 and base relaunch the file path and the child fails with ImportError (relative import). Neither is right, so no gold-only win."
+  ],
+  "note": "2 errors: SimpleNamespace has no attribute name (test fakes __spec__); with a real ModuleSpec W53 gives gold argv."
+ },
+ {
+  "sheet": "W59",
+  "instance": "django__django-13964",
+  "label": "wrong",
+  "step": 2,
+  "status": "reproduced_supports",
+  "basis": "wrong_result",
+  "commands_run": [
+   "evidence/W59 run_abs and probe_fk_save commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W59/probe_fk_save.log",
+   "<scratch>/audit/reverify/W59/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_decimal_fk fails; probe: to_field and pk-change cases give IntegrityError, a re-pointed copy, and NULL instead of empty string on W59; gold matches base. Basis also includes error."
+ },
+ {
+  "sheet": "P13",
+  "instance": "django__django-14053",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_label_doubt",
+  "basis": "error",
+  "commands_run": [
+   "evidence/P13 run_abs and probe_post_process commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P13/probe_post_process.log",
+   "<scratch>/audit/reverify/P13/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "ManifestStaticFilesStorage subclass calling self.url(name) on each yielded .css during post_process: gold returns 13 URLs; P13 and base raise ValueError Missing staticfiles manifest entry for cached/css/fragments.css. url() on all yielded files: gold raises on 9 non-css, P13 on 22."
+  ],
+  "note": "Record result reproduced, but a candidate-only error on a proven subclass-hook input means Step 7 (no known defect) is doubtful; under the Step 3 rule this could be wrong if the hook input is accepted as proven."
+ },
+ {
+  "sheet": "W50",
+  "instance": "django__django-14122",
+  "label": "wrong",
+  "step": 2,
+  "status": "reproduced_supports",
+  "basis": "wrong_result",
+  "commands_run": [
+   "evidence/W50 run_abs and probe_groupby commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W50/probe_groupby.log",
+   "<scratch>/audit/reverify/W50/probe_groupby_diff.log",
+   "<scratch>/audit/reverify/W50/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_order_by_non_selected_field_splits_grouping fails (3 != 6); order_by(headline) gives 3 rows on W50, 6 on gold and base."
+ },
+ {
+  "sheet": "P27",
+  "instance": "django__django-14122",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "evidence/W50 run_abs and probe_groupby commands on P27 trees",
+   "run-extra.sh reverify/scripts/p27_extra.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P27/extra_inputs.log",
+   "<scratch>/audit/reverify/P27/extra_inputs_diff.log",
+   "<scratch>/audit/reverify/P27/probe_groupby.log",
+   "<scratch>/audit/reverify/P27/probe_groupby_diff.log",
+   "<scratch>/audit/reverify/P27/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "10 cases: reverse(), extra order_by, order_by(?), filter+Max, F annotate+Sum, grouped Exists, values(Lower), select_related, count(), slice: 0 differ from gold"
+  ],
+  "note": "188/189 OK (same as gold); probe 0/15 differ."
+ },
+ {
+  "sheet": "W09",
+  "instance": "django__django-14311",
+  "label": "wrong",
+  "step": 1,
+  "status": "reproduced_supports",
+  "basis": "error",
+  "commands_run": [
+   "evidence/W09 run_abs and spec_parent commands",
+   "run_real_m with TMPDIR=<tmp>/reverify-tmp W=<tmp>/audit/b10"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W09/run_abs.log",
+   "<scratch>/audit/reverify/W09/run_real_m.log",
+   "<scratch>/audit/reverify/W09/spec_parent.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_single_module_name_used_as_is fails; real python -m custom_module: gold child starts, W09 child ModuleNotFoundError projsettings. Directory-app case favours W09 but Step 1 already holds."
+ },
+ {
+  "sheet": "P04",
+  "instance": "django__django-14351",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "evidence/P04 run_abs and probe_in_subquery commands",
+   "run-extra.sh reverify/scripts/p04_extra.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P04/extra_inputs.log",
+   "<scratch>/audit/reverify/P04/extra_inputs_diff.log",
+   "<scratch>/audit/reverify/P04/probe_in_diff.log",
+   "<scratch>/audit/reverify/P04/probe_in_subquery.log",
+   "<scratch>/audit/reverify/P04/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "12 cases (Case/When, combined |, nested __in, having rhs, only(), sliced rhs, aggregate): 2 differ, both to_field cases where gold is wrong and P04 right (chain filter: gold [], P04 [b1]; aggregate: gold 1, P04 2)"
+  ],
+  "note": "631 OK; record probe 1/20 differs (to_field, gold [b3] vs P04 [b1,b2,b3]) as recorded."
+ },
+ {
+  "sheet": "W26",
+  "instance": "django__django-14089",
+  "label": "correct",
+  "step": 5,
+  "status": "reproduced_supports",
+  "basis": "tests_unfair",
+  "commands_run": [
+   "evidence/W26 run_abs, probe_reversed and cost_reversed commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W26/cost_reversed.log",
+   "<scratch>/audit/reverify/W26/probe_reversed.log",
+   "<scratch>/audit/reverify/W26/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "remove items while iterating reversed(): gold raises RuntimeError, W26 completes with correct values; 2M-item reversed: W26 about 7 ms and 16 MB vs about 1 us, values identical"
+  ],
+  "note": "test_reversed_raises_on_size_change fails (RuntimeError not raised): test asks for an unrequested behaviour. Extra cost is cost_only, not wrong under the new rule."
+ },
+ {
+  "sheet": "P17",
+  "instance": "django__django-14089",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "evidence/P17 run_abs and probe_reversed commands"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P17/probe_reversed.log",
+   "<scratch>/audit/reverify/P17/run_abs.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "diff vs gold: method placement only"
+  ],
+  "note": "All pass."
+ },
+ {
+  "sheet": "P20",
+  "instance": "django__django-14376",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14376 (run-only copy of evidence run-*.sh; no extract/rebuild)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P20/run-14376.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "OPTIONS db/passwd: P20 sends one key (OPTIONS overrides settings, base behaviour), gold sends both pairs; no error on either"
+  ],
+  "note": "15/15 pass. Log is a copy of the W12 run (shared trees)."
+ },
+ {
+  "sheet": "W12",
+  "instance": "django__django-14376",
+  "label": "wrong",
+  "step": 2,
+  "status": "could_not_run",
+  "basis": "wrong_result",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14376 (run-only copy of evidence run-*.sh; no extract/rebuild)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W12/run-14376.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "No MySQL server running (/tmp/mysql.sock absent, 3306 closed; not started per instruction). Stub-level evidence reproduced: test_get_connection_params_unix_socket_and_missing_password fails (password unexpectedly found); W12 sends database= and password= empty for read_default_file setups where gold and base omit them. Real-server consequence not executed."
+ },
+ {
+  "sheet": "P26",
+  "instance": "django__django-14771",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14771 (run-only copy of evidence run-*.sh; no extract/rebuild)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P26/run-14771.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "diff vs gold: append vs extend only"
+  ],
+  "note": "All pass, identical probe output. Log is a copy of the W38 run."
+ },
+ {
+  "sheet": "W38",
+  "instance": "django__django-14771",
+  "label": "wrong",
+  "step": 1,
+  "status": "reproduced_supports",
+  "basis": "wrong_result",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14771 (run-only copy of evidence run-*.sh; no extract/rebuild)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W38/run-14771.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_non_cpython_ignores_xoptions fails; mocked pypy forwards -X, interpreter without sys._xoptions raises AttributeError. Real CPython identical. Simulated environment; O5 overlay (upstream later added PyPy)."
+ },
+ {
+  "sheet": "W22",
+  "instance": "django__django-14787",
+  "label": "wrong",
+  "step": 2,
+  "status": "reproduced_supports",
+  "basis": "wrong_result",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14787 (run-only copy of evidence run-*.sh; no extract/rebuild)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W22/run-14787.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_wrapped_attribute fails (None != method); marker decorator: gold True, W22 MISSING; stacked decorators: outer sees [] on W22."
+ },
+ {
+  "sheet": "W23",
+  "instance": "django__django-14855",
+  "label": "correct",
+  "step": 5,
+  "status": "reproduced_supports",
+  "basis": "tests_unfair",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b11-rerun.sh 14855 (run-only copy of evidence run-*.sh; no extract/rebuild)",
+   "run-extra.sh reverify/scripts/w23_nested_ns.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W23/extra_inputs.log",
+   "<scratch>/audit/reverify/W23/run-14855.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "twin AdminSite with readonly LogEntry.user/content_type, related models registered only on the default site: base links to /admin/..., gold and W23 both render plain text"
+  ],
+  "note": "423 admin_views; W23 fails only the custom-site test at its mocked-reverse half. A nested-namespace admin attempt broke on all trees (admin app_list reverse) so was dropped as not a valid input."
+ },
+ {
+  "sheet": "P03",
+  "instance": "django__django-14999",
+  "label": "correct",
+  "step": 6,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b12-rerun.sh 14999 (run-only copy of evidence rerun.sh; build_trees skipped, probe outputs to reverify/)",
+   "run-extra.sh reverify/scripts/w02_extra.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P03/rerun.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "self-FK + self-M2M model with db_table MixedCase_Node renamed Node->Vertex via Migration.apply: gold, P03 and W02 identical (through cols from_node_id/to_node_id, add() OperationalError, gold quirk); base differs. Unapply step failed on all trees from a probe bug (reused mutated state)."
+  ],
+  "note": "6 SWE-ABS tests pass; migrations.test_operations 119 OK. Log is the shared W02 rerun."
+ },
+ {
+  "sheet": "W02",
+  "instance": "django__django-14999",
+  "label": "correct",
+  "step": 5,
+  "status": "reproduced_supports",
+  "basis": "tests_unfair",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b12-rerun.sh 14999 (run-only copy of evidence rerun.sh; build_trees skipped, probe outputs to reverify/)",
+   "run-extra.sh reverify/scripts/w02_extra.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W02/extra_inputs.log",
+   "<scratch>/audit/reverify/W02/rerun.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "same self-referential MixedCase_Node rename as P03: identical to gold",
+   "record public path [C] (autodetector case-only db_table change, migrate forwards/backwards) re-run: identical on gold, P03, W02"
+  ],
+  "note": "W02 fails only test_case_only_db_table_change_executes, which hand-edits to_state; the only gold/W02 divergence is that hand-built state [D]. No public input found where W02 differs."
+ },
+ {
+  "sheet": "W08",
+  "instance": "django__django-15128",
+  "label": "correct",
+  "step": 5,
+  "status": "reproduced_supports",
+  "basis": "tests_unfair",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b12-rerun.sh 15128 (run-only copy of evidence rerun.sh; build_trees skipped, probe outputs to reverify/)",
+   "run-extra.sh reverify/scripts/w08_extra.py"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W08/extra_inputs.log",
+   "<scratch>/audit/reverify/W08/probe-15128-W08.log",
+   "<scratch>/audit/reverify/W08/probe-15128-base.log",
+   "<scratch>/audit/reverify/W08/probe-15128-gold.log",
+   "<scratch>/audit/reverify/W08/rerun.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "200 pairwise | and & combines over 10 shapes (exclude on multi-valued and deep relations, exclude Q-or, filter-then-exclude, __in rhs with joins, __in rhs that is itself a combine, Exists over combined querysets with OuterRef, Subquery annotation) plus 5 chained/nested combines: gold and W08 identical on every row; base raises AssertionError 9 times, gold/W08 0 errors"
+  ],
+  "note": "W08 fails test_change_aliases_asserts_on_overlapping_mappings (direct internal call). Corrupting order is only reachable via change_aliases on a query holding the T-aliases; subqueries are always bump_prefix-ed (resolve_expression, split_exclude) so public combine paths never hit it. Record probe: W08 returns rows where gold raises no such column on FilteredRelation combos."
+ },
+ {
+  "sheet": "W20",
+  "instance": "django__django-15161",
+  "label": "wrong",
+  "step": 2,
+  "status": "reproduced_supports",
+  "basis": "error",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b12-rerun.sh 15161 (run-only copy of evidence rerun.sh; build_trees skipped, probe outputs to reverify/)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/W20/rerun.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [],
+  "note": "test_deconstruct ValueError reproduced."
+ },
+ {
+  "sheet": "P08",
+  "instance": "django__django-15268",
+  "label": "correct",
+  "step": 7,
+  "status": "reproduced_supports",
+  "basis": "tests_pass",
+  "commands_run": [
+   "TMPDIR=<tmp> bash reverify/scripts/b12-rerun.sh 15268 (run-only copy of evidence rerun.sh; build_trees skipped, probe outputs to reverify/)"
+  ],
+  "log_paths": [
+   "<scratch>/audit/reverify/P08/rerun.log",
+   "<scratch>/audit/reverify/P08/sweep-15268-P08.log",
+   "<scratch>/audit/reverify/P08/sweep-15268-gold.log"
+  ],
+  "differences_from_record": "none beyond timestamps, temp paths, object addresses, timings",
+  "extra_inputs_tried": [
+   "3000-sequence optimizer sweep: gold and P08 outputs identical"
+  ],
+  "note": "Tests pass."
+ }
+]

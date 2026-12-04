@@ -1,0 +1,36 @@
+===== base (<tmp>/audit/b10/trees/P04-base)
+issue: Q(authors__in=qs)|Q(count>1): OperationalError: sub-select returns 2 columns - expected 1
+issue .count(): OperationalError: sub-select returns 2 columns - expected 1
+to_field FK __in | aggregate: OperationalError: sub-select returns 2 columns - expected 1
+to_field FK __in no aggregate: ['b1', 'b2'] queries=1
+o2o pk __in: ['p1'] queries=2
+exclude __in: ['b2', 'b4'] queries=1
+values_list rhs: ['b2', 'b3'] queries=1
+Exists: ['b1', 'b3'] queries=1
+rhs reuse: rhs after use: (['b1', 'b3'], ['A'], False) queries=2
+plain id__in qs: ['A', 'B'] queries=1
+str(query) before eval: False queries=0
+===== gold (<tmp>/audit/b10/trees/P04-gold)
+issue: Q(authors__in=qs)|Q(count>1): ['b1', 'b3'] queries=1
+issue .count(): 2 queries=1
+to_field FK __in | aggregate: ['b3'] queries=1
+to_field FK __in no aggregate: ['b1', 'b2'] queries=1
+o2o pk __in: ['p1'] queries=2
+exclude __in: ['b2', 'b4'] queries=1
+values_list rhs: ['b2', 'b3'] queries=1
+Exists: ['b1', 'b3'] queries=1
+rhs reuse: rhs after use: (['b1', 'b3'], ['A'], False) queries=2
+plain id__in qs: ['A', 'B'] queries=1
+str(query) before eval: False queries=0
+===== cand (<tmp>/audit/b10/trees/P04-candidate)
+issue: Q(authors__in=qs)|Q(count>1): ['b1', 'b3'] queries=1
+issue .count(): 2 queries=1
+to_field FK __in | aggregate: ['b1', 'b2', 'b3'] queries=1
+to_field FK __in no aggregate: ['b1', 'b2'] queries=1
+o2o pk __in: ['p1'] queries=2
+exclude __in: ['b2', 'b4'] queries=1
+values_list rhs: ['b2', 'b3'] queries=1
+Exists: ['b1', 'b3'] queries=1
+rhs reuse: rhs after use: (['b1', 'b3'], ['A'], False) queries=2
+plain id__in qs: ['A', 'B'] queries=1
+str(query) before eval: False queries=0

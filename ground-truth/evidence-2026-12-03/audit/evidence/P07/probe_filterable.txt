@@ -1,0 +1,51 @@
+=== tree P07-gold
+issue: filter(fk=instance with filterable=False)               ['MetaData object (1)']
+filter(fk__in=[instance])                                      ['MetaData object (1)']
+exclude(fk=instance)                                           ['MetaData object (2)']
+filter(Q(fk=instance))                                         ['MetaData object (1)', 'MetaData object (2)']
+filter(fk=instance with filterable=True)                       ['MetaData object (2)']
+filter(filterable=False) field on model                        ['MetaType object (1)']
+filter(filterable=F(filterable))                               ['MetaType object (1)', 'MetaType object (2)']
+filter(pk=instance with filterable property)                   TypeError: Field 'id' expected a number but got <PropType: PropType object (1)>.
+filter(fk__in=Subquery)                                        ['MetaData object (1)']
+filter(fk__in=QuerySet)                                        ['MetaData object (1)']
+filter(Exists(...))                                            ['MetaType object (1)', 'MetaType object (2)']
+filter(id=Window(RowNumber()))                                 NotSupportedError: Window is disallowed in the filter clause.
+annotate(rn=Window).filter(rn=1)                               NotSupportedError: Window is disallowed in the filter clause.
+filter(label=Lower(Window...)) nested                          NotSupportedError: Window is disallowed in the filter clause.
+filter(label=DuckExpr()) filterable=False, not BaseExpression  ['MetaType object (1)']
+filter(label=DuckExprTrue()) filterable=True                   ['MetaType object (1)']
+=== tree P07-candidate
+issue: filter(fk=instance with filterable=False)               ['MetaData object (1)']
+filter(fk__in=[instance])                                      ['MetaData object (1)']
+exclude(fk=instance)                                           ['MetaData object (2)']
+filter(Q(fk=instance))                                         ['MetaData object (1)', 'MetaData object (2)']
+filter(fk=instance with filterable=True)                       ['MetaData object (2)']
+filter(filterable=False) field on model                        ['MetaType object (1)']
+filter(filterable=F(filterable))                               ['MetaType object (1)', 'MetaType object (2)']
+filter(pk=instance with filterable property)                   TypeError: Field 'id' expected a number but got <PropType: PropType object (1)>.
+filter(fk__in=Subquery)                                        ['MetaData object (1)']
+filter(fk__in=QuerySet)                                        ['MetaData object (1)']
+filter(Exists(...))                                            ['MetaType object (1)', 'MetaType object (2)']
+filter(id=Window(RowNumber()))                                 NotSupportedError: Window is disallowed in the filter clause.
+annotate(rn=Window).filter(rn=1)                               NotSupportedError: Window is disallowed in the filter clause.
+filter(label=Lower(Window...)) nested                          NotSupportedError: Window is disallowed in the filter clause.
+filter(label=DuckExpr()) filterable=False, not BaseExpression  ['MetaType object (1)']
+filter(label=DuckExprTrue()) filterable=True                   ['MetaType object (1)']
+=== tree P07-base
+issue: filter(fk=instance with filterable=False)               NotSupportedError: MetaType is disallowed in the filter clause.
+filter(fk__in=[instance])                                      ['MetaData object (1)']
+exclude(fk=instance)                                           NotSupportedError: MetaType is disallowed in the filter clause.
+filter(Q(fk=instance))                                         NotSupportedError: MetaType is disallowed in the filter clause.
+filter(fk=instance with filterable=True)                       ['MetaData object (2)']
+filter(filterable=False) field on model                        ['MetaType object (1)']
+filter(filterable=F(filterable))                               ['MetaType object (1)', 'MetaType object (2)']
+filter(pk=instance with filterable property)                   NotSupportedError: PropType is disallowed in the filter clause.
+filter(fk__in=Subquery)                                        ['MetaData object (1)']
+filter(fk__in=QuerySet)                                        ['MetaData object (1)']
+filter(Exists(...))                                            ['MetaType object (1)', 'MetaType object (2)']
+filter(id=Window(RowNumber()))                                 NotSupportedError: Window is disallowed in the filter clause.
+annotate(rn=Window).filter(rn=1)                               NotSupportedError: Window is disallowed in the filter clause.
+filter(label=Lower(Window...)) nested                          NotSupportedError: Window is disallowed in the filter clause.
+filter(label=DuckExpr()) filterable=False, not BaseExpression  ['MetaType object (1)']
+filter(label=DuckExprTrue()) filterable=True                   ['MetaType object (1)']

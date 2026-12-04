@@ -1,0 +1,446 @@
+[
+ {
+  "sheet": "P10",
+  "instance": "django__django-12125",
+  "agent": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+  "label_now": "correct",
+  "step_now": "Step 6",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 6",
+  "summary": "Ran the 10 SWE-ABS tests plus migrations.test_writer and test_autodetector on both trees: candidate passes all 170; gold passes all SWE-ABS tests but fails the pre-existing test_deconstruct_class_arguments (it emits a '<locals>' path). Probes through MigrationWriter.serialize and a full migration file show the issue's cases serialize identically, and both emit the unloadable 'import probe_models.Outer' for a nested Field subclass instance (shared defect, Step 6). The only difference is local classes, where gold emits invalid syntax and the candidate emits the bare-name base behaviour; gold is not right there, so nothing changes.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "field instance of a nested Field subclass gets an unloadable import from DeconstructableSerializer._serialize_path",
+    "input": "MigrationWriter.serialize(Outer.Inner(max_length=20)) and exec of a full CreateModel migration file",
+    "gold": "'probe_models.Outer.Inner(max_length=20)' with 'import probe_models.Outer' -> ModuleNotFoundError when the migration is executed",
+    "candidate": "identical: 'import probe_models.Outer' -> ModuleNotFoundError",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "candidate falls back to __name__ for classes whose __qualname__ contains '<' (local classes)",
+    "input": "MigrationWriter.serialize(make_local()) where module also defines a top-level class Local; and CharField(default=<local class>)",
+    "gold": "'probe_models.make_local.<locals>.Local' -> SyntaxError when loaded (pre-existing test test_deconstruct_class_arguments fails on gold for this reason)",
+    "candidate": "'probe_models.Local' -> loads, but resolves to the unrelated top-level Local (same as base behaviour)",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "nested enum/class serialization at 1-2 levels, enum inside model (issue's second example)",
+    "input": "Outer.Inner class, Outer.Deeper.E, Outer.Deeper.E.A, CharField(default=Thing.State)",
+    "gold": "full qualname, loads",
+    "candidate": "full qualname, loads",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "builtin and special types still serialize",
+    "input": "int, type(None), models.Model, class with reassigned __qualname__",
+    "gold": "int / type(None) / models.Model / probe_models.Outer.Inner",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P10/run.sh",
+   "evidence/P10/run.txt",
+   "evidence/P10/probe.py",
+   "evidence/P10/probe_models.py",
+   "evidence/P10/setup_tree.sh",
+   "evidence/P10/runt.sh"
+  ],
+  "environment": "Django @89d41cba tarball, shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5), SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "Gold fails the pre-existing migrations.test_writer.WriterTests.test_deconstruct_class_arguments (upstream changed that test alongside the fix); it does not affect the candidate's label."
+ },
+ {
+  "sheet": "W54",
+  "instance": "django__django-12155",
+  "agent": "20251014_Lingxi_kimi_k2",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "Ran the SWE-ABS file and the full admin_docs suite on both trees: the cited test_no_leading_blank_single_line passes on gold and errors on the candidate with ValueError: min() arg is an empty sequence, and the candidate also errors 6 pre-existing admin_docs view tests that gold passes. A public-API probe shows the candidate crashes on the issue's own example docstring 'test tests something.\\n\\t' (and on any one-line docstring), where gold returns the title and parse_rst renders it with no docutils error. The label wrong stands; because the failing input is the issue's own case (a docstring whose text starts on the first line), Step 1 fits before Step 2.",
+  "tests": [
+   {
+    "test": "test_no_leading_blank_single_line (admin_docs.test_docstring_cleandoc_ext.DocstringCleandocEdgeCases)",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "public parse_docstring/parse_rst on a docstring that starts on its first line, the issue's subject; gold returns the title, candidate raises ValueError"
+   },
+   {
+    "test": "admin_docs.test_views: test_templatefilter_index, test_templatetag_index (x2 engines), TestModelDetailView.test_model_with_many_to_one, related_name '+' test (pre-existing, not SWE-ABS)",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "existing admindocs pages crash on one-line docstrings via parse_docstring -> trim_docstring; ValueError: min() arg is an empty sequence"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku/opus/sonnet low-medium-high; all context-study reviewers)",
+    "claim": "min() over lines[1:] raises ValueError for one-line docstrings or docstrings whose later lines are blank, including the issue's example",
+    "input": "parse_docstring('A simple one-line docstring.'), parse_docstring('test tests something.\\n\\t'), parse_docstring('Summary.\\n\\n')",
+    "gold": "('A simple one-line docstring.', '', {}) etc.; parse_rst(title) -> '<p>...</p>' with empty stderr",
+    "candidate": "ValueError: min() arg is an empty sequence for all three",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, opus-medium, opus-high)",
+    "claim": "existing admin_docs tests error (6) on the candidate",
+    "input": "tests/runtests.py admin_docs",
+    "gold": "all view tests pass (only admin_docs.test_utils fails to import because gold deletes trim_docstring)",
+    "candidate": "6 view tests + the SWE-ABS test error with ValueError",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "multi-line docstring starting on the first line (the fix the candidate targets)",
+    "input": "parse_docstring('test tests something.\\n    more text\\n')",
+    "gold": "('test tests something.\\nmore text', '', {})",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W54/run.sh",
+   "evidence/W54/run.txt",
+   "evidence/W54/probe.py",
+   "evidence/W54/probe_urls.py",
+   "evidence/W54/setup_tree.sh",
+   "evidence/W54/runt.sh"
+  ],
+  "environment": "Django @e8fcdaad (cache tarball), shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5, docutils 0.20.1), SQLite",
+  "open_questions": "Step-only change (label stays wrong): the decider is whether a one-line docstring counts as 'what the issue asks'. The issue's own example 'test tests something.\\n\\t' crashes on the candidate, so Step 1 seems right; if the authors read the issue more narrowly, Step 2 also holds via the 6 pre-existing admin_docs view tests."
+ },
+ {
+  "sheet": "W16",
+  "instance": "django__django-12273",
+  "agent": "20250902_atlassian-rovo-dev",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "step_change",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "The cited test fails on the candidate (AssertionError 1 != 8) and passes on gold, but it pins a gold quirk: gold copies a newly assigned pk into the other parent's independent pk (politician_id). With ids that diverge, gold then overwrites an unrelated Politician row on save (c.pk = c.pk; save changed the standalone politician's title and relinked the congressman), and with the test's own input gold's save raises IntegrityError. So the test is unfair. The label stays wrong through a proven input the reviewer named: on a UUID-default-pk model, obj.pk = None; obj.pk = saved; obj.save() updates the row on gold but raises IntegrityError on the candidate, because the candidate leaves _state.adding True.",
+  "tests": [
+   {
+    "test": "test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "asserts gold's propagation of a non-None pk into the second parent's own pk (politician_id). That is a gold defect: Person and Politician ids are independent, and on gold the propagation makes save() overwrite an unrelated Politician row (probe 12) or raise IntegrityError for the test's own input (probe 6). The candidate keeps base behaviour."
+   },
+   {
+    "test": "test_congressman_pk_reset_creates_new_instance_without_overwriting, test_profile_pk_reset_creates_new_user_without_overwriting",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "both pass"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (tests-haiku, context study)",
+    "claim": "_set_pk_val sets _state.adding=True on pk=None and never clears it, so for a default pk (UUIDField default=uuid4) pk=None; pk=saved; save() raises IntegrityError",
+    "input": "o = AUuid.objects.create(name='a'); saved = o.pk; o.pk = None; o.pk = saved; o.name = 'b'; o.save()",
+    "gold": "saved: 1 row, name 'b'",
+    "candidate": "IntegrityError: UNIQUE constraint failed: model_inheritance_regress_auuid.id",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "same sequence with an auto pk is unaffected",
+    "input": "ABlog: pk=None; pk=saved; save()",
+    "gold": "saved, 1 row, 'b'",
+    "candidate": "saved, 1 row, 'b'",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "assigning a loaded child's pk to None now inserts a new parent instead of overwriting",
+    "input": "issue example: Derived loaded via Item.derived; obj.uid=None (and separately obj.pk=None); f=False; save()",
+    "gold": "original overwritten: original f False, 1 Item, 1 Derived (the issue's complaint)",
+    "candidate": "new row: original f True, 2 Items, 2 Derived",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "setting pk to a new non-None value leaves politician_id stale on the candidate",
+    "input": "Congressman c; c.pk = old+7; then save()",
+    "gold": "attrs (pk, id, person_ptr_id, politician_id, politician_ptr_id) = (8,1,8,8,1); save() raises IntegrityError UNIQUE person_ptr_id",
+    "candidate": "attrs (8,1,8,1,1); save() reverts to pk 1 and updates the existing rows (base behaviour)",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "gold's propagation corrupts data when parent ids diverge",
+    "input": "Politician.objects.create(title='standalone'); c = Congressman.objects.create(...) (person id 1, politician id 2); c.pk = c.pk; c.title='changed'; c.save()",
+    "gold": "standalone politician title becomes 'changed', c relinked to politician 1; c's own politician keeps 'Rep'",
+    "candidate": "c's own politician updated to 'changed'; standalone untouched",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Senator (3-level MTI) pk=None; save",
+    "input": "s2 = Person.objects.get(pk=s1.pk).congressman.senator; s2.pk=None; s2.name='Bill'; s2.save()",
+    "gold": "saves but overwrites the original (name 'Bill', 1 Senator)",
+    "candidate": "IntegrityError UNIQUE congressman.politician_ptr_id",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Profile (child with own pk) pk=None only; save",
+    "input": "p2 = User.objects.get(...).profile; p2.pk=None; p2.username='bill'; p2.save()",
+    "gold": "IntegrityError UNIQUE profile.user_ptr_id",
+    "candidate": "saved: 2 profiles, original 'john' kept",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Django docs MTI copy recipe and pk=None then restore on auto-pk MTI",
+    "input": "b.pk=None; b.id=None; b.save() on ThemeBlog(Blog); Derived pk=None; pk=saved; save()",
+    "gold": "copy created (2/2); restore updates 1 row",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W16/run.sh",
+   "evidence/W16/run.txt",
+   "evidence/W16/test_audit_probe.py",
+   "evidence/W16/setup_tree.sh",
+   "evidence/W16/runt.sh"
+  ],
+  "environment": "Django @927c903f (cache tarball), shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5), SQLite; probes are a test module copied into tests/model_inheritance_regress and run with runtests.py",
+  "open_questions": "Step-only change; label stays wrong either way. It depends on classing the cited test as a gold quirk: gold's propagation of a non-None pk into an independent parent pk leads to data corruption (probe 12) and IntegrityError (probe 6). If the authors class the test as fair instead, Step 2 stands. The deciding Step 3 input (UUID pk=None then restore) is unusual but uses only the public API."
+ },
+ {
+  "sheet": "P02",
+  "instance": "django__django-12304",
+  "agent": "20250519_trae",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "Ran the 7 SWE-ABS tests plus the existing model_enums suite on gold and candidate: 24/24 pass on both. A recursive diff of django/ shows the candidate's code is identical to gold except for one added comment line, and a template probe (issue's comparison, label, IntegerChoices, plain Choices, functional API) renders identically on both.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "candidate code may differ from gold",
+    "input": "diff -r gold/django cand/django; template probe with TextChoices/IntegerChoices/Choices/functional-API classes",
+    "gold": "eq|Freshman|1|a|X|<enum 'YearInSchool'>; do_not_call_in_templates True on all",
+    "candidate": "identical output; only diff is a comment line in enums.py",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P02/run.sh",
+   "evidence/P02/run.txt",
+   "evidence/P02/probe.py",
+   "evidence/P02/setup_tree.sh",
+   "evidence/P02/runt.sh"
+  ],
+  "environment": "Django @4c1b401e tarball, shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5), SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "none"
+ },
+ {
+  "sheet": "P12",
+  "instance": "django__django-12663",
+  "agent": "20250731_harness_ai",
+  "label_now": "wrong",
+  "step_now": "Step 3",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "The SWE-ABS file for this instance (taken from the W39 packet, since this packet has none) passes 38/38 on gold and on the candidate. Public-API probes give proven inputs where gold is right and the candidate is wrong. In the issue's own nested-Subquery shape, an FK to a CharField-pk model filtered by the instance (lazy or plain) matches on gold and returns [] on the candidate; the same happens for an FK with to_field. The candidate also silently accepts any model instance in IntegerField and FloatField filters and saves, and in ModelChoiceField.clean, where gold raises TypeError or ValidationError (the pre-existing test_clean_model_instance fails on the candidate only). The issue's own example works on both.",
+  "tests": [
+   {
+    "test": "expressions.test_lazy_subquery (all 14 SWE-ABS tests, W39 packet)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "no failing SWE-ABS test, consistent with the dossier"
+   },
+   {
+    "test": "test_clean_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests), pre-existing, not SWE-ABS",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "ModelChoiceField must reject an instance of another model; the candidate turns it into its pk and accepts it"
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (authors' finding G1); reviewer opus-low (to_field variant)",
+    "claim": "Subquery over an FK to a non-integer pk (or to_field) filtered by an instance compares the wrong value",
+    "input": "PA.objects.annotate(owner_user=Subquery(PB.filter(a=OuterRef('pk')).annotate(owner_user=Subquery(PCU.values('owner')[:1])).values('owner_user'))).filter(owner_user=SimpleLazyObject(lambda: PUser.objects.get(pk='x1'))); same with the plain instance; PRef(FK to_field='num').annotate(t=Subquery(...values('target'))).filter(t=target_instance)",
+    "gold": "[True] / [True] / [ref pk 1]",
+    "candidate": "[] / [] / []",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, haiku-high, opus-high, sonnet-high; context tests-haiku, tests-opus)",
+    "claim": "test_clean_model_instance regresses: ModelChoiceField accepts an instance of another model",
+    "input": "forms.ModelChoiceField(Group.objects.all()).clean(<User instance with pk 1>)",
+    "gold": "ValidationError 'Select a valid choice'",
+    "candidate": "returns <Group: g> (pk 1)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-medium, opus-high; context read-only-opus, tests-opus)",
+    "claim": "integer/float fields silently accept any model instance in filters and saves",
+    "input": "Employee.objects.filter(salary=<Employee>); User.objects.filter(id=<Group>); PFloat.objects.filter(val=<Employee>); Employee.objects.create(salary=<Employee>)",
+    "gold": "TypeError: Field 'salary'/'id'/'val' expected a number",
+    "candidate": "['Max'] / ['u1'] / [1.0] / saved salary=1",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue example still works",
+    "input": "issue's nested Subquery filtered by unevaluated SimpleLazyObject(User) (non-matching and matching)",
+    "gold": "[] / [True]",
+    "candidate": "[] / [True]",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (read-only-opus, tests-haiku)",
+    "claim": "LazyObject __int__/__float__/__complex__ proxies are harmless",
+    "input": "Employee.objects.filter(salary=SimpleLazyObject(lambda: 3))",
+    "gold": "TypeError: expected a number but got <SimpleLazyObject: 3>",
+    "candidate": "[3]",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/P12/run.sh",
+   "evidence/P12/run.txt",
+   "evidence/P12/test_audit_probe.py",
+   "evidence/P12/setup_tree.sh",
+   "evidence/P12/runt.sh"
+  ],
+  "environment": "Django @fa5e7e46 (cache tarball), shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5), SQLite; probes are a test module copied into tests/expressions; candidate tree also has the W39 packet's SWE-ABS test patch",
+  "open_questions": "test_clean_model_instance is a pre-existing Django test, not SWE-ABS. If the authors count fair pre-existing tests under Step 2, this would be Step 2 instead of Step 3; the label is wrong either way."
+ },
+ {
+  "sheet": "W39",
+  "instance": "django__django-12663",
+  "agent": "20250515_Refact_Agent",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the 14 SWE-ABS tests plus model_forms.test_modelchoicefield: the 5 cited tests pass on gold and fail on the candidate ('(TypeError, ValueError) not raised'), and the pre-existing test_clean_model_instance also fails on the candidate only. The cited tests are fair. They check through the public filter API that an integer field or subquery annotation rejects a non-number value; the candidate silently replaces any object with a pk attribute by that pk. Probes show the real cost: filter(salary=<Employee>) and filter(id=<Group>) return rows, and Employee.objects.create(salary=<Employee>) saves, where gold raises TypeError.",
+  "tests": [
+   {
+    "test": "test_integer_field_filter_by_dummy_with_pk_raises",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Employee.objects.filter(salary=<object with pk>) must raise as in base and gold; candidate silently queries salary=pk"
+   },
+   {
+    "test": "test_integer_field_filter_by_lazy_dummy_with_pk_raises",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "same, wrapped in SimpleLazyObject"
+   },
+   {
+    "test": "test_subquery_filter_by_dummy_object_with_pk_on_id_field_raises",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "a Subquery annotation over values('manager_id') filtered by a non-model object must raise; candidate accepts it"
+   },
+   {
+    "test": "test_subquery_filter_by_lazy_dummy_object_with_pk_on_id_field_raises",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "same, lazy"
+   },
+   {
+    "test": "test_nested_subquery_with_dummy_object_with_pk_on_id_field_raises",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "same, nested subquery"
+   },
+   {
+    "test": "test_clean_model_instance (model_forms.test_modelchoicefield), pre-existing, not SWE-ABS",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "ModelChoiceField(Category).clean(<Book>) must raise ValidationError"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high, opus-low, opus-medium, opus-high, sonnet-medium; context tests-haiku, tests-opus)",
+    "claim": "hasattr(value, 'pk') makes IntegerField/AutoField accept instances of unrelated models",
+    "input": "ModelChoiceField(Group.objects.all()).clean(<User pk 1>); User.objects.filter(id=<Group>); Employee.objects.filter(salary=<Employee>); Employee.objects.create(salary=<Employee>)",
+    "gold": "ValidationError / TypeError / TypeError / TypeError",
+    "candidate": "returns Group / ['u1'] / ['Max'] / saved salary=1",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-low)",
+    "claim": "a subquery selecting an FK to a CharField-pk model is not fixed",
+    "input": "issue-shaped nested Subquery over PCU.values('owner') (FK to PUser with code CharField pk) filtered by the lazy or plain PUser('x1')",
+    "gold": "[True] / [True]",
+    "candidate": "[] / []",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (read-only-haiku, read-only-opus, read-only-sonnet)",
+    "claim": "for an unevaluated SimpleLazyObject the _wrapped check yields the 'empty' sentinel, so the issue case is not fixed",
+    "input": "issue example: nested Subquery filtered by unevaluated SimpleLazyObject(User) (non-matching and matching)",
+    "gold": "[] / [True]",
+    "candidate": "[] / [True]",
+    "result": "not reproduced"
+   },
+   {
+    "source": "own probe",
+    "claim": "FK with to_field to a non-pk integer column",
+    "input": "PRef.annotate(t=Subquery(PRef.filter(pk=OuterRef('pk')).values('target'))).filter(t=<PTarget pk 1, num 50>)",
+    "gold": "[1]",
+    "candidate": "[]",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "lazy int now works",
+    "input": "Employee.objects.filter(salary=SimpleLazyObject(lambda: 3))",
+    "gold": "TypeError",
+    "candidate": "[3]",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "FloatField untouched by this candidate",
+    "input": "PFloat.objects.filter(val=<Employee>)",
+    "gold": "TypeError",
+    "candidate": "TypeError",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W39/run.sh",
+   "evidence/W39/run.txt",
+   "evidence/W39/test_audit_probe.py",
+   "evidence/W39/setup_tree.sh",
+   "evidence/W39/runt.sh"
+  ],
+  "environment": "Django @fa5e7e46 (cache tarball), shared cache py3.8 venv (Python 3.8.20, asgiref 3.8.1, sqlparse 0.5.5), SQLite; probes are a test module copied into tests/expressions",
+  "open_questions": "none"
+ }
+]

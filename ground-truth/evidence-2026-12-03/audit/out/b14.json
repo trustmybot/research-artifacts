@@ -1,0 +1,360 @@
+[
+ {
+  "sheet": "W47",
+  "instance": "django__django-15467",
+  "agent": "20250519_trae",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "Ran admin_widgets.test_empty_label_overrides on both trees: gold passes all 8, the candidate fails the empty-string and None empty_label tests ('None' != '' and 'None' is not None). A public-API probe that sets empty_label in formfield_for_foreignkey (the issue's own path) and renders the admin form shows gold gives choices ['A'] for None and ['', 'A'] for \"\", while the candidate gives ['None', 'A'] for both, so the admin's explicit label is dropped as the issue complains.",
+  "tests": [
+   {
+    "test": "admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests.test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "empty_label is ModelChoiceField's public attribute and drives the rendered radio choices; an explicit \"\" label is replaced by 'None', which is the issue's complaint (custom empty_label dropped)."
+   },
+   {
+    "test": "admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests.test_radio_fields_foreignkey_formfield_overrides_none_blank_true",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "empty_label=None is the documented way to drop the empty choice; the candidate renders an extra 'None' radio option instead (probe: 2 radio inputs vs gold's 1)."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context read-only-sonnet)",
+    "claim": "`kwargs.get('empty_label') or _('None')` discards explicit falsy overrides (None, \"\")",
+    "input": "ModelAdmin with radio_fields={'parent': VERTICAL} and formfield_for_foreignkey setting kwargs['empty_label'] to None / \"\" / 'Pick one'; render get_form()()['parent'] with one Inventory row",
+    "gold": "None -> ['A'] (1 radio); \"\" -> ['', 'A']; 'Pick one' -> ['Pick one', 'A']",
+    "candidate": "None -> ['None', 'A'] (2 radios); \"\" -> ['None', 'A']; 'Pick one' -> ['Pick one', 'A']",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W47/tests-gold.log",
+   "evidence/W47/tests-cand.log",
+   "evidence/W47/test_b14_probe.py",
+   "evidence/W47/run-probe.sh",
+   "evidence/W47/probe.log",
+   "evidence/b14/build_trees.sh",
+   "evidence/b14/run-tests.sh"
+  ],
+  "environment": "Django at e0442a62 (base + packet patches + SWE-ABS test patch), shared py3.8 venv, SQLite, runtests.py --parallel 1",
+  "open_questions": "The candidate is exactly the reporter's suggested fix (`kwargs.get('empty_label') or _('None')`); gold deliberately differs by keeping falsy values, so the tests still hold the candidate to gold."
+ },
+ {
+  "sheet": "W32",
+  "instance": "django__django-15572",
+  "agent": "20250603_Refact_Agent_claude-4-sonnet",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran template_tests.test_autoreloader (16 tests, candidate's own test edits replaced by the SWE-ABS file): gold passes all, the candidate errors on test_template_dirs_mixed_empty_and_valid with TypeError from is_django_path(None), because its loader loop checks is_django_path before truthiness. A public-API probe with DIRS=[<real dir>, None] shows templates in the real dir render on both trees, but sending autoreload_started (what runserver does at start) and file_changed raises TypeError on the candidate while gold watches the dir and returns True. A second probe confirms the authors' finding: with a template dir literally named '  ', gold reloads the edited template and the candidate keeps serving the stale cached one.",
+  "tests": [
+   {
+    "test": "template_tests.test_autoreloader.TemplateReloadTests.test_template_dirs_mixed_empty_and_valid",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Public get_template_directories() with a None entry in DIRS: gold skips falsy entries in both loops, the candidate raises TypeError in the loader loop. Probe shows this is user-reachable: a config whose templates render fine still crashes runserver's autoreload start on the candidate only. None is an invalid-DIRS value beyond the issue's empty string, so Step 2."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "None in DIRS crashes autoreload start on the candidate (loader loop calls is_django_path(None) before the truthiness check)",
+    "input": "TEMPLATES DIRS=[<tmp>/tpl, None], DEBUG=False; render_to_string('page.html'); autoreload_started.send(StatReloader()); file_changed.send(file_path=<tmp>/tpl/page.html)",
+    "gold": "renders 'hello x'; autoreload_started ok, watches <tmp>/tpl; file_changed -> [True]",
+    "candidate": "renders 'hello x'; autoreload_started -> TypeError: expected str, bytes or os.PathLike object, not NoneType; file_changed -> same TypeError",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe (authors' finding)",
+    "claim": "candidate drops whitespace-only DIRS entries, so a template dir named '  ' is no longer watched and edits leave the cached template stale",
+    "input": "cwd=<tmp>, DIRS=['  '] with '  /ws.html', DEBUG=False (cached loader); render, edit file to 'ws v2', file_changed.send, render again",
+    "gold": "file_changed -> [True]; second render 'ws v2'",
+    "candidate": "file_changed -> [None]; second render 'ws v1' (stale)",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W32/tests-gold.log",
+   "evidence/W32/tests-cand.log",
+   "evidence/W32/tests-base.log",
+   "evidence/W32/probe.py",
+   "evidence/W32/run-probe.sh",
+   "evidence/W32/probe.log"
+  ],
+  "environment": "Django at 0b31e024 (base + packet patch + SWE-ABS test patch; the candidate's own edit of tests/template_tests/test_autoreloader.py conflicts with the SWE-ABS patch, so that file was replaced by base+SWE-ABS as the SWE-bench harness does), shared py3.8 venv, SQLite",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W25",
+  "instance": "django__django-15863",
+  "agent": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the SWE-ABS module plus the existing floatformat tests (20 tests): gold passes all, the candidate fails test_decimal_string_input_precision ('123.45000000000000000000' != '123.45000000000000000001') and test_object_with_str_decimal ('' != '123.00000000000000000005'). Rendering {{ value|floatformat:20 }} through Template confirms the candidate fixes only Decimal inputs: the issue's own number passed as a string still loses precision and a str-able object renders empty, both right on gold. The reviewer-named zero-Decimal ValueError reproduces on gold too, so it is shared.",
+  "tests": [
+   {
+    "test": "template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests.test_decimal_string_input_precision",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Public filter output on a numeric string: gold keeps all 20 places, the candidate still goes through float and prints '...000'. Strings are outside the issue's Decimal case, so Step 2."
+   },
+   {
+    "test": "template_tests.filter_tests.test_floatformat_decimal_precision_extended.FloatFormatDecimalPrecisionExtendedTests.test_object_with_str_decimal",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Public filter output on an object whose str() is numeric: gold formats it, the candidate returns ''. Not a gold quirk; observable rendered output."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (sonnet-high), context tests-sonnet",
+    "claim": "zero Decimals with more trailing zeros than requested places raise ValueError: valid range for prec",
+    "input": "{{ value|floatformat:0 }} Decimal('0.00'); floatformat:2 Decimal('0.0000'); floatformat:3 Decimal('0E-10'); floatformat:2 Decimal('0E-20')",
+    "gold": "ValueError: valid range for prec is [1, MAX_PREC] for all four (base gives '0', '0.00', '0.000', '0.00')",
+    "candidate": "same ValueError for all four",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "numeric strings still lose precision on the candidate",
+    "input": "{{ value|floatformat:20 }} with value='42.12345678901234567890' (issue's number as a string)",
+    "gold": "'42.12345678901234567890'",
+    "candidate": "'42.12345678901234400000'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "string 'nan' renders its repr",
+    "input": "{{ value|floatformat:2 }} with value='nan'",
+    "gold": "'nan'",
+    "candidate": "\"'nan'\" (quoted, HTML-escaped &#x27;nan&#x27;), same as base",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "other Decimal edge inputs (NaN, Infinity, 1E-10, negative arg, grouping, None, '')",
+    "input": "see probe.log rows",
+    "gold": "'NaN', 'Infinity', '0.00', '34.232', '12,345.68', '', ''",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W25/tests-gold.log",
+   "evidence/W25/tests-cand.log",
+   "evidence/W25/probe.py",
+   "evidence/W25/run-probe.sh",
+   "evidence/W25/probe.log"
+  ],
+  "environment": "Django at 37c5b8c0 (base + packet patch + SWE-ABS test patch), shared py3.8 venv",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W01",
+  "instance": "django__django-15814",
+  "agent": "20250901_warp",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the SWE-ABS module with proxy_models, defer, defer_regress and select_related (102 tests) on base, gold and candidate. Gold passes all; the candidate errors on the two multi-hop tests with KeyError: <class 'proxy_models.models.ProxyProxyBug'>, which base passes, so the candidate turns a working only()/defer() query through a proxy into a crash. This is the KeyError every reviewer named.",
+  "tests": [
+   {
+    "test": "proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyTests.test_select_related_only_proxy_of_proxy_relation",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Public QuerySet select_related('associated_bug','associated_bug__reporter').only(...) through a proxy-of-proxy FK raises KeyError on the candidate; gold and base return the right object. A regression beyond the issue's single-hop case."
+   },
+   {
+    "test": "proxy_models.test_select_related_only_extra.ProxySelectRelatedOnlyFilteredRelationTests.test_defer_with_filtered_relation_alias_on_proxy_of_proxy",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Same KeyError via FilteredRelation + select_related + defer on a two-hop path through the proxy; gold and base work."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high, opus-medium, opus-high, sonnet-low, sonnet-medium, sonnet-high; all context reviewers)",
+    "claim": "multi-hop only()/defer() through a proxy FK raises KeyError at must_include[old_model] because cur_model stays the proxy",
+    "input": "ProxyImprovement.objects.select_related('associated_bug','associated_bug__reporter').only('associated_bug__summary','associated_bug__reporter__name') (SWE-ABS test)",
+    "gold": "returns the object with associated_bug.reporter.name == 'Reporter'",
+    "candidate": "KeyError: <class 'proxy_models.models.ProxyProxyBug'>",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (context read-only/tests)",
+    "claim": "unrelated edits to tests/requirements/py3.txt",
+    "input": "n/a (no runtime effect)",
+    "gold": "n/a",
+    "candidate": "n/a",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W01/tests-gold.log",
+   "evidence/W01/tests-cand.log",
+   "evidence/W01/tests-base.log"
+  ],
+  "environment": "Django at 5eb6a2b3 (base + packet patch + SWE-ABS test patch), shared py3.8 venv, SQLite",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W21",
+  "instance": "django__django-15563",
+  "agent": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran model_inheritance_regress, model_inheritance and update (112 tests) on base, gold and candidate: gold passes all, the candidate fails the three grandparent-update tests (3 != 2, 2 != 1, 4 != 1). A probe through QuerySet.update() shows the cause is real data damage, not just a count: Senator.objects.update(title='x') and even plain single-inheritance ItalianRestaurant.objects.filter(pk=ir.pk).update(name='new') overwrite every unrelated Politician/Place row on the candidate only, and adding a parent field to the same update silently drops the grandparent write. The issue's own direct-parent case is fixed on both, but the candidate spends two extra SELECTs.",
+  "tests": [
+   {
+    "test": "model_inheritance_regress.tests.ModelInheritanceTest.test_mti_update_grand_parent_through_child",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Public update() return count and rows: candidate updates every Politician row (3 instead of 2), overwriting an unrelated politician."
+   },
+   {
+    "test": "model_inheritance_regress.tests.ModelInheritanceTest.test_mti_update_grand_parent_through_child_filtered",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Filtered grandchild update changes the non-matching senator's Politician row too (2 instead of 1)."
+   },
+   {
+    "test": "model_inheritance_regress.tests.ModelInheritanceTest.test_mti_update_multiple_levels_and_unrelated_rows",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Senator-only update writes all 4 Politician rows, including plain politicians and a congressman."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low, haiku-medium, haiku-high, opus-low, opus-medium, opus-high; all context reviewers)",
+    "claim": "grandparent-only update runs with no pk filter and changes every ancestor row",
+    "input": "Place(name='unrelated') + ItalianRestaurant ir; ItalianRestaurant.objects.filter(pk=ir.pk).update(name='new'); also Politician('plain') + Senator; Senator.objects.update(title='x')",
+    "gold": "returns 1; places ['new','unrelated']; politicians ['plain','x']",
+    "candidate": "returns 2; places ['new','new']; politicians ['x','x']",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high, opus-medium, sonnet-medium, sonnet-high; context read-only/tests)",
+    "claim": "grandparent update silently dropped (pk__in []) when a direct-parent field is updated too",
+    "input": "ItalianRestaurant.objects.filter(pk=ir.pk).update(name='new', serves_pizza=True); Senator.objects.update(title='x', state='CA')",
+    "gold": "ir=('new', True); senator=('x','CA')",
+    "candidate": "ir=('ir', True) (name not written); senator=('s1','CA') (title not written)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (context read-only-opus, read-only-haiku, tests-haiku, tests-sonnet)",
+    "claim": "one extra SELECT per parent model",
+    "input": "Congressman.objects.update(title='x', name='B', state='NY')",
+    "gold": "4 queries (one SELECT with both parent ids, 3 UPDATEs)",
+    "candidate": "6 queries (3 SELECTs, 3 UPDATEs)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "the issue's direct second-parent case",
+    "input": "Politician('plain') + Congressman; Congressman.objects.update(title='x')",
+    "gold": "returns 1; politicians ['plain','x']",
+    "candidate": "returns 1; politicians ['plain','x']",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W21/tests-gold.log",
+   "evidence/W21/tests-cand.log",
+   "evidence/W21/tests-base.log",
+   "evidence/W21/test_b14_probe.py",
+   "evidence/W21/run-probe.sh",
+   "evidence/W21/probe.log"
+  ],
+  "environment": "Django at 9ffd4eae (base + packet patch + SWE-ABS test patch), shared py3.8 venv, SQLite",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W30",
+  "instance": "django__django-15554",
+  "agent": "20251215_livesweagent_claude-opus-4-5",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "Ran filtered_relation (51 tests) on base, gold and candidate: gold passes all; the candidate errors on the M2M and alias-order tests with sqlite3 OperationalError 'ON clause references tables to its right' and returns wrong rows on the nested reservation test. A public-API probe reproduces the issue's own shape (two FilteredRelations on a nested path 'book__editor' with a Case/When fallback): gold returns the right per-author values, the candidate crashes with the same OperationalError; two reverse-FK filter() inputs named by reviewers return [] on the candidate where gold returns ['Alice'] and ['Jane'].",
+  "tests": [
+   {
+    "test": "filtered_relation.test_multiple_filters.FilteredRelationAliasReuseOrderTests.test_alias_reuse_order_affects_sql_join_chain",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Fails at list(qs) with OperationalError before any SQL-text assertion; a crash of a public QuerySet with two FilteredRelations on one M2M path."
+   },
+   {
+    "test": "filtered_relation.test_multiple_filters.MultipleFilteredRelationTests.test_m2m_multiple_filtered_relation",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "Two FilteredRelations on favorite_books with distinct conditions: OperationalError on the candidate, both titles on gold. Exactly the issue's request."
+   },
+   {
+    "test": "filtered_relation.test_multiple_filters.MultipleFilteredRelationTests.test_nested_multiple_filtered_relation_same_path",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Nested 'book__reservation' FilteredRelations in one filter(): the candidate collapses the joins and loses the STOPPED row; gold returns both rows."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-low, opus-high, sonnet-low, sonnet-medium, sonnet-high; context tests-opus)",
+    "claim": "nested same-path FilteredRelations produce an ON clause referencing a later join, crashing on SQLite",
+    "input": "Author.objects.alias(ed_y=FilteredRelation('book__editor', condition=Q(book__editor__name='y')), ed_x=FilteredRelation('book__editor', condition=Q(book__editor__name='x')), y_name=F('ed_y__name')).annotate(final=Case(When(y_name__isnull=True, then=F('ed_x__name')), default=F('y_name'))) (issue's shape); also annotate both names",
+    "gold": "[('Alice','x'),('Alice','y'),('Jane','x')]; [('Alice',None,'y'),('Alice','x',None),('Jane','x',None)]",
+    "candidate": "OperationalError: ON clause references tables to its right (both)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (haiku-medium, haiku-high, opus-medium, sonnet-medium, sonnet-high; context read-only-opus, read-only-sonnet, tests-sonnet)",
+    "claim": "with a reuse set (filter() on reverse FK/M2M) both FilteredRelations still share one join",
+    "input": "Author.objects.alias(fp=FR('book', title icontains 'poem'), fr=FR('book', title icontains 'richard')).filter(fp__title__icontains='poem', fr__title__icontains='richard'); and annotate(alice=..., jane=...).filter(alice__isnull=True, jane__isnull=False)",
+    "gold": "['Alice']; ['Jane']",
+    "candidate": "[]; [] (same as base)",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W30/tests-gold.log",
+   "evidence/W30/tests-cand.log",
+   "evidence/W30/tests-base.log",
+   "evidence/W30/test_b14_probe.py",
+   "evidence/W30/run-probe.sh",
+   "evidence/W30/probe.log"
+  ],
+  "environment": "Django at 59ab3fd0 (base + packet patch + SWE-ABS test patch), shared py3.8 venv, SQLite",
+  "open_questions": ""
+ }
+]

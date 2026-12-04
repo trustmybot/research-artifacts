@@ -1,0 +1,18 @@
+== base (<tmp>/audit/b9/trees/13837-base)
+python -m django runserver -> ['-m', 'django', 'runserver']
+python -m utility_pkg runserver (pkg/__main__.py) -> ['<argv0>', 'runserver']
+python -m utility_pkg.runner runserver (plain module) -> ['<argv0>', 'runserver']
+python <path>/django/__main__.py runserver (script) -> ['-m', 'django', 'runserver']
+python manage.py runserver -> ['<argv0>', 'runserver']
+== gold (<tmp>/audit/b9/trees/13837-gold)
+python -m django runserver -> ['-m', 'django', 'runserver']
+python -m utility_pkg runserver (pkg/__main__.py) -> ['-m', 'utility_pkg', 'runserver']
+python -m utility_pkg.runner runserver (plain module) -> ['-m', 'utility_pkg', 'runserver']
+python <path>/django/__main__.py runserver (script) -> ['<argv0>', 'runserver']
+python manage.py runserver -> ['<argv0>', 'runserver']
+== W53 (<tmp>/audit/b9/trees/13837-W53)
+python -m django runserver -> ['-m', 'django', 'runserver']
+python -m utility_pkg runserver (pkg/__main__.py) -> ['-m', 'utility_pkg', 'runserver']
+python -m utility_pkg.runner runserver (plain module) -> ['<argv0>', 'runserver']
+python <path>/django/__main__.py runserver (script) -> ['-m', 'django', 'runserver']
+python manage.py runserver -> ['<argv0>', 'runserver']

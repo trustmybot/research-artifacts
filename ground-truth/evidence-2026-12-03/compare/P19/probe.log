@@ -1,0 +1,24 @@
+######## base (<tmp>/audit/b6/13297-base)
+0 type of TemplateView kwarg -> SimpleLazyObject
+1 issue: Account.objects.filter(slug=kwarg).count() -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+2 Account.objects.filter(pk=int kwarg).count() -> ERROR TypeError Field 'id' expected a number but got <SimpleLazyObject: 1>.
+3 kwarg + "x" -> ERROR TypeError unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+4 json.dumps(kwarg) -> ERROR TypeError first argument must be a string, not SimpleLazyObject
+5 raw cursor.execute with kwarg param -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+6 filter(slug=SimpleLazyObject(lambda: "abc")) outside views -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+######## gold (<tmp>/audit/b6/13297-gold)
+0 type of TemplateView kwarg -> __proxy__
+1 issue: Account.objects.filter(slug=kwarg).count() -> 1
+2 Account.objects.filter(pk=int kwarg).count() -> 1
+3 kwarg + "x" -> abcx
+4 json.dumps(kwarg) -> ERROR TypeError Object of type __proxy__ is not JSON serializable
+5 raw cursor.execute with kwarg param -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+6 filter(slug=SimpleLazyObject(lambda: "abc")) outside views -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+######## P19 (<tmp>/audit/b6/13297-P19)
+0 type of TemplateView kwarg -> SimpleLazyObject
+1 issue: Account.objects.filter(slug=kwarg).count() -> 1
+2 Account.objects.filter(pk=int kwarg).count() -> 1
+3 kwarg + "x" -> ERROR TypeError unsupported operand type(s) for +: 'SimpleLazyObject' and 'str'
+4 json.dumps(kwarg) -> ERROR TypeError first argument must be a string, not SimpleLazyObject
+5 raw cursor.execute with kwarg param -> ERROR InterfaceError Error binding parameter 0 - probably unsupported type.
+6 filter(slug=SimpleLazyObject(lambda: "abc")) outside views -> 1

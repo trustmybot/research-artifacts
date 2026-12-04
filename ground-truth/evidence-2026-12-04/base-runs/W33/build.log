@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b5/trees/W33-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/migrations/test_index_unique_interaction.py
+### non-test differences base copy vs source:

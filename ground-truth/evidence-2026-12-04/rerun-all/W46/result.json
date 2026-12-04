@@ -1,0 +1,62 @@
+{
+ "sheet": "W46",
+ "instance_id": "django__django-11239",
+ "agent_id": "20250731_harness_ai",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "dbshell.test_postgresql_ssl"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_preserve_preexisting_pg_env (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_certificate_all_vars_no_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_certificate_with_password (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_partial_only_cert_key (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_partial_only_mode (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+    "test_ssl_unicode_paths (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 8,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 8,
+   "failed": [
+    "test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_ssl_empty_values_ignored (dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_ssl_empty_values_ignored"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

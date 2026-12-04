@@ -1,0 +1,20 @@
+=== tree W26-gold
+n=1000      last result=999          per call=0.000001 s  peak extra memory=0.00 MB
+n=1000      tail result=[999, 998, 997] per call=0.000001 s  peak extra memory=0.00 MB
+n=1000      full result=1000         per call=0.000004 s  peak extra memory=0.01 MB
+n=100000    last result=99999        per call=0.000000 s  peak extra memory=0.00 MB
+n=100000    tail result=[99999, 99998, 99997] per call=0.000001 s  peak extra memory=0.00 MB
+n=100000    full result=100000       per call=0.000380 s  peak extra memory=0.90 MB
+n=2000000   last result=1999999      per call=0.000001 s  peak extra memory=0.00 MB
+n=2000000   tail result=[1999999, 1999998, 1999997] per call=0.000001 s  peak extra memory=0.00 MB
+n=2000000   full result=2000000      per call=0.007866 s  peak extra memory=18.00 MB
+=== tree W26-candidate
+n=1000      last result=999          per call=0.000004 s  peak extra memory=0.01 MB
+n=1000      tail result=[999, 998, 997] per call=0.000004 s  peak extra memory=0.01 MB
+n=1000      full result=1000         per call=0.000007 s  peak extra memory=0.02 MB
+n=100000    last result=99999        per call=0.000348 s  peak extra memory=0.80 MB
+n=100000    tail result=[99999, 99998, 99997] per call=0.000343 s  peak extra memory=0.80 MB
+n=100000    full result=100000       per call=0.000656 s  peak extra memory=1.70 MB
+n=2000000   last result=1999999      per call=0.007127 s  peak extra memory=16.00 MB
+n=2000000   tail result=[1999999, 1999998, 1999997] per call=0.007024 s  peak extra memory=16.00 MB
+n=2000000   full result=2000000      per call=0.013482 s  peak extra memory=34.00 MB

@@ -1,0 +1,17 @@
+{"sheet": "P18", "instance": "django__django-11333", "agent": "20250819_ACoder",
+ "differences": [
+  {"where": "django/urls/resolvers.py get_resolver / _get_resolver; django/urls/base.py clear_url_caches",
+   "gold": "Moves the lru_cache to a helper _get_cached_resolver(urlconf=None) that get_resolver calls after resolving None to ROOT_URLCONF, and clears that helper's cache.",
+   "candidate": "Does the same with a helper named _get_resolver(urlconf) that has no default argument.",
+   "kind": "form",
+   "input": "get_resolver() is get_resolver(settings.ROOT_URLCONF); set_urlconf('other_urls'); get_resolver().urlconf_name",
+   "base": "False; root_urls", "gold_outcome": "True; root_urls", "candidate_outcome": "True; root_urls",
+   "shown": true, "more_work_by": null, "log_paths": ["<scratch>/compare/P18/probe.log"]},
+  {"where": "repo root SOLUTION_SUMMARY.md, simple_urls.py, test_basic_functionality.py, test_comprehensive_resolver.py, test_populate_performance.py, test_resolver_issue.py",
+   "gold": "Adds no files.",
+   "candidate": "Adds a summary document, a URLconf module and four scratch test scripts at the repo root.",
+   "kind": "scope",
+   "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+   "shown": false, "more_work_by": null, "log_paths": []}
+ ],
+ "summary": "The candidate's Django change matches gold apart from the cached helper's name and its missing default argument, and a probe gives identical results. The only other difference is the scratch files it leaves at the repo root."}

@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b13/15278/base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/schema/test_sqlite_add_unique_o2o.py
+### non-test differences base copy vs source:

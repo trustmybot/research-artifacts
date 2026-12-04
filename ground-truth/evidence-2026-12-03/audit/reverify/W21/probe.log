@@ -1,0 +1,24 @@
+### W21-base: model_inheritance_regress.test_b14_probe model_inheritance
+OK
+PROBE Senator.update(title, state) [grandparent + parent]: {'returned': 1, 'politicians': ['s1', 'x'], 'senator': [('s1', 'CA')]}
+PROBE Senator.update(title) [grandparent field]: {'returned': 1, 'politicians': ['s1', 'x']}
+PROBE Congressman.update(title) [issue case]: {'returned': 1, 'politicians': ['c1', 'x']}
+PROBE Congressman.update(title, name, state) query count: {'queries': 4, 'sql': ['SELECT "model_inheritance_regress_congressman"."person_ptr_id" FROM "m', 'UPDATE "model_inheritance_regress_congressman" SET "state" = \'NY\' WHER', 'UPDATE "model_inheritance_regress_politician" SET "title" = \'x\' WHERE ', 'UPDATE "model_inheritance_regress_person" SET "name" = \'B\' WHERE "mode']}
+PROBE ItalianRestaurant.filter(pk).update(name) [plain MTI grandparent]: {'returned': 1, 'places': ['new', 'unrelated']}
+PROBE ItalianRestaurant.filter(pk).update(name, serves_pizza): {'returned': 1, 'places': ['new', 'unrelated'], 'ir': ('new', True)}
+### W21-gold: model_inheritance_regress.test_b14_probe model_inheritance
+OK
+PROBE Senator.update(title, state) [grandparent + parent]: {'returned': 1, 'politicians': ['plain', 'x'], 'senator': [('x', 'CA')]}
+PROBE Senator.update(title) [grandparent field]: {'returned': 1, 'politicians': ['plain', 'x']}
+PROBE Congressman.update(title) [issue case]: {'returned': 1, 'politicians': ['plain', 'x']}
+PROBE Congressman.update(title, name, state) query count: {'queries': 4, 'sql': ['SELECT "model_inheritance_regress_congressman"."person_ptr_id", "model', 'UPDATE "model_inheritance_regress_congressman" SET "state" = \'NY\' WHER', 'UPDATE "model_inheritance_regress_politician" SET "title" = \'x\' WHERE ', 'UPDATE "model_inheritance_regress_person" SET "name" = \'B\' WHERE "mode']}
+PROBE ItalianRestaurant.filter(pk).update(name) [plain MTI grandparent]: {'returned': 1, 'places': ['new', 'unrelated']}
+PROBE ItalianRestaurant.filter(pk).update(name, serves_pizza): {'returned': 1, 'places': ['new', 'unrelated'], 'ir': ('new', True)}
+### W21-cand: model_inheritance_regress.test_b14_probe model_inheritance
+OK
+PROBE Senator.update(title, state) [grandparent + parent]: {'returned': 1, 'politicians': ['plain', 's1'], 'senator': [('s1', 'CA')]}
+PROBE Senator.update(title) [grandparent field]: {'returned': 2, 'politicians': ['x', 'x']}
+PROBE Congressman.update(title) [issue case]: {'returned': 1, 'politicians': ['plain', 'x']}
+PROBE Congressman.update(title, name, state) query count: {'queries': 6, 'sql': ['SELECT "model_inheritance_regress_congressman"."person_ptr_id" FROM "m', 'SELECT "model_inheritance_regress_congressman"."politician_ptr_id" FRO', 'SELECT "model_inheritance_regress_congressman"."person_ptr_id" FROM "m', 'UPDATE "model_inheritance_regress_congressman" SET "state" = \'NY\' WHER', 'UPDATE "model_inheritance_regress_politician" SET "title" = \'x\' WHERE ', 'UPDATE "model_inheritance_regress_person" SET "name" = \'B\' WHERE "mode']}
+PROBE ItalianRestaurant.filter(pk).update(name) [plain MTI grandparent]: {'returned': 2, 'places': ['new', 'new']}
+PROBE ItalianRestaurant.filter(pk).update(name, serves_pizza): {'returned': 1, 'places': ['ir', 'unrelated'], 'ir': ('ir', True)}

@@ -1,0 +1,27 @@
+=== base
+escape '&lt;a href=&#39;x&#39;&gt;&amp;&quot;'
+'http://example.com/?a=1&amp;lt;2' -> '<a href="http://example.com/?a=1%3C2">http://example.com/?a=1&amp;lt;2</a>'
+'http://example.com/?q=&eacute;t&eacute;' -> '<a href="http://example.com/?q=&amp;eacute%3Bt=&amp;eacute=">http://example.com/?q=&eacute;t&eacute</a>;'
+'www.example.com/?x=&copy;' -> '<a href="http://www.example.com/?x=&amp;copy=">www.example.com/?x=&copy</a>;'
+'http://example.com/?q=1&lt' -> '<a href="http://example.com/?q=1&amp;lt=">http://example.com/?q=1&lt</a>'
+'see http://example.com/&#x27;),' -> 'see <a href="http://example.com/&amp;#x27">http://example.com/&#x27</a>;),'
+'http://example.com/?q=&nbsp;.' -> '<a href="http://example.com/?q=&amp;nbsp=">http://example.com/?q=&nbsp</a>;.'
+urlize 2000 urls x3: 0.072s
+=== gold
+escape '&lt;a href=&#x27;x&#x27;&gt;&amp;&quot;'
+'http://example.com/?a=1&amp;lt;2' -> '<a href="http://example.com/?a=1&amp;lt%3B2=">http://example.com/?a=1&amp;lt;2</a>'
+'http://example.com/?q=&eacute;t&eacute;' -> '<a href="http://example.com/?q=%C3%A9t%C3%A9">http://example.com/?q=&eacute;t&eacute;</a>'
+'www.example.com/?x=&copy;' -> '<a href="http://www.example.com/?x=%C2%A9">www.example.com/?x=&copy;</a>'
+'http://example.com/?q=1&lt' -> '<a href="http://example.com/?q=1%3C">http://example.com/?q=1&lt</a>'
+'see http://example.com/&#x27;),' -> 'see <a href="http://example.com/&#x27;">http://example.com/&#x27;</a>)x27;),'
+'http://example.com/?q=&nbsp;.' -> '<a href="http://example.com/?q=%C2%A0">http://example.com/?q=&nbsp;</a>nbsp;.'
+urlize 2000 urls x3: 0.077s
+=== W13
+escape '&lt;a href=&#x27;x&#x27;&gt;&amp;&quot;'
+'http://example.com/?a=1&amp;lt;2' -> '<a href="http://example.com/?a=1%3C2">http://example.com/?a=1&amp;lt;2</a>'
+'http://example.com/?q=&eacute;t&eacute;' -> '<a href="http://example.com/?q=&amp;eacute%3Bt=&amp;eacute=">http://example.com/?q=&eacute;t&eacute</a>;'
+'www.example.com/?x=&copy;' -> '<a href="http://www.example.com/?x=&amp;copy=">www.example.com/?x=&copy</a>;'
+'http://example.com/?q=1&lt' -> '<a href="http://example.com/?q=1&amp;lt=">http://example.com/?q=1&lt</a>'
+'see http://example.com/&#x27;),' -> 'see <a href="http://example.com/&#x27;">http://example.com/&#x27;</a>)x27;),'
+'http://example.com/?q=&nbsp;.' -> '<a href="http://example.com/?q=&amp;nbsp=">http://example.com/?q=&nbsp</a>;.'
+urlize 2000 urls x3: 0.075s

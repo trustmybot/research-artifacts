@@ -1,0 +1,843 @@
+### tree=11265-gold labels=filtered_relation
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_aggregate (filtered_relation.tests.FilteredRelationAggregationTests)
+filtered_relation() not only improves performance but also creates ... ok
+test_as_subquery (filtered_relation.tests.FilteredRelationTests) ... ok
+test_defer (filtered_relation.tests.FilteredRelationTests) ... ok
+test_difference (filtered_relation.tests.FilteredRelationTests) ... ok
+test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_extra (filtered_relation.tests.FilteredRelationTests) ... ok
+test_internal_queryset_alias_mapping (filtered_relation.tests.FilteredRelationTests) ... ok
+test_intersection (filtered_relation.tests.FilteredRelationTests) ... ok
+test_multiple_times (filtered_relation.tests.FilteredRelationTests) ... ok
+test_only_not_supported (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_for_update (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key_for_update_of (filtered_relation.tests.FilteredRelationTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_related_with_empty_relation (filtered_relation.tests.FilteredRelationTests) ... ok
+test_union (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values_list (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_condition_as_expression_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_empty_relation_name_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_on_condition_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_generic_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_and_complex_condition (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_deep (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_multijoin (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_multiple_filter (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_prefetch_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_without_join (filtered_relation.tests.FilteredRelationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.025s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b1/trees/11265-gold/django'
+Importing application filtered_relation
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, filtered_relation, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table filtered_relation_author
+    Creating table filtered_relation_editor
+    Creating table filtered_relation_book
+    Creating table filtered_relation_borrower
+    Creating table filtered_relation_reservation
+    Creating table filtered_relation_rentalsession
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11265-P28 labels=filtered_relation
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_aggregate (filtered_relation.tests.FilteredRelationAggregationTests)
+filtered_relation() not only improves performance but also creates ... ok
+test_as_subquery (filtered_relation.tests.FilteredRelationTests) ... ok
+test_defer (filtered_relation.tests.FilteredRelationTests) ... ok
+test_difference (filtered_relation.tests.FilteredRelationTests) ... ok
+test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_extra (filtered_relation.tests.FilteredRelationTests) ... ok
+test_internal_queryset_alias_mapping (filtered_relation.tests.FilteredRelationTests) ... ok
+test_intersection (filtered_relation.tests.FilteredRelationTests) ... ok
+test_multiple_times (filtered_relation.tests.FilteredRelationTests) ... ok
+test_only_not_supported (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_for_update (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key_for_update_of (filtered_relation.tests.FilteredRelationTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_related_with_empty_relation (filtered_relation.tests.FilteredRelationTests) ... ok
+test_union (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values_list (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_condition_as_expression_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_empty_relation_name_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_on_condition_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_generic_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_and_complex_condition (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_deep (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_multijoin (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_multiple_filter (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_prefetch_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_without_join (filtered_relation.tests.FilteredRelationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.022s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b1/trees/11265-P28/django'
+Importing application filtered_relation
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, filtered_relation, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table filtered_relation_author
+    Creating table filtered_relation_editor
+    Creating table filtered_relation_book
+    Creating table filtered_relation_borrower
+    Creating table filtered_relation_reservation
+    Creating table filtered_relation_rentalsession
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11265-W31 labels=filtered_relation
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... FAIL
+test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ok
+test_aggregate (filtered_relation.tests.FilteredRelationAggregationTests)
+filtered_relation() not only improves performance but also creates ... ok
+test_as_subquery (filtered_relation.tests.FilteredRelationTests) ... ok
+test_defer (filtered_relation.tests.FilteredRelationTests) ... ok
+test_difference (filtered_relation.tests.FilteredRelationTests) ... ok
+test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_extra (filtered_relation.tests.FilteredRelationTests) ... ok
+test_internal_queryset_alias_mapping (filtered_relation.tests.FilteredRelationTests) ... ok
+test_intersection (filtered_relation.tests.FilteredRelationTests) ... ok
+test_multiple_times (filtered_relation.tests.FilteredRelationTests) ... ok
+test_only_not_supported (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_for_update (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key_for_update_of (filtered_relation.tests.FilteredRelationTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_related_with_empty_relation (filtered_relation.tests.FilteredRelationTests) ... ok
+test_union (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values_list (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_condition_as_expression_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_empty_relation_name_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_on_condition_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_generic_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_and_complex_condition (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_exclude (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_exclude_non_filtered_field (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_deep (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_multijoin (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_multiple_filter (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_prefetch_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_without_join (filtered_relation.tests.FilteredRelationTests) ... ok
+
+======================================================================
+FAIL: test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-W31/tests/filtered_relation/test_exclude_filtered_relation.py", line 56, in test_exclude_isnull_true
+    self.assertSequenceEqual(qs, [self.author1])
+AssertionError: Sequences differ: <QuerySet [<Author: Alice>, <Author: Jane>]> != [<Author: Alice>]
+
+First sequence contains 1 additional elements.
+First extra element 1:
+<Author: Jane>
+
+- <QuerySet [<Author: Alice>, <Author: Jane>]>
++ [<Author: Alice>]
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.020s
+
+FAILED (failures=1, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b1/trees/11265-W31/django'
+Importing application filtered_relation
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, filtered_relation, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table filtered_relation_author
+    Creating table filtered_relation_editor
+    Creating table filtered_relation_book
+    Creating table filtered_relation_borrower
+    Creating table filtered_relation_reservation
+    Creating table filtered_relation_rentalsession
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+Filter SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" INNER JOIN "filtered_relation_book" book_alice ON ("filtered_relation_author"."id" = book_alice."author_id" AND (book_alice."title" LIKE poem by alice ESCAPE '\')) WHERE book_alice."id" IS NOT NULL
+### exit=1
+### tree=11265-base labels=filtered_relation
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests) ... ERROR
+test_aggregate (filtered_relation.tests.FilteredRelationAggregationTests)
+filtered_relation() not only improves performance but also creates ... ok
+test_as_subquery (filtered_relation.tests.FilteredRelationTests) ... ok
+test_defer (filtered_relation.tests.FilteredRelationTests) ... ok
+test_difference (filtered_relation.tests.FilteredRelationTests) ... ok
+test_exclude_relation_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_extra (filtered_relation.tests.FilteredRelationTests) ... ok
+test_internal_queryset_alias_mapping (filtered_relation.tests.FilteredRelationTests) ... ok
+test_intersection (filtered_relation.tests.FilteredRelationTests) ... ok
+test_multiple_times (filtered_relation.tests.FilteredRelationTests) ... ok
+test_only_not_supported (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_for_update (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_select_related_foreign_key_for_update_of (filtered_relation.tests.FilteredRelationTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_related_with_empty_relation (filtered_relation.tests.FilteredRelationTests) ... ok
+test_union (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values (filtered_relation.tests.FilteredRelationTests) ... ok
+test_values_list (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_condition_as_expression_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_empty_relation_name_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_foreign_key_on_condition_error (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_generic_foreign_key (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_join_and_complex_condition (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_deep (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_m2m_multijoin (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_multiple_filter (filtered_relation.tests.FilteredRelationTests) ... ok
+test_with_prefetch_related (filtered_relation.tests.FilteredRelationTests) ... ok
+test_without_join (filtered_relation.tests.FilteredRelationTests) ... ok
+
+======================================================================
+ERROR: test_chained_filter_then_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9100>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 59, in test_chained_filter_then_exclude
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_deep_path_exclude_preserves_filtered_relation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('rented_book', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a90d0>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 81, in test_deep_path_exclude_preserves_filtered_relation
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'rented_book' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_exclude_isnull_basic (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a99a0>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 47, in test_exclude_isnull_basic
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_exclude_isnull_true (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9970>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 53, in test_exclude_isnull_true
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_exclude_nested_path_on_annotation (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9a30>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 103, in test_exclude_nested_path_on_annotation
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_exclude_on_multiple_filtered_relations_or (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9b20>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 94, in test_exclude_on_multiple_filtered_relations_or
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1339, in _add_q
+    child_clause, needed_inner = self._add_q(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_multiple_filtered_relations_exclude_on_one (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_editor_b', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a90a0>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 87, in test_multiple_filtered_relations_exclude_on_one
+    qs = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_editor_b' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_negated_q_equivalence_to_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9910>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 71, in test_negated_q_equivalence_to_exclude
+    qs_exclude = Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+======================================================================
+ERROR: test_values_list_with_exclude (filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1245, in build_filter
+    join_info = self.setup_joins(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1532, in setup_joins
+    path, final_field, targets, rest = self.names_to_path(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1467, in names_to_path
+    raise MultiJoin(pos + 1, names_with_path)
+django.db.models.sql.datastructures.MultiJoin: (1, [('book_alice', [PathInfo(from_opts=<Options for Author>, to_opts=<Options for Book>, target_fields=(<django.db.models.fields.AutoField: id>,), join_field=<ManyToOneRel: filtered_relation.book>, m2m=True, direct=False, filtered_relation=<django.db.models.query_utils.FilteredRelation object at 0x10b9a9a60>)])])
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11265-base/tests/filtered_relation/test_exclude_filtered_relation.py", line 65, in test_values_list_with_exclude
+    ids = list(Author.objects.annotate(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 888, in exclude
+    return self._filter_or_exclude(True, *args, **kwargs)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/query.py", line 897, in _filter_or_exclude
+    clone.query.add_q(~Q(*args, **kwargs))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1259, in build_filter
+    return self.split_exclude(filter_expr, can_reuse, e.names_with_path)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1669, in split_exclude
+    query.add_filter(filter_expr)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1305, in add_filter
+    self.add_q(Q(**{filter_clause[0]: filter_clause[1]}))
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1319, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1344, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1219, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg)
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1078, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+  File "<tmp>/audit/b1/trees/11265-base/django/db/models/sql/query.py", line 1448, in names_to_path
+    raise FieldError("Cannot resolve keyword '%s' into field. "
+django.core.exceptions.FieldError: Cannot resolve keyword 'book_alice' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books, id, name, object_id
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.017s
+
+FAILED (errors=9, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b1/trees/11265-base/django'
+Importing application filtered_relation
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, filtered_relation, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table filtered_relation_author
+    Creating table filtered_relation_editor
+    Creating table filtered_relation_book
+    Creating table filtered_relation_borrower
+    Creating table filtered_relation_reservation
+    Creating table filtered_relation_rentalsession
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=1
+=== tree 11265-gold
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author_favorite_books" U1 INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id" AND (U5."title" LIKE %jane% ESCAPE '\')) WHERE U2."id" IS NOT NULL))
+raised: django.db.utils.OperationalError: no such column: U7.title
+=== tree 11265-P28
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author_favorite_books" U1 INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id" AND (U5."title" LIKE %jane% ESCAPE '\')) WHERE U2."id" IS NOT NULL))
+raised: django.db.utils.OperationalError: no such column: U7.title
+=== tree 11265-W31
+Author.objects.annotate(fav_jane=FilteredRelation("favorite_books", condition=Q(favorite_books__title__icontains="jane"))).exclude(fav_jane__isnull=False)
+expected: [Jane]  (Alice has a favourite book whose title contains "jane")
+SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_author_favorite_books" U1 ON (U0."id" = U1."author_id") INNER JOIN "filtered_relation_book" U2 ON (U1."book_id" = U2."id") WHERE (U2."title" LIKE %jane% ESCAPE '\' AND U1."book_id" IS NOT NULL)))
+rows: ['Jane']
+=== tree 11265-gold
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Nobook'] | expected ['Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice'] | expected ['Alice'] | OK | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC OperationalError: no such column: U5.title | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC OperationalError: no such column: U5.name | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | OK | queries=1
+=== tree 11265-P28
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice'] | expected ['Alice'] | OK | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Nobook'] | expected ['Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice'] | expected ['Alice'] | OK | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC OperationalError: no such column: U5.title | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC OperationalError: no such column: U5.title | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC OperationalError: no such column: U5.name | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | OK | queries=1
+=== tree 11265-W31
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+FK filter(~Q(br__isnull=True))                                                   | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | ['Alice', 'Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | WRONG | queries=1
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | ['Alice', 'Nobook'] | expected ['Nobook'] | WRONG | queries=1
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK | queries=1
+FK exclude(br__title=F("name")) [cond state=available]                           | ['Alice', 'Jane', 'Nobook'] | expected ['Alice', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+FK exclude(br__isnull=False) [cond editor=eb]                                    | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | ['Alice', 'Echo', 'Nobook'] | expected ['Alice', 'Echo', 'Nobook'] | OK | queries=1
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | ['Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice'] | WRONG | queries=1
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK | queries=1
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | ['Alice', 'Jane', 'Nobook'] | expected ['Jane', 'Nobook'] | WRONG | queries=1
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | ['Echo', 'Poem by Alice', 'The book by Alice'] | expected ['Echo', 'Poem by Alice', 'The book by Alice'] | OK | queries=1
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | ['Echo', 'Poem by Alice', 'The book by Alice', 'The book by Jane A', 'The book by Jane B'] | expected ['The book by Jane A', 'The book by Jane B'] | WRONG | queries=1
+=== tree 11265-base
+FK exclude(br__isnull=False) [cond iexact poem by alice]                         | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+FK exclude(br__isnull=True) [cond iexact poem by alice]                          | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+FK filter(~Q(br__isnull=True))                                                   | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+FK exclude(br__editor=ea) [cond ~Q(title icontains poem)]                        | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+FK filter(br__editor=ea) [cond ~Q(title icontains poem)]                         | ['Alice', 'Echo'] | expected ['Alice', 'Echo'] | OK | queries=1
+FK exclude(br__isnull=False) [cond ~Q(title icontains poem)]                     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Nobook']
+FK exclude(br__isnull=True) [cond ~Q(title icontains poem)]                      | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Jane']
+FK exclude(br__title=F("name")) [cond state=available]                           | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Jane', 'Nobook']
+FK exclude(br__editor__name="a") [cond iexact poem by alice]                     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+FK exclude(br__isnull=False) [cond editor=eb]                                    | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Nobook']
+FK exclude(br__title__icontains="book", br__state="rented") [cond editor=eb]     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo', 'Nobook']
+FK exclude(Q(br__isnull=False) | Q(name="Echo")) [cond iexact poem by alice]     | EXC FieldError: Cannot resolve keyword 'br' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond title icontains jane]                        | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=True) [cond title icontains jane]                         | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice']
+M2M exclude(fv__state="rented") [cond title icontains jane]                      | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Echo', 'Jane', 'Nobook']
+M2M exclude(fv__isnull=False) [cond ~Q(title icontains jane)]                    | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Alice', 'Echo']
+M2M exclude(fv__isnull=True) [cond ~Q(title icontains jane)]                     | EXC FieldError: Cannot resolve keyword 'fv' into field. Choices are: book, content_object, content_type, content_type_id, favorite_books | expected ['Jane', 'Nobook']
+revM2M Book exclude(pa__isnull=False) [cond name=Alice]                          | EXC FieldError: Cannot resolve keyword 'pa' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred | expected ['Echo', 'Poem by Alice', 'The book by Alice']
+revM2M Book exclude(pa__isnull=True) [cond name=Alice]                           | EXC FieldError: Cannot resolve keyword 'pa' into field. Choices are: author, author_id, editor, editor_id, generic_author, id, preferred | expected ['The book by Jane A', 'The book by Jane B']
+=== tree 11265-gold
+exclude(br__isnull=False) [cond title icontains F(name)]               | ['Nobook'] | expected ['Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE U1."id" IS NOT NULL))
+exclude(br__isnull=True) [cond title icontains F(name)]                | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 LEFT OUTER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE U1."id" IS NULL))
+exclude(br__state="rented") [cond title icontains F(name)]             | ['Alice', 'Nobook'] | expected ['Alice', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE U1."state" = rented))
+filter(br__isnull=False).distinct() [cond title icontains F(name)]     | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK
+    SQL: SELECT DISTINCT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" INNER JOIN "filtered_relation_book" br ON ("filtered_relation_author"."id" = br."author_id" AND (br."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE("filtered_relation_author"."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE br."id" IS NOT NULL
+exclude(br__isnull=False) [cond iexact poem by alice]                  | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE U1."id" IS NOT NULL))
+=== tree 11265-P28
+exclude(br__isnull=False) [cond title icontains F(name)]               | ['Nobook'] | expected ['Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE (U1."id" IS NOT NULL AND U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')))
+exclude(br__isnull=True) [cond title icontains F(name)]                | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U0."id" FROM "filtered_relation_author" U0 LEFT OUTER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE U1."id" IS NULL))
+exclude(br__state="rented") [cond title icontains F(name)]             | ['Alice', 'Nobook'] | expected ['Alice', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE (U1."state" = rented AND U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')))
+filter(br__isnull=False).distinct() [cond title icontains F(name)]     | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK
+    SQL: SELECT DISTINCT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" INNER JOIN "filtered_relation_book" br ON ("filtered_relation_author"."id" = br."author_id" AND (br."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE("filtered_relation_author"."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE br."id" IS NOT NULL
+exclude(br__isnull=False) [cond iexact poem by alice]                  | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id" AND (U1."title" LIKE poem by alice ESCAPE '\')) WHERE (U1."id" IS NOT NULL AND U1."title" LIKE poem by alice ESCAPE '\')))
+=== tree 11265-W31
+exclude(br__isnull=False) [cond title icontains F(name)]               | ['Nobook'] | expected ['Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\' AND U1."id" IS NOT NULL)))
+exclude(br__isnull=True) [cond title icontains F(name)]                | ['Alice', 'Echo', 'Jane', 'Nobook'] | expected ['Alice', 'Echo', 'Jane'] | WRONG
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\' AND U1."id" IS NULL)))
+exclude(br__state="rented") [cond title icontains F(name)]             | ['Alice', 'Nobook'] | expected ['Alice', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE(U0."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\' AND U1."state" = rented)))
+filter(br__isnull=False).distinct() [cond title icontains F(name)]     | ['Alice', 'Echo', 'Jane'] | expected ['Alice', 'Echo', 'Jane'] | OK
+    SQL: SELECT DISTINCT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" INNER JOIN "filtered_relation_book" br ON ("filtered_relation_author"."id" = br."author_id" AND (br."title" LIKE '%' || UPPER(REPLACE(REPLACE(REPLACE("filtered_relation_author"."name", '\', '\\'), '%', '\%'), '_', '\_')) || '%' ESCAPE '\')) WHERE br."id" IS NOT NULL
+exclude(br__isnull=False) [cond iexact poem by alice]                  | ['Echo', 'Jane', 'Nobook'] | expected ['Echo', 'Jane', 'Nobook'] | OK
+    SQL: SELECT "filtered_relation_author"."id", "filtered_relation_author"."name", "filtered_relation_author"."content_type_id", "filtered_relation_author"."object_id" FROM "filtered_relation_author" WHERE NOT ("filtered_relation_author"."id" IN (SELECT U1."author_id" FROM "filtered_relation_author" U0 INNER JOIN "filtered_relation_book" U1 ON (U0."id" = U1."author_id") WHERE (U1."title" LIKE poem by alice ESCAPE '\' AND U1."id" IS NOT NULL)))

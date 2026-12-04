@@ -1,0 +1,12 @@
+######## base (<tmp>/audit/b5/trees/W33-base)
+1 delete index_together when unique_together on same fields -> ValueError Found wrong number (2) of constraints for w33app_both(f1, f2)
+2 delete index_together that is missing from the database -> ValueError Found wrong number (0) of constraints for w33app_plain(f1, f2)
+3 delete index_together when two plain indexes exist on the columns -> ValueError Found wrong number (2) of constraints for w33app_plain(f1, f2)
+######## gold (<tmp>/audit/b5/trees/W33-gold)
+1 delete index_together when unique_together on same fields -> ok, queries 14 remaining 2-col constraints [(True, True, ('f1', 'f2'))]
+2 delete index_together that is missing from the database -> ValueError Found wrong number (0) of constraints for w33app_plain(f1, f2)
+3 delete index_together when two plain indexes exist on the columns -> ValueError Found wrong number (2) of constraints for w33app_plain(f1, f2)
+######## candidate (<tmp>/audit/b5/trees/W33-candidate)
+1 delete index_together when unique_together on same fields -> ok, queries 23 remaining 2-col constraints [(True, True, ('f1', 'f2'))]
+2 delete index_together that is missing from the database -> ok, queries 14 remaining 2-col constraints []
+3 delete index_together when two plain indexes exist on the columns -> ValueError Found wrong number (2) of non-unique index constraints for w33app_plain(f1, f2)

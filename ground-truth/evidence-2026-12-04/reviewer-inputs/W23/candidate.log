@@ -1,0 +1,10 @@
+mode: collide
+system checks (django.core.checks.run_checks): []
+System check identified no issues (0 silenced).
+GET /admin/library/book/1/change/ -> 200, read-only author field: <a href="/admin/library/author/1/change/">Ann</a>
+GET /staff-admin/library/book/1/change/ -> 200, read-only author field: Ann
+mode: control
+system checks (django.core.checks.run_checks): []
+System check identified no issues (0 silenced).
+GET /admin/library/book/1/change/ -> 200, read-only author field: <a href="/admin/library/author/1/change/">Ann</a>
+GET /staff-admin/library/book/1/change/ -> 200, read-only author field: <a href="/staff-admin/library/author/1/change/">Ann</a>

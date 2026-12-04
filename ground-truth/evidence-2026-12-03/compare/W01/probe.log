@@ -1,0 +1,15 @@
+===== W01 base
+only custom__name ERROR ValueError 'id' is not in list
+only custom__other__name OK ('c', 1) deferred on custom: [] queries: 1 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."name", "w01app_custommodel"."other_id", "w01app_other"."id", "w01app_other"."name"
+defer custom__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."other_id"
+only custom__name,custom__other__name ERROR FieldError Field CustomModel.other cannot be both deferred and traversed using select_related at the same time.
+===== W01 gold
+only custom__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."name"
+only custom__other__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."other_id", "w01app_other"."id", "w01app_other"."name"
+defer custom__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."other_id"
+only custom__name,custom__other__name OK ('c', 1) deferred on custom: [] queries: 1 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."name", "w01app_custommodel"."other_id", "w01app_other"."id", "w01app_other"."name"
+===== W01 cand
+only custom__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."name"
+only custom__other__name ERROR KeyError <class 'w01app.models.ProxyCustomModel'>
+defer custom__name OK ('c', 1) deferred on custom: [] queries: 2 | sql: SELECT "w01app_anothermodel"."id", "w01app_anothermodel"."custom_id", "w01app_custommodel"."id", "w01app_custommodel"."other_id"
+only custom__name,custom__other__name ERROR KeyError <class 'w01app.models.ProxyCustomModel'>

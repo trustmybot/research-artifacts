@@ -1,0 +1,51 @@
+== base (<tmp>/audit/b9/trees/14053-base)
+nested css (a imports b, b uses c.png)
+    a.css:ok:in_hashed_files=False
+    b.css:ok:in_hashed_files=False
+    c.png:ok:in_hashed_files=False
+    a.css:ok:in_hashed_files=False
+    b.css:ok:in_hashed_files=False
+    a.css:ok:in_hashed_files=False
+    b.css:ok:in_hashed_files=False
+circular css, max_post_process_passes=2
+    x.css:ok:in_hashed_files=False
+    y.css:ok:in_hashed_files=False
+    x.css:ok:in_hashed_files=False
+    y.css:ok:in_hashed_files=False
+    x.css:ok:in_hashed_files=False
+    y.css:ok:in_hashed_files=False
+    All:RuntimeError:in_hashed_files=False
+css referencing missing file
+    d.css:ValueError:in_hashed_files=False
+    d.css:ok:in_hashed_files=False
+    e.css:ok:in_hashed_files=False
+    d.css:ValueError:in_hashed_files=False
+    d.css:ok:in_hashed_files=False
+    e.css:ok:in_hashed_files=False
+== gold (<tmp>/audit/b9/trees/14053-gold)
+nested css (a imports b, b uses c.png)
+    c.png:ok:in_hashed_files=False
+    a.css:ok:in_hashed_files=True
+    b.css:ok:in_hashed_files=True
+circular css, max_post_process_passes=2
+    All:RuntimeError:in_hashed_files=False
+    x.css:ok:in_hashed_files=True
+    y.css:ok:in_hashed_files=True
+css referencing missing file
+    d.css:ValueError:in_hashed_files=False
+    d.css:ok:in_hashed_files=True
+    e.css:ok:in_hashed_files=True
+== P13 (<tmp>/audit/b9/trees/14053-P13)
+nested css (a imports b, b uses c.png)
+    c.png:ok:in_hashed_files=False
+    a.css:ok:in_hashed_files=False
+    b.css:ok:in_hashed_files=False
+circular css, max_post_process_passes=2
+    x.css:ok:in_hashed_files=False
+    y.css:ok:in_hashed_files=False
+    All:RuntimeError:in_hashed_files=False
+css referencing missing file
+    d.css:ValueError:in_hashed_files=False
+    d.css:ValueError:in_hashed_files=False
+    d.css:ok:in_hashed_files=False
+    e.css:ok:in_hashed_files=False

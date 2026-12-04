@@ -1,0 +1,9 @@
+### base copied from <tmp>/audit/b15/W51/base
+patching file 'tests/annotations/models.py'
+patching file 'tests/annotations/test_alias_in_subquery.py'
+### applied SWE-ABS test patch <tmp>/audit/b15/W51/packet/abs_test_patch.txt
+### test file same as gold: tests/annotations/models.py
+### test file same as gold: tests/annotations/test_alias_in_subquery.py
+### non-test differences base copy vs source:
+Files <tmp>/audit/b15/W51/base/tests/annotations/models.py and <tmp>/base-runs/W51/base/tests/annotations/models.py differ
+Only in <tmp>/base-runs/W51/base/tests/annotations: test_alias_in_subquery.py

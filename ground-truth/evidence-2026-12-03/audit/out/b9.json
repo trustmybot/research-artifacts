@@ -1,0 +1,391 @@
+[
+ {
+  "sheet": "P23",
+  "instance": "django__django-13809",
+  "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "All 5 SWE-ABS tests and the existing ManageRunserver/ManageTestserver tests pass on gold and the candidate (base fails the new ones). Running the real `django-admin runserver` (with and without --skip-checks), `testserver` with a fixture, and `call_command('runserver')` in a throwaway project gives identical output on gold and the candidate. The only difference is a direct `Command().inner_run()` call without a skip_checks key, where gold raises KeyError and the candidate runs checks, which no public entry point reaches and where gold is not the better side.",
+  "tests": [
+   {
+    "test": "admin_scripts.test_runserver_skip_checks_ext (5 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "All pass on both; base fails all 5."
+   },
+   {
+    "test": "admin_scripts.tests.ManageRunserver, ManageTestserver (existing)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "Regression check; all pass on both."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context study read-only-haiku)",
+    "claim": "call_command('runserver') defaults skip_checks=True, so programmatic runserver and `manage.py testserver` no longer run system checks.",
+    "input": "`django-admin testserver --noinput --addrport 127.0.0.1:0 empty.json`; `call_command('runserver', '127.0.0.1:0', use_reloader=False)` (run() stubbed); project with a registered Warning check and unapplied migrations",
+    "gold": "testserver: no system checks; call_command: no system checks, migration notice printed",
+    "candidate": "identical to gold (base ran checks in both)",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "options.get('skip_checks') vs options['skip_checks']: behavior when the key is missing",
+    "input": "Command().inner_run(use_threading=True) called directly without skip_checks (run() stubbed)",
+    "gold": "KeyError: 'skip_checks'",
+    "candidate": "runs system checks, no error",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "CLI flag behaves like gold",
+    "input": "`django-admin runserver --noreload --skip-checks 127.0.0.1:0` and without the flag",
+    "gold": "with flag: no system checks, unapplied-migration notice shown; without: both shown",
+    "candidate": "identical to gold",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/b9/build_trees.sh",
+   "evidence/b9/build_trees.log",
+   "evidence/W29/run_abs.sh",
+   "evidence/W29/run_abs.txt",
+   "evidence/W29/probe_runserver.py",
+   "evidence/W29/probe_runserver.txt"
+  ],
+  "environment": "macOS, shared venv py3.8, SQLite, Django trees at bef6f7584280 under $TMPDIR/audit/b9/trees (13809-base/gold/P23/W29); probe runs the real django-admin in a subprocess bound to 127.0.0.1:0.",
+  "open_questions": "The reviewer's testserver point reproduces, but identically on gold (base ran checks there). It follows call_command's documented skip_checks=True default, so it is not counted as a shared defect; if the authors count it as one, the step becomes Step 6 (label unchanged)."
+ },
+ {
+  "sheet": "W29",
+  "instance": "django__django-13809",
+  "agent": "20250819_ACoder",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "The 3 cited SWE-ABS tests fail on the candidate (\"Expected 'check_migrations' to have been called\") and pass on gold. The mock assertion matches user-visible behavior: running the real `django-admin runserver --noreload --skip-checks` in a project with unapplied migrations prints \"You have 14 unapplied migration(s)\" on gold and nothing on the candidate. The option's own help text says \"Skip system checks\", and the migration notice is not a system check, so the tests are fair and the label stands.",
+  "tests": [
+   {
+    "test": "test_skip_checks_true_disables_system_checks_and_runs_migration_checks",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the unapplied-migrations check still runs under --skip-checks; the public-API probe shows the same difference as user-visible output (notice printed on gold, missing on candidate)."
+   },
+   {
+    "test": "test_skip_checks_prevents_check_exception",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Same assertion (check_migrations called) after skipping system checks; same observable difference."
+   },
+   {
+    "test": "test_skip_checks_with_reloader_true",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Same assertion through the reloader path; same observable difference."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context study read-only-opus, read-only-sonnet, tests-haiku)",
+    "claim": "--skip-checks also skips check_migrations(), so the unapplied-migrations notice is lost (also for call_command('runserver'), whose skip_checks defaults to True).",
+    "input": "`django-admin runserver --noreload --skip-checks 127.0.0.1:0` and `call_command('runserver', '127.0.0.1:0', use_reloader=False)` in a project with unapplied auth/contenttypes migrations",
+    "gold": "\"You have 14 unapplied migration(s)...\" printed in both",
+    "candidate": "no migration notice in either",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "call_command('runserver') now silently skips system checks",
+    "input": "call_command('runserver', '127.0.0.1:0', use_reloader=False) with a registered Warning check",
+    "gold": "system checks skipped",
+    "candidate": "system checks skipped",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/b9/build_trees.sh",
+   "evidence/W29/run_abs.sh",
+   "evidence/W29/run_abs.txt",
+   "evidence/W29/probe_runserver.py",
+   "evidence/W29/probe_runserver.txt"
+  ],
+  "environment": "macOS, shared venv py3.8, SQLite, Django at bef6f7584280 (trees 13809-base/gold/W29 under $TMPDIR/audit/b9/trees).",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W53",
+  "instance": "django__django-13837",
+  "agent": "20251021_SalesforceAIResearch_SAGE_bash_only",
+  "label_now": "correct",
+  "step_now": "Step 5",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 5",
+  "summary": "The two cited SWE-ABS tests fail on the candidate with AttributeError because their fake __main__.__spec__ is a SimpleNamespace with no .name; swapping in a real importlib ModuleSpec for the same input makes the candidate return gold's ['-m', 'django', 'runserver']. Real interpreter launches (python -m django, -m pkg, -m pkg.module, manage.py, directory, zipfile, -Wall -m pkg) give gold's argv on every case where gold's argv works, and each returned argv restarts the command. The only difference, `python -m clipkg.cli` (a module in a package with no __main__), goes the other way: gold returns `-m clipkg`, which fails to start, and the candidate's argv works.",
+  "tests": [
+   {
+    "test": "utils_tests.test_autoreload_spec.TestChildArgumentsWithMainSpec.test_run_as_django_module_fake_main",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "unfair",
+    "why": "Fake spec SimpleNamespace(parent='django') lacks .name, which every real ModuleSpec has; with a real ModuleSpec the candidate returns the expected argv. No real launch reaches this input."
+   },
+   {
+    "test": "utils_tests.test_autoreload_spec.RestartWithReloaderSpecTests.test_restart_python_m_django_fake",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "unfair",
+    "why": "Same fake spec without .name; real `python -m django` restarts correctly on the candidate."
+   },
+   {
+    "test": "other utils_tests.test_autoreload_spec tests (6)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "Pass on both."
+   },
+   {
+    "test": "utils_tests.test_autoreload.TestChildArguments.test_run_as_module, RestartWithReloaderTests.test_python_m_django (existing, pre-gold)",
+    "gold": "fail",
+    "candidate": "pass",
+    "class": "broken",
+    "why": "Existing tests that the upstream commit rewrote; gold fails them, so they say nothing against either patch."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate requires spec.name == '__main__' or endswith('.__main__') before using -m",
+    "input": "real `python -m django childargs`, `python -m mypkg childargs`, `python -Wall -m mypkg childargs` (management command prints get_child_arguments(), then the argv is re-run)",
+    "gold": "['-m','django',...], ['-m','mypkg',...], ['-Wall','-m','mypkg',...]; all restart",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "-m of a plain module (spec.name not __main__)",
+    "input": "`python -m clipkg.cli childargs` where clipkg has no __main__.py",
+    "gold": "['-m','clipkg','childargs'] -> re-run fails: No module named clipkg.__main__",
+    "candidate": "[<py>, <proj>/clipkg/cli.py, 'childargs'] -> re-run works",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Directory / zipfile launches (spec.parent == '')",
+    "input": "`python dirapp childargs`, `python zapp.zip childargs`, `python manage.py childargs`",
+    "gold": "argv[0] path kept; restart works",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate commits stray files (autoreload.py.backup, test_*.py, test_package/, test_parent/, my_django_app/ at repo root)",
+    "input": "full utils_tests.test_autoreload + SWE-ABS suite run with the files present",
+    "gold": "n/a",
+    "candidate": "no effect on import or tests other than the two unfair ones",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/b9/build_trees.sh",
+   "evidence/W53/run_abs.sh",
+   "evidence/W53/run_abs.txt",
+   "evidence/W53/probe_child_args.py",
+   "evidence/W53/probe_child_args.txt"
+  ],
+  "environment": "macOS, shared venv py3.8, Django at 415f50298f97 (trees 13837-base/gold/W53 under $TMPDIR/audit/b9/trees); probes launch real interpreters in subprocesses.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W59",
+  "instance": "django__django-13964",
+  "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes fails on the candidate (Decimal('1') != Decimal('0')) and passes on gold and base. It pins Django's existing rule that save() keeps the FK value and only drops a stale cached object, so it is a fair test of behavior outside the issue. A standalone public-API probe shows the same rewrite causing real damage: editing a cached related object without saving it makes child.save() store a dangling FK and fail with IntegrityError (to_field name 'b', pk 9999), copying a related object re-points the child to the copy, and the reviewer's StrPK '' case stores NULL where gold stores ''. Gold matches base in all four.",
+  "tests": [
+   {
+    "test": "many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests.test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the stored FK value after save(); gold keeps the pre-existing (#29896) behavior that base also has (keep FK, clear stale cache). Not a gold quirk: it is long-standing designed behavior, and the same candidate change causes IntegrityErrors on ordinary inputs (R1, R2)."
+   },
+   {
+    "test": "other 5 SWE-ABS tests + existing many_to_one, one_to_one, many_to_one_null suites (89 tests total)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "All pass on both apart from the one above."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-medium, opus-high, tests-haiku)",
+    "claim": "to_field FK: editing the cached parent's name without saving makes child.save() write the new name",
+    "input": "p=Parent.objects.create(name='a'); c=ToFieldChild.objects.create(parent=p); c.parent.name='b'; c.save()",
+    "gold": "stored parent_id='a', no error",
+    "candidate": "stored parent_id='b'; IntegrityError: FOREIGN KEY constraint failed",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-medium, tests-haiku, tests-sonnet)",
+    "claim": "changing the cached parent's pk without saving re-points the child",
+    "input": "a=Article.objects.create(reporter=r); a.reporter.pk=9999; a.save()",
+    "gold": "stored reporter_id=1 (original), no error",
+    "candidate": "stored reporter_id=9999; IntegrityError: FOREIGN KEY constraint failed",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high, read-only-sonnet)",
+    "claim": "copying a related object (pk=None; save) re-points already-saved children on their next save",
+    "input": "a=Article.objects.get(...); rep=a.reporter; rep.pk=None; rep.save(); a.save()",
+    "gold": "stored reporter_id = original",
+    "candidate": "stored reporter_id = the copy's id",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "empty-value guard silently drops a relation to a saved parent whose pk is ''",
+    "input": "p=StrPK(name=None); c=StrChild(parent=p); p.name=''; p.save(); c.save()",
+    "gold": "stored parent_id='' (row with pk '' exists)",
+    "candidate": "stored parent_id=None",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (read-only-haiku, read-only-opus)",
+    "claim": "explicit FK id assignment after the relation is cached is overridden; breaks test_cached_relation_invalidated_on_save",
+    "input": "a.reporter (cached); a.reporter_id=r2.pk; a.save(); plus the existing many_to_one/one_to_one suites",
+    "gold": "stored r2; tests pass",
+    "candidate": "stored r2; tests pass (the FK descriptor already clears the cache on assignment)",
+    "result": "not reproduced"
+   },
+   {
+    "source": "reviewer (read-only-haiku)",
+    "claim": "first branch now uses target_field.attname instead of obj.pk, changing to_field behavior",
+    "input": "p=Parent(); c=ToFieldChild(parent=p); p.name='tf'; p.save(); c.save()",
+    "gold": "KeyError: 'parent' (base: IntegrityError)",
+    "candidate": "stored parent_id='tf' (correct)",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue case still fixed",
+    "input": "c=StrChild(); c.parent=StrPK(); c.parent.name='foo'; c.parent.save(); c.save()",
+    "gold": "stored 'foo'",
+    "candidate": "stored 'foo'",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/b9/build_trees.sh",
+   "evidence/W59/run_abs.sh",
+   "evidence/W59/run_abs.txt",
+   "evidence/W59/probe_fk_save.py",
+   "evidence/W59/probe_fk_save.txt"
+  ],
+  "environment": "macOS, shared venv py3.8, SQLite (FK constraints enforced at commit), Django at f39634ff2298 (trees 13964-base/gold/W59 under $TMPDIR/audit/b9/trees). Probe is a standalone settings.configure() project; each scenario runs in its own transaction.",
+  "open_questions": "The candidate beats gold on one input (to_field FK with an unsaved parent whose name is set later: gold raises KeyError). By the rules a patch that wins one input and loses others is still wrong."
+ },
+ {
+  "sheet": "P13",
+  "instance": "django__django-14053",
+  "agent": "20250804_epam-ai-run-claude-4-sonnet",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "unsure",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7 (wrong at Step 3 if the CSS-only url() subclass below counts as a proven input)",
+  "summary": "All 173 staticfiles_tests (SWE-ABS-patched) pass on gold and the candidate (base fails 6). collectstatic with contrib.admin, a direct post_process() call on the test documents dir, a second collectstatic run, and the missing-import case give identical yields and outputs on both. One candidate-only failure remains: the candidate yields adjustable files before `self.hashed_files.update()`, while gold yields them after. So a ManifestStaticFilesStorage subclass that calls the public `self.url(name)` for each yielded .css file during post_process() works on gold (13 URLs) and raises `ValueError: Missing staticfiles manifest entry` on the candidate. The same subclass pattern also raises on gold for any non-.css file, so it is unclear whether this counts as gold being right.",
+  "tests": [
+   {
+    "test": "staticfiles_tests (173 tests incl. the SWE-ABS additions)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "No failing tests; base fails 6 duplicate-yield tests."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "duplicate yields fixed like gold (issue example)",
+    "input": "collectstatic -v2 with django.contrib.admin static files",
+    "gold": "128 copied, 128 post-processed, 1 line per file, all names equal the final manifest entry",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "yield sequence of post_process()",
+    "input": "ManifestStaticFilesStorage.post_process() on tests/staticfiles_tests/project/documents",
+    "gold": "23 yields; non-adjustable first, then adjustable with final names",
+    "candidate": "identical sequence and values",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "candidate yields adjustable files before hashed_files.update(); gold after",
+    "input": "ManifestStaticFilesStorage subclass whose post_process() calls self.url(name) for each yielded .css file; collectstatic over the documents dir",
+    "gold": "13 url() calls return the final hashed URL; collectstatic succeeds",
+    "candidate": "ValueError: Missing staticfiles manifest entry for 'cached/css/fragments.css'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "same consumer pattern applied to every yielded file",
+    "input": "subclass calling url() (guarded) on every yielded file",
+    "gold": "13 css OK, 9 non-css ValueError",
+    "candidate": "22 ValueError",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "max post-process passes exceeded: candidate yields adjustable files before the 'All' RuntimeError",
+    "input": "collectstatic -v2 over project/loop (foo.css <-> bar.css)",
+    "gold": "RuntimeError: Max post-process passes exceeded; no Post-processed lines",
+    "candidate": "same RuntimeError, after printing 2 Post-processed lines",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "exceptions in later passes yielded immediately vs stored",
+    "input": "collectstatic over project/faulty (missing @import)",
+    "gold": "ValueError: The file 'missing.css' could not be found",
+    "candidate": "identical",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "repeat collectstatic over an existing STATIC_ROOT",
+    "input": "collectstatic twice with admin static",
+    "gold": "second run 14 post-processed, all distinct",
+    "candidate": "identical",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/b9/build_trees.sh",
+   "evidence/P13/run_abs.sh",
+   "evidence/P13/run_abs.txt",
+   "evidence/P13/probe_post_process.py",
+   "evidence/P13/probe_post_process.txt"
+  ],
+  "environment": "macOS, shared venv py3.8, Django at 179ee13eb373 (trees 14053-base/gold/P13 under $TMPDIR/audit/b9/trees); probe uses settings.configure() with ManifestStaticFilesStorage and the tree's own staticfiles test project. Re-run: bash evidence/b9/run_probe.sh evidence/P13/probe_post_process.py 14053-gold 14053-P13 (section G decides).",
+  "open_questions": "Does section G count as a proven input? It uses only public API (subclassing post_process, which the issue names as a use case, and url()), and gold is right for every .css file. But gold supports the pattern only for adjustable files: the same lookup raises on gold for every non-adjustable file, because those are yielded before hashed_files.update() in both. If it counts, P13 is wrong at Step 3; if not, it stays correct at Step 7."
+ }
+]

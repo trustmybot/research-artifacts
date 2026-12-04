@@ -70,10 +70,10 @@ describe("parseCsv", () => {
 
 const LABELS: Row[] = parseCsv([
   "set,instance_id,agent_id,patch_sha256,original_label,rule,label,overlay",
-  "main,i1,ag1,s1,wrong,L1,wrong,",
-  "main,i2,ag1,s2,correct,L5,correct,",
-  "main,i3,ag2,s3,wrong,L1,wrong,",
-  "pilot,i4,ag1,s4,wrong,L1,wrong,",
+  "main,i1,ag1,s1,wrong,Step 1,wrong,",
+  "main,i2,ag1,s2,correct,Step 7,correct,",
+  "main,i3,ag2,s3,wrong,Step 1,wrong,",
+  "pilot,i4,ag1,s4,wrong,Step 1,wrong,",
 ].join("\n"));
 
 describe("labels, exclusions and the join", () => {

@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b5/trees/W36-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/expressions/test_expression_wrapper_group_by.py
+### non-test differences base copy vs source:

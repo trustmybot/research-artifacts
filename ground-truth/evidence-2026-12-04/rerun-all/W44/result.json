@@ -1,0 +1,67 @@
+{
+ "sheet": "W44",
+ "instance_id": "django__django-11734",
+ "agent_id": "20251120_livesweagent_gemini-3-pro-preview",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "3.0",
+ "python": "py3.8",
+ "test_labels": [
+  "queries.test_outerref_exclude"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "test_subquery_exclude_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "test_subquery_filter_negated_q_outerref_to_field_through (queries.test_outerref_exclude.OuterRefExcludeTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+    "test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_exists_exclude_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_exists_filter_negated_q_outerref_m2m_path (queries.test_outerref_exclude.OuterRefExcludeTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_exists_exclude_outerref_m2m_path",
+  "test_exists_filter_negated_q_outerref_m2m_path"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

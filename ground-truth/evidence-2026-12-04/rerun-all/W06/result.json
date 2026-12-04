@@ -1,0 +1,70 @@
+{
+ "sheet": "W06",
+ "instance_id": "django__django-16560",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "5.0",
+ "python": "py3.10",
+ "test_labels": [
+  "constraints.test_violation_error_code_extra"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_custom_violation_error_code_on_init (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)",
+    "test_custom_violation_error_code_without_custom_message_uses_default_message (constraints.test_violation_error_code_extra.CheckConstraintViolationCodeTests)",
+    "test_deconstruct_preserves_empty_violation_error_code (constraints.test_violation_error_code_extra.BaseConstraintDeconstructEmptyCodeTests)",
+    "test_default_violation_error_code_is_none (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)",
+    "test_exclusion_constraint_repr_with_violation_error_code (constraints.test_violation_error_code_extra.ExclusionConstraintSmokeTests)",
+    "test_exclusion_constraint_validate_no_condition_raises_with_code (constraints.test_violation_error_code_extra.ExclusionConstraintSmokeTests)",
+    "test_mutating_violation_error_code_affects_validation (constraints.test_violation_error_code_extra.CheckConstraintViolationCodeTests)",
+    "test_overriding_class_level_default_code (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)",
+    "test_positional_name_with_keyword_violation_error_code (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)",
+    "test_repr_includes_violation_error_code (constraints.test_violation_error_code_extra.CheckConstraintViolationCodeTests)",
+    "test_repr_includes_violation_error_code (constraints.test_violation_error_code_extra.UniqueConstraintViolationCodeTests)",
+    "test_validate_expressions_no_condition_uses_violation_code (constraints.test_violation_error_code_extra.UniqueConstraintViolationCodeTests)",
+    "test_validate_expressions_with_condition_uses_violation_code (constraints.test_violation_error_code_extra.UniqueConstraintViolationCodeTests)",
+    "test_violation_error_code_clone_and_deconstruct_roundtrip (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 16,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 16,
+   "failed": [
+    "test_overriding_class_level_default_code (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_overriding_class_level_default_code (constraints.test_violation_error_code_extra.BaseConstraintViolationCodeTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_overriding_class_level_default_code"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

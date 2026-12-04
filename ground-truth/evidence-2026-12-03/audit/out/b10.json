@@ -1,0 +1,305 @@
+[
+ {
+  "sheet": "W50",
+  "instance": "django__django-14122",
+  "agent": "20250519_trae",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran the SWE-ABS file plus the ordering, aggregation and aggregation_regress suites: gold passes all 188, the candidate fails only test_order_by_non_selected_field_splits_grouping. The candidate's guard `hasattr(self, '_meta_ordering')` is always true, so explicit order_by() terms never reach GROUP BY; a standalone probe shows values('author').annotate(Count).order_by('headline') returns 3 rows on the candidate versus 6 on gold (and on base), which is the documented 'Interaction with default ordering or order_by()' behaviour. The failing test is fair and outside the issue, so Step 2 stands.",
+  "tests": [
+   {
+    "test": "test_order_by_non_selected_field_splits_grouping (ordering.test_groupby_meta_ordering.GroupByMetaOrderingTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the public result rows (6 rows, per-author totals) of an explicit order_by on a non-selected field; Django docs (topics/db/aggregation 'Interaction with default ordering or order_by()') state order_by fields join the grouping. Gold and base both return 6 rows; the issue only removes Meta.ordering terms."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (all 9 effort reviews + 6 context reviews, grouped)",
+    "claim": "hasattr(self, '_meta_ordering') is always True, so explicit order_by() expressions are dropped from GROUP BY",
+    "input": "Article.objects.values('author').annotate(c=Count('id')).order_by('headline') (Article Meta.ordering = ['-pages','headline'])",
+    "gold": "GROUP BY author_id, headline; 6 rows",
+    "candidate": "GROUP BY author_id; 3 rows",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "explicit order_by on a related field whose model has Meta.ordering",
+    "input": "Article.objects.values('author').annotate(c=Count('id')).order_by('author') (Author Meta.ordering=['name'])",
+    "gold": "GROUP BY author_id, probe_author.name ORDER BY probe_author.name",
+    "candidate": "GROUP BY author_id ORDER BY probe_author.name (ordered column ungrouped; same rows on SQLite)",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "explicit order_by(F('pages').desc()) on a non-selected field",
+    "input": "Article.objects.values('author').annotate(c=Count('id')).order_by(F('pages').desc())",
+    "gold": "GROUP BY author_id, pages; 6 rows",
+    "candidate": "GROUP BY author_id; 3 rows",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "the issue case and 11 other grouped queries (related/expression Meta.ordering, HAVING, subquery, union, distinct)",
+    "input": "see evidence/W50/probe_groupby.py",
+    "gold": "same SQL and rows as candidate",
+    "candidate": "same SQL and rows as gold",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W50/run_abs.log",
+   "evidence/W50/probe_groupby.py",
+   "evidence/W50/run_probe_groupby.sh",
+   "evidence/W50/probe_groupby.log",
+   "evidence/W50/probe_groupby_diff.log",
+   "evidence/b10/run_all_abs.sh",
+   "evidence/b10/build_trees.sh",
+   "evidence/b10/extract_patches.py"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8, SQLite (test runner default and in-memory for probes); Django tarball bc04941b with packet patches via git apply.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P27",
+  "instance": "django__django-14122",
+  "agent": "20250522_tools_claude-4-opus",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "SWE-ABS file plus ordering, aggregation and aggregation_regress (188/189 tests) and the wider queries, expressions, annotations, expressions_window and db_functions suites (1002 tests) pass on both gold and candidate. The candidate empties the order_by list it hands get_group_by() when Meta.ordering is in effect, which is equivalent to gold's skip inside get_group_by() (get_group_by returns [] when query.group_by is None and has no other caller); a 15-query public-API probe (Meta.ordering on fields, related fields and expressions, explicit order_by, HAVING, subquery, union, distinct) gives identical SQL and rows on gold and candidate. No reviewer named a defect.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "candidate filters order_by before get_group_by instead of inside it; could diverge on explicit order_by, related/expression Meta.ordering, HAVING, subqueries, union, distinct",
+    "input": "15 grouped querysets in evidence/W50/probe_groupby.py",
+    "gold": "see evidence/P27/probe_groupby.log",
+    "candidate": "identical SQL and rows in all 15 cases",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "wider suites touching the compiler",
+    "input": "runtests queries expressions annotations expressions_window db_functions",
+    "gold": "1002 tests OK",
+    "candidate": "1002 tests OK",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P27/run_abs.log",
+   "evidence/P27/run_wider.log",
+   "evidence/P27/run_probe_groupby.sh",
+   "evidence/P27/probe_groupby.log",
+   "evidence/P27/probe_groupby_diff.log",
+   "evidence/W50/probe_groupby.py"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8, SQLite; Django tarball bc04941b with packet patches via git apply.",
+  "open_questions": "The candidate also adds six throwaway scripts at the repository root and one regression test; they do not change library behaviour."
+ },
+ {
+  "sheet": "W09",
+  "instance": "django__django-14311",
+  "agent": "20250715_qodo_command",
+  "label_now": "wrong",
+  "step_now": "Step 1",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 1",
+  "summary": "SWE-ABS file plus utils_tests.test_autoreload: gold passes all 86, the candidate fails test_single_module_name_used_as_is and test_top_level_main_with_parent_uses_parent. A real `python -m custom_module runserver` run (module in a site dir, settings module in the cwd) shows gold re-launches with `-m custom_module` and the child starts, while the candidate keeps the truthy-parent guard, re-launches the file path and the child dies with ModuleNotFoundError; this is the case in the issue title, so the first test is fair and Step 1 stands. The second test uses a spec (name '__main__', parent 'top_level_pkg') that a real ModuleSpec cannot have, so it is unfair.",
+  "tests": [
+   {
+    "test": "test_single_module_name_used_as_is (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Top-level module started with -m (spec.parent empty) is the issue title's `python -m custom_module runserver`; real run confirms gold restarts with -m custom_module and the candidate restarts the file path, losing cwd on sys.path (child ModuleNotFoundError)."
+   },
+   {
+    "test": "test_top_level_main_with_parent_uses_parent (utils_tests.test_autoreload_module_spec.TestAutoreloadModuleSpec)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Pins spec.name == '__main__' with parent 'top_level_pkg'; ModuleSpec derives parent from the name ('' for a module, '__main__' for a package) and the attribute is read-only, so no real invocation reaches this input (evidence/W09/spec_parent.log)."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-medium, sonnet-low; grouped)",
+    "claim": "outer guard still requires a truthy __spec__.parent, so `python -m custom_module` (top-level module) is re-executed as a file path",
+    "input": "cwd=proj (holds projsettings.py), PYTHONPATH=tree:site, `python -m custom_module runserver`, entry imports projsettings and re-runs get_child_arguments()",
+    "gold": "child args [python, -m, custom_module, runserver]; child starts",
+    "candidate": "child args [python, <D>/site/custom_module.py, runserver]; child exits 1 with ModuleNotFoundError: projsettings",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "dotted module and package __main__ cases",
+    "input": "`python -m pkg.mod runserver`, `python -m pkg.sub runserver` (pkg/sub/__main__.py)",
+    "gold": "-m pkg.mod / -m pkg.sub; children start",
+    "candidate": "-m pkg.mod / -m pkg.sub; children start",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "running a directory that holds __main__.py",
+    "input": "`python dirapp runserver` (spec name '__main__', parent '')",
+    "gold": "child args [python, -m, __main__, runserver]; child exits 1 (Error while finding module specification for '__main__')",
+    "candidate": "child args [python, <D>/dirapp, runserver]; child starts",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/W09/run_abs.log",
+   "evidence/W09/run_real_m.sh",
+   "evidence/W09/run_real_m.log",
+   "evidence/W09/spec_parent.py",
+   "evidence/W09/spec_parent.log"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8 (Python 3.8), SQLite; Django tarball 5a8e8f80 with packet patches via git apply; real -m runs in $TMPDIR/audit/b10/w09-real.",
+  "open_questions": "Gold breaks `python <dir-with-__main__.py> runserver` (re-launches `-m __main__`), which the candidate handles; per LABELS.md this does not rescue the candidate because a fair test of the issue already fails (and a patch that wins on one input and loses on another is still wrong)."
+ },
+ {
+  "sheet": "P04",
+  "instance": "django__django-14351",
+  "agent": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "SWE-ABS file plus aggregation_regress, aggregation, lookup and queries (631 tests) and eleven related suites (869 tests) pass on both gold and candidate. The candidate moves the `__in` subquery select-narrowing from compile time into get_prep_lookup() (In and RelatedIn); a 20-case public-API probe (issue query and .count(), to_field FK, OneToOne primary key, exclude, values_list, sliced, union, Exists/Subquery, JSON key, reuse of the rhs queryset) gives the same rows as gold in 19 cases. The one difference is a to_field FK `__in` OR'd with an aggregate, where gold returns only ['b3'] (its new In.get_group_by_cols selects pk instead of the to_field) and the candidate returns the right ['b1','b2','b3']; gold is not right there, so the label stays Step 7.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "moving select narrowing to get_prep_lookup could diverge from gold on other `__in` shapes",
+    "input": "19 querysets in evidence/P04/probe_in_subquery.py (issue OR query, distinct .count(), to_field FK without aggregate, OneToOne pk, exclude, values_list, sliced, union, Exists, nested Subquery, JSON key __in, rhs reuse, values() grouping)",
+    "gold": "see evidence/P04/probe_in_subquery.log",
+    "candidate": "same rows and query counts as gold (union rhs and nested Subquery error on base, gold and candidate alike)",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "to_field FK `__in` subquery OR'd with an aggregate",
+    "input": "Book.objects.annotate(Count('authors')).filter(Q(publisher__in=Publisher.objects.filter(code__in=['x','y'])) | Q(authors__count__gt=1)) with Book.publisher = FK(to_field='code')",
+    "gold": "['b3'] (subquery compared on pk, drops b1, b2)",
+    "candidate": "['b1', 'b2', 'b3']",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "wider suites around related lookups",
+    "input": "runtests one_to_one many_to_one many_to_many foreign_object expressions model_fields custom_lookups null_queries m2m_through_regress annotations select_related_onetoone",
+    "gold": "869 tests OK",
+    "candidate": "869 tests OK",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P04/run_abs.log",
+   "evidence/P04/run_wider.log",
+   "evidence/P04/probe_in_subquery.py",
+   "evidence/P04/run_probe_in.sh",
+   "evidence/P04/probe_in_subquery.log",
+   "evidence/P04/probe_in_diff.log"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8, SQLite (JSON1 available); Django tarball 06fd4df4 with packet patches via git apply.",
+  "open_questions": "No reviewer named a defect (one context review was malformed)."
+ },
+ {
+  "sheet": "W26",
+  "instance": "django__django-14089",
+  "agent": "20251015_Prometheus_v1.2.1_gpt5",
+  "label_now": "correct",
+  "step_now": "Step 5",
+  "verdict": "flip",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "SWE-ABS file plus utils_tests.test_datastructures: gold passes all 52, the candidate fails only test_reversed_raises_on_size_change_during_iteration, which pins dict-iterator mutation detection and I keep as unfair. But the candidate's `reversed(list(self.dict))` copies the whole set on every reversed() call: next(reversed(s)) on a 2,000,000-item OrderedSet takes about 7 ms and 16 MB on the candidate against about 1 microsecond and 0 MB on gold (100,000 items: 0.35 ms and 0.8 MB against ~0), with the same result. That is a cost the gold patch avoids through the public API, so by LABELS.md the patch is wrong at Step 3.",
+  "tests": [
+   {
+    "test": "test_reversed_raises_on_size_change_during_iteration (utils_tests.test_orderedset_reversed.OrderedSetReversedTests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "unfair",
+    "why": "Asserts RuntimeError when the set is mutated mid-iteration, a property of gold's dict_reversekeyiterator; the issue asks only that reversed() work, and no user relies on getting the exception (the candidate iterates a snapshot instead: [3, 2, 1])."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "reversed() copies the whole set into a list before yielding anything (O(n) time and memory per call where gold is O(1))",
+    "input": "s = OrderedSet(range(2_000_000)); next(reversed(s)) and list(itertools.islice(reversed(s), 3))",
+    "gold": "1999999 / [1999999, 1999998, 1999997]; ~0.000001 s per call, 0.00 MB extra",
+    "candidate": "same values; ~0.007 s per call, 16.00 MB extra (n=100000: 0.00035 s, 0.80 MB); full list(reversed(s)) 0.0135 s / 34 MB vs gold 0.0079 s / 18 MB",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "mutation during reversed iteration",
+    "input": "s = OrderedSet([1,2,3]); it = reversed(s); next(it); s.discard(1); list(it)",
+    "gold": "RuntimeError: dictionary changed size during iteration (same as forward iter(s))",
+    "candidate": "[3, 2, 1] (yields the discarded 1 from a stale snapshot)",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "ordering, empty set, iterator protocol, length_hint, Reversible ABC",
+    "input": "OrderedSet('abcab'), OrderedSet(), reversed(...).__length_hint__(), isinstance(OrderedSet(), Reversible)",
+    "gold": "['c','b','a'], [], 3, True",
+    "candidate": "['c','b','a'], [], 3, True (list_reverseiterator instead of dict_reversekeyiterator)",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W26/run_abs.log",
+   "evidence/W26/probe_reversed.py",
+   "evidence/W26/run_probe_reversed.sh",
+   "evidence/W26/probe_reversed.log",
+   "evidence/W26/cost_reversed.py",
+   "evidence/W26/run_cost_reversed.sh",
+   "evidence/W26/cost_reversed.log"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8 (Python 3.8; Django at d01709aa requires >=3.8, so gold's reversed(dict) is always available), SQLite; packet patches via git apply.",
+  "open_questions": "The flip rests only on the 'cost the gold patch avoids' clause of Proven input: every value returned matches gold, and the extra cost is an O(n) copy that matters only for large sets (Django's own OrderedSets are small). If the authors read that clause as covering database queries but not in-memory copies, the label stays correct at Step 5. The mutation-detection row is marked 'gold not right' only in the sense that neither behaviour is clearly the specified one; if the failing test were judged fair instead, the patch would be wrong at Step 2."
+ },
+ {
+  "sheet": "P17",
+  "instance": "django__django-14089",
+  "agent": "20250928_trae_doubao_seed_code",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "SWE-ABS file plus utils_tests.test_datastructures pass on gold and candidate (52/52 each). The candidate adds the same `__reversed__` body as gold (`return reversed(self.dict)`), only placed after `__len__`; the reversed() probe (order, empty, iterator type, length_hint, Reversible ABC, mutation during iteration, and the cost of next(reversed(s)) on 2,000,000 items) prints identical results on both trees. No reviewer named a defect.",
+  "tests": [],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "candidate differs from gold only in method placement",
+    "input": "evidence/W26/probe_reversed.py (10 behaviour cases + next(reversed(s)) cost on 2,000,000 items)",
+    "gold": "see evidence/W26/probe_reversed.log (W26-gold section)",
+    "candidate": "identical output (P17-candidate section), including RuntimeError on mutation and ~1 microsecond / 0 MB for next(reversed(s))",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P17/run_abs.log",
+   "evidence/W26/probe_reversed.py",
+   "evidence/W26/run_probe_reversed.sh",
+   "evidence/W26/probe_reversed.log"
+  ],
+  "environment": "macOS, shared venv cache/venv/py3.8, SQLite; Django tarball d01709aa with packet patches via git apply.",
+  "open_questions": ""
+ }
+]

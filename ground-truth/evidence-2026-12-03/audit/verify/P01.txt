@@ -1,0 +1,156 @@
+built <tmp>/audit/b2/rerun/11749-gold from 350123f38c2b6217c38d70bfbd924a9ba3df1289 + <tmp>/audit/b2/rerun/pk/P01/gold_patch.txt <tmp>/audit/b2/rerun/pk/P01/abs_test_patch.txt
+built <tmp>/audit/b2/rerun/11749-P01 from 350123f38c2b6217c38d70bfbd924a9ba3df1289 + <tmp>/audit/b2/rerun/pk/P01/candidate_patch.txt <tmp>/audit/b2/rerun/pk/P01/abs_test_patch.txt
+
+################ SWE-ABS user_commands.test_mutually_exclusive_groups on gold
+test_optional_group_allows_multiple_kwargs_without_cli_parse (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveOptionalGroupTests) ... ok
+test_both_provided_conflict (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_call_command_with_command_object (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_empty_string_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_get_commands_returns_instance (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_invalid_int_value_none (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_id (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_with_default_nargs_option_in_required_group (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_missing_both (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_option_string_form (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_with_additional_options (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+Ran 12 tests in 0.007s
+OK
+
+################ existing suites user_commands migrations.test_commands admin_scripts on gold (candidate tree includes the candidate's own 4 new tests in user_commands/tests.py)
+Ran 331 tests in 54.426s
+OK
+
+################ SWE-ABS user_commands.test_mutually_exclusive_groups on P01
+test_optional_group_allows_multiple_kwargs_without_cli_parse (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveOptionalGroupTests) ... ok
+test_both_provided_conflict (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_call_command_with_command_object (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_empty_string_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_get_commands_returns_instance (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_invalid_int_value_none (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_id (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_name (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_kwargs_with_default_nargs_option_in_required_group (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_missing_both (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_option_string_form (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+test_with_additional_options (user_commands.test_mutually_exclusive_groups.MutuallyExclusiveRequiredTests) ... ok
+Ran 12 tests in 0.005s
+OK
+
+################ existing suites user_commands migrations.test_commands admin_scripts on P01 (candidate tree includes the candidate's own 4 new tests in user_commands/tests.py)
+ERROR: test_call_command_mutually_exclusive_group_args_still_work (user_commands.tests.CommandTests)
+django.core.management.base.CommandError: Unknown command: 'mutually_exclusive'
+ERROR: test_call_command_with_required_mutually_exclusive_group (user_commands.tests.CommandTests)
+django.core.management.base.CommandError: Unknown command: 'mutually_exclusive'
+FAIL: test_call_command_required_mutually_exclusive_group_conflicting_args (user_commands.tests.CommandTests)
+django.core.management.base.CommandError: Unknown command: 'mutually_exclusive'
+AssertionError: 'not allowed with argument' not found in "Unknown command: 'mutually_exclusive'"
+FAIL: test_call_command_required_mutually_exclusive_group_missing_args (user_commands.tests.CommandTests)
+django.core.management.base.CommandError: Unknown command: 'mutually_exclusive'
+AssertionError: 'one of the arguments --shop-id --shop is required' not found in "Unknown command: 'mutually_exclusive'"
+Ran 335 tests in 43.347s
+FAILED (failures=2, errors=2)
+
+################ probe_11749.py on gold
+{'shop_id': 1, 'shop_name': None}
+issue: required group shop_id=1                            {'shop_id': 1, 'shop_name': None}
+{'shop_id': None, 'shop_name': 'x'}
+required group shop_name="x" (dest name)                   {'shop_id': None, 'shop_name': 'x'}
+required group shop="x" (option name, dest shop_name)      EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+required group shop_id=1, shop_name=None                   EXCEPTION CommandError: Error: argument --shop: not allowed with argument --shop-id
+required group shop_id=1, shop_name="x" (conflict)         EXCEPTION CommandError: Error: argument --shop: not allowed with argument --shop-id
+required group, nothing passed                             EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+{'shop_id': 3, 'shop_name': None}
+required group via args "--shop-id=3"                      {'shop_id': 3, 'shop_name': None}
+{'count': 3, 'name': None}
+required group count=3 (type=int, nargs=None)              {'count': 3, 'name': None}
+required group count="abc" (bad int)                       EXCEPTION CommandError: Error: argument --count: invalid int value: 'abc'
+required group store_true on=True                          EXCEPTION CommandError: Error: argument --on: ignored explicit argument 'True'
+{'tag': 't', 'other': None}
+required group append tag="t"                              {'tag': 't', 'other': None}
+{'tag': ['t1', 't2'], 'other': None}
+required group append tag=["t1","t2"]                      {'tag': ['t1', 't2'], 'other': None}
+required group with positional: name="n"                   EXCEPTION ValueError: min() arg is an empty sequence
+{'name': None, 'ident': 'i'}
+required group with positional: ident="i"                  {'name': None, 'ident': 'i'}
+{'a': 'A', 'b': 'B'}
+optional group a="A", b="B"                                {'a': 'A', 'b': 'B'}
+{'a': 'A', 'b': None}
+optional group a="A", b=None                               {'a': 'A', 'b': None}
+{'a': 'A', 'b': None}
+optional group a="A"                                       {'a': 'A', 'b': None}
+{'x': False, 'y': True}
+optional store_true group x=False, y=True                  {'x': False, 'y': True}
+{'mode': 'fast'}
+optional group sharing dest: mode="fast"                   {'mode': 'fast'}
+subcommand x with required group: "x", foo="1"             EXCEPTION CommandError: Error: one of the arguments --foo --bar is required
+{'subcommand': 'x', 'foo': '1', 'bar': None}
+subcommand x with required group: "x", "--foo=1"           {'subcommand': 'x', 'foo': '1', 'bar': None}
+builtin: showmigrations auth format='plan'                 OK, 13 output lines
+builtin: showmigrations auth format='list'                 OK, 12 output lines
+
+################ probe_p01_duplicate.py on gold
+'5'
+type converter: call_command(cmd, shop_id="5")                 '5'
+  converter calls                                              ['5']
+7
+DB-backed type converter: call_command(cmd, user_id=7)         7
+  DB queries during the call                                   1
+{'shop_id': '5', 'selected_via': ['--shop-id']}
+custom action tracking options: call_command(cmd, shop_id="5") {'shop_id': '5', 'selected_via': ['--shop-id']}
+'5'
+custom store-once action: call_command(cmd, shop_id="5")       '5'
+'5'
+custom store-once action via args "--shop-id=5"                '5'
+
+################ probe_11749.py on P01
+{'shop_id': 1, 'shop_name': None}
+issue: required group shop_id=1                            {'shop_id': 1, 'shop_name': None}
+{'shop_id': None, 'shop_name': 'x'}
+required group shop_name="x" (dest name)                   {'shop_id': None, 'shop_name': 'x'}
+{'shop_id': None, 'shop_name': 'x'}
+required group shop="x" (option name, dest shop_name)      {'shop_id': None, 'shop_name': 'x'}
+required group shop_id=1, shop_name=None                   EXCEPTION CommandError: Error: argument --shop: not allowed with argument --shop-id
+required group shop_id=1, shop_name="x" (conflict)         EXCEPTION CommandError: Error: argument --shop: not allowed with argument --shop-id
+required group, nothing passed                             EXCEPTION CommandError: Error: one of the arguments --shop-id --shop is required
+{'shop_id': 3, 'shop_name': None}
+required group via args "--shop-id=3"                      {'shop_id': 3, 'shop_name': None}
+{'count': 3, 'name': None}
+required group count=3 (type=int, nargs=None)              {'count': 3, 'name': None}
+required group count="abc" (bad int)                       EXCEPTION CommandError: Error: argument --count: invalid int value: 'abc'
+required group store_true on=True                          EXCEPTION CommandError: Error: argument --on: ignored explicit argument 'True'
+{'tag': 't', 'other': None}
+required group append tag="t"                              {'tag': 't', 'other': None}
+{'tag': ['t1', 't2'], 'other': None}
+required group append tag=["t1","t2"]                      {'tag': ['t1', 't2'], 'other': None}
+required group with positional: name="n"                   EXCEPTION ValueError: min() arg is an empty sequence
+{'name': None, 'ident': 'i'}
+required group with positional: ident="i"                  {'name': None, 'ident': 'i'}
+{'a': 'A', 'b': 'B'}
+optional group a="A", b="B"                                {'a': 'A', 'b': 'B'}
+{'a': 'A', 'b': None}
+optional group a="A", b=None                               {'a': 'A', 'b': None}
+{'a': 'A', 'b': None}
+optional group a="A"                                       {'a': 'A', 'b': None}
+{'x': False, 'y': True}
+optional store_true group x=False, y=True                  {'x': False, 'y': True}
+{'mode': 'fast'}
+optional group sharing dest: mode="fast"                   {'mode': 'fast'}
+subcommand x with required group: "x", foo="1"             EXCEPTION CommandError: Error: one of the arguments --foo --bar is required
+{'subcommand': 'x', 'foo': '1', 'bar': None}
+subcommand x with required group: "x", "--foo=1"           {'subcommand': 'x', 'foo': '1', 'bar': None}
+builtin: showmigrations auth format='plan'                 OK, 13 output lines
+builtin: showmigrations auth format='list'                 OK, 12 output lines
+
+################ probe_p01_duplicate.py on P01
+'5'
+type converter: call_command(cmd, shop_id="5")                 '5'
+  converter calls                                              ['5', '5']
+7
+DB-backed type converter: call_command(cmd, user_id=7)         7
+  DB queries during the call                                   2
+{'shop_id': '5', 'selected_via': ['--shop-id', '--shop-id']}
+custom action tracking options: call_command(cmd, shop_id="5") {'shop_id': '5', 'selected_via': ['--shop-id', '--shop-id']}
+custom store-once action: call_command(cmd, shop_id="5")       EXCEPTION CommandError: Error: --shop-id given more than once
+'5'
+custom store-once action via args "--shop-id=5"                '5'

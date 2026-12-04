@@ -1,0 +1,66 @@
+{
+ "sheet": "W04",
+ "instance_id": "django__django-15278",
+ "agent_id": "20250929_Prometheus_v1.2_gpt5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "O6",
+ "regression": "no",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "schema.test_sqlite_add_unique_o2o"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)",
+    "test_add_o2o_nullable_adds_fk_and_unique (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)",
+    "test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)",
+    "test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_add_fk_unique_nullable",
+  "test_add_unique_charfield_nullable_and_enforcement"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

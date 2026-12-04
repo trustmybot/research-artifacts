@@ -1,0 +1,12 @@
+######## base (<tmp>/audit/b4/12663/base)
+IntegerField().get_prep_value(5) x100000: 0.021s
+IntegerField().get_prep_value(5) x400000: 0.083s
+######## gold (<tmp>/audit/b4/12663/gold)
+IntegerField().get_prep_value(5) x100000: 0.021s
+IntegerField().get_prep_value(5) x400000: 0.082s
+######## P12 (<tmp>/audit/b4/12663/cand_P12)
+IntegerField().get_prep_value(5) x100000: 0.021s
+IntegerField().get_prep_value(5) x400000: 0.082s
+######## W39 (<tmp>/audit/b4/12663/cand_W39)
+IntegerField().get_prep_value(5) x100000: 0.049s
+IntegerField().get_prep_value(5) x400000: 0.194s

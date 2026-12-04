@@ -1,0 +1,48 @@
+{
+ "sheet": "P07",
+ "instance_id": "django__django-13028",
+ "agent_id": "20250915_JoyCode",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "queries.test_filterable_rhs"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 4,
+   "failed": [
+    "test_expression_with_filterable_false_disallowed_in_filter (queries.test_filterable_rhs.FilterableRhsTests)",
+    "test_fk_rhs_instance_with_filterable_field_false (queries.test_filterable_rhs.FilterableRhsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 4,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

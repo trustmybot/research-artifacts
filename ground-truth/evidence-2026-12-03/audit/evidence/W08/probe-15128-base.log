@@ -1,0 +1,307 @@
+=== tree 15128-base
+-- issue example
+qs2 | qs1                                                    [2, 2, 2, 2, 3, 5, 6, 7, 7, 7, 7, 8]
+qs1 | qs2                                                    AssertionError: 
+expected union                                               [2, 3, 5, 6, 7, 8]
+qs2 query unchanged after qs1 | qs2                          True
+qs1 & qs2                                                    AssertionError: 
+qs2 & qs1                                                    [2, 5, 7, 7, 7]
+-- pairwise combine sweep (| and &), many shapes with joins, subqueries, OuterRef to joined aliases
+qux_foos | qux_foos -> [2, 5, 7, 8]
+qux_foos & qux_foos -> [2, 5, 7, 8]
+qux_foos | issue_rhs -> AssertionError: 
+qux_foos & issue_rhs -> AssertionError: 
+qux_foos | issue_rhs3 -> AssertionError: 
+qux_foos & issue_rhs3 -> AssertionError: 
+qux_foos | deep_join -> [2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 7, 7, 7, 7, 7, 8]
+qux_foos & deep_join -> [2, 2, 2, 7, 7, 7]
+qux_foos | deep_join2 -> [2, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 8]
+qux_foos & deep_join2 -> [5, 7]
+qux_foos | qux_bazes -> [2, 2, 5, 5, 7, 7, 8, 8]
+qux_foos & qux_bazes -> [2, 5, 7, 8]
+qux_foos | exists_outer_join -> [2, 2, 2, 2, 3, 5, 7, 7, 8]
+qux_foos & exists_outer_join -> [2, 7]
+qux_foos | exists_outer_join2 -> [1, 1, 1, 2, 4, 5, 6, 7, 7, 8]
+qux_foos & exists_outer_join2 -> [2, 5, 7, 8]
+qux_foos | subquery_annot -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+qux_foos & subquery_annot -> [2, 2, 2, 2, 5, 7, 7, 8]
+qux_foos | filtered_rel -> [2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 8]
+qux_foos & filtered_rel -> [2, 2, 2, 7, 7, 8]
+qux_foos | nested_in -> AssertionError: 
+qux_foos & nested_in -> AssertionError: 
+qux_foos | f_expr -> [1, 1, 1, 2, 2, 2, 2, 4, 5, 7, 7, 7, 7, 8]
+qux_foos & f_expr -> [2, 2, 5, 8]
+issue_rhs | qux_foos -> [2, 2, 2, 2, 3, 5, 6, 7, 7, 7, 7, 8]
+issue_rhs & qux_foos -> [2, 5, 7, 7, 7]
+issue_rhs | issue_rhs -> [2, 3, 5, 6, 7, 7, 7]
+issue_rhs & issue_rhs -> [2, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs | issue_rhs3 -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs & issue_rhs3 -> AssertionError: 
+issue_rhs | deep_join -> [2, 2, 2, 2, 3, 3, 3, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs & deep_join -> [2, 2, 2, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs | deep_join2 -> [2, 3, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs & deep_join2 -> [5, 6, 7, 7, 7]
+issue_rhs | qux_bazes -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs & qux_bazes -> [2, 5, 7, 7, 7]
+issue_rhs | exists_outer_join -> [2, 3, 5, 6, 7, 7, 7]
+issue_rhs & exists_outer_join -> [2, 3, 7, 7, 7]
+issue_rhs | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 5, 6, 7, 7, 7, 8]
+issue_rhs & exists_outer_join2 -> [2, 5, 6, 7, 7, 7]
+issue_rhs | subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+issue_rhs & subquery_annot -> [2, 2, 2, 2, 3, 3, 5, 7, 7, 7, 7, 7, 7]
+issue_rhs | filtered_rel -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8] (distinct ids differ from set union [2, 3, 4, 5, 6, 7, 8])
+issue_rhs & filtered_rel -> OperationalError: no such column: T7.baz_id
+issue_rhs | nested_in -> AssertionError: 
+issue_rhs & nested_in -> AssertionError: 
+issue_rhs | f_expr -> [1, 1, 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8]
+issue_rhs & f_expr -> [2, 2, 5]
+issue_rhs3 | qux_foos -> [2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+issue_rhs3 & qux_foos -> [2, 2, 2, 2, 2, 5, 5, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 | issue_rhs -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 & issue_rhs -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs3 | issue_rhs3 -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 & issue_rhs3 -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 | deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 & deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs3 | deep_join2 -> [2, 2, 2, 2, 2, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 & deep_join2 -> [5, 5, 6, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs3 | qux_bazes -> [2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+issue_rhs3 & qux_bazes -> [2, 2, 2, 2, 2, 5, 5, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 | exists_outer_join -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 & exists_outer_join -> [2, 2, 2, 2, 2, 3, 7, 7, 7, 7, 7, 7, 7]
+issue_rhs3 | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+issue_rhs3 & exists_outer_join2 -> [2, 2, 2, 2, 2, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 | subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+issue_rhs3 & subquery_annot -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 5, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+issue_rhs3 | filtered_rel -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8] (distinct ids differ from set union [2, 3, 4, 5, 6, 7, 8])
+issue_rhs3 & filtered_rel -> OperationalError: no such column: T10.baz_id
+issue_rhs3 | nested_in -> AssertionError: 
+issue_rhs3 & nested_in -> AssertionError: 
+issue_rhs3 | f_expr -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+issue_rhs3 & f_expr -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 5, 8]
+deep_join | qux_foos -> [2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 7, 7, 7, 7, 7, 8]
+deep_join & qux_foos -> [2, 2, 2, 7, 7, 7]
+deep_join | issue_rhs -> [2, 2, 2, 2, 3, 3, 3, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+deep_join & issue_rhs -> [2, 2, 2, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+deep_join | issue_rhs3 -> AssertionError: 
+deep_join & issue_rhs3 -> AssertionError: 
+deep_join | deep_join -> [2, 2, 2, 3, 3, 3, 7, 7, 7]
+deep_join & deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+deep_join | deep_join2 -> [2, 2, 2, 3, 3, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+deep_join & deep_join2 -> [7, 7, 7]
+deep_join | qux_bazes -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+deep_join & qux_bazes -> [2, 2, 2, 7, 7, 7]
+deep_join | exists_outer_join -> [2, 2, 2, 2, 3, 3, 3, 3, 7, 7, 7, 7]
+deep_join & exists_outer_join -> [2, 2, 2, 3, 3, 3, 7, 7, 7]
+deep_join | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+deep_join & exists_outer_join2 -> [2, 2, 2, 7, 7, 7]
+deep_join | subquery_annot -> [1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 7, 7, 7, 7, 7, 8]
+deep_join & subquery_annot -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7]
+deep_join | filtered_rel -> [1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 7, 7, 7, 7, 7, 8] (distinct ids differ from set union [2, 3, 4, 7, 8])
+deep_join & filtered_rel -> OperationalError: no such column: T8.baz_id
+deep_join | nested_in -> AssertionError: 
+deep_join & nested_in -> AssertionError: 
+deep_join | f_expr -> [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 7, 7, 7, 7, 7, 7, 8]
+deep_join & f_expr -> [2, 2, 2, 2, 2, 2]
+deep_join2 | qux_foos -> [2, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 8]
+deep_join2 & qux_foos -> [5, 7]
+deep_join2 | issue_rhs -> AssertionError: 
+deep_join2 & issue_rhs -> [5, 6, 7, 7, 7]
+deep_join2 | issue_rhs3 -> AssertionError: 
+deep_join2 & issue_rhs3 -> [5, 5, 6, 7, 7, 7, 7, 7, 7, 7]
+deep_join2 | deep_join -> [2, 2, 2, 3, 3, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+deep_join2 & deep_join -> [7, 7, 7]
+deep_join2 | deep_join2 -> [5, 6, 7]
+deep_join2 & deep_join2 -> [5, 6, 7]
+deep_join2 | qux_bazes -> [2, 5, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+deep_join2 & qux_bazes -> [5, 7]
+deep_join2 | exists_outer_join -> [2, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7]
+deep_join2 & exists_outer_join -> [7]
+deep_join2 | exists_outer_join2 -> [1, 1, 1, 2, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8]
+deep_join2 & exists_outer_join2 -> [5, 6, 7]
+deep_join2 | subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+deep_join2 & subquery_annot -> [5, 7, 7]
+deep_join2 | filtered_rel -> OperationalError: no such column: T10.baz_id
+deep_join2 & filtered_rel -> OperationalError: no such column: T10.baz_id
+deep_join2 | nested_in -> AssertionError: 
+deep_join2 & nested_in -> AssertionError: 
+deep_join2 | f_expr -> [1, 1, 1, 2, 2, 4, 5, 5, 5, 5, 5, 6, 7, 7, 8]
+deep_join2 & f_expr -> [5]
+qux_bazes | qux_foos -> [2, 2, 5, 5, 7, 7, 8, 8]
+qux_bazes & qux_foos -> [2, 5, 7, 8]
+qux_bazes | issue_rhs -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+qux_bazes & issue_rhs -> [2, 5, 7, 7, 7]
+qux_bazes | issue_rhs3 -> AssertionError: 
+qux_bazes & issue_rhs3 -> AssertionError: 
+qux_bazes | deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+qux_bazes & deep_join -> [2, 2, 2, 7, 7, 7]
+qux_bazes | deep_join2 -> [2, 5, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+qux_bazes & deep_join2 -> [5, 7]
+qux_bazes | qux_bazes -> [2, 5, 7, 8]
+qux_bazes & qux_bazes -> [2, 5, 7, 8]
+qux_bazes | exists_outer_join -> [2, 2, 2, 2, 2, 3, 5, 7, 7, 7, 8]
+qux_bazes & exists_outer_join -> [2, 7]
+qux_bazes | exists_outer_join2 -> [1, 1, 1, 2, 2, 4, 5, 5, 6, 7, 7, 7, 8, 8]
+qux_bazes & exists_outer_join2 -> [2, 5, 7, 8]
+qux_bazes | subquery_annot -> [1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 7, 7, 8, 8]
+qux_bazes & subquery_annot -> [2, 2, 2, 2, 5, 7, 7, 8]
+qux_bazes | filtered_rel -> [2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 7, 7, 8, 8]
+qux_bazes & filtered_rel -> [2, 2, 2, 7, 7, 8]
+qux_bazes | nested_in -> AssertionError: 
+qux_bazes & nested_in -> AssertionError: 
+qux_bazes | f_expr -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 4, 5, 5, 7, 7, 7, 7, 8, 8]
+qux_bazes & f_expr -> [2, 2, 5, 8]
+exists_outer_join | qux_foos -> [2, 2, 2, 2, 3, 5, 7, 7, 8]
+exists_outer_join & qux_foos -> [2, 7]
+exists_outer_join | issue_rhs -> [2, 3, 5, 6, 7, 7, 7]
+exists_outer_join & issue_rhs -> AssertionError: 
+exists_outer_join | issue_rhs3 -> [2, 2, 2, 2, 2, 3, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 8]
+exists_outer_join & issue_rhs3 -> AssertionError: 
+exists_outer_join | deep_join -> [2, 2, 2, 2, 3, 3, 3, 3, 7, 7, 7, 7]
+exists_outer_join & deep_join -> [2, 2, 2, 3, 3, 3, 7, 7, 7]
+exists_outer_join | deep_join2 -> [2, 3, 5, 6, 7, 7, 7, 7, 7, 7, 7]
+exists_outer_join & deep_join2 -> [7]
+exists_outer_join | qux_bazes -> [2, 2, 2, 2, 2, 3, 5, 7, 7, 7, 8]
+exists_outer_join & qux_bazes -> [2, 7]
+exists_outer_join | exists_outer_join -> [2, 3, 7]
+exists_outer_join & exists_outer_join -> [2, 3, 7]
+exists_outer_join | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 5, 6, 7, 7, 7, 8]
+exists_outer_join & exists_outer_join2 -> [2, 7]
+exists_outer_join | subquery_annot -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+exists_outer_join & subquery_annot -> [2, 2, 2, 2, 3, 3, 7, 7]
+exists_outer_join | filtered_rel -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8] (distinct ids differ from set union [2, 3, 4, 7, 8])
+exists_outer_join & filtered_rel -> OperationalError: no such column: T5.baz_id
+exists_outer_join | nested_in -> AssertionError: 
+exists_outer_join & nested_in -> AssertionError: 
+exists_outer_join | f_expr -> [1, 1, 1, 2, 2, 3, 4, 5, 7, 7, 8]
+exists_outer_join & f_expr -> [2, 2]
+exists_outer_join2 | qux_foos -> [1, 1, 1, 2, 4, 5, 6, 7, 7, 8]
+exists_outer_join2 & qux_foos -> [2, 5, 7, 8]
+exists_outer_join2 | issue_rhs -> AssertionError: 
+exists_outer_join2 & issue_rhs -> AssertionError: 
+exists_outer_join2 | issue_rhs3 -> AssertionError: 
+exists_outer_join2 & issue_rhs3 -> AssertionError: 
+exists_outer_join2 | deep_join -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+exists_outer_join2 & deep_join -> [2, 2, 2, 7, 7, 7]
+exists_outer_join2 | deep_join2 -> [1, 1, 1, 2, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8]
+exists_outer_join2 & deep_join2 -> [5, 6, 7]
+exists_outer_join2 | qux_bazes -> [1, 1, 1, 2, 2, 4, 5, 5, 6, 7, 7, 7, 8, 8]
+exists_outer_join2 & qux_bazes -> [2, 5, 7, 8]
+exists_outer_join2 | exists_outer_join -> [1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 5, 6, 7, 7, 7, 8]
+exists_outer_join2 & exists_outer_join -> [2, 7]
+exists_outer_join2 | exists_outer_join2 -> [1, 1, 1, 2, 4, 5, 6, 7, 8]
+exists_outer_join2 & exists_outer_join2 -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 5, 6, 7, 8]
+exists_outer_join2 | subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+exists_outer_join2 & subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 5, 7, 7, 8]
+exists_outer_join2 | filtered_rel -> OperationalError: no such column: T5.baz_id
+exists_outer_join2 & filtered_rel -> OperationalError: no such column: T5.baz_id
+exists_outer_join2 | nested_in -> AssertionError: 
+exists_outer_join2 & nested_in -> AssertionError: 
+exists_outer_join2 | f_expr -> [1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 5, 6, 7, 7, 8]
+exists_outer_join2 & f_expr -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 4, 5, 8]
+subquery_annot | qux_foos -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+subquery_annot & qux_foos -> [2, 2, 2, 2, 5, 7, 7, 8]
+subquery_annot | issue_rhs -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+subquery_annot & issue_rhs -> AssertionError: 
+subquery_annot | issue_rhs3 -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+subquery_annot & issue_rhs3 -> AssertionError: 
+subquery_annot | deep_join -> [1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 7, 7, 7, 7, 7, 8]
+subquery_annot & deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7]
+subquery_annot | deep_join2 -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+subquery_annot & deep_join2 -> [5, 7, 7]
+subquery_annot | qux_bazes -> [1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 7, 7, 7, 7, 8, 8]
+subquery_annot & qux_bazes -> [2, 2, 2, 2, 5, 7, 7, 8]
+subquery_annot | exists_outer_join -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+subquery_annot & exists_outer_join -> [2, 2, 2, 2, 3, 3, 7, 7]
+subquery_annot | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+subquery_annot & exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 5, 7, 7, 8]
+subquery_annot | subquery_annot -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+subquery_annot & subquery_annot -> [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 7, 7, 7, 7, 8]
+subquery_annot | filtered_rel -> [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 7, 7, 8]
+subquery_annot & filtered_rel -> OperationalError: no such column: T5.baz_id
+subquery_annot | nested_in -> AssertionError: 
+subquery_annot & nested_in -> AssertionError: 
+subquery_annot | f_expr -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 7, 7, 7, 7, 8]
+subquery_annot & f_expr -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 5, 8]
+filtered_rel | qux_foos -> [2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 8]
+filtered_rel & qux_foos -> [2, 2, 2, 7, 7, 8]
+filtered_rel | issue_rhs -> [2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+filtered_rel & issue_rhs -> AssertionError: 
+filtered_rel | issue_rhs3 -> [2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8]
+filtered_rel & issue_rhs3 -> AssertionError: 
+filtered_rel | deep_join -> [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 7, 7, 7, 7, 7, 8]
+filtered_rel & deep_join -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 7, 7, 7, 7, 7, 7]
+filtered_rel | deep_join2 -> [2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8]
+filtered_rel & deep_join2 -> [7, 7]
+filtered_rel | qux_bazes -> [2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 7, 7, 7, 7, 8, 8]
+filtered_rel & qux_bazes -> [2, 2, 2, 7, 7, 8]
+filtered_rel | exists_outer_join -> [2, 2, 2, 3, 3, 4, 4, 7, 7, 8]
+filtered_rel & exists_outer_join -> [2, 2, 2, 3, 3, 7, 7]
+filtered_rel | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 6, 7, 7, 7, 7, 8]
+filtered_rel & exists_outer_join2 -> [2, 2, 2, 4, 4, 7, 7, 8]
+filtered_rel | subquery_annot -> [2, 2, 2, 3, 3, 4, 4, 7, 7, 8] (distinct ids differ from set union [1, 2, 3, 4, 5, 7, 8])
+filtered_rel & subquery_annot -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 7, 7, 7, 7, 8]
+filtered_rel | filtered_rel -> [2, 2, 2, 3, 3, 4, 4, 7, 7, 8]
+filtered_rel & filtered_rel -> [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 7, 7, 7, 7, 8]
+filtered_rel | nested_in -> AssertionError: 
+filtered_rel & nested_in -> AssertionError: 
+filtered_rel | f_expr -> [2, 2, 2, 3, 3, 4, 4, 4, 4, 7, 7, 7, 7, 8] (distinct ids differ from set union [1, 2, 3, 4, 5, 7, 8])
+filtered_rel & f_expr -> [2, 2, 2, 2, 2, 2, 4, 4, 8]
+nested_in | qux_foos -> AssertionError: 
+nested_in & qux_foos -> AssertionError: 
+nested_in | issue_rhs -> AssertionError: 
+nested_in & issue_rhs -> AssertionError: 
+nested_in | issue_rhs3 -> AssertionError: 
+nested_in & issue_rhs3 -> AssertionError: 
+nested_in | deep_join -> AssertionError: 
+nested_in & deep_join -> AssertionError: 
+nested_in | deep_join2 -> AssertionError: 
+nested_in & deep_join2 -> AssertionError: 
+nested_in | qux_bazes -> AssertionError: 
+nested_in & qux_bazes -> AssertionError: 
+nested_in | exists_outer_join -> AssertionError: 
+nested_in & exists_outer_join -> AssertionError: 
+nested_in | exists_outer_join2 -> AssertionError: 
+nested_in & exists_outer_join2 -> AssertionError: 
+nested_in | subquery_annot -> AssertionError: 
+nested_in & subquery_annot -> AssertionError: 
+nested_in | filtered_rel -> AssertionError: 
+nested_in & filtered_rel -> AssertionError: 
+nested_in | nested_in -> AssertionError: 
+nested_in & nested_in -> AssertionError: 
+nested_in | f_expr -> AssertionError: 
+nested_in & f_expr -> AssertionError: 
+f_expr | qux_foos -> [1, 1, 1, 2, 2, 2, 2, 4, 5, 7, 7, 7, 7, 8]
+f_expr & qux_foos -> [2, 2, 5, 8]
+f_expr | issue_rhs -> AssertionError: 
+f_expr & issue_rhs -> [2, 2, 5]
+f_expr | issue_rhs3 -> AssertionError: 
+f_expr & issue_rhs3 -> AssertionError: 
+f_expr | deep_join -> [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 7, 7, 7, 7, 7, 7, 8]
+f_expr & deep_join -> [2, 2, 2, 2, 2, 2]
+f_expr | deep_join2 -> [1, 1, 1, 2, 2, 4, 5, 5, 5, 5, 5, 6, 7, 7, 8]
+f_expr & deep_join2 -> [5]
+f_expr | qux_bazes -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 4, 5, 5, 7, 7, 7, 7, 8, 8]
+f_expr & qux_bazes -> [2, 2, 5, 8]
+f_expr | exists_outer_join -> [1, 1, 1, 2, 2, 3, 4, 5, 7, 7, 8]
+f_expr & exists_outer_join -> [2, 2]
+f_expr | exists_outer_join2 -> [1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 5, 6, 7, 7, 8]
+f_expr & exists_outer_join2 -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 4, 5, 8]
+f_expr | subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 7, 7, 7, 7, 8]
+f_expr & subquery_annot -> [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 5, 8]
+f_expr | filtered_rel -> [1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 7, 7, 7, 7, 8]
+f_expr & filtered_rel -> OperationalError: no such column: T7.baz_id
+f_expr | nested_in -> AssertionError: 
+f_expr & nested_in -> AssertionError: 
+f_expr | f_expr -> [1, 1, 1, 2, 2, 4, 5, 8]
+f_expr & f_expr -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 5, 8]
+-- three-way and chained combines
+(qs1 | qs2) | deep_join                                      AssertionError: 
+qs1 | (qs2 | deep_join2)                                     AssertionError: 
+deep_join | qs2 | qs1 | issue_rhs3                           AssertionError: 
+(qs1 | qs2) & (deep_join | issue_rhs3)                       AssertionError: 
+Exists((qs1|qs2).filter(pk=OuterRef(pk)))                    AssertionError: 
+-- reviewer defect: direct internal call Query.change_aliases with an overlapping map (not a QuerySet API call)
+aliases before ['w08app_foo', 'w08app_bar', 'w08app_baz', 'w08app_qux_bazes', 'w08app_qux', 'T6', 'T7', 'T8']
+change_map {'T6': 'T7', 'T7': 'T99'}
+change_aliases(overlapping)                                  AssertionError: 

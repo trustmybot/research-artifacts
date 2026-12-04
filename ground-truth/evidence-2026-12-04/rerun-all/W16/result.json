@@ -1,0 +1,59 @@
+{
+ "sheet": "W16",
+ "instance_id": "django__django-12273",
+ "agent_id": "20250902_atlassian-rovo-dev",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "model_inheritance_regress.test_pk_reset_extended"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 3,
+   "failed": [
+    "test_congressman_pk_reset_creates_new_instance_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests)",
+    "test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests)",
+    "test_profile_pk_reset_creates_new_user_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 3,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 3,
+   "failed": [
+    "test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_congressman_pk_set_non_none_keeps_politician_id_consistent"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

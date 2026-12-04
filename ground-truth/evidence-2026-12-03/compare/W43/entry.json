@@ -1,0 +1,23 @@
+{"sheet": "W43", "instance": "django__django-16938", "agent": "20251014_Lingxi_kimi_k2",
+"differences": [
+{"where": "django/core/serializers/python.py and xml_serializer.py Serializer.handle_m2m_field queryset_iterator (both natural-key and pk branches)",
+ "gold": "Keeps the related manager (getattr(obj, field.name)), so the related model's default manager filters still apply; only adds select_related() before only('pk').",
+ "candidate": "Replaces the related manager with the related model's base_manager filtered by pk__in a through-table subquery, so the default manager's filtering (and select_related) is dropped, in both branches.",
+ "kind": "result",
+ "input": "TestTag default manager = select_related('master').exclude(name__startswith='hidden'); Test.tags has 'tag' (pk 1) and 'hidden-tag' (pk 2); serializers.serialize('json', [test]) and with use_natural_foreign_keys=True; same for 'xml'",
+ "base": "json/xml pk branch: FieldError; natural keys: [['tag']] / ['tag']",
+ "gold_outcome": "json pk: [1]; json natural: [['tag']]; xml pk: ['1']; xml natural: ['tag']",
+ "candidate_outcome": "json pk: [1, 2]; json natural: [['tag'], ['hidden-tag']]; xml pk: ['1', '2']; xml natural: ['tag', 'hidden-tag']",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W43/probe.log"]},
+{"where": "same functions, natural-key branch",
+ "gold": "Natural-key query keeps the manager's LEFT OUTER JOIN to testtagmaster (1 query).",
+ "candidate": "Natural-key query has no join (base manager, IN subquery), also 1 query; the gap follows from the difference above rather than a separate change.",
+ "kind": "form", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W43/probe.log"]},
+{"where": "django/core/serializers/python.py, xml_serializer.py imports and duplicated blocks",
+ "gold": "Two one-line changes.",
+ "candidate": "Imports FieldError (unused) in both files and repeats a 17-line block four times; also rewrites the natural-key branch gold leaves alone.",
+ "kind": "scope", "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null, "shown": false, "more_work_by": null, "log_paths": []}
+],
+"summary": "Both stop the FieldError, but the candidate bypasses the related manager and queries the base manager, so serialized M2M values include rows the model's default manager excludes, in both JSON and XML and with or without natural keys. Gold keeps the manager and only neutralises its select_related for the pk-only query."}

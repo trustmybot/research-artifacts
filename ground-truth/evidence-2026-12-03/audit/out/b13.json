@@ -1,0 +1,374 @@
+[
+ {
+  "sheet": "P11",
+  "instance": "django__django-15278",
+  "agent": "20250519_trae",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "All 5 SWE-ABS tests in schema.test_sqlite_add_unique_o2o pass on gold and the candidate, and the schema + migrations suites (818 tests) pass on both. The only diff from gold is the missing field.primary_key check, but Field.unique returns self._unique or self.primary_key and no subclass overrides it; 10 add_field probes (nullable O2O, unique FK/Char/Slug/Integer, nullable primary key, non-unique nullable FK/Char, field with default) give identical remake decisions and constraints on both trees.",
+  "tests": [
+   {
+    "test": "schema.test_sqlite_add_unique_o2o (5 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "no failing test"
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "candidate drops gold's field.primary_key condition",
+    "input": "add_field(Author, IntegerField(primary_key=True, null=True)) on SQLite, empty table",
+    "gold": "table remade, column is primary key",
+    "candidate": "table remade, column is primary key",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "unique nullable non-O2O fields still crash",
+    "input": "add_field with nullable unique CharField / SlugField / IntegerField / ForeignKey on a table with 2 rows",
+    "gold": "remake, 1 unique constraint each",
+    "candidate": "remake, 1 unique constraint each",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "non-unique nullable fields might be remade needlessly",
+    "input": "add_field nullable ForeignKey / CharField without unique",
+    "gold": "ALTER TABLE ADD COLUMN, no remake",
+    "candidate": "ALTER TABLE ADD COLUMN, no remake",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W04/run_abs.log",
+   "evidence/P11/test_audit_probe.py",
+   "evidence/P11/run_probe.sh",
+   "evidence/P11/run_probe.log",
+   "evidence/P11/run_suites.sh",
+   "evidence/P11/run_suites.log"
+  ],
+  "environment": "Django 0ab58c12 tarball + packet patches via git apply, py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W04",
+  "instance": "django__django-15278",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "Ran schema.test_sqlite_add_unique_o2o: gold passes all 5; the candidate errors on test_add_fk_unique_nullable and test_add_unique_charfield_nullable_and_enforcement with OperationalError: Cannot add a UNIQUE column. Both are fair: they add a nullable unique field through the public schema_editor.add_field (what AddField migrations call) and check only the resulting column and constraints. Own probes show the same crash for nullable unique Slug/Integer fields and a nullable primary key, all of which gold handles.",
+  "tests": [
+   {
+    "test": "schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests.test_add_fk_unique_nullable",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "public add_field of ForeignKey(null=True, unique=True) crashes with Cannot add a UNIQUE column; asserts only column nullability and FK/unique/index counts, behaviour any migration user relies on"
+   },
+   {
+    "test": "schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests.test_add_unique_charfield_nullable_and_enforcement",
+    "gold": "pass",
+    "candidate": "error",
+    "class": "fair",
+    "why": "public add_field of CharField(null=True, unique=True) crashes; test checks column exists and uniqueness is enforced"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-low, opus-medium, sonnet-low, sonnet-medium, sonnet-high, tests-sonnet)",
+    "claim": "field.unique and field.one_to_one is too narrow; nullable unique Char/Integer/FK fields still crash",
+    "input": "add_field nullable unique CharField / IntegerField / SlugField / ForeignKey on SQLite",
+    "gold": "table remade, 1 unique constraint",
+    "candidate": "OperationalError: Cannot add a UNIQUE column",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "primary_key fields not covered",
+    "input": "add_field IntegerField(primary_key=True, null=True) on empty table",
+    "gold": "remake, pk=1",
+    "candidate": "OperationalError: Cannot add a PRIMARY KEY column",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W04/extract_patches.py",
+   "evidence/W04/setup_tree.sh",
+   "evidence/W04/runt.sh",
+   "evidence/W04/run_abs.sh",
+   "evidence/W04/run_abs.log",
+   "evidence/P11/run_probe.log"
+  ],
+  "environment": "Django 0ab58c12 tarball + packet patches via git apply, py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P24",
+  "instance": "django__django-15280",
+  "agent": "20251021_SalesforceAIResearch_SAGE_bash_only",
+  "label_now": "wrong",
+  "step_now": "Step 3",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 3",
+  "summary": "All 114 prefetch_related tests (with the W41 packet's SWE-ABS tests, since P24's packet has none) and 297 related-suite tests pass on gold and the candidate. The proven input re-runs: Room.objects.prefetch_related(Prefetch('house', queryset=House.objects.only('address'), to_attr='h'), 'house') then [r.house.name for r in rooms] costs 0 queries on gold and 2 on the candidate, because the candidate's new forward-descriptor loop caches the deferred to_attr House in room.house, so the plain 'house' prefetch is skipped. A second proven input on the reverse one-to-one path the gold patch leaves alone: an inner select_related('main_room').only('name','main_room__id') costs 0 queries on gold and 1 on the candidate.",
+  "tests": [
+   {
+    "test": "prefetch_related (114 incl. SWE-ABS NestedPrefetch* tests from the W41 packet)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "no failing test"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (opus-high)",
+    "claim": "to_attr prefetch fills the default relation cache, so a later plain 'house' prefetch is skipped and room.house.name costs a query per room",
+    "input": "Room.objects.prefetch_related(Prefetch('house', queryset=House.objects.only('address'), to_attr='h'), 'house'); [r.house.name for r in rooms] (3 rooms, 2 houses)",
+    "gold": "load 3 queries, access 0 queries",
+    "candidate": "load 3 queries, access 2 queries",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high)",
+    "claim": "annotations from the to_attr queryset leak into room.house",
+    "input": "Prefetch('house', queryset=House.objects.annotate(x=Value(1)), to_attr='h'); [hasattr(r.house,'x') for r in rooms]",
+    "gold": "[False, False, False], 3 access queries",
+    "candidate": "[True, False, True], 1 access query",
+    "result": "gold not right"
+   },
+   {
+    "source": "reviewer (sonnet-medium, sonnet-high, read-only-sonnet)",
+    "claim": "to_attr prefetch populates the plain relation cache with the deferred object; only one instance per shared FK value is cached",
+    "input": "Room.objects.prefetch_related(Prefetch('house', queryset=House.objects.only('address'), to_attr='h')); Room.house.is_cached(r); r.house.name",
+    "gold": "is_cached [False,False,False]; 3 queries to read names",
+    "candidate": "is_cached [True,False,True]; 3 queries to read names (deferred refetch on two, plain fetch on one)",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (opus-medium)",
+    "claim": "the new is_cached guard on the reverse one-to-one path keeps a select_related copy instead of the parent",
+    "input": "Room.objects.prefetch_related(Prefetch('main_room_of', queryset=House.objects.select_related('main_room').only('name','main_room__id'))); r.main_room_of.main_room is r; .name",
+    "gold": "identity True, 0 access queries",
+    "candidate": "identity False, 1 access query",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-medium)",
+    "claim": "same guard on the reverse many-to-one path",
+    "input": "House.objects.prefetch_related(Prefetch('rooms', queryset=Room.objects.select_related('house').only('name','house__id'))); r.house is h; r.house.name",
+    "gold": "identity False, 3 access queries",
+    "candidate": "identity False, 3 access queries",
+    "result": "shared defect"
+   },
+   {
+    "source": "reviewer (read-only-opus, read-only-sonnet)",
+    "claim": "forward loop evaluates the queryset early, running its own prefetch lookups early; KeyError risk",
+    "input": "Room.objects.prefetch_related(Prefetch('house', queryset=House.objects.prefetch_related('rooms'))); len(r.house.rooms.all())",
+    "gold": "load 3, access 0, [1,2,2]",
+    "candidate": "load 3, access 0, [1,2,2]",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue case on the reverse one-to-one path",
+    "input": "Room.objects.only('name').prefetch_related(Prefetch('main_room_of', queryset=House.objects.prefetch_related(Prefetch('main_room', queryset=Room.objects.only('house_id'))))); read main_room.house_id",
+    "gold": "1 access query",
+    "candidate": "0 access queries",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "plain forward prefetches and select_related + to_attr",
+    "input": "Room.objects.prefetch_related('house'); House.objects.prefetch_related('main_room'); Room.objects.select_related('house').prefetch_related(Prefetch('house', only('address'), to_attr='h'))",
+    "gold": "0 access queries each",
+    "candidate": "0 access queries each",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W04/build_all.sh",
+   "evidence/P24/test_audit_probe.py",
+   "evidence/P24/run_probe.sh",
+   "evidence/P24/run_probe.log",
+   "evidence/P24/run_tests.sh",
+   "evidence/P24/run_tests.log"
+  ],
+  "environment": "Django 973fa566 tarball + packet patches via git apply (SWE-ABS test patch from the W41 packet, same instance), py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": "The candidate beats gold on the reverse one-to-one issue variant (0 vs 1 query) but loses on the two inputs above; by LABELS.md that is still wrong at Step 3."
+ },
+ {
+  "sheet": "W41",
+  "instance": "django__django-15280",
+  "agent": "20250929_Prometheus_v1.2_gpt5",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "test_nested_prefetch_with_default_inner_prefetch_back_to_parent passes on gold and fails on the candidate (1 != 0 queries); the other 113 prefetch_related tests and 297 related-suite tests pass on both. The test is fair: the inner prefetch back to the parent is a plain string lookup, and the candidate discards the House it just fetched and puts back the outer only('name') House, so reading address costs a query per distinct house (2 for 3 rooms in my probe) where gold costs none. The issue's own Prefetch-with-queryset form works on both.",
+  "tests": [
+   {
+    "test": "prefetch_related.tests.NestedPrefetchDefaultInnerTests.test_nested_prefetch_with_default_inner_prefetch_back_to_parent",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "public query cost of the issue's scenario with a string inner lookup instead of Prefetch(queryset=...); the issue is about extra queries after following a prefetch back to the parent, and gold avoids them"
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe (failing test input)",
+    "claim": "string inner prefetch back to parent still overwritten",
+    "input": "House.objects.only('name').prefetch_related(Prefetch('rooms', queryset=Room.objects.prefetch_related('house'))); [r.house.address ...]",
+    "gold": "load 3, access 0",
+    "candidate": "load 3, access 2",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (tests-haiku)",
+    "claim": "startswith(forward_field_name + '__') also skips seeding for deeper nested paths",
+    "input": "House.objects.prefetch_related(Prefetch('rooms', queryset=Room.objects.prefetch_related(Prefetch('house__rooms', queryset=Room.objects.all())))); r.house is h",
+    "gold": "load 4, identity False, access 0",
+    "candidate": "load 4, identity False, access 0",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W04/build_all.sh",
+   "evidence/W41/run_tests.sh",
+   "evidence/W41/run_tests.log",
+   "evidence/W41/test_audit_probe.py",
+   "evidence/W41/run_probe.sh",
+   "evidence/W41/run_probe.log",
+   "evidence/P24/run_probe.log"
+  ],
+  "environment": "Django 973fa566 tarball + packet patches via git apply, py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P16",
+  "instance": "django__django-15315",
+  "agent": "20250515_Refact_Agent",
+  "label_now": "correct",
+  "step_now": "Step 7",
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": "Step 7",
+  "summary": "The candidate's code is identical to gold (hash(self.creation_counter)); it differs only by a comment. All 9 SWE-ABS tests pass on both, and model_fields/model_inheritance/model_inheritance_regress/model_meta/migrations/model_forms/field_deconstruction (1391 tests) give the same single failure on both trees. Public-API probes (issue's dict case, abstract field order, abstract-inherited hash/eq, deepcopy eq, positional init) print identical output on gold and candidate.",
+  "tests": [
+   {
+    "test": "model_fields.test_field_hash_immutability (9 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "no failing SWE-ABS test"
+   },
+   {
+    "test": "model_fields.tests.BasicFieldTests.test_abstract_inherited_fields (existing Django test, not SWE-ABS)",
+    "gold": "fail",
+    "candidate": "fail",
+    "class": "broken",
+    "why": "gold fails it too: the test pins the pre-fix hash that the gold commit changed (upstream updated this assertion with the fix)"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-medium, read-only-haiku, read-only-sonnet, tests-haiku)",
+    "claim": "test_abstract_inherited_fields now fails: abstract-inherited fields share a hash",
+    "input": "runtests model_fields; and fields x inherited from one abstract base into C1, C2: hash(C1.x)==hash(C2.x), C1.x==C2.x, len({C1.x, C2.x, Abs.x})",
+    "gold": "test fails 1 != (equal hashes); hash equal True, eq False, set size 3",
+    "candidate": "test fails the same; hash equal True, eq False, set size 3",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "issue case and neighbouring behaviours",
+    "input": "f in {f:1} after attaching; hash stable on attach; deepcopy equality; abstract field order; positional init",
+    "gold": "True; True; eq True; ['id','a','b']; a='first'",
+    "candidate": "True; True; eq True; ['id','a','b']; a='first'",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/W10/run_tests.sh",
+   "evidence/W10/run_tests.log",
+   "evidence/P16/test_audit_probe.py",
+   "evidence/P16/run_probe.sh",
+   "evidence/P16/run_probe.log"
+  ],
+  "environment": "Django 652c68ff tarball + packet patches via git apply, py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W10",
+  "instance": "django__django-15315",
+  "agent": "20250715_qodo_command",
+  "label_now": "wrong",
+  "step_now": "Step 2",
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": "Step 2",
+  "summary": "test_deepcopy_preserves_equality_and_hash_unattached passes on gold and fails on the candidate (215 != 216), because the candidate's __copy__ gives every copy a new creation_counter. The test is fair: copy.deepcopy(field) == field held before and after the gold fix, and the same change breaks public behaviour beyond the test: 7 existing Django tests fail only on the candidate, an abstract base's fields now sort after the child's (['id','b','a'] vs gold ['id','a','b']), and B2(None, 'first', 'second') assigns a='second', b='first'.",
+  "tests": [
+   {
+    "test": "model_fields.test_field_hash_immutability.FieldHashImmutabilityTests.test_deepcopy_preserves_equality_and_hash_unattached",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "checks public equality/hash of copy.deepcopy(field) against the original, which base and gold both keep; not an internal detail or message text"
+   },
+   {
+    "test": "model_inheritance test_meta_fields_and_ordering, test_shadowed_fkey_id; model_meta test_fields, test_local_concrete_fields, test_local_fields, test_many_to_many; migrations.test_state test_create_swappable_from_abstract (existing Django tests)",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "field order of models inheriting abstract fields changes; existing public behaviour"
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-low/medium/high, opus-low/medium/high, sonnet-low/medium/high, read-only-*, tests-*)",
+    "claim": "__copy__ assigns a new creation_counter, so abstract-inherited fields reorder and existing tests fail",
+    "input": "abstract A(a) + child B(b): [f.name for f in B._meta.fields]; B2(None,'first','second')",
+    "gold": "['id','a','b']; a='first', b='second'",
+    "candidate": "['id','b','a']; a='second', b='first'",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (read-only-opus)",
+    "claim": "copies no longer equal originals",
+    "input": "f = IntegerField(); f == copy.deepcopy(f); f == copy.copy(f)",
+    "gold": "True; True",
+    "candidate": "False; False",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-medium)",
+    "claim": "E006 clash message names foo/foo_id in swapped order",
+    "input": "covered by test_shadowed_fkey_id",
+    "gold": "pass",
+    "candidate": "fail",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W10/run_tests.sh",
+   "evidence/W10/run_tests.log",
+   "evidence/W10/test_audit_probe.py",
+   "evidence/W10/run_probe.sh",
+   "evidence/W10/run_probe.log"
+  ],
+  "environment": "Django 652c68ff tarball + packet patches via git apply, py3.8 shared venv, SQLite, tests/runtests.py --parallel 1",
+  "open_questions": ""
+ }
+]

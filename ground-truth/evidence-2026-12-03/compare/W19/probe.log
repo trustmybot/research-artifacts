@@ -1,0 +1,15 @@
+===== W19 base
+1 same model same name -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index idx_a from Pony']
+2 different model same name -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index idx_a from Rider']
+3 same model, name case differs -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index IDX_A from Pony']
+4 model name case differs -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index idx_a from pony']
+===== W19 gold
+1 same model same name -> []
+2 different model same name -> []
+3 same model, name case differs -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index IDX_A from Pony']
+4 model name case differs -> []
+===== W19 cand
+1 same model same name -> []
+2 different model same name -> ['Create index idx_a on field(s) weight of model Pony', 'Remove index idx_a from Rider']
+3 same model, name case differs -> []
+4 model name case differs -> []

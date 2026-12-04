@@ -1,0 +1,12 @@
+=== tree <tmp>/audit/b13/15315/base
+hash stable -> False | f in d -> False | has model -> True
+same object -> True
+=== tree <tmp>/audit/b13/15315/gold
+hash stable -> True | f in d -> True | has model -> True
+same object -> True
+=== tree <tmp>/audit/b13/15315/cand_P16
+hash stable -> True | f in d -> True | has model -> True
+same object -> True
+=== tree <tmp>/audit/b13/15315/cand_W10
+hash stable -> True | f in d -> True | has model -> True
+same object -> True

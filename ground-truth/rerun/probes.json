@@ -1,0 +1,10 @@
+{
+ "overrides": {
+  "W12": {"regression_shown_by": "an input on a MySQL server"},
+  "W24": {"python": "3.7"},
+  "W28": {"regression_shown_by": "Django's own tests"},
+  "W36": {"regression_shown_by": "an input"},
+  "W52": {"python": "3.8"}
+ },
+ "probes": {}
+}

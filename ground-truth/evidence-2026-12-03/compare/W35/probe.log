@@ -1,0 +1,18 @@
+== base (<scratch>/compare/W35/basetree)
+eq across models: True | set size: 1
+sorted([Alpha(zzz), Zeta(aaa)]) -> ['Alpha', 'Zeta']
+sorted([apple, Banana]) same app -> ['apple', 'Banana']
+Zeta<Alpha: False Alpha<Zeta: False
+hash() x200000 seconds: 0.017
+== gold (<tmp>/audit/b7/13401-gold)
+eq across models: False | set size: 2
+sorted([Alpha(zzz), Zeta(aaa)]) -> ['Zeta', 'Alpha']
+sorted([apple, Banana]) same app -> ['apple', 'Banana']
+Zeta<Alpha: True Alpha<Zeta: False
+hash() x200000 seconds: 0.042
+== W35 (<tmp>/audit/b7/13401-W35)
+eq across models: False | set size: 2
+sorted([Alpha(zzz), Zeta(aaa)]) -> ['Alpha', 'Zeta']
+sorted([apple, Banana]) same app -> ['Banana', 'apple']
+Zeta<Alpha: False Alpha<Zeta: True
+hash() x200000 seconds: 0.027

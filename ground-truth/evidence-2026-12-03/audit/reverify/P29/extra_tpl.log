@@ -1,0 +1,14 @@
+=== tree 11206-gold
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=1e-250  -> '0&00'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=1e-250  -> '1e-250'
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=0.5     -> '0&50'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=0.5     -> '0.5'
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=1.25    -> '1&25'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=1.25    -> '1.25'
+=== tree 11206-P29
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=1e-250  -> '0&00'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=1e-250  -> '1e-250'
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=0.5     -> '0&50'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=0.5     -> '0.5'
+DECIMAL_SEPARATOR="&" {{ v|floatformat:2 }}                    v=1.25    -> '1&25'
+DECIMAL_SEPARATOR="&" {% load l10n %}{{ v|localize }}          v=1.25    -> '1.25'

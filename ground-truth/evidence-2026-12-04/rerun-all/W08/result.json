@@ -1,0 +1,55 @@
+{
+ "sheet": "W08",
+ "instance_id": "django__django-15128",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "queries.test_conflicting_aliases_during_combine"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_change_aliases_asserts_on_overlapping_mappings (queries.test_conflicting_aliases_during_combine.ConflictingAliasesDuringCombineTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_change_aliases_asserts_on_overlapping_mappings (queries.test_conflicting_aliases_during_combine.ConflictingAliasesDuringCombineTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_change_aliases_asserts_on_overlapping_mappings"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

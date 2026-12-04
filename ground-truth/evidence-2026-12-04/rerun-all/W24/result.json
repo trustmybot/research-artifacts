@@ -1,0 +1,62 @@
+{
+ "sheet": "W24",
+ "instance_id": "django__django-7530",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "1.11",
+ "python": "py3.7",
+ "test_labels": [
+  "migrations.test_commands_router_consistency"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "ok",
+   "ran": 2,
+   "failed": []
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 2,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 2,
+   "failed": [
+    "test_makemigrations_consistency_checks_respect_routers_and_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)",
+    "test_single_app_allow_migrate_called_with_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_makemigrations_consistency_checks_respect_routers_and_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)",
+   "doc": "The history consistency checks in makemigrations respect settings.DATABASE_ROUTERS",
+   "base": "pass"
+  },
+  {
+   "test": "test_single_app_allow_migrate_called_with_valid_pairs (migrations.test_commands_router_consistency.MakemigrationsRouterConsistencyTests)",
+   "doc": "For a single app, allow_migrate() should be called only with that app's models.",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_makemigrations_consistency_checks_respect_routers_and_valid_pairs",
+  "test_single_app_allow_migrate_called_with_valid_pairs"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

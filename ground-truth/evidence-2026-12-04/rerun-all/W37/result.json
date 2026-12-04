@@ -1,0 +1,71 @@
+{
+ "sheet": "W37",
+ "instance_id": "django__django-13343",
+ "agent_id": "20250929_Prometheus_v1.2_gpt5",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "O5",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "file_storage.test_callable_storage_deconstruction_ext"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 11,
+   "failed": [
+    "test_deconstruct_idempotent_for_class_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_deconstruct_idempotent_for_function_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_deconstruct_storage_callable_class (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_deconstruct_storage_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_deconstruct_with_inline_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_deconstruct_with_non_default_storage_includes_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_imagefield_deconstruct_idempotent_with_callable_storage (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests)",
+    "test_imagefield_deconstruct_preserves_callable_storage_and_width_height (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 11,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 11,
+   "failed": [
+    "test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+    "test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_deconstruct_with_default_storage_callable_omits_storage_kwarg",
+  "test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

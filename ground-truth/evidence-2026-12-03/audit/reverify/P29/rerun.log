@@ -1,0 +1,300 @@
+### tree=11206-gold labels=utils_tests.test_numberformat utils_tests.test_numberformat_small_decimals
+test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_decimal_subclass (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_float_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_string (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_large_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_cutoff_boundary_equal_not_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_decimal_pos_zero_behavior (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_large_positive_with_decimal_pos_still_scientific (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_scientific_notation_without_decimal_pos_unchanged (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+Testing against Django installed in '<tmp>/audit/b1/trees/11206-gold/django'
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11206-P29 labels=utils_tests.test_numberformat utils_tests.test_numberformat_small_decimals
+test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_decimal_subclass (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_float_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_string (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_large_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_cutoff_boundary_equal_not_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_decimal_pos_zero_behavior (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_large_positive_with_decimal_pos_still_scientific (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_scientific_notation_without_decimal_pos_unchanged (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+Testing against Django installed in '<tmp>/audit/b1/trees/11206-P29/django'
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=0
+### tree=11206-base labels=utils_tests.test_numberformat utils_tests.test_numberformat_small_decimals
+test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat) ... test_decimal_subclass (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_float_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_string (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_large_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_cutoff_boundary_equal_not_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_decimal_pos_zero_behavior (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... test_large_positive_with_decimal_pos_still_scientific (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_scientific_notation_without_decimal_pos_unchanged (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... ok
+test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) ... 
+======================================================================
+FAIL: test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat) (value='0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat.py", line 101, in test_decimal_numbers
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected_value)
+AssertionError: '1.234e-300' != '0.000'
+- 1.234e-300
++ 0.000
+
+
+======================================================================
+FAIL: test_decimal_pos_zero_behavior (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='-1e-5', decimal_pos=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 52, in test_decimal_pos_zero_behavior
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '-0' != '0'
+- -0
+? -
++ 0
+
+
+======================================================================
+FAIL: test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='-9.99e-4', decimal_pos=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 41, in test_just_below_cutoff_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '-0.000' != '0.000'
+- -0.000
+? -
++ 0.000
+
+
+======================================================================
+FAIL: test_just_below_cutoff_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='-9.99e-3', decimal_pos=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 41, in test_just_below_cutoff_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '-0.00' != '0.00'
+- -0.00
+? -
++ 0.00
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='1e-200', decimal_pos=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '1.00e-200' != '0.00'
+- 1.00e-200
++ 0.00
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='9e-200', decimal_pos=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '9.00e-200' != '0.00'
+- 9.00e-200
++ 0.00
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='1e-300', decimal_pos=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '1.000e-300' != '0.000'
+- 1.000e-300
++ 0.000
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001234', decimal_pos=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '1.234e-300' != '0.000'
+- 1.234e-300
++ 0.000
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='-1e-300', decimal_pos=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '-1.000e-300' != '0.000'
+- -1.000e-300
++ 0.000
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='-9e-200', decimal_pos=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '-9.00e-200' != '0.00'
+- -9.00e-200
++ 0.00
+
+
+======================================================================
+FAIL: test_tiny_decimals_with_decimal_pos_zeroed (utils_tests.test_numberformat_small_decimals.NumberFormatSmallDecimalsTests) (value='5e-301', decimal_pos=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b1/trees/11206-base/tests/utils_tests/test_numberformat_small_decimals.py", line 19, in test_tiny_decimals_with_decimal_pos_zeroed
+    self.assertEqual(nformat(Decimal(value), '.', decimal_pos), expected)
+AssertionError: '5.000e-301' != '0.000'
+- 5.000e-301
++ 0.000
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+FAILED (failures=11)
+Testing against Django installed in '<tmp>/audit/b1/trees/11206-base/django'
+Importing application utils_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+### exit=1
+=== tree 11206-gold
+nformat(Decimal('1e-200'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('-1e-200'), ".", 2)                          -> '0.00' (str)
+nformat(Decimal('1e-199'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('0.001'), ".", 2)                            -> '0.00' (str)
+nformat(Decimal('-0.001'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('0.01'), ".", 2)                             -> '0.01' (str)
+nformat(Decimal('0.009'), ".", 2)                            -> '0.00' (str)
+nformat(Decimal('0.5'), ".", 0)                              -> '0' (str)
+nformat(Decimal('-0.5'), ".", 0)                             -> '-0' (str)
+nformat(Decimal('0.09'), ".", 0)                             -> '0' (str)
+nformat(Decimal('-0.09'), ".", 0)                            -> '0' (str)
+nformat(Decimal('0.99'), ".", 0)                             -> '0' (str)
+nformat(Decimal('5'), ".", -1)                               -> '5' (str)
+nformat(Decimal('0'), ".", 2)                                -> '0.00' (str)
+nformat(Decimal('-0'), ".", 2)                               -> '0.00' (str)
+nformat(Decimal('-0.000'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('0E-500'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('1e-300'), ".", 300)                         -> '1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-300' (str)
+nformat(Decimal('1e-301'), ".", 300)                         -> '0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000' (str)
+nformat(Decimal('NaN'), ".", 2)                              -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+nformat(Decimal('Infinity'), ".", 2)                         -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('-Infinity'), ".", 2)                        -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('sNaN'), ".", 2)                             -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+nformat(Decimal('NaN'), ".", None)                           -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('1e-5'), ".", 4)                             -> '0.0000' (str)
+nformat(Decimal('1.5e-5'), ".", 5)                           -> '0.00001' (str)
+nformat(Decimal("1e-200"), ",", 2, grouping=3, thousand_sep=".", force_grouping=True) -> '0,00' (str)
+nformat(Decimal("-1e-200"), ",", 3, grouping=(3,2,0), thousand_sep=" ", force_grouping=True) -> '0,000' (str)
+formats.number_format(Decimal("1e-200"), 2)                  -> '0.00' (str)
+formats.number_format(Decimal("NaN"), 2)                     -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+formats.number_format(Decimal("-1e-200"), 2, use_l10n=True)  -> '0.00' (str)
+floatformat(Decimal('1e-200'), 2)                            -> '0.00' (SafeString)
+floatformat(Decimal('-1e-200'), 2)                           -> '-0.00' (SafeString)
+floatformat(Decimal('1e-200'), -2)                           -> '0.00' (SafeString)
+floatformat(Decimal('NaN'), 2)                               -> "Decimal('NaN')" (str)
+floatformat(Decimal('0.0001'), 3)                            -> '0.000' (SafeString)
+=== tree 11206-P29
+nformat(Decimal('1e-200'), ".", 2)                           -> '0.00' (SafeString)
+nformat(Decimal('-1e-200'), ".", 2)                          -> '0.00' (SafeString)
+nformat(Decimal('1e-199'), ".", 2)                           -> '0.00' (SafeString)
+nformat(Decimal('0.001'), ".", 2)                            -> '0.00' (SafeString)
+nformat(Decimal('-0.001'), ".", 2)                           -> '0.00' (SafeString)
+nformat(Decimal('0.01'), ".", 2)                             -> '0.01' (str)
+nformat(Decimal('0.009'), ".", 2)                            -> '0.00' (SafeString)
+nformat(Decimal('0.5'), ".", 0)                              -> '0' (SafeString)
+nformat(Decimal('-0.5'), ".", 0)                             -> '0' (SafeString)
+nformat(Decimal('0.09'), ".", 0)                             -> '0' (SafeString)
+nformat(Decimal('-0.09'), ".", 0)                            -> '0' (SafeString)
+nformat(Decimal('0.99'), ".", 0)                             -> '0' (SafeString)
+nformat(Decimal('5'), ".", -1)                               -> '0' (SafeString)
+nformat(Decimal('0'), ".", 2)                                -> '0.00' (SafeString)
+nformat(Decimal('-0'), ".", 2)                               -> '0.00' (SafeString)
+nformat(Decimal('-0.000'), ".", 2)                           -> '0.00' (SafeString)
+nformat(Decimal('0E-500'), ".", 2)                           -> '0.00' (SafeString)
+nformat(Decimal('1e-300'), ".", 300)                         -> '1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-300' (str)
+nformat(Decimal('1e-301'), ".", 300)                         -> '0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000' (SafeString)
+nformat(Decimal('NaN'), ".", 2)                              -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+nformat(Decimal('Infinity'), ".", 2)                         -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('-Infinity'), ".", 2)                        -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('sNaN'), ".", 2)                             -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+nformat(Decimal('NaN'), ".", None)                           -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('1e-5'), ".", 4)                             -> '0.0000' (SafeString)
+nformat(Decimal('1.5e-5'), ".", 5)                           -> '0.00001' (str)
+nformat(Decimal("1e-200"), ",", 2, grouping=3, thousand_sep=".", force_grouping=True) -> '0,00' (SafeString)
+nformat(Decimal("-1e-200"), ",", 3, grouping=(3,2,0), thousand_sep=" ", force_grouping=True) -> '0,000' (SafeString)
+formats.number_format(Decimal("1e-200"), 2)                  -> '0.00' (SafeString)
+formats.number_format(Decimal("NaN"), 2)                     -> EXC InvalidOperation: [<class 'decimal.InvalidOperation'>]
+formats.number_format(Decimal("-1e-200"), 2, use_l10n=True)  -> '0.00' (SafeString)
+floatformat(Decimal('1e-200'), 2)                            -> '0.00' (SafeString)
+floatformat(Decimal('-1e-200'), 2)                           -> '-0.00' (SafeString)
+floatformat(Decimal('1e-200'), -2)                           -> '0.00' (SafeString)
+floatformat(Decimal('NaN'), 2)                               -> "Decimal('NaN')" (str)
+floatformat(Decimal('0.0001'), 3)                            -> '0.000' (SafeString)
+=== tree 11206-base
+nformat(Decimal('1e-200'), ".", 2)                           -> '1.00e-200' (str)
+nformat(Decimal('-1e-200'), ".", 2)                          -> '-1.00e-200' (str)
+nformat(Decimal('1e-199'), ".", 2)                           -> '0.00' (str)
+nformat(Decimal('0.001'), ".", 2)                            -> '0.00' (str)
+nformat(Decimal('-0.001'), ".", 2)                           -> '-0.00' (str)
+nformat(Decimal('0.01'), ".", 2)                             -> '0.01' (str)
+nformat(Decimal('0.009'), ".", 2)                            -> '0.00' (str)
+nformat(Decimal('0.5'), ".", 0)                              -> '0' (str)
+nformat(Decimal('-0.5'), ".", 0)                             -> '-0' (str)
+nformat(Decimal('0.09'), ".", 0)                             -> '0' (str)
+nformat(Decimal('-0.09'), ".", 0)                            -> '-0' (str)
+nformat(Decimal('0.99'), ".", 0)                             -> '0' (str)
+nformat(Decimal('5'), ".", -1)                               -> '5' (str)
+nformat(Decimal('0'), ".", 2)                                -> '0.00' (str)
+nformat(Decimal('-0'), ".", 2)                               -> '-0.00' (str)
+nformat(Decimal('-0.000'), ".", 2)                           -> '-0.00' (str)
+nformat(Decimal('0E-500'), ".", 2)                           -> '0.00e-500' (str)
+nformat(Decimal('1e-300'), ".", 300)                         -> '1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-300' (str)
+nformat(Decimal('1e-301'), ".", 300)                         -> '1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-301' (str)
+nformat(Decimal('NaN'), ".", 2)                              -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('Infinity'), ".", 2)                         -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('-Infinity'), ".", 2)                        -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('sNaN'), ".", 2)                             -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('NaN'), ".", None)                           -> EXC TypeError: bad operand type for abs(): 'str'
+nformat(Decimal('1e-5'), ".", 4)                             -> '0.0000' (str)
+nformat(Decimal('1.5e-5'), ".", 5)                           -> '0.00001' (str)
+nformat(Decimal("1e-200"), ",", 2, grouping=3, thousand_sep=".", force_grouping=True) -> '1,00e-200' (str)
+nformat(Decimal("-1e-200"), ",", 3, grouping=(3,2,0), thousand_sep=" ", force_grouping=True) -> '-1,000e-200' (str)
+formats.number_format(Decimal("1e-200"), 2)                  -> '1.00e-200' (str)
+formats.number_format(Decimal("NaN"), 2)                     -> EXC TypeError: bad operand type for abs(): 'str'
+formats.number_format(Decimal("-1e-200"), 2, use_l10n=True)  -> '-1.00e-200' (str)
+floatformat(Decimal('1e-200'), 2)                            -> '0.00' (SafeString)
+floatformat(Decimal('-1e-200'), 2)                           -> '-0.00' (SafeString)
+floatformat(Decimal('1e-200'), -2)                           -> '0.00' (SafeString)
+floatformat(Decimal('NaN'), 2)                               -> "Decimal('NaN')" (str)
+floatformat(Decimal('0.0001'), 3)                            -> '0.000' (SafeString)

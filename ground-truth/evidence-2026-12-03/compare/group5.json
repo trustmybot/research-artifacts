@@ -1,0 +1,402 @@
+[
+  {
+    "sheet": "P03",
+    "instance": "django__django-14999",
+    "agent": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+    "differences": [
+      {
+        "where": "django/db/migrations/operations/models.py RenameModel.database_forwards",
+        "gold": "Stores old/new db_table in locals, returns early when they are equal, and passes the locals to alter_db_table.",
+        "candidate": "Returns early on the same equality test written inline, keeps the original alter_db_table call; adds a different comment.",
+        "kind": "form",
+        "input": "Migration.apply of RenameModel('Foo','Bar') where Foo has db_table='foo_table' and Ref has an FK to Foo (same probe also run with hand-built states differing only in db_table letter case)",
+        "base": "10 queries, app_ref rebuilt; case-only states: 10 queries",
+        "gold_outcome": "5 queries (no table rebuild); case-only states: 10 queries, app_ref rebuilt referencing \"casetbl\"",
+        "candidate_outcome": "identical to gold in both inputs",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P03/probe.log"]
+      }
+    ],
+    "summary": "The candidate's early return uses exactly gold's condition (old db_table == new db_table) and sits at the same point, so every input behaves the same. The only differences are local-variable naming and the comment; no result or work difference."
+  },
+  {
+    "sheet": "W02",
+    "instance": "django__django-14999",
+    "agent": "20250710_bloop",
+    "differences": [
+      {
+        "where": "django/db/migrations/operations/models.py RenameModel.database_forwards",
+        "gold": "Returns early only when old and new db_table are exactly equal; otherwise it still alters related fields and M2M tables.",
+        "candidate": "Also returns early when the backend ignores table-name case (SQLite, Oracle, MySQL on case-insensitive FS) and the names are equal after lower(), skipping the related-field and M2M alterations.",
+        "kind": "result",
+        "input": "RenameModel('Foo','Bar').database_forwards with hand-built ProjectStates: Foo(db_table='CaseTbl') -> Bar(db_table='casetbl'), Ref.foo FK retargeted Foo->Bar, on SQLite. Not reachable through Migration.apply/autodetector, since RenameModel.state_forwards keeps db_table unchanged.",
+        "base": "10 queries; app_ref rebuilt, FK REFERENCES \"casetbl\"",
+        "gold_outcome": "10 queries; app_ref rebuilt, FK REFERENCES \"casetbl\"",
+        "candidate_outcome": "5 queries (no DDL); app_ref FK still REFERENCES \"CaseTbl\"",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/W02/probe.log"]
+      },
+      {
+        "where": "repository root",
+        "gold": "Touches only operations/models.py.",
+        "candidate": "Adds SOLUTION_SUMMARY.md and eight ad-hoc test/demo scripts at the repo root.",
+        "kind": "scope",
+        "input": "",
+        "base": "",
+        "gold_outcome": "",
+        "candidate_outcome": "",
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "For the issue input (explicit db_table kept across a rename) the candidate matches gold: 5 queries, no rebuild. It additionally treats case-only db_table differences as a no-op, which changes the FK DDL (references 'CaseTbl' instead of 'casetbl') and skips a table rebuild, but only with hand-built states not produced by migrations; it also adds stray root files."
+  },
+  {
+    "sheet": "W08",
+    "instance": "django__django-15128",
+    "agent": "20250928_trae_doubao_seed_code",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.combine / Query.bump_prefix",
+        "gold": "Before merging, calls rhs.bump_prefix(self, exclude={initial_alias}), relabelling the rhs query's aliases in place (rhs is the other QuerySet's own query object) so the change_map can never chain.",
+        "candidate": "Leaves combine untouched, so the rhs query is not modified.",
+        "kind": "result",
+        "input": "Issue models; qs1 = qux.foos.all(); qs2 = Foo.objects.filter(Q(bars__baz__in=qux.bazes.all()) | Q(other_bars__baz__in=qux.bazes.all())); qs1 | qs2; then inspect qs2.query",
+        "base": "qs1|qs2 raises AssertionError; qs2 unchanged (aliases cmpapp_foo, cmpapp_bar, cmpapp_baz, T4, T5)",
+        "gold_outcome": "qs1|qs2 -> ids [1,2,3]; qs2.query mutated: aliases ['cmpapp_foo','V1','V2','V3','V4'], prefix 'V', str(qs2.query) changed (qs2 rows still [1,2,3])",
+        "candidate_outcome": "qs1|qs2 -> ids [1,2,3], same SQL as gold; qs2.query untouched (prefix 'T', SQL unchanged)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W08/probe.log"]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.combine",
+        "gold": "Runs an extra change_aliases pass over the whole rhs query (bump_prefix) on every combine where prefixes match, including qs2|qs1 which worked before.",
+        "candidate": "No extra relabel pass.",
+        "kind": "work",
+        "input": "Same querysets; count Query.change_aliases calls while building qs2|qs1 and qs1|qs2",
+        "base": "qs2|qs1: 0 calls; qs1|qs2: AssertionError",
+        "gold_outcome": "qs2|qs1: 1 call; qs1|qs2: 5 calls",
+        "candidate_outcome": "qs2|qs1: 0 calls; qs1|qs2: 2 calls",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/W08/probe.log"]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.change_aliases",
+        "gold": "Keeps the assert that change_map keys and values are disjoint.",
+        "candidate": "Removes the assert and splits the alias_map update into a precompute pass and an apply pass; with overlapping keys present in alias_map, alias_refcount would still be copied from an already-overwritten entry and the just-written entry deleted.",
+        "kind": "result",
+        "input": "No public-API input found that calls change_aliases with overlapping keys that are also in the query's own alias_map (subqueries are bumped to U-prefixed aliases first).",
+        "base": "",
+        "gold_outcome": "",
+        "candidate_outcome": "",
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate fixes the issue by deleting the assertion; the issue query returns the same rows and the same SQL as gold. Gold additionally relabels (mutates) the rhs query in place and does extra change_aliases passes; the candidate's removed safety check has a latent alias_map/refcount bug for overlapping in-query maps that I could not reach via the public API."
+  },
+  {
+    "sheet": "W20",
+    "instance": "django__django-15161",
+    "agent": "20250515_Refact_Agent",
+    "differences": [
+      {
+        "where": "django/db/models/expressions.py CombinedExpression, DurationExpression, TemporalSubtraction, ResolvedOuterRef, RawSQL, Star, Col, Ref, OrderByList",
+        "gold": "Leaves these classes without a path, so deconstruct() returns 'django.db.models.expressions.<Name>'.",
+        "candidate": "Decorates them with path='django.db.models.<Name>', but django.db.models does not export them, so deconstruct() raises ValueError 'Could not find object <Name> in django.db.models'.",
+        "kind": "result",
+        "input": "MigrationWriter.serialize(F('a') + 1); also models.Index(F('a') + 1, name='idx'), CheckConstraint(check=Q(a__gt=F('b') + 1), name='c'), RawSQL('1', []), Star(), Ref('x', Value(1)), OrderByList(F('a')) (what makemigrations does for such indexes/constraints)",
+        "base": "django.db.models.expressions.CombinedExpression(models.F('a'), '+', django.db.models.expressions.Value(1))",
+        "gold_outcome": "django.db.models.expressions.CombinedExpression(models.F('a'), '+', models.Value(1)); Index/CheckConstraint serialize fine",
+        "candidate_outcome": "ValueError: Could not find object CombinedExpression in django.db.models. (same for Index, CheckConstraint, RawSQL, Star, Ref, OrderByList)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W20/probe.log"]
+      },
+      {
+        "where": "django/db/models/expressions.py Expression, OuterRef, ExpressionList, Subquery, Exists, Window, WindowFrame, RowRange, ValueRange",
+        "gold": "Leaves them undecorated (path stays django.db.models.expressions.<Name>).",
+        "candidate": "Gives them the shorter exported path django.db.models.<Name>.",
+        "kind": "result",
+        "input": "MigrationWriter.serialize of Expression(), OuterRef('a'), ExpressionList(F('a')), Window(Sum('a')), RowRange(-1, 1), ValueRange(-1, 1)",
+        "base": "django.db.models.expressions.Window(django.db.models.aggregates.Sum('a')) etc.",
+        "gold_outcome": "django.db.models.expressions.Window(django.db.models.aggregates.Sum('a')) etc. (same as base)",
+        "candidate_outcome": "models.Window(django.db.models.aggregates.Sum('a')), models.Expression(), models.OuterRef('a'), models.RowRange(-1, 1) etc.",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W20/probe.log"]
+      }
+    ],
+    "summary": "The candidate includes all six of gold's decorators (Func, Value, ExpressionWrapper, When, Case, OrderBy) with identical output, but also decorates many more classes. For classes not exported from django.db.models (CombinedExpression, RawSQL, Star, Ref, OrderByList, Col, ...) it breaks deconstruction, so serializing F('a')+1 or an Index/CheckConstraint containing it raises ValueError where base and gold succeed."
+  },
+  {
+    "sheet": "P08",
+    "instance": "django__django-15268",
+    "agent": "20250928_trae_doubao_seed_code",
+    "differences": [
+      {
+        "where": "django/db/migrations/operations/models.py AlterTogetherOptionOperation.reduce vs ModelOperation.reduce/can_reduce_through",
+        "gold": "Adds a can_reduce_through hook consulted after super().reduce (so Operation.reduce's elidable handling still runs first).",
+        "candidate": "Overrides reduce and returns True for a same-model different-option together operation before calling super().reduce, skipping the elidable check.",
+        "kind": "result",
+        "input": "AlterUniqueTogether('m', set()) with .elidable = True set by hand (not a constructor argument), .reduce(AlterIndexTogether('m', {('a',)}), 'app')",
+        "base": "[<AlterIndexTogether 'm', {('a',)}>]",
+        "gold_outcome": "[<AlterIndexTogether 'm', {('a',)}>]",
+        "candidate_outcome": "True",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P08/probe_elidable.log"]
+      },
+      {
+        "where": "django/db/migrations/operations/models.py ModelOperation",
+        "gold": "Refactors ModelOperation.reduce into a reusable can_reduce_through method.",
+        "candidate": "Leaves ModelOperation unchanged; logic lives in an AlterTogetherOptionOperation.reduce override.",
+        "kind": "form",
+        "input": "MigrationOptimizer().optimize on the issue sequence and 9 variants (U/I/U, I/U/I, other model, mixed-case model name, AlterOrderWithRespectTo or RenameField between, CreateModel+U+I, U+I+DeleteModel, RemoveField)",
+        "base": "issue: 4 operations unchanged",
+        "gold_outcome": "issue: [AlterUniqueTogether{('c',)}, AlterIndexTogether{('c',)}]",
+        "candidate_outcome": "identical to gold for all 10 sequences and direct reduce() pairs",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P08/probe.log"]
+      }
+    ],
+    "summary": "Through the optimizer the candidate gives the same output as gold on the issue and nine variants. The only behavioural gap is that it skips Operation.reduce's elidable handling, visible only if elidable is set by hand on an AlterTogether operation, which the public constructor does not allow."
+  },
+  {
+    "sheet": "P11",
+    "instance": "django__django-15278",
+    "agent": "20250519_trae",
+    "differences": [
+      {
+        "where": "django/db/backends/sqlite3/schema.py DatabaseSchemaEditor.add_field",
+        "gold": "Remakes the table when field.primary_key or field.unique (or not null / has default).",
+        "candidate": "Remakes when field.unique (or not null / has default); omits the explicit primary_key test, which is redundant because Field.unique returns _unique or primary_key. Comment wording also differs.",
+        "kind": "form",
+        "input": "Migration.apply AddField on SQLite of OneToOneField(null=True), ForeignKey(null=True, unique=True), CharField(null=True, unique=True), IntegerField(null=True, unique=True), IntegerField(null=True)",
+        "base": "first four: OperationalError Cannot add a UNIQUE column; plain nullable: ok, no remake",
+        "gold_outcome": "first four: ok via table remake with unique constraint; plain nullable: ok, no remake",
+        "candidate_outcome": "identical to gold for all five",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P11/probe.log"]
+      }
+    ],
+    "summary": "The candidate's condition is logically equal to gold's because Field.unique already includes primary_key; all five AddField cases match gold. No result or work difference."
+  },
+  {
+    "sheet": "W04",
+    "instance": "django__django-15278",
+    "agent": "20250929_Prometheus_v1.2_gpt5",
+    "differences": [
+      {
+        "where": "django/db/backends/sqlite3/schema.py DatabaseSchemaEditor.add_field",
+        "gold": "Remakes the table for any unique or primary-key field.",
+        "candidate": "Remakes only when the field is unique and one_to_one, so other nullable unique fields still use ALTER TABLE ADD COLUMN ... UNIQUE.",
+        "kind": "result",
+        "input": "Migration.apply AddField('Host', ..., ForeignKey('Target', SET_NULL, null=True, unique=True)) on SQLite; same with CharField(max_length=10, null=True, unique=True) and IntegerField(null=True, unique=True)",
+        "base": "OperationalError: Cannot add a UNIQUE column (all three)",
+        "gold_outcome": "ok, table remade, unique constraint present (all three)",
+        "candidate_outcome": "OperationalError: Cannot add a UNIQUE column (all three); the issue's OneToOneField(null=True) works like gold",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W04/probe.log"]
+      }
+    ],
+    "summary": "The candidate fixes only the issue's nullable OneToOneField case. Any other nullable unique field (FK with unique=True, CharField/IntegerField unique) still crashes on SQLite with 'Cannot add a UNIQUE column', where gold succeeds."
+  },
+  {
+    "sheet": "P24",
+    "instance": "django__django-15280",
+    "agent": "20251021_SalesforceAIResearch_SAGE_bash_only",
+    "differences": [
+      {
+        "where": "django/db/models/fields/related_descriptors.py ReverseOneToOneDescriptor.get_prefetch_queryset",
+        "gold": "Unchanged: always overwrites rel_obj's forward cache with the outer instance.",
+        "candidate": "Only sets the forward cache when it is not already cached, like gold does for the reverse FK manager.",
+        "kind": "result",
+        "input": "User.objects.only('email').prefetch_related(Prefetch('profile', queryset=Profile.objects.select_related('user'))).first(), then .profile.user.kind (also the issue's O2O nested Prefetch('user', User.objects.only('kind')))",
+        "base": "select_related: 1 query on access; issue O2O: 1 query on access",
+        "gold_outcome": "select_related: 1 query on access; issue O2O: 1 query on access",
+        "candidate_outcome": "select_related: 0 queries; issue O2O: 0 queries",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py ReverseOneToOneDescriptor.get_prefetch_queryset",
+        "gold": "With a nested Prefetch('user', queryset=User.objects.filter(pk=-1)) under Prefetch('profile'), profile.user stays the outer user.",
+        "candidate": "The nested prefetch now runs and finds nothing, so profile.user raises RelatedObjectDoesNotExist.",
+        "kind": "result",
+        "input": "User.objects.prefetch_related(Prefetch('profile', queryset=Profile.objects.prefetch_related(Prefetch('user', queryset=User.objects.filter(pk=-1))))).first().profile.user",
+        "base": "returns outer User (is outer: True)",
+        "gold_outcome": "returns outer User (is outer: True)",
+        "candidate_outcome": "RelatedObjectDoesNotExist",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py ForwardManyToOneDescriptor.get_prefetch_queryset",
+        "gold": "Unchanged: does not set the forward field cache; with Prefetch(..., to_attr=...) only the to_attr is filled.",
+        "candidate": "Adds a second loop over the fetched objects that sets the forward field cache on each instance, so a to_attr prefetch also populates obj.<fk>.",
+        "kind": "result",
+        "input": "list(Post.objects.order_by('pk').prefetch_related(Prefetch('user', queryset=User.objects.annotate(x=Value(1)), to_attr='u_attr'))) then [hasattr(p.user, 'x') for p in posts]",
+        "base": "2 queries on access, [False, False]",
+        "gold_outcome": "2 queries on access, [False, False]",
+        "candidate_outcome": "0 queries on access, [True, True]",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager.get_prefetch_queryset",
+        "gold": "Skips setattr when the forward field is already cached; computes instance inside the if.",
+        "candidate": "Same check, but computes instance before the if (one dict lookup per row even when cached).",
+        "kind": "form",
+        "input": "Issue FK case: posts[0].user.kind after nested only('kind') prefetch",
+        "base": "1 query on access",
+        "gold_outcome": "0 queries",
+        "candidate_outcome": "0 queries",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "repository root",
+        "gold": "No extra files.",
+        "candidate": "Adds CHANGES_SUMMARY.md.",
+        "kind": "scope",
+        "input": "",
+        "base": "",
+        "gold_outcome": "",
+        "candidate_outcome": "",
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate contains gold's reverse-FK fix and matches it on the FK cases, but also changes the reverse one-to-one and forward FK prefetch paths gold leaves alone. That fixes the issue's O2O case (0 queries where gold still does 1), makes a filtered nested O2O prefetch raise RelatedObjectDoesNotExist where gold returns the outer user, and makes to_attr forward prefetches also fill the FK cache."
+  },
+  {
+    "sheet": "W41",
+    "instance": "django__django-15280",
+    "agent": "20250929_Prometheus_v1.2_gpt5",
+    "differences": [
+      {
+        "where": "django/db/models/fields/related_descriptors.py create_reverse_many_to_one_manager.get_prefetch_queryset",
+        "gold": "Skips seeding the forward cache only when the fetched object already has it cached (e.g. via select_related).",
+        "candidate": "Skips seeding only when the inner queryset has a nested Prefetch with a custom queryset targeting the forward field; otherwise always overwrites, including objects already cached by select_related.",
+        "kind": "result",
+        "input": "User.objects.only('email').prefetch_related(Prefetch('posts', queryset=Post.objects.select_related('user'))).first().posts.all()[0].user.kind",
+        "base": "1 query on access",
+        "gold_outcome": "0 queries on access",
+        "candidate_outcome": "1 query on access (outer deferred user overwrote the select_related one)",
+        "shown": true,
+        "more_work_by": "candidate",
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py ReverseOneToOneDescriptor.get_prefetch_queryset",
+        "gold": "Unchanged: always seeds the forward cache with the outer instance.",
+        "candidate": "Does not seed when a nested custom Prefetch targets the forward field, so the issue's O2O variant is fixed.",
+        "kind": "result",
+        "input": "Issue O2O: User.objects.only('email').prefetch_related(Prefetch('profile', queryset=Profile.objects.prefetch_related(Prefetch('user', queryset=User.objects.only('kind'))))).first().profile.user.kind",
+        "base": "1 query on access",
+        "gold_outcome": "1 query on access",
+        "candidate_outcome": "0 queries on access",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py ReverseOneToOneDescriptor.get_prefetch_queryset",
+        "gold": "Nested Prefetch('user', queryset=User.objects.filter(pk=-1)) leaves profile.user as the outer user.",
+        "candidate": "Leaves the cache empty, so the nested prefetch sets nothing and profile.user raises RelatedObjectDoesNotExist.",
+        "kind": "result",
+        "input": "User.objects.prefetch_related(Prefetch('profile', queryset=Profile.objects.prefetch_related(Prefetch('user', queryset=User.objects.filter(pk=-1))))).first().profile.user",
+        "base": "outer User returned",
+        "gold_outcome": "outer User returned",
+        "candidate_outcome": "RelatedObjectDoesNotExist",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P24/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/related_descriptors.py imports",
+        "gold": "No import changes.",
+        "candidate": "Imports Prefetch and LOOKUP_SEP and scans _prefetch_related_lookups per call.",
+        "kind": "form",
+        "input": "",
+        "base": "",
+        "gold_outcome": "",
+        "candidate_outcome": "",
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": []
+      }
+    ],
+    "summary": "The candidate fixes the issue's FK and O2O cases by detecting a nested custom Prefetch rather than checking the cache, so it fixes O2O where gold does not. It misses gold's select_related case (1 query where gold does 0) and turns a filtered nested O2O prefetch into RelatedObjectDoesNotExist where gold returns the outer user."
+  },
+  {
+    "sheet": "P16",
+    "instance": "django__django-15315",
+    "agent": "20250515_Refact_Agent",
+    "differences": [
+      {
+        "where": "django/db/models/fields/__init__.py Field.__hash__",
+        "gold": "return hash(self.creation_counter).",
+        "candidate": "Same return, plus a three-line comment.",
+        "kind": "form",
+        "input": "Issue: f = CharField(); d = {f: 1}; class Book: title = f; f in d",
+        "base": "hash changed, f in d False",
+        "gold_outcome": "hash stable, f in d True",
+        "candidate_outcome": "hash stable, f in d True",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P16/probe.log"]
+      }
+    ],
+    "summary": "The code change is identical to gold, with an added comment. No result or work difference."
+  },
+  {
+    "sheet": "W10",
+    "instance": "django__django-15315",
+    "agent": "20250715_qodo_command",
+    "differences": [
+      {
+        "where": "django/db/models/fields/__init__.py Field.__copy__ (also reached by Field.__deepcopy__)",
+        "gold": "Copies keep the original creation_counter.",
+        "candidate": "Every copy/deepcopy gets a fresh creation_counter, so fields inherited from abstract models (deep-copied in ModelBase) sort after the child's own fields.",
+        "kind": "result",
+        "input": "abstract Base(a=CharField); Child(Base)(b=CharField): Child._meta.fields order, ModelForm(fields='__all__') order, CREATE TABLE and SELECT column order",
+        "base": "['id','a','b']; form ['a','b']; columns id, a, b",
+        "gold_outcome": "['id','a','b']; form ['a','b']; columns id, a, b",
+        "candidate_outcome": "['id','b','a']; form ['b','a']; columns id, b, a",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W10/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/__init__.py Field.__copy__",
+        "gold": "copy.copy(field) == field and hashes equal.",
+        "candidate": "copy.copy(field) != field, hash differs, and deepcopy(a) < b no longer holds for a declared before b.",
+        "kind": "result",
+        "input": "g = Plain._meta.get_field('a'); copy.copy(g) == g, hash(copy.copy(g)) == hash(g), copy.deepcopy(g) < Plain._meta.get_field('b')",
+        "base": "True, True, True",
+        "gold_outcome": "True, True, True",
+        "candidate_outcome": "False, False, False",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W10/probe.log"]
+      }
+    ],
+    "summary": "The candidate's __hash__ is identical to gold and fixes the issue (P16 probe log covers the issue run on this tree too). Its extra __copy__ change gives copies a new creation_counter, which reorders abstract-inherited fields after the child's own fields (model fields, forms, table columns) and breaks copy equality."
+  }
+]

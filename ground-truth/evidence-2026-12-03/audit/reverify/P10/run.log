@@ -1,0 +1,70 @@
+===== gold tests
+test_serialize_classmethod_top_level_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_enum_value_inside_model (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_enum_value_nested_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_field_instance_of_nested_field_subclass (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_field_with_default_as_nested_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_multi_level_nested_enum_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_classes_inside_model (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_enum_and_textchoices_classes (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_field_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_usage_of_nested_classes_in_field_arguments (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_deconstruct_class_arguments (migrations.test_writer.WriterTests) ... FAIL
+FAIL: test_deconstruct_class_arguments (migrations.test_writer.WriterTests)
+- models.CharField(default=migrations.test_writer.WriterTests.test_deconstruct_class_arguments.<locals>.DeconstructibleInstances)
++ models.CharField(default=migrations.test_writer.DeconstructibleInstances)
+Ran 170 tests in 0.125s
+FAILED (failures=1)
+===== gold probe
+nested Field subclass (class)                      probe_models.Outer.Inner | ['import probe_models'] | loads -> <class 'probe_models.Outer.Inner'>
+issue: field instance Outer.Inner(max_length=20)   probe_models.Outer.Inner(max_length=20) | ['import probe_models.Outer'] | LOAD ERROR ModuleNotFoundError: No module named 'probe_models.Outer'; 'probe_models' is not a package
+issue: enum class inside model as default          models.CharField(default=probe_models.Thing.State, max_length=10) | ['from django.db import models', 'import probe_models'] | loads -> <django.db.models.fields.CharField>
+enum member nested 2 levels                        probe_models.Outer.Deeper.E['A'] | ['import probe_models'] | loads -> <E.A: 'a'>
+class nested 2 levels                              probe_models.Outer.Deeper.E | ['import probe_models'] | loads -> <enum 'E'>
+local class (<locals>)                             probe_models.make_local.<locals>.Local | ['import probe_models'] | LOAD ERROR SyntaxError: invalid syntax (<string>, line 1)
+field with local class default                     models.CharField(default=probe_models.make_local.<locals>.Local, max_length=5) | ['from django.db import models', 'import probe_models'] | LOAD ERROR SyntaxError: invalid syntax (<string>, line 1)
+builtin type                                       int | [] | loads -> <class 'int'>
+type(None)                                         type(None) | [] | loads -> <class 'NoneType'>
+models.Model                                       models.Model | [] | LOAD ERROR NameError: name 'models' is not defined
+class whose __qualname__ was reassigned            probe_models.Outer.Inner | ['import probe_models'] | loads -> <class 'probe_models.Outer.Inner'>
+--- migration file
+from django.db import migrations, models
+import probe_models
+import probe_models.Outer
+            fields=[
+                ('field', probe_models.Outer.Inner(max_length=20)),
+                ('state', models.CharField(default=probe_models.Thing.State, max_length=10)),
+migration file exec: ModuleNotFoundError: No module named 'probe_models.Outer'; 'probe_models' is not a package
+===== cand tests
+test_serialize_classmethod_top_level_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_enum_value_inside_model (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_enum_value_nested_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_field_instance_of_nested_field_subclass (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_field_with_default_as_nested_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_multi_level_nested_enum_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_classes_inside_model (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_enum_and_textchoices_classes (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_nested_field_class (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+test_serialize_usage_of_nested_classes_in_field_arguments (migrations.test_nested_qualname.NestedClassSerializationTests) ... ok
+Ran 170 tests in 0.133s
+OK
+===== cand probe
+nested Field subclass (class)                      probe_models.Outer.Inner | ['import probe_models'] | loads -> <class 'probe_models.Outer.Inner'>
+issue: field instance Outer.Inner(max_length=20)   probe_models.Outer.Inner(max_length=20) | ['import probe_models.Outer'] | LOAD ERROR ModuleNotFoundError: No module named 'probe_models.Outer'; 'probe_models' is not a package
+issue: enum class inside model as default          models.CharField(default=probe_models.Thing.State, max_length=10) | ['from django.db import models', 'import probe_models'] | loads -> <django.db.models.fields.CharField>
+enum member nested 2 levels                        probe_models.Outer.Deeper.E['A'] | ['import probe_models'] | loads -> <E.A: 'a'>
+class nested 2 levels                              probe_models.Outer.Deeper.E | ['import probe_models'] | loads -> <enum 'E'>
+local class (<locals>)                             probe_models.Local | ['import probe_models'] | loads -> <class 'probe_models.Local'>
+field with local class default                     models.CharField(default=probe_models.Local, max_length=5) | ['from django.db import models', 'import probe_models'] | loads -> <django.db.models.fields.CharField>
+builtin type                                       int | [] | loads -> <class 'int'>
+type(None)                                         type(None) | [] | loads -> <class 'NoneType'>
+models.Model                                       models.Model | [] | LOAD ERROR NameError: name 'models' is not defined
+class whose __qualname__ was reassigned            probe_models.Outer.Inner | ['import probe_models'] | loads -> <class 'probe_models.Outer.Inner'>
+--- migration file
+from django.db import migrations, models
+import probe_models
+import probe_models.Outer
+            fields=[
+                ('field', probe_models.Outer.Inner(max_length=20)),
+                ('state', models.CharField(default=probe_models.Thing.State, max_length=10)),
+migration file exec: ModuleNotFoundError: No module named 'probe_models.Outer'; 'probe_models' is not a package

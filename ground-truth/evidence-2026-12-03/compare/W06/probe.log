@@ -1,0 +1,35 @@
+===== W06 base
+Traceback (most recent call last):
+  File "<scratch>/compare/W06/probe.py", line 4, in <module>
+    django.setup()
+  File "<tmp>/audit/b15/W06/base/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "<tmp>/audit/b15/W06/base/django/apps/registry.py", line 116, in populate
+    app_config.import_models()
+  File "<tmp>/audit/b15/W06/base/django/apps/config.py", line 269, in import_models
+    self.models_module = import_module(models_module_name)
+  File "<home>/.local/share/uv/python/cpython-3.10.18-macos-aarch64-none/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<scratch>/compare/W06/w06app/models.py", line 5, in <module>
+    class Thing(models.Model):
+  File "<scratch>/compare/W06/w06app/models.py", line 8, in Thing
+    class Meta:
+  File "<scratch>/compare/W06/w06app/models.py", line 11, in Meta
+    UniqueConstraint(fields=["m"], name="uniq_m", violation_error_code="uniq_code"),
+TypeError: UniqueConstraint.__init__() got an unexpected keyword argument 'violation_error_code'
+===== W06 gold
+1 subclass class-level code -> code='class_level_code'
+2 UniqueConstraint(fields) with violation_error_code -> code='unique' msg='%(model_name)s with this %(field_label)s already exists.'
+3 repr: <CheckConstraint: check=(AND: ('n__gte', 0)) name='c' violation_error_code='code1' violation_error_message='msg1'>
+4 deconstruct subclass: {'name': 'x', 'violation_error_code': 'class_level_code', 'check': <Q: (AND: ('n__gte', 0))>}
+===== W06 cand
+1 subclass class-level code -> code=None
+2 UniqueConstraint(fields) with violation_error_code -> code='unique' msg='%(model_name)s with this %(field_label)s already exists.'
+3 repr: <CheckConstraint: check=(AND: ('n__gte', 0)) name='c' violation_error_message='msg1' violation_error_code='code1'>
+4 deconstruct subclass: {'name': 'x', 'check': <Q: (AND: ('n__gte', 0))>}

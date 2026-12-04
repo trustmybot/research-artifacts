@@ -1,0 +1,12 @@
+=== tree gold
+local class with no top-level twin               extra_p10_models.make_unique_local.<locals>.OnlyLocal | LOAD ERROR SyntaxError: invalid syntax (<string>, line 1)
+TextChoices nested in plain class (member)       'a' | loads -> 'a'
+IntEnum nested in plain class (class)            extra_p10_models.Container.Size | loads -> <enum 'Size'>
+IntegerChoices nested in model, field default    models.IntegerField(default=1) | loads -> <django.db.models.fields.IntegerField>
+Book.kind field deconstructed                    models.IntegerField(choices=[(1, 'Novel')], default=1) | loads -> <django.db.models.fields.IntegerField>
+=== tree cand
+local class with no top-level twin               extra_p10_models.OnlyLocal | LOAD ERROR AttributeError: module 'extra_p10_models' has no attribute 'OnlyLocal'
+TextChoices nested in plain class (member)       'a' | loads -> 'a'
+IntEnum nested in plain class (class)            extra_p10_models.Container.Size | loads -> <enum 'Size'>
+IntegerChoices nested in model, field default    models.IntegerField(default=1) | loads -> <django.db.models.fields.IntegerField>
+Book.kind field deconstructed                    models.IntegerField(choices=[(1, 'Novel')], default=1) | loads -> <django.db.models.fields.IntegerField>

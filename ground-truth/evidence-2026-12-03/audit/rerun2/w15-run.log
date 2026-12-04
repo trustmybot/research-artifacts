@@ -1,0 +1,121 @@
+=== probe tree base
+django from <tmp>/audit/b3/trees/11999/base/django
+issue: class-body override                                     'foo'
+abstract parent, child redefines choices: Child(foo='B')       'Banana'
+abstract parent, child redefines choices: Child(foo='A')       'Apple'
+abstract parent, child inherits field: Child(foo='A')          'Alpha'
+non-model mixin defines get_phase_display                      'One'
+abstract parent defines override, child inherits               'Alpha'
+abstract parent override, child redefines field                'Apple'
+class body sets get_code_display = None                        'ex'
+proxy override                                                 'proxy-override'
+concrete child override                                        'child-override'
+base unaffected                                                'Yes'
+field added later via add_to_class                             'ex'
+=== probe tree gold
+django from <tmp>/audit/b3/trees/11999/gold/django
+issue: class-body override                                     'something'
+abstract parent, child redefines choices: Child(foo='B')       'B'
+abstract parent, child redefines choices: Child(foo='A')       'Alpha'
+abstract parent, child inherits field: Child(foo='A')          'Alpha'
+non-model mixin defines get_phase_display                      'mixin-override'
+abstract parent defines override, child inherits               'abstract-override'
+abstract parent override, child redefines field                'abstract-override'
+class body sets get_code_display = None                        None
+proxy override                                                 'proxy-override'
+concrete child override                                        'child-override'
+base unaffected                                                'Yes'
+field added later via add_to_class                             'ex'
+=== probe tree P06
+django from <tmp>/audit/b3/trees/11999/P06/django
+issue: class-body override                                     'something'
+abstract parent, child redefines choices: Child(foo='B')       'B'
+abstract parent, child redefines choices: Child(foo='A')       'Alpha'
+abstract parent, child inherits field: Child(foo='A')          'Alpha'
+non-model mixin defines get_phase_display                      'mixin-override'
+abstract parent defines override, child inherits               'abstract-override'
+abstract parent override, child redefines field                'abstract-override'
+class body sets get_code_display = None                        'ex'
+proxy override                                                 'proxy-override'
+concrete child override                                        'child-override'
+base unaffected                                                'Yes'
+field added later via add_to_class                             'ex'
+=== probe tree W15
+django from <tmp>/audit/b3/trees/11999/W15/django
+issue: class-body override                                     'something'
+abstract parent, child redefines choices: Child(foo='B')       'Banana'
+abstract parent, child redefines choices: Child(foo='A')       'Apple'
+abstract parent, child inherits field: Child(foo='A')          'Alpha'
+non-model mixin defines get_phase_display                      'One'
+abstract parent defines override, child inherits               'Alpha'
+abstract parent override, child redefines field                'Apple'
+class body sets get_code_display = None                        None
+proxy override                                                 'proxy-override'
+concrete child override                                        'child-override'
+base unaffected                                                'Yes'
+field added later via add_to_class                             'ex'
+=== SWE-ABS tests tree gold
+test_dynamic_method_exists_when_no_override (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_multiple_fields_override_only_one (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_char (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_integer (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_abstract_base (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_concrete_subclass (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_proxy (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+Testing against Django installed in '<tmp>/audit/b3/trees/11999/gold/django'
+Importing application model_fields
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+=== SWE-ABS tests tree P06
+test_dynamic_method_exists_when_no_override (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_multiple_fields_override_only_one (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_char (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_integer (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_abstract_base (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_concrete_subclass (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_proxy (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+Testing against Django installed in '<tmp>/audit/b3/trees/11999/P06/django'
+Importing application model_fields
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+=== SWE-ABS tests tree W15
+test_dynamic_method_exists_when_no_override (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... FAIL
+test_multiple_fields_override_only_one (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_char (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_integer (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_abstract_base (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_concrete_subclass (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+test_overriding_FIELD_display_on_proxy (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests) ... ok
+
+======================================================================
+FAIL: test_inherited_override_from_mixin_is_respected (model_fields.test_overriding_get_field_display.OverridingGetFieldDisplayTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b3/trees/11999/W15/tests/model_fields/test_overriding_get_field_display.py", line 92, in test_inherited_override_from_mixin_is_respected
+    self.assertEqual(MixinModel(phase=1).get_phase_display(), 'mixin-override')
+AssertionError: 'One' != 'mixin-override'
+- One
++ mixin-override
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=1)
+Testing against Django installed in '<tmp>/audit/b3/trees/11999/W15/django'
+Importing application model_fields
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).

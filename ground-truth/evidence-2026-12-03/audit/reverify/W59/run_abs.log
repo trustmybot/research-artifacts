@@ -1,0 +1,46 @@
+### tree=13964-base labels=many_to_one one_to_one many_to_one_null
+test_decimal_fk_zero_is_not_treated_as_empty_on_save_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... FAIL
+test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... FAIL
+test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... FAIL
+test_parent_pk_predefined_before_assignment_behaves_correctly (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+ERROR: test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+django.db.utils.IntegrityError: The row in table 'many_to_one_childstringprimarykeyparent' with primary key '1' has an invalid foreign key: many_to_one_childstringprimarykeyparent.parent_id contains a value '' that does not have a corresponding value in many_to_one_parentstringprimarykey.name.
+ERROR: test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+django.db.utils.IntegrityError: The row in table 'many_to_one_childstringprimarykeyparent' with primary key '1' has an invalid foreign key: many_to_one_childstringprimarykeyparent.parent_id contains a value '' that does not have a corresponding value in many_to_one_parentstringprimarykey.name.
+FAIL: test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+  File "<tmp>/audit/b9/trees/13964-base/tests/many_to_one/test_non_numeric_pk_assignment.py", line 38, in test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save
+AssertionError: '' != 'bar'
+FAIL: test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+  File "<tmp>/audit/b9/trees/13964-base/tests/many_to_one/test_non_numeric_pk_assignment.py", line 22, in test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after
+AssertionError: False is not true
+FAIL: test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+  File "<tmp>/audit/b9/trees/13964-base/tests/many_to_one/test_non_numeric_pk_assignment.py", line 50, in test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment
+AssertionError: '' != 'xyz'
+Ran 89 tests in 0.146s
+FAILED (failures=3, errors=2)
+### exit=1
+### tree=13964-gold labels=many_to_one one_to_one many_to_one_null
+test_decimal_fk_zero_is_not_treated_as_empty_on_save_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_parent_pk_predefined_before_assignment_behaves_correctly (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+Ran 89 tests in 0.165s
+OK
+### exit=0
+### tree=13964-W59 labels=many_to_one one_to_one many_to_one_null
+test_decimal_fk_zero_is_not_treated_as_empty_on_save_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... FAIL
+test_fk_updates_from_initial_empty_string_to_non_empty_pk_before_save (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_fk_updates_when_child_assigned_unsaved_parent_and_parent_pk_set_after (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_nullable_fk_child_allows_none_then_set_parent_pk_after_assignment (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+test_parent_pk_predefined_before_assignment_behaves_correctly (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests) ... ok
+FAIL: test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes (many_to_one.test_non_numeric_pk_assignment.NonNumericPKAssignmentTests)
+  File "<tmp>/audit/b9/trees/13964-W59/tests/many_to_one/test_non_numeric_pk_assignment.py", line 96, in test_decimal_fk_zero_set_via_assignment_then_parent_pk_changes
+AssertionError: Decimal('1') != Decimal('0')
+Ran 89 tests in 0.351s
+FAILED (failures=1)
+### exit=1

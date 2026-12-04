@@ -1,0 +1,40 @@
+PROBE char_default: ok remake=True uniques=0 pk=0
+PROBE char_default: ok remake=True uniques=0 pk=0
+PROBE char_default: ok remake=True uniques=0 pk=0
+PROBE char_default: ok remake=True uniques=0 pk=0
+PROBE char_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE char_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE char_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE char_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE char_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE char_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE char_unique_null: ok remake=True uniques=1 pk=0
+PROBE char_unique_null: ok remake=True uniques=1 pk=0
+PROBE char_unique_null_blank: OperationalError: Cannot add a UNIQUE column
+PROBE char_unique_null_blank: OperationalError: Cannot add a UNIQUE column
+PROBE char_unique_null_blank: ok remake=True uniques=1 pk=0
+PROBE char_unique_null_blank: ok remake=True uniques=1 pk=0
+PROBE fk_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE fk_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE fk_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE fk_null_nonunique: ok remake=False uniques=0 pk=0
+PROBE fk_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE fk_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE fk_unique_null: ok remake=True uniques=1 pk=0
+PROBE fk_unique_null: ok remake=True uniques=1 pk=0
+PROBE int_primary_key_null_norows: OperationalError: Cannot add a PRIMARY KEY column
+PROBE int_primary_key_null_norows: OperationalError: Cannot add a PRIMARY KEY column
+PROBE int_primary_key_null_norows: ok remake=True uniques=0 pk=1
+PROBE int_primary_key_null_norows: ok remake=True uniques=0 pk=1
+PROBE int_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE int_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE int_unique_null: ok remake=True uniques=1 pk=0
+PROBE int_unique_null: ok remake=True uniques=1 pk=0
+PROBE o2o_null: OperationalError: Cannot add a UNIQUE column
+PROBE o2o_null: ok remake=True uniques=1 pk=0
+PROBE o2o_null: ok remake=True uniques=1 pk=0
+PROBE o2o_null: ok remake=True uniques=1 pk=0
+PROBE slug_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE slug_unique_null: OperationalError: Cannot add a UNIQUE column
+PROBE slug_unique_null: ok remake=True uniques=1 pk=0
+PROBE slug_unique_null: ok remake=True uniques=1 pk=0

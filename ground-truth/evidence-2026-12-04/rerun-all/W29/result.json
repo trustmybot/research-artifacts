@@ -1,0 +1,75 @@
+{
+ "sheet": "W29",
+ "instance_id": "django__django-13809",
+ "agent_id": "20250819_ACoder",
+ "label": "wrong",
+ "rule": "Step 1",
+ "overlay": "",
+ "regression": "",
+ "django": "4.0",
+ "python": "py3.8",
+ "test_labels": [
+  "admin_scripts.test_runserver_skip_checks_ext"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_parser_has_skip_checks_option (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_false_runs_system_checks_and_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+    "test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_skip_checks_prevents_check_exception (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_skip_checks_true_disables_system_checks_and_runs_migration_checks (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_skip_checks_with_reloader_true (admin_scripts.test_runserver_skip_checks_ext.RunserverSkipChecksExtendedTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_skip_checks_prevents_check_exception",
+  "test_skip_checks_true_disables_system_checks_and_runs_migration_checks",
+  "test_skip_checks_with_reloader_true"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "no",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

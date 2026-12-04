@@ -1,0 +1,12 @@
+== gold
+PROBE string_inner_deferred_fields: access_queries=0 values=[('1 Main', []), ('2 Side', [])]
+PROBE defer_address_string_inner: access_queries=0 values=[('1 Main', []), ('2 Side', [])]
+PROBE issue_form_select_related_inner: access_queries=0 values=[('1 Main', []), ('2 Side', [])]
+== cand_W41
+PROBE string_inner_deferred_fields: access_queries=2 values=[('1 Main', []), ('2 Side', [])]
+PROBE defer_address_string_inner: access_queries=2 values=[('1 Main', []), ('2 Side', [])]
+PROBE issue_form_select_related_inner: access_queries=2 values=[('1 Main', []), ('2 Side', [])]
+== base
+PROBE string_inner_deferred_fields: access_queries=2 values=[('1 Main', []), ('2 Side', [])]
+PROBE defer_address_string_inner: access_queries=2 values=[('1 Main', []), ('2 Side', [])]
+PROBE issue_form_select_related_inner: access_queries=2 values=[('1 Main', []), ('2 Side', [])]

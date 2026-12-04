@@ -1,0 +1,26 @@
+=== tree gold
+django from <tmp>/audit/b3/trees/11848/gold/django
+now=2101 yy=51 -> 2151  (RFC 7231: 2151) OK
+now=2101 yy=00 -> 2100  (RFC 7231: 2100) OK
+now=2101 yy=52 -> 2052  (RFC 7231: 2052) OK
+now=2150 yy=00 -> 2100  (RFC 7231: 2200) WRONG
+now=2150 yy=71 -> 2171  (RFC 7231: 2171) OK
+now=2060 yy=05 -> 2005  (RFC 7231: 2105) WRONG
+now=2060 yy=10 -> 2010  (RFC 7231: 2110) WRONG
+now=2019 yy=69 -> 2069  (RFC 7231: 2069) OK
+now=2019 yy=70 -> 1970  (RFC 7231: 1970) OK
+now=2048 yy=99 -> 1999  (RFC 7231: 1999) OK
+now=2099 yy=00 -> 2000  (RFC 7231: 2100) WRONG
+=== tree W57
+django from <tmp>/audit/b3/trees/11848/W57/django
+now=2101 yy=51 -> 2051  (RFC 7231: 2151) WRONG
+now=2101 yy=00 -> 2000  (RFC 7231: 2100) WRONG
+now=2101 yy=52 -> 2052  (RFC 7231: 2052) OK
+now=2150 yy=00 -> 2000  (RFC 7231: 2200) WRONG
+now=2150 yy=71 -> 2071  (RFC 7231: 2171) WRONG
+now=2060 yy=05 -> 2005  (RFC 7231: 2105) WRONG
+now=2060 yy=10 -> 2010  (RFC 7231: 2110) WRONG
+now=2019 yy=69 -> 2069  (RFC 7231: 2069) OK
+now=2019 yy=70 -> 1970  (RFC 7231: 1970) OK
+now=2048 yy=99 -> 1999  (RFC 7231: 1999) OK
+now=2099 yy=00 -> 2000  (RFC 7231: 2100) WRONG

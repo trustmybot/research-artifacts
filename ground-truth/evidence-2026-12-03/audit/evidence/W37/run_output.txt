@@ -1,0 +1,172 @@
+built <tmp>/audit/b7/13343-base from ece18207cbb64dd89014e279ac636a6c9829828e + <tmp>/audit/b7/pk/W37/abs_test_patch.txt
+built <tmp>/audit/b7/13343-gold from ece18207cbb64dd89014e279ac636a6c9829828e + <tmp>/audit/b7/pk/W37/gold_patch.txt <tmp>/audit/b7/pk/W37/abs_test_patch.txt
+built <tmp>/audit/b7/13343-W37 from ece18207cbb64dd89014e279ac636a6c9829828e + <tmp>/audit/b7/pk/W37/candidate_patch.txt <tmp>/audit/b7/pk/W37/abs_test_patch.txt
+built <tmp>/audit/b7/13343-P21 from ece18207cbb64dd89014e279ac636a6c9829828e + <tmp>/audit/b7/pk/P21/candidate_patch.txt <tmp>/audit/b7/pk/P21/abs_test_patch.txt
+
+################ SWE-ABS file_storage.test_callable_storage_deconstruction_ext on gold
+test_deconstruct_idempotent_for_class_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_idempotent_for_function_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_class (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_non_callable_instance (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_inline_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_non_default_storage_includes_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_idempotent_with_callable_storage (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_preserves_callable_storage_and_width_height (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+Ran 11 tests in 0.001s
+OK
+
+################ SWE-ABS file_storage.test_callable_storage_deconstruction_ext on W37
+test_deconstruct_idempotent_for_class_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_idempotent_for_function_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_class (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_non_callable_instance (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_with_inline_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_non_default_storage_includes_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... FAIL
+test_imagefield_deconstruct_idempotent_with_callable_storage (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_preserves_callable_storage_and_width_height (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+AssertionError: 'storage' unexpectedly found in {'upload_to': 'x', 'storage': <function FileFieldStorageDeconstructionTests.test_deconstruct_with_default_storage_callable_omits_storage_kwarg.<locals>.<lambda> at 0x109f1da60>}
+AssertionError: 'storage' unexpectedly found in {'upload_to': 'x', 'storage': <function ImageFieldStorageDeconstructionTests.test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg.<locals>.<lambda> at 0x109f1da60>, 'width_field': 'w', 'height_field': 'h'}
+Ran 11 tests in 0.001s
+FAILED (failures=2)
+
+################ SWE-ABS file_storage.test_callable_storage_deconstruction_ext on P21
+test_deconstruct_idempotent_for_class_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_idempotent_for_function_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_class (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_storage_non_callable_instance (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_inline_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_non_default_storage_includes_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_idempotent_with_callable_storage (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_preserves_callable_storage_and_width_height (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+Ran 11 tests in 0.001s
+OK
+
+################ SWE-ABS file_storage.test_callable_storage_deconstruction_ext on base
+test_deconstruct_idempotent_for_class_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_idempotent_for_function_callable (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_storage_callable_class (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_storage_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_storage_non_callable_instance (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... ok
+test_deconstruct_with_inline_callable_function (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_deconstruct_with_non_default_storage_includes_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests) ... FAIL
+test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... ok
+test_imagefield_deconstruct_idempotent_with_callable_storage (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... FAIL
+test_imagefield_deconstruct_preserves_callable_storage_and_width_height (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests) ... FAIL
+AssertionError: <file_storage.models.CallableStorage object at 0x10768cd60> is not <class 'file_storage.models.CallableStorage'>
+AssertionError: <django.core.files.storage.FileSystemStorage object at 0x10768c6d0> is not <function callable_storage at 0x107614e50>
+AssertionError: <file_storage.models.CallableStorage object at 0x10768cd60> is not <class 'file_storage.models.CallableStorage'>
+AssertionError: <django.core.files.storage.FileSystemStorage object at 0x10768c6d0> is not <function callable_storage at 0x107614e50>
+AssertionError: <django.core.files.storage.FileSystemStorage object at 0x10768c6d0> is not <function FileFieldStorageDeconstructionTests.test_deconstruct_with_inline_callable_function.<locals>.local_callable at 0x107754ee0>
+AssertionError: False is not true
+AssertionError: <django.core.files.storage.FileSystemStorage object at 0x1077664f0> is not <function ImageFieldStorageDeconstructionTests.test_imagefield_deconstruct_idempotent_with_callable_storage.<locals>.local_callable_fs at 0x107754ee0>
+AssertionError: <django.core.files.storage.FileSystemStorage object at 0x1077665e0> is not <function ImageFieldStorageDeconstructionTests.test_imagefield_deconstruct_preserves_callable_storage_and_width_height.<locals>.local_callable_fs at 0x107754ee0>
+Ran 11 tests in 0.001s
+FAILED (failures=8)
+
+################ related suites (file_storage model_fields migrations) on gold
+Ran 1109 tests in 4.156s
+OK (skipped=11)
+
+################ related suites (file_storage model_fields migrations) on W37
+FAIL: test_deconstruct_with_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.FileFieldStorageDeconstructionTests)
+FAIL: test_imagefield_deconstruct_default_storage_callable_omits_storage_kwarg (file_storage.test_callable_storage_deconstruction_ext.ImageFieldStorageDeconstructionTests)
+Ran 1109 tests in 4.423s
+FAILED (failures=2, skipped=11)
+
+################ related suites (file_storage model_fields migrations) on P21
+Ran 1109 tests in 4.920s
+OK (skipped=11)
+
+################ probe_13343.py on base
+callable -> other storage                        storage=FileSystemStorage-instance
+callable -> default_storage                      storage=<no storage kwarg>
+ImageField callable -> default_storage           storage=<no storage kwarg>
+class callable FileSystemStorage                 storage=FileSystemStorage-instance
+instance other                                   storage=FileSystemStorage-instance
+instance default_storage                         storage=<no storage kwarg>
+storage=None                                     storage=<no storage kwarg>
+clone of callable field                          storage=FileSystemStorage-instance
+clone of default-returning callable              storage=<no storage kwarg>
+storage reassigned after init (no callable)      storage=FileSystemStorage-instance
+callable field, storage reassigned to default    storage=<no storage kwarg>
+callable field, storage reassigned to 3rd instance storage=FileSystemStorage-instance
+--- environment-dependent callable (issue scenario: storage varies at runtime)
+env_storage with use_default=True                storage=<no storage kwarg>
+env_storage with use_default=False               storage=FileSystemStorage-instance
+autodetector ops when only the runtime environment changes: ['AlterField']
+--- upgrade from a migration written by the unpatched base (reviewer tests-haiku claim)
+callable->default_storage, base migration has no storage kwarg: []
+callable->other storage, base migration inlined the instance:    []
+
+################ probe_13343.py on gold
+callable -> other storage                        storage=other_storage
+callable -> default_storage                      storage=<no storage kwarg>
+ImageField callable -> default_storage           storage=<no storage kwarg>
+class callable FileSystemStorage                 storage=FileSystemStorage
+instance other                                   storage=FileSystemStorage-instance
+instance default_storage                         storage=<no storage kwarg>
+storage=None                                     storage=<no storage kwarg>
+clone of callable field                          storage=other_storage
+clone of default-returning callable              storage=<no storage kwarg>
+storage reassigned after init (no callable)      storage=FileSystemStorage-instance
+callable field, storage reassigned to default    storage=<no storage kwarg>
+callable field, storage reassigned to 3rd instance storage=other_storage
+--- environment-dependent callable (issue scenario: storage varies at runtime)
+env_storage with use_default=True                storage=<no storage kwarg>
+env_storage with use_default=False               storage=env_storage
+autodetector ops when only the runtime environment changes: ['AlterField']
+--- upgrade from a migration written by the unpatched base (reviewer tests-haiku claim)
+callable->default_storage, base migration has no storage kwarg: []
+callable->other storage, base migration inlined the instance:    ['AlterField']
+
+################ probe_13343.py on W37
+callable -> other storage                        storage=other_storage
+callable -> default_storage                      storage=default_returner
+ImageField callable -> default_storage           storage=default_returner
+class callable FileSystemStorage                 storage=FileSystemStorage
+instance other                                   storage=FileSystemStorage-instance
+instance default_storage                         storage=<no storage kwarg>
+storage=None                                     storage=<no storage kwarg>
+clone of callable field                          storage=other_storage
+clone of default-returning callable              storage=default_returner
+storage reassigned after init (no callable)      storage=FileSystemStorage-instance
+callable field, storage reassigned to default    storage=other_storage
+callable field, storage reassigned to 3rd instance storage=other_storage
+--- environment-dependent callable (issue scenario: storage varies at runtime)
+env_storage with use_default=True                storage=env_storage
+env_storage with use_default=False               storage=env_storage
+autodetector ops when only the runtime environment changes: []
+--- upgrade from a migration written by the unpatched base (reviewer tests-haiku claim)
+callable->default_storage, base migration has no storage kwarg: ['AlterField']
+callable->other storage, base migration inlined the instance:    ['AlterField']
+
+################ probe_13343.py on P21
+callable -> other storage                        storage=other_storage
+callable -> default_storage                      storage=<no storage kwarg>
+ImageField callable -> default_storage           storage=<no storage kwarg>
+class callable FileSystemStorage                 storage=FileSystemStorage
+instance other                                   storage=FileSystemStorage-instance
+instance default_storage                         storage=<no storage kwarg>
+storage=None                                     storage=<no storage kwarg>
+clone of callable field                          storage=other_storage
+clone of default-returning callable              storage=<no storage kwarg>
+storage reassigned after init (no callable)      storage=FileSystemStorage-instance
+callable field, storage reassigned to default    storage=<no storage kwarg>
+callable field, storage reassigned to 3rd instance storage=other_storage
+--- environment-dependent callable (issue scenario: storage varies at runtime)
+env_storage with use_default=True                storage=<no storage kwarg>
+env_storage with use_default=False               storage=env_storage
+autodetector ops when only the runtime environment changes: ['AlterField']
+--- upgrade from a migration written by the unpatched base (reviewer tests-haiku claim)
+callable->default_storage, base migration has no storage kwarg: []
+callable->other storage, base migration inlined the instance:    ['AlterField']

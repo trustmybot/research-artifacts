@@ -1,0 +1,40 @@
+===== gold SWE-ABS prefetch_related
+Ran 114 tests in 0.240s
+OK
+===== gold related suites
+Ran 297 tests in 0.409s
+OK
+===== cand_P24 SWE-ABS prefetch_related
+Ran 114 tests in 0.268s
+OK
+===== cand_P24 related suites
+Ran 297 tests in 0.457s
+OK
+===== cand_W41 SWE-ABS prefetch_related
+FAIL: test_nested_prefetch_with_default_inner_prefetch_back_to_parent (prefetch_related.tests.NestedPrefetchDefaultInnerTests)
+AssertionError: 1 != 0 : 1 queries executed, 0 expected
+Ran 114 tests in 0.166s
+FAILED (failures=1)
+===== cand_W41 related suites
+Ran 297 tests in 0.415s
+OK
+===== base SWE-ABS prefetch_related
+FAIL: test_nested_prefetch_does_not_override_existing_cache (prefetch_related.tests.NestedPrefetchDefaultInnerTests)
+AssertionError: 2 != 0 : 2 queries executed, 0 expected
+FAIL: test_nested_prefetch_is_not_overwritten_by_related_object (prefetch_related.tests.NestedPrefetchDefaultInnerTests)
+AssertionError: 1 != 0 : 1 queries executed, 0 expected
+FAIL: test_nested_prefetch_multiple_parents_and_children (prefetch_related.tests.NestedPrefetchDefaultInnerTests)
+AssertionError: 2 != 0 : 2 queries executed, 0 expected
+FAIL: test_nested_prefetch_with_default_inner_prefetch_back_to_parent (prefetch_related.tests.NestedPrefetchDefaultInnerTests)
+AssertionError: 1 != 0 : 1 queries executed, 0 expected
+FAIL: test_nested_prefetch_does_not_override_existing_cache (prefetch_related.tests.NestedPrefetchTests)
+AssertionError: 2 != 0 : 2 queries executed, 0 expected
+FAIL: test_nested_prefetch_is_not_overwritten_by_related_object (prefetch_related.tests.NestedPrefetchTests)
+AssertionError: 1 != 0 : 1 queries executed, 0 expected
+FAIL: test_nested_prefetch_multiple_parents_and_children (prefetch_related.tests.NestedPrefetchTests)
+AssertionError: 2 != 0 : 2 queries executed, 0 expected
+Ran 114 tests in 0.207s
+FAILED (failures=7)
+===== base related suites
+Ran 297 tests in 0.413s
+OK

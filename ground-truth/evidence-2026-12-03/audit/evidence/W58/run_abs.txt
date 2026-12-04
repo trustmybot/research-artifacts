@@ -1,0 +1,856 @@
+### tree=<tmp>/audit/b5/trees/W58-gold labels=invalid_models_tests ordering lookup
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+test_check_constraints (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_check_constraints_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_deferrable_unique_constraint (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_deferrable_unique_constraint_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_unique_constraint_with_condition (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_unique_constraint_with_condition_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_M2M_long_column_name (invalid_models_tests.test_models.FieldNamesTests)
+#13711 -- Model check for long M2M column names when database has ... skipped "The database doesn't have a column name length limit."
+test_db_column_clash (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_ending_with_underscore (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_including_separator (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_local_field_long_column_name (invalid_models_tests.test_models.FieldNamesTests)
+#13711 -- Model check for long column names ... skipped "The database doesn't have a column name length limit."
+test_pk (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_index_with_condition (invalid_models_tests.test_models.IndexesTests) ... ok
+test_index_with_condition_required_db_features (invalid_models_tests.test_models.IndexesTests) ... ok
+test_max_name_length (invalid_models_tests.test_models.IndexesTests) ... ok
+test_name_constraints (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_m2m_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_non_local_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.TextFieldTests) ... skipped 'Database has feature(s) supports_index_on_text_field'
+test_choices_named_group (invalid_models_tests.test_ordinary_fields.UUIDFieldTests) ... ok
+test_default_ordering (ordering.tests.OrderingTests)
+By default, Article.objects.all() orders by pub_date descending, then ... ok
+test_default_ordering_by_f_expression (ordering.tests.OrderingTests)
+F expressions can be used in Meta.ordering. ... ok
+test_default_ordering_override (ordering.tests.OrderingTests)
+Override ordering with order_by, which is in the same format as the ... ok
+test_extra_ordering (ordering.tests.OrderingTests)
+Ordering can be based on fields included from an 'extra' clause ... ok
+test_extra_ordering_quoting (ordering.tests.OrderingTests)
+If the extra clause uses an SQL keyword for a name, it will be ... ok
+test_extra_ordering_with_table_name (ordering.tests.OrderingTests) ... ok
+test_no_reordering_after_slicing (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value_without_output_field (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression_duplicates (ordering.tests.OrderingTests)
+A column may only be included once (the first occurrence) so we check ... ok
+test_order_by_fk_attname (ordering.tests.OrderingTests)
+ordering by a foreign key by its attribute name prevents the query ... ok
+test_order_by_nulls_first (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_first_and_last (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_last (ordering.tests.OrderingTests) ... ok
+test_order_by_override (ordering.tests.OrderingTests)
+Only the last order_by has any effect (since they each override any ... ok
+test_order_by_pk (ordering.tests.OrderingTests)
+'pk' works as an ordering option in Meta. ... ok
+test_order_by_ptr_field_with_default_ordering_by_expression (ordering.tests.OrderingTests) ... ok
+test_orders_nulls_first_on_filtered_subquery (ordering.tests.OrderingTests) ... ok
+test_random_ordering (ordering.tests.OrderingTests)
+Use '?' to order randomly. ... ok
+test_related_ordering_duplicate_table_reference (ordering.tests.OrderingTests)
+An ordering referencing a model with an ordering referencing a model ... ok
+test_reverse_meta_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reverse_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reversed_ordering (ordering.tests.OrderingTests)
+Ordering can be reversed using the reverse() method on a queryset. ... ok
+test_stop_slicing (ordering.tests.OrderingTests)
+Use the 'stop' part of slicing notation to limit the results. ... ok
+test_stop_start_slicing (ordering.tests.OrderingTests)
+Use the 'stop' and 'start' parts of slicing notation to offset the ... ok
+test_gt (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_gte (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_lt (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_lte (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_hour_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_minute_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_second_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_chain_date_time_lookups (lookup.tests.LookupTests) ... ok
+test_count (lookup.tests.LookupTests) ... ok
+test_custom_field_none_rhs (lookup.tests.LookupTests)
+__exact=value is transformed to __isnull=True if Field.get_prep_value() ... ok
+test_custom_lookup_none_rhs (lookup.tests.LookupTests)
+Lookup.can_use_none_as_rhs=True allows None as a lookup value. ... ok
+test_error_messages (lookup.tests.LookupTests) ... ok
+test_escaping (lookup.tests.LookupTests) ... ok
+test_exact_exists (lookup.tests.LookupTests) ... ok
+test_exact_none_transform (lookup.tests.LookupTests)
+Transforms are used for __exact=None. ... ok
+test_exact_query_rhs_with_selected_columns (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_limit_one (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_limit_one_offset (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_not_limited_to_one (lookup.tests.LookupTests) ... ok
+test_exclude (lookup.tests.LookupTests) ... ok
+test_exists (lookup.tests.LookupTests) ... ok
+test_get_next_previous_by (lookup.tests.LookupTests) ... ok
+test_in (lookup.tests.LookupTests) ... ok
+test_in_bulk (lookup.tests.LookupTests) ... ok
+test_in_bulk_lots_of_ids (lookup.tests.LookupTests) ... ok
+test_in_bulk_meta_constraint (lookup.tests.LookupTests) ... ok
+test_in_bulk_non_unique_field (lookup.tests.LookupTests) ... ok
+test_in_bulk_non_unique_meta_constaint (lookup.tests.LookupTests) ... ok
+test_in_bulk_with_field (lookup.tests.LookupTests) ... ok
+test_in_different_database (lookup.tests.LookupTests) ... ok
+test_in_keeps_value_ordering (lookup.tests.LookupTests) ... ok
+test_isnull_non_boolean_value (lookup.tests.LookupTests) ... ok
+test_iterator (lookup.tests.LookupTests) ... ok
+test_lookup_collision (lookup.tests.LookupTests)
+Genuine field names don't collide with built-in lookup types ... ok
+test_lookup_date_as_str (lookup.tests.LookupTests) ... ok
+test_lookup_int_as_str (lookup.tests.LookupTests) ... ok
+test_nested_outerref_lhs (lookup.tests.LookupTests) ... ok
+test_none (lookup.tests.LookupTests) ... ok
+test_nonfield_lookups (lookup.tests.LookupTests)
+A lookup query containing non-fields raises the proper exception. ... ok
+test_pattern_lookups_with_substr (lookup.tests.LookupTests) ... ok
+test_regex (lookup.tests.LookupTests) ... ok
+test_regex_backreferencing (lookup.tests.LookupTests) ... ok
+test_regex_non_ascii (lookup.tests.LookupTests)
+A regex lookup does not trip on non-ASCII characters. ... ok
+test_regex_non_string (lookup.tests.LookupTests)
+A regex lookup does not fail on non-string fields ... ok
+test_regex_null (lookup.tests.LookupTests)
+A regex lookup does not fail on null/None values ... ok
+test_relation_nested_lookup_error (lookup.tests.LookupTests) ... ok
+test_unsupported_lookups (lookup.tests.LookupTests) ... ok
+test_values (lookup.tests.LookupTests) ... ok
+test_values_list (lookup.tests.LookupTests) ... ok
+test_check_field (invalid_models_tests.test_backend_specific.BackendSpecificChecksTests)
+Test if backend specific checks are performed. ... ok
+test_none_column (invalid_models_tests.test_custom_fields.CustomFieldTest) ... ok
+test_CommaSeparatedIntegerField_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_IPAddressField_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_nullbooleanfield_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_list_containing_non_iterable (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_non_iterable (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_non_list (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_m2m_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_non_local_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_just_order_with_respect_to_no_errors (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_just_ordering_no_errors (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_lazy_reference_checks (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_autogenerated_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_autogenerated_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_field_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_field_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_to_concrete_and_proxy_allowed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_unmanaged_shadow_models_not_checked (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_beginning_with_underscore (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_contains_double_underscores (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_ending_with_underscore (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_non_valid (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_onetoone_with_explicit_parent_link_parent_model (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_onetoone_with_parent_model (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_allows_registered_lookups (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_non_iterable (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_multiple_times_to_model_fields (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_foreignkey_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_foreignkey_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_related_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_related_model_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_non_related_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_related_model_pk (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_two_related_model_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_with_order_with_respect_to (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_property_and_related_field_accessor_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_single_primary_key (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_swappable_missing_app (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_swappable_missing_app_name (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_two_m2m_through_same_model_with_different_through_fields (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_two_m2m_through_same_relationship (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_unique_primary_key (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_field_name_clash_with_child_accessor (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_id_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_inheritance_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_multigeneration_inheritance (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_multiinheritance_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_list_containing_non_iterable (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_non_iterable (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_non_list (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_m2m (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_valid_model (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_ordering_deep_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_field_without_isnull_lookup_raises (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_invalid_unknown_lookup_raises (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_registered_transform_then_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_related_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_simple_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_simple_field_isnull_lookup_desc (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_primary_key (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_valid_case (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_str_default_value (invalid_models_tests.test_ordinary_fields.BinaryFieldTests) ... ok
+test_valid_default_value (invalid_models_tests.test_ordinary_fields.BinaryFieldTests) ... ok
+test_bad_db_index_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_bad_max_length_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_bad_validators (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_containing_lazy (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_containing_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_in_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_bad_structure (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_lazy (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_iterable_of_iterable_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_lazy_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_missing_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_negative_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_non_iterable_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_non_iterable_choices_two_letters (invalid_models_tests.test_ordinary_fields.CharFieldTests)
+Two letters isn't a valid choice pair. ... ok
+test_str_max_length_type (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_str_max_length_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_too_long_char_field_under_mysql (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... skipped 'Test valid only for MySQL'
+test_valid_field (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_auto_now_and_auto_now_add_raise_error (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.DateTimeFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.DateTimeFieldTests) ... ok
+test_bad_values_of_max_digits_and_decimal_places (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_decimal_places_greater_than_max_digits (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_negative_max_digits_and_decimal_places (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_required_attributes (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_valid_field (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_primary_key (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_upload_to_callable_not_checked (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_upload_to_starts_with_slash (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_valid_case (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_valid_default_case (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_forbidden_files_and_folders (invalid_models_tests.test_ordinary_fields.FilePathFieldTests) ... ok
+test_non_nullable_blank (invalid_models_tests.test_ordinary_fields.GenericIPAddressFieldTests) ... ok
+test_pillow_installed (invalid_models_tests.test_ordinary_fields.ImageFieldTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.IntegerFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.TimeFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.TimeFieldTests) ... ok
+test_clash_between_accessors (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_m2m_with_inheritance (invalid_models_tests.test_relative_fields.AccessorClashTests)
+Ref #22047. ... ok
+test_no_clash_for_hidden_related_name (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_clash_parent_link (invalid_models_tests.test_relative_fields.ComplexClashTests) ... ok
+test_complex_clash (invalid_models_tests.test_relative_fields.ComplexClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_explicit_field_names (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+If ``through_fields`` kwarg is given, it must specify both ... ok
+test_intersection_foreign_object (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests) ... ok
+test_invalid_field (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+Providing invalid field names to ManyToManyField.through_fields ... ok
+test_invalid_order (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+Mixing up the order of link fields to ManyToManyField.through_fields ... ok
+test_m2m_field_argument_validation (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+ManyToManyField accepts the ``through_fields`` kwarg ... ok
+test_superset_foreign_object (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests) ... ok
+test_ambiguous_relationship_model_from (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_ambiguous_relationship_model_to (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_abstract_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Referenced model registration lookup should be run against the ... ok
+test_foreign_key_to_missing_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_non_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_non_unique_field_under_explicit_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_partially_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_unique_field_with_meta_constraint (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_non_unique_fields (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_partially_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_unique_field_with_meta_constraint (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_invalid_related_query_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_m2m_to_abstract_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_through_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Through model registration lookup should be run against the ... ok
+test_many_to_many_to_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Referenced model registration lookup should be run against the ... ok
+test_many_to_many_to_missing_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_with_limit_choices_auto_created_no_warning (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_with_useless_options (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_missing_relationship_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_missing_relationship_model_on_model_check (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_not_swapped_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_nullable_primary_key (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_on_delete_set_default_without_default_value (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_on_delete_set_null_on_non_nullable_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_referencing_to_swapped_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_related_field_has_invalid_related_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_related_field_has_valid_related_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_relationship_model_missing_foreign_key (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_relationship_model_with_foreign_key_to_wrong_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_to_fields_exist (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_to_fields_not_checked_if_related_model_doesnt_exist (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_too_many_foreign_keys_in_self_referential_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_unique_m2m (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_valid_foreign_key_without_accessor (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_accessor_clash (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_clash_under_explicit_related_name (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_reverse_query_name_clash (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_accessor_clash (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_clash_between_accessors (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_clash_under_explicit_related_name (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_reverse_query_name_clash (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_valid_model (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_get_bound_params (lookup.test_lookups.YearLookupTests) ... ok
+
+----------------------------------------------------------------------
+Ran 299 tests in 0.452s
+
+OK (skipped=4)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b5/trees/W58-gold/django'
+Importing application lookup
+Importing application invalid_models_tests
+Importing application ordering
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, invalid_models_tests, lookup, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table lookup_alarm
+    Creating table lookup_author
+    Creating table lookup_article
+    Creating table lookup_tag
+    Creating table lookup_season
+    Creating table lookup_game
+    Creating table lookup_player
+    Creating table lookup_product
+    Creating table lookup_stock
+    Creating table lookup_freebie
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, invalid_models_tests, lookup, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table lookup_alarm
+    Creating table lookup_author
+    Creating table lookup_article
+    Creating table lookup_tag
+    Creating table lookup_season
+    Creating table lookup_game
+    Creating table lookup_player
+    Creating table lookup_product
+    Creating table lookup_stock
+    Creating table lookup_freebie
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=0
+### tree=<tmp>/audit/b5/trees/W58-candidate labels=invalid_models_tests ordering lookup
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+test_check_constraints (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_check_constraints_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_deferrable_unique_constraint (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_deferrable_unique_constraint_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_unique_constraint_with_condition (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_unique_constraint_with_condition_required_db_features (invalid_models_tests.test_models.ConstraintsTests) ... ok
+test_M2M_long_column_name (invalid_models_tests.test_models.FieldNamesTests)
+#13711 -- Model check for long M2M column names when database has ... skipped "The database doesn't have a column name length limit."
+test_db_column_clash (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_ending_with_underscore (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_including_separator (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_local_field_long_column_name (invalid_models_tests.test_models.FieldNamesTests)
+#13711 -- Model check for long column names ... skipped "The database doesn't have a column name length limit."
+test_pk (invalid_models_tests.test_models.FieldNamesTests) ... ok
+test_index_with_condition (invalid_models_tests.test_models.IndexesTests) ... ok
+test_index_with_condition_required_db_features (invalid_models_tests.test_models.IndexesTests) ... ok
+test_max_name_length (invalid_models_tests.test_models.IndexesTests) ... ok
+test_name_constraints (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_m2m_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_pointing_to_non_local_field (invalid_models_tests.test_models.IndexesTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.TextFieldTests) ... skipped 'Database has feature(s) supports_index_on_text_field'
+test_choices_named_group (invalid_models_tests.test_ordinary_fields.UUIDFieldTests) ... ok
+test_default_ordering (ordering.tests.OrderingTests)
+By default, Article.objects.all() orders by pub_date descending, then ... ok
+test_default_ordering_by_f_expression (ordering.tests.OrderingTests)
+F expressions can be used in Meta.ordering. ... ok
+test_default_ordering_override (ordering.tests.OrderingTests)
+Override ordering with order_by, which is in the same format as the ... ok
+test_extra_ordering (ordering.tests.OrderingTests)
+Ordering can be based on fields included from an 'extra' clause ... ok
+test_extra_ordering_quoting (ordering.tests.OrderingTests)
+If the extra clause uses an SQL keyword for a name, it will be ... ok
+test_extra_ordering_with_table_name (ordering.tests.OrderingTests) ... ok
+test_no_reordering_after_slicing (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value (ordering.tests.OrderingTests) ... ok
+test_order_by_constant_value_without_output_field (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression (ordering.tests.OrderingTests) ... ok
+test_order_by_f_expression_duplicates (ordering.tests.OrderingTests)
+A column may only be included once (the first occurrence) so we check ... ok
+test_order_by_fk_attname (ordering.tests.OrderingTests)
+ordering by a foreign key by its attribute name prevents the query ... ok
+test_order_by_nulls_first (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_first_and_last (ordering.tests.OrderingTests) ... ok
+test_order_by_nulls_last (ordering.tests.OrderingTests) ... ok
+test_order_by_override (ordering.tests.OrderingTests)
+Only the last order_by has any effect (since they each override any ... ok
+test_order_by_pk (ordering.tests.OrderingTests)
+'pk' works as an ordering option in Meta. ... ok
+test_order_by_ptr_field_with_default_ordering_by_expression (ordering.tests.OrderingTests) ... ok
+test_orders_nulls_first_on_filtered_subquery (ordering.tests.OrderingTests) ... ok
+test_random_ordering (ordering.tests.OrderingTests)
+Use '?' to order randomly. ... ok
+test_related_ordering_duplicate_table_reference (ordering.tests.OrderingTests)
+An ordering referencing a model with an ordering referencing a model ... ok
+test_reverse_meta_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reverse_ordering_pure (ordering.tests.OrderingTests) ... ok
+test_reversed_ordering (ordering.tests.OrderingTests)
+Ordering can be reversed using the reverse() method on a queryset. ... ok
+test_stop_slicing (ordering.tests.OrderingTests)
+Use the 'stop' part of slicing notation to limit the results. ... ok
+test_stop_start_slicing (ordering.tests.OrderingTests)
+Use the 'stop' and 'start' parts of slicing notation to offset the ... ok
+test_gt (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_gte (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_lt (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_lte (lookup.test_decimalfield.DecimalFieldLookupTests) ... ok
+test_hour_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_minute_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_second_lookups (lookup.test_timefield.TimeFieldLookupTests) ... ok
+test_chain_date_time_lookups (lookup.tests.LookupTests) ... ok
+test_count (lookup.tests.LookupTests) ... ok
+test_custom_field_none_rhs (lookup.tests.LookupTests)
+__exact=value is transformed to __isnull=True if Field.get_prep_value() ... ok
+test_custom_lookup_none_rhs (lookup.tests.LookupTests)
+Lookup.can_use_none_as_rhs=True allows None as a lookup value. ... ok
+test_error_messages (lookup.tests.LookupTests) ... ok
+test_escaping (lookup.tests.LookupTests) ... ok
+test_exact_exists (lookup.tests.LookupTests) ... ok
+test_exact_none_transform (lookup.tests.LookupTests)
+Transforms are used for __exact=None. ... ok
+test_exact_query_rhs_with_selected_columns (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_limit_one (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_limit_one_offset (lookup.tests.LookupTests) ... ok
+test_exact_sliced_queryset_not_limited_to_one (lookup.tests.LookupTests) ... ok
+test_exclude (lookup.tests.LookupTests) ... ok
+test_exists (lookup.tests.LookupTests) ... ok
+test_get_next_previous_by (lookup.tests.LookupTests) ... ok
+test_in (lookup.tests.LookupTests) ... ok
+test_in_bulk (lookup.tests.LookupTests) ... ok
+test_in_bulk_lots_of_ids (lookup.tests.LookupTests) ... ok
+test_in_bulk_meta_constraint (lookup.tests.LookupTests) ... ok
+test_in_bulk_non_unique_field (lookup.tests.LookupTests) ... ok
+test_in_bulk_non_unique_meta_constaint (lookup.tests.LookupTests) ... ok
+test_in_bulk_with_field (lookup.tests.LookupTests) ... ok
+test_in_different_database (lookup.tests.LookupTests) ... ok
+test_in_keeps_value_ordering (lookup.tests.LookupTests) ... ok
+test_isnull_non_boolean_value (lookup.tests.LookupTests) ... ok
+test_iterator (lookup.tests.LookupTests) ... ok
+test_lookup_collision (lookup.tests.LookupTests)
+Genuine field names don't collide with built-in lookup types ... ok
+test_lookup_date_as_str (lookup.tests.LookupTests) ... ok
+test_lookup_int_as_str (lookup.tests.LookupTests) ... ok
+test_nested_outerref_lhs (lookup.tests.LookupTests) ... ok
+test_none (lookup.tests.LookupTests) ... ok
+test_nonfield_lookups (lookup.tests.LookupTests)
+A lookup query containing non-fields raises the proper exception. ... ok
+test_pattern_lookups_with_substr (lookup.tests.LookupTests) ... ok
+test_regex (lookup.tests.LookupTests) ... ok
+test_regex_backreferencing (lookup.tests.LookupTests) ... ok
+test_regex_non_ascii (lookup.tests.LookupTests)
+A regex lookup does not trip on non-ASCII characters. ... ok
+test_regex_non_string (lookup.tests.LookupTests)
+A regex lookup does not fail on non-string fields ... ok
+test_regex_null (lookup.tests.LookupTests)
+A regex lookup does not fail on null/None values ... ok
+test_relation_nested_lookup_error (lookup.tests.LookupTests) ... ok
+test_unsupported_lookups (lookup.tests.LookupTests) ... ok
+test_values (lookup.tests.LookupTests) ... ok
+test_values_list (lookup.tests.LookupTests) ... ok
+test_check_field (invalid_models_tests.test_backend_specific.BackendSpecificChecksTests)
+Test if backend specific checks are performed. ... ok
+test_none_column (invalid_models_tests.test_custom_fields.CustomFieldTest) ... ok
+test_CommaSeparatedIntegerField_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_IPAddressField_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_nullbooleanfield_deprecated (invalid_models_tests.test_deprecated_fields.DeprecatedFieldsTests) ... ok
+test_list_containing_non_iterable (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_non_iterable (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_non_list (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_m2m_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_pointing_to_non_local_field (invalid_models_tests.test_models.IndexTogetherTests) ... ok
+test_just_order_with_respect_to_no_errors (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_just_ordering_no_errors (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_lazy_reference_checks (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_autogenerated_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_autogenerated_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_field_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_field_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_table_name_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_table_name_clash_database_routers_installed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_to_concrete_and_proxy_allowed (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_m2m_unmanaged_shadow_models_not_checked (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_beginning_with_underscore (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_contains_double_underscores (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_name_ending_with_underscore (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_non_valid (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_onetoone_with_explicit_parent_link_parent_model (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_onetoone_with_parent_model (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_allows_registered_lookups (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_non_iterable (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_multiple_times_to_model_fields (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_foreignkey_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_foreignkey_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_related_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_missing_related_model_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_non_related_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_related_model_pk (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_pointing_to_two_related_model_field (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_ordering_with_order_with_respect_to (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_property_and_related_field_accessor_clash (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_single_primary_key (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_swappable_missing_app (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_swappable_missing_app_name (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_two_m2m_through_same_model_with_different_through_fields (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_two_m2m_through_same_relationship (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_unique_primary_key (invalid_models_tests.test_models.OtherModelTests) ... ok
+test_field_name_clash_with_child_accessor (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_id_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_inheritance_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_multigeneration_inheritance (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_multiinheritance_clash (invalid_models_tests.test_models.ShadowingFieldsTests) ... ok
+test_list_containing_non_iterable (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_non_iterable (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_non_list (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_fk (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_m2m (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_pointing_to_missing_field (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_valid_model (invalid_models_tests.test_models.UniqueTogetherTests) ... ok
+test_ordering_deep_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_field_without_isnull_lookup_raises (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_invalid_unknown_lookup_raises (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... FAIL
+test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... FAIL
+test_ordering_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_registered_transform_then_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_related_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_related_pk_alias_then_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_simple_field_isnull_lookup (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_ordering_simple_field_isnull_lookup_desc (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_primary_key (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_valid_case (invalid_models_tests.test_ordinary_fields.AutoFieldTests) ... ok
+test_str_default_value (invalid_models_tests.test_ordinary_fields.BinaryFieldTests) ... ok
+test_valid_default_value (invalid_models_tests.test_ordinary_fields.BinaryFieldTests) ... ok
+test_bad_db_index_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_bad_max_length_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_bad_validators (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_containing_lazy (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_containing_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_in_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_bad_structure (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_lazy (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_choices_named_group_non_pairs (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_iterable_of_iterable_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_lazy_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_missing_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_negative_max_length (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_non_iterable_choices (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_non_iterable_choices_two_letters (invalid_models_tests.test_ordinary_fields.CharFieldTests)
+Two letters isn't a valid choice pair. ... ok
+test_str_max_length_type (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_str_max_length_value (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_too_long_char_field_under_mysql (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... skipped 'Test valid only for MySQL'
+test_valid_field (invalid_models_tests.test_ordinary_fields.CharFieldTests) ... ok
+test_auto_now_and_auto_now_add_raise_error (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.DateFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.DateTimeFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.DateTimeFieldTests) ... ok
+test_bad_values_of_max_digits_and_decimal_places (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_decimal_places_greater_than_max_digits (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_negative_max_digits_and_decimal_places (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_required_attributes (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_valid_field (invalid_models_tests.test_ordinary_fields.DecimalFieldTests) ... ok
+test_primary_key (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_upload_to_callable_not_checked (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_upload_to_starts_with_slash (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_valid_case (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_valid_default_case (invalid_models_tests.test_ordinary_fields.FileFieldTests) ... ok
+test_forbidden_files_and_folders (invalid_models_tests.test_ordinary_fields.FilePathFieldTests) ... ok
+test_non_nullable_blank (invalid_models_tests.test_ordinary_fields.GenericIPAddressFieldTests) ... ok
+test_pillow_installed (invalid_models_tests.test_ordinary_fields.ImageFieldTests) ... ok
+test_max_length_warning (invalid_models_tests.test_ordinary_fields.IntegerFieldTests) ... ok
+test_fix_default_value (invalid_models_tests.test_ordinary_fields.TimeFieldTests) ... ok
+test_fix_default_value_tz (invalid_models_tests.test_ordinary_fields.TimeFieldTests) ... ok
+test_clash_between_accessors (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_m2m_to_m2m_with_inheritance (invalid_models_tests.test_relative_fields.AccessorClashTests)
+Ref #22047. ... ok
+test_no_clash_for_hidden_related_name (invalid_models_tests.test_relative_fields.AccessorClashTests) ... ok
+test_clash_parent_link (invalid_models_tests.test_relative_fields.ComplexClashTests) ... ok
+test_complex_clash (invalid_models_tests.test_relative_fields.ComplexClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedNameClashTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_fk_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_hidden_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ExplicitRelatedQueryNameClashTests) ... ok
+test_explicit_field_names (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+If ``through_fields`` kwarg is given, it must specify both ... ok
+test_intersection_foreign_object (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests) ... ok
+test_invalid_field (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+Providing invalid field names to ManyToManyField.through_fields ... ok
+test_invalid_order (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+Mixing up the order of link fields to ManyToManyField.through_fields ... ok
+test_m2m_field_argument_validation (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests)
+ManyToManyField accepts the ``through_fields`` kwarg ... ok
+test_superset_foreign_object (invalid_models_tests.test_relative_fields.M2mThroughFieldsTests) ... ok
+test_ambiguous_relationship_model_from (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_ambiguous_relationship_model_to (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_abstract_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Referenced model registration lookup should be run against the ... ok
+test_foreign_key_to_missing_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_non_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_non_unique_field_under_explicit_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_partially_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_key_to_unique_field_with_meta_constraint (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_non_unique_fields (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_partially_unique_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_foreign_object_to_unique_field_with_meta_constraint (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_invalid_related_query_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_m2m_to_abstract_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_through_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Through model registration lookup should be run against the ... ok
+test_many_to_many_to_isolate_apps_model (invalid_models_tests.test_relative_fields.RelativeFieldTests)
+#25723 - Referenced model registration lookup should be run against the ... ok
+test_many_to_many_to_missing_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_with_limit_choices_auto_created_no_warning (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_many_to_many_with_useless_options (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_missing_relationship_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_missing_relationship_model_on_model_check (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_not_swapped_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_nullable_primary_key (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_on_delete_set_default_without_default_value (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_on_delete_set_null_on_non_nullable_field (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_referencing_to_swapped_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_related_field_has_invalid_related_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_related_field_has_valid_related_name (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_relationship_model_missing_foreign_key (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_relationship_model_with_foreign_key_to_wrong_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_to_fields_exist (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_to_fields_not_checked_if_related_model_doesnt_exist (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_too_many_foreign_keys_in_self_referential_model (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_unique_m2m (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_valid_foreign_key_without_accessor (invalid_models_tests.test_relative_fields.RelativeFieldTests) ... ok
+test_fk_to_fk (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_fk_to_integer (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_fk_to_m2m (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_fk (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_integer (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_m2m_to_m2m (invalid_models_tests.test_relative_fields.ReverseQueryNameClashTests) ... ok
+test_accessor_clash (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_clash_under_explicit_related_name (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_reverse_query_name_clash (invalid_models_tests.test_relative_fields.SelfReferentialFKClashTests) ... ok
+test_accessor_clash (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_clash_between_accessors (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_clash_under_explicit_related_name (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_reverse_query_name_clash (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_valid_model (invalid_models_tests.test_relative_fields.SelfReferentialM2MClashTests) ... ok
+test_get_bound_params (lookup.test_lookups.YearLookupTests) ... ok
+
+======================================================================
+FAIL: test_ordering_isnull_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b5/trees/W58-candidate/django/test/utils.py", line 381, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/audit/b5/trees/W58-candidate/tests/invalid_models_tests/test_ordering_lookups.py", line 127, in test_ordering_isnull_then_isnull_lookup_allowed
+    self.assertEqual(Model.check(), [])
+AssertionError: Lists differ: [<Error: level=40, msg="'ordering' refers [243 chars]15'>] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+<Error: level=40, msg="'ordering' refers to the nonexistent field, related field, or lookup 'test__isnull__isnull'.", hint=None, obj=<class 'invalid_models_tests.test_ordering_lookups.OrderingLookupsTests.test_ordering_isnull_then_isnull_lookup_allowed.<locals>.Model'>, id='models.E015'>
+
+- [<Error: level=40, msg="'ordering' refers to the nonexistent field, related field, or lookup 'test__isnull__isnull'.", hint=None, obj=<class 'invalid_models_tests.test_ordering_lookups.OrderingLookupsTests.test_ordering_isnull_then_isnull_lookup_allowed.<locals>.Model'>, id='models.E015'>]
++ []
+
+======================================================================
+FAIL: test_ordering_lookup_then_isnull_lookup_allowed (invalid_models_tests.test_ordering_lookups.OrderingLookupsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b5/trees/W58-candidate/django/test/utils.py", line 381, in inner
+    return func(*args, **kwargs)
+  File "<tmp>/audit/b5/trees/W58-candidate/tests/invalid_models_tests/test_ordering_lookups.py", line 117, in test_ordering_lookup_then_isnull_lookup_allowed
+    self.assertEqual(Model.check(), [])
+AssertionError: Lists differ: [<Error: level=40, msg="'ordering' refers [242 chars]15'>] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+<Error: level=40, msg="'ordering' refers to the nonexistent field, related field, or lookup 'test__exact__isnull'.", hint=None, obj=<class 'invalid_models_tests.test_ordering_lookups.OrderingLookupsTests.test_ordering_lookup_then_isnull_lookup_allowed.<locals>.Model'>, id='models.E015'>
+
+- [<Error: level=40, msg="'ordering' refers to the nonexistent field, related field, or lookup 'test__exact__isnull'.", hint=None, obj=<class 'invalid_models_tests.test_ordering_lookups.OrderingLookupsTests.test_ordering_lookup_then_isnull_lookup_allowed.<locals>.Model'>, id='models.E015'>]
++ []
+
+----------------------------------------------------------------------
+Ran 299 tests in 0.453s
+
+FAILED (failures=2, skipped=4)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Testing against Django installed in '<tmp>/audit/b5/trees/W58-candidate/django'
+Importing application lookup
+Importing application invalid_models_tests
+Importing application ordering
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, invalid_models_tests, lookup, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table lookup_alarm
+    Creating table lookup_author
+    Creating table lookup_article
+    Creating table lookup_tag
+    Creating table lookup_season
+    Creating table lookup_game
+    Creating table lookup_player
+    Creating table lookup_product
+    Creating table lookup_stock
+    Creating table lookup_freebie
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, invalid_models_tests, lookup, messages, ordering, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table lookup_alarm
+    Creating table lookup_author
+    Creating table lookup_article
+    Creating table lookup_tag
+    Creating table lookup_season
+    Creating table lookup_game
+    Creating table lookup_player
+    Creating table lookup_product
+    Creating table lookup_stock
+    Creating table lookup_freebie
+    Creating table ordering_author
+    Creating table ordering_article
+    Creating table ordering_childarticle
+    Creating table ordering_reference
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+### exit=1

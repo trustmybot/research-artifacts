@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b1/trees/11239-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/dbshell/test_postgresql_ssl.py
+### non-test differences base copy vs source:

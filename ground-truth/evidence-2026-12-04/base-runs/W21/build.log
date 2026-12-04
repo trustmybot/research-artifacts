@@ -1,0 +1,4 @@
+### base copied from <tmp>/audit/b14/trees/W21-base
+### SWE-ABS test patch already present in the base source tree
+### test file same as gold: tests/model_inheritance_regress/tests.py
+### non-test differences base copy vs source:

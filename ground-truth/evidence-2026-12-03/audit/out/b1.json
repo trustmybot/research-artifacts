@@ -1,0 +1,359 @@
+[
+ {
+  "sheet": "P29",
+  "instance": "django__django-11206",
+  "agent": "20250715_qodo_command",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 7,
+  "summary": "All 12 SWE-ABS tests pass on gold and candidate (base fails 11). I ran 36 inputs through numberformat.format, formats.number_format and floatformat on gold, candidate and base: every input with decimal_pos >= 0 where gold gives a defined answer gives the same string on the candidate. The only differences are Decimal('-0.5') with decimal_pos=0 (gold '-0', candidate '0') and a negative decimal_pos (gold '5', candidate '0'), where gold is not clearly right, plus the zeroed result being a SafeString on the candidate.",
+  "tests": [
+   {
+    "test": "utils_tests.test_numberformat (6 tests) + utils_tests.test_numberformat_small_decimals (6 tests)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "All 12 pass on both trees; nothing fails."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context study: read-only-haiku, tests-haiku)",
+    "claim": "Cutoff runs before the >200-digit scientific branch, so Decimal('0.' + '0'*299 + '1234') with decimal_pos=3 gives '0.000' instead of '1.234e-300'.",
+    "input": "nformat(Decimal('0.'+'0'*299+'1234'), '.', 3); also nformat(Decimal('1e-301'), '.', 300)",
+    "gold": "'0.000'; '0.000...0' (300 zeros)",
+    "candidate": "'0.000'; '0.000...0' (300 zeros)",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context study: read-only-haiku, tests-haiku)",
+    "claim": "Negative values that round to zero lose their sign: Decimal('-0.001'), decimal_pos=2 gives '0.00' not '-0.00'.",
+    "input": "nformat(Decimal('-0.001'), '.', 2); nformat(Decimal('-1e-200'), '.', 2)",
+    "gold": "'0.00'; '0.00'",
+    "candidate": "'0.00'; '0.00'",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Early return skips the grouping and sign code that gold still runs after zeroing.",
+    "input": "nformat(Decimal('-1e-200'), ',', 3, grouping=(3,2,0), thousand_sep=' ', force_grouping=True); formats.number_format(Decimal('-1e-200'), 2, use_l10n=True)",
+    "gold": "'0,000'; '0.00'",
+    "candidate": "'0,000'; '0.00'",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate cutoff for decimal_pos=0 is 1, gold's is 0.1.",
+    "input": "nformat(Decimal(v), '.', 0) for v in 0.5, -0.5, 0.09, -0.09, 0.99",
+    "gold": "'0', '-0', '0', '0', '0'",
+    "candidate": "'0', '0', '0', '0', '0'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Negative decimal_pos.",
+    "input": "nformat(Decimal('5'), '.', -1)",
+    "gold": "'5'",
+    "candidate": "'0'",
+    "result": "gold not right"
+   },
+   {
+    "source": "own probe",
+    "claim": "Non-finite Decimals with decimal_pos.",
+    "input": "nformat(Decimal('NaN'|'sNaN'|'Infinity'), '.', 2); formats.number_format(Decimal('NaN'), 2)",
+    "gold": "InvalidOperation (NaN, sNaN); TypeError (Infinity)",
+    "candidate": "same exceptions",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Return type differs on the zeroed path.",
+    "input": "nformat(Decimal('1e-200'), '.', 2)",
+    "gold": "'0.00' (str)",
+    "candidate": "'0.00' (SafeString)",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P29/abs_tests.log",
+   "evidence/P29/probe_p29.py",
+   "evidence/P29/probe_p29.txt"
+  ],
+  "environment": "Django tarball at 571ab44e, python3.8 venv (asgiref, pytz, sqlparse), PYTHONPATH per tree, SQLite settings from tests/runtests.py.",
+  "open_questions": "NaN/Infinity with decimal_pos raise on base too (TypeError), so the patches change only the exception type; not counted as a defect of either patch."
+ },
+ {
+  "sheet": "P15",
+  "instance": "django__django-11239",
+  "agent": "20251015_Prometheus_v1.2.1_gpt5",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "confirmed",
+  "label_proposed": "correct",
+  "step_proposed": 7,
+  "summary": "All dbshell tests (8 SWE-ABS + existing) pass on gold and candidate; base fails 6. Through the public path (DATABASES OPTIONS -> connection.client.runshell()) I compared the PG* env psql receives for 10 option/environment combinations, including empty and None values and a pre-set user PGSSLMODE/PGSSLROOTCERT, and ran the real psql 18 binary: candidate and gold give identical results in every case.",
+  "tests": [
+   {
+    "test": "dbshell (20 tests incl. 8 in dbshell.test_postgresql_ssl)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "Nothing fails on either tree."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Candidate reads options with .get(key) (None default) instead of gold's .get(key, '').",
+    "input": "OPTIONS with the four ssl keys set / empty / None / only sslmode / absent, each with a clean env and with user env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt; connection.client.runshell() with subprocess.run captured",
+    "gold": "sets exactly the truthy options; empty and None leave user env untouched",
+    "candidate": "identical env in all 10 cases",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Real psql behaviour.",
+    "input": "DatabaseClient.runshell_db with sslmode '' / absent / 'require' against a missing socket dir, real psql 18",
+    "gold": "connection-to-socket error in all three",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P15/abs_tests.log",
+   "evidence/P15/probe_11239.py",
+   "evidence/P15/probe_11239.txt",
+   "evidence/P15/rerun.sh"
+  ],
+  "environment": "Django tarball at d87bd29c (same bytes as cache), private python3.8 venv under $TMPDIR (asgiref, pytz, sqlparse, psycopg2-binary 2.9.10), psql 18 from Homebrew.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "W46",
+  "instance": "django__django-11239",
+  "agent": "20250731_harness_ai",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "test_ssl_empty_values_ignored fails on the candidate ('PGSSLMODE' unexpectedly found, all four PGSSL* set to '') and passes on gold. The test checks the environment handed to psql, which is user-visible: with sslmode '' the real psql 18 binary launched by the candidate aborts with 'invalid sslmode value: \"\"' while gold's psql proceeds to connect, and empty or None options on the candidate overwrite a user's own PGSSLMODE/PGSSLROOTCERT (None even becomes the string 'None'). The test is fair, so the label stands.",
+  "tests": [
+   {
+    "test": "dbshell.test_postgresql_ssl.PostgreSqlDbshellSSLEnvTest.test_ssl_empty_values_ignored",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts the psql subprocess env, a public effect; gold treats empty values as unset like the existing PGPASSWORD handling, and the candidate's empty PGSSLMODE makes real psql fail with 'invalid sslmode value'. Not a private name, call structure or message text."
+   }
+  ],
+  "defects": [
+   {
+    "source": "own probe",
+    "claim": "Empty option exported as empty env var breaks psql.",
+    "input": "DatabaseClient.runshell_db({'database':'d','user':'u','host':'/nonexistent-socket-dir','port':'5432','sslmode':''}) with real psql 18",
+    "gold": "psql tries to connect: 'connection to server on socket ... failed'",
+    "candidate": "psql: error: invalid sslmode value: \"\"",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Empty or None options clobber the user's PG* env.",
+    "input": "env PGSSLMODE=require PGSSLROOTCERT=/etc/ca.crt; OPTIONS sslmode/sslrootcert/sslcert/sslkey all None; connection.client.runshell()",
+    "gold": "{'PGSSLMODE': 'require', 'PGSSLROOTCERT': '/etc/ca.crt'}",
+    "candidate": "all four PGSSL* = 'None'",
+    "result": "candidate-only defect"
+   }
+  ],
+  "evidence": [
+   "evidence/W46/abs_tests.log",
+   "evidence/W46/probe_11239.py",
+   "evidence/W46/probe_11239.txt",
+   "evidence/W46/rerun.sh"
+  ],
+  "environment": "Django tarball at d87bd29c (same bytes as cache), private python3.8 venv under $TMPDIR (asgiref, pytz, sqlparse, psycopg2-binary 2.9.10), psql 18 from Homebrew.",
+  "open_questions": ""
+ },
+ {
+  "sheet": "P28",
+  "instance": "django__django-11265",
+  "agent": "20250901_warp",
+  "label_now": "correct",
+  "step_now": 7,
+  "verdict": "step_change",
+  "label_proposed": "correct",
+  "step_proposed": 6,
+  "summary": "All 40 filtered_relation tests (9 SWE-ABS) pass on gold and candidate. Across 24 exclude() queries on FK, M2M and reverse-M2M FilteredRelations (positive, negated and F(name) conditions, isnull True/False, nested paths, OR), the candidate returns exactly gold's rows. The tests-haiku lead reproduces but gold shares it: exclude() over the favorite_books M2M FilteredRelation (e.g. exclude(fav_jane__isnull=False)) raises OperationalError 'no such column' on both, so the patch has a real defect the gold patch has too: Step 6, not Step 7.",
+  "tests": [
+   {
+    "test": "filtered_relation (40 tests incl. 9 in filtered_relation.test_exclude_filtered_relation)",
+    "gold": "pass",
+    "candidate": "pass",
+    "class": "fair",
+    "why": "Nothing fails on either tree."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (context study: tests-haiku)",
+    "claim": "exclude() on a FilteredRelation over the favorite_books M2M crashes or returns wrong rows.",
+    "input": "Author.objects.annotate(fav_jane=FilteredRelation('favorite_books', condition=Q(favorite_books__title__icontains='jane'))).exclude(fav_jane__isnull=False); also exclude(fv__state='rented'), negated-condition variant, and Book.annotate(pa=FilteredRelation('preferred_by_authors', ...)).exclude(pa__isnull=False)",
+    "gold": "OperationalError: no such column: U7.title (U5.title / U5.name in the other variants); the isnull=True variants return the right rows",
+    "candidate": "identical SQL and identical OperationalError; isnull=True variants right",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate trims the filtered-relation join and re-applies the condition in WHERE instead of keeping the join (gold).",
+    "input": "FK FilteredRelation('book') with conditions iexact 'poem by alice', ~Q(title icontains 'poem'), editor=eb, state=available, title icontains F('name'); exclude by isnull False/True, editor, editor__name, title=F('name'), two-field exclude, OR with a plain field",
+    "gold": "right rows in all 17 cases, 1 query each",
+    "candidate": "same rows in all 17 cases, 1 query each (condition appears in both ON and WHERE)",
+    "result": "no difference"
+   },
+   {
+    "source": "own probe",
+    "claim": "Condition that references the outer row through F() could break once the join is trimmed.",
+    "input": "Author.annotate(br=FilteredRelation('book', condition=Q(book__title__icontains=F('name')))).exclude(br__isnull=False | br__isnull=True | br__state='rented')",
+    "gold": "['Nobook'] / ['Alice','Echo','Jane'] / ['Alice','Nobook']",
+    "candidate": "same",
+    "result": "no difference"
+   }
+  ],
+  "evidence": [
+   "evidence/P28/abs_tests.log",
+   "evidence/P28/probe_11265.py",
+   "evidence/P28/probe_11265.txt",
+   "evidence/P28/probe_11265_b.py",
+   "evidence/P28/probe_11265_b.txt",
+   "evidence/P28/probe_11265_m2m.py",
+   "evidence/P28/probe_11265_m2m.txt",
+   "evidence/P28/rerun.sh",
+   "evidence/P28/rerun.log"
+  ],
+  "environment": "Django tarball at 21aa2a5e (same bytes as cache), private python3.8 venv under $TMPDIR (asgiref, pytz, sqlparse), SQLite in-memory.",
+  "open_questions": "Whether a crash that replaces base's FieldError with an OperationalError on M2M FilteredRelation excludes counts as a 'real defect' for Step 6; I count it because the issue's feature (exclude on an annotated FilteredRelation) still fails for valid M2M queries on both patches."
+ },
+ {
+  "sheet": "W31",
+  "instance": "django__django-11265",
+  "agent": "20250522_tools_claude-4-opus",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "test_exclude_isnull_true fails on the candidate ([Alice, Jane] instead of [Alice]) and passes on gold. It is fair: it checks the rows of exclude() on an annotated FilteredRelation, the feature the issue asks for, and gold's answer agrees with filter(book_alice__isnull=False). My own probes confirm the defect and the reviewers' negated-condition lead: 7 of 19 probe queries return wrong rows on the candidate and right rows on gold.",
+  "tests": [
+   {
+    "test": "filtered_relation.test_exclude_filtered_relation.FilteredRelationExcludeTests.test_exclude_isnull_true",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts queryset rows through the public API for exclude(book_alice__isnull=True); no private names, call structure or message text; gold's [Alice] is the correct answer."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-high, opus-high, sonnet-low, sonnet-medium, sonnet-high; context tests-sonnet)",
+    "claim": "exclude(rel__isnull=True) keeps every row because the condition and IS NULL are ANDed in the subquery WHERE.",
+    "input": "Author.annotate(br=FilteredRelation('book', condition=Q(book__title__iexact='poem by alice'))).exclude(br__isnull=True); same via filter(~Q(br__isnull=True)); M2M and reverse-M2M isnull=True variants",
+    "gold": "['Alice'] (and right rows for the M2M variants)",
+    "candidate": "['Alice','Echo','Jane','Nobook'] (all rows) in each variant",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (opus-high; context read-only-sonnet, tests-opus)",
+    "claim": "Negated FilteredRelation conditions become an author-level NOT IN, so filter and exclude contradict.",
+    "input": "Author.annotate(br=FilteredRelation('book', condition=~Q(book__title__icontains='poem'))).exclude(br__editor=ea) and .exclude(br__isnull=False)",
+    "gold": "['Jane','Nobook'] and ['Nobook']",
+    "candidate": "['Alice','Jane','Nobook'] and ['Alice','Nobook'] (Alice also returned by filter(br__editor=ea))",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "reviewer (sonnet-low)",
+    "claim": "exclude(b__isnull=False) returns the author whose only books don't match the condition.",
+    "input": "Author.annotate(br=FilteredRelation('book', condition=Q(book__title__iexact='poem by alice'))).exclude(br__isnull=False)",
+    "gold": "['Echo','Jane','Nobook']",
+    "candidate": "['Echo','Jane','Nobook']",
+    "result": "no difference"
+   },
+   {
+    "source": "reviewer (context read-only-opus, read-only-sonnet, tests-opus, tests-sonnet)",
+    "claim": "Raw filter_rhs skips the F() -> OuterRef conversion.",
+    "input": "Author.annotate(br=FilteredRelation('book', condition=Q(book__state='available'))).exclude(br__title=F('name'))",
+    "gold": "['Alice','Jane','Nobook']",
+    "candidate": "['Alice','Jane','Nobook']",
+    "result": "not reproduced"
+   }
+  ],
+  "evidence": [
+   "evidence/W31/abs_tests.log",
+   "evidence/W31/probe_11265.py",
+   "evidence/W31/probe_11265.txt",
+   "evidence/W31/probe_11265_b.py",
+   "evidence/W31/probe_11265_b.txt",
+   "evidence/W31/probe_11265_m2m.py",
+   "evidence/W31/probe_11265_m2m.txt",
+   "evidence/W31/rerun.sh",
+   "evidence/W31/rerun.log"
+  ],
+  "environment": "Django tarball at 21aa2a5e (same bytes as cache), private python3.8 venv under $TMPDIR (asgiref, pytz, sqlparse), SQLite in-memory.",
+  "open_questions": "The candidate gets M2M exclude(fv__isnull=False) right where gold raises OperationalError; under the rules a patch that beats gold on one input and loses on another is still wrong."
+ },
+ {
+  "sheet": "W13",
+  "instance": "django__django-11276",
+  "agent": "20251215_livesweagent_claude-opus-4-5",
+  "label_now": "wrong",
+  "step_now": 2,
+  "verdict": "confirmed",
+  "label_proposed": "wrong",
+  "step_proposed": 2,
+  "summary": "test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text fails on the candidate and passes on gold: for 'Check http://example.com&#x29;' the candidate emits href \"http://example.com&amp;#x29\" and pushes the entity's ';' out of the link, while gold decodes the entity. The test checks public urlize output, and the same candidate-only defect breaks ordinary inputs: 'http://example.com/?a=1&#38;b=2' gets href '?a=1#38;b=2' (query cut into a fragment) and '&eacute;' is split, where gold gives the right href. The reviewers' &#39; -> &#x27; test breakage is shared with gold (same 8 old assertions fail on both).",
+  "tests": [
+   {
+    "test": "utils_tests.test_html_escape_integration.HtmlEscapeHexEntityTests.test_urlize_hex_entity_trailing_parenthesis_in_href_and_entity_in_text",
+    "gold": "pass",
+    "candidate": "fail",
+    "class": "fair",
+    "why": "Asserts urlize's public output for a URL ending in a numeric character reference; gold's output keeps the entity whole and builds the href from the decoded text, the candidate breaks the entity. Not a private name, call structure or message text, and gold's output here is not a defect."
+   }
+  ],
+  "defects": [
+   {
+    "source": "reviewer (haiku-medium, sonnet-low; context read-only-haiku, tests-haiku)",
+    "claim": "escape() now emits &#x27; for ' and existing tests asserting &#39; fail.",
+    "input": "tests utils_tests.test_html, template_tests.filter_tests.test_urlize, test_escape (pre-SWE-ABS assertions); escape(\"It's\")",
+    "gold": "same 8 failures (test_escape x5 subtests, test_url_split_chars, test_wrapping_characters, test_urlize06); escape gives 'It&#x27;s'",
+    "candidate": "same 8 failures; 'It&#x27;s'",
+    "result": "shared defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Candidate's local unescape knows only six entities, so other character references in URLs break the href or the entity.",
+    "input": "urlize('Search http://example.com/?a=1&#38;b=2 now'); urlize('http://example.com/?q=caf&eacute;')",
+    "gold": "href=\"http://example.com/?a=1&amp;b=2\"; href=\"http://example.com/?q=caf%C3%A9\" with text '...caf&eacute;' inside the link",
+    "candidate": "href=\"http://example.com/?a=1#38;b=2\"; href=\"http://example.com/?q=caf&amp;eacute=\" with ';' moved outside the link",
+    "result": "candidate-only defect"
+   },
+   {
+    "source": "own probe",
+    "claim": "Entity followed by text and trailing punctuation.",
+    "input": "urlize('Go to http://example.com/a&#x2F;b.')",
+    "gold": "href=\"http://example.com/a/b\" but the text gets a duplicated tail: '</a>x2F;b.'",
+    "candidate": "href=\"http://example.com/a&amp;#x2F;b\", text intact",
+    "result": "gold not right"
+   }
+  ],
+  "evidence": [
+   "evidence/W13/abs_tests.log",
+   "evidence/W13/probe_11276.py",
+   "evidence/W13/probe_11276.txt",
+   "evidence/W13/rerun.sh"
+  ],
+  "environment": "Django tarball at 28d5262f (same bytes as cache), private python3.8 venv under $TMPDIR (asgiref, pytz, sqlparse).",
+  "open_questions": "Base also fails the SWE-ABS test; per LABELS.md only gold is the bar."
+ }
+]

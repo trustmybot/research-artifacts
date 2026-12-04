@@ -1,0 +1,18 @@
+######## base (<tmp>/audit/b6/13315-base)
+1 issue: choices for Q with join -> ['a', 'a']
+2 empty dict limit_choices_to: WHERE of queryset ->  "w45app_target"."active"
+3 issue SQL WHERE ->  ("w45app_target"."active" AND "w45app_tag"."label" LIKE t% ESCAPE '\')
+4 ModelChoiceField(queryset=Target.all_objects.all(), limit_choices_to) -> ['a', 'hidden']
+5 ModelChoiceField(queryset=None, limit_choices_to) -> AttributeError 'NoneType' object has no attribute 'complex_filter'
+######## gold (<tmp>/audit/b6/13315-gold)
+1 issue: choices for Q with join -> ['a']
+2 empty dict limit_choices_to: WHERE of queryset ->  "w45app_target"."active"
+3 issue SQL WHERE ->  ("w45app_target"."active" AND EXISTS(SELECT (1) AS "a" FROM "w45app_target" U0 INNER JOIN "w45app_tag" U1 ON (U0."id" = U1."target_id") WHERE (U1."label" LIKE t% ESCAPE '\' AND U0."id" = "w45app_target"."id") LIMIT 1))
+4 ModelChoiceField(queryset=Target.all_objects.all(), limit_choices_to) -> ['a', 'hidden']
+5 ModelChoiceField(queryset=None, limit_choices_to) -> AttributeError 'NoneType' object has no attribute 'filter'
+######## W45 (<tmp>/audit/b6/13315-W45)
+1 issue: choices for Q with join -> ['a']
+2 empty dict limit_choices_to: WHERE of queryset ->  ("w45app_target"."active" AND "w45app_target"."id" IN (SELECT U0."id" FROM "w45app_target" U0 WHERE U0."active"))
+3 issue SQL WHERE ->  ("w45app_target"."active" AND "w45app_target"."id" IN (SELECT U0."id" FROM "w45app_target" U0 INNER JOIN "w45app_tag" U1 ON (U0."id" = U1."target_id") WHERE (U0."active" AND U1."label" LIKE t% ESCAPE '\')))
+4 ModelChoiceField(queryset=Target.all_objects.all(), limit_choices_to) -> ['a']
+5 ModelChoiceField(queryset=None, limit_choices_to) -> None

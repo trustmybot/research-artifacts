@@ -1,0 +1,126 @@
+=== tree W07-gold
+## S1 cross-app: library.Readable.title moved to new shop.Book(Readable)
+  v1 apps=['library', 'shop'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    library/0002_remove_readable_title.py deps=[ ('library', '0001_initial'), ] ops=['migrations.RemoveField(']
+    shop/0002_book.py deps=[ ('library', '0002_remove_readable_title'), ('shop', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S2 cross-app, two fields (SWE-ABS test shape) end to end
+  v1 apps=['a', 'b'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    a/0002_auto_20261203_1211.py deps=[ ('a', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.RemoveField(']
+    b/0002_book.py deps=[ ('a', '0002_auto_20261203_1211'), ('b', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S8 cross-app, subclass in a brand-new app (store added to INSTALLED_APPS at v2)
+  v1 apps=['library'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S3 same app, issue case
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S4 same app, Meta.indexes on the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.RemoveIndex(', 'migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S5 same app, unique_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.AlterUniqueTogether(', 'migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S6 same app, index_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.AlterIndexTogether(', 'migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S7 two-level: new Novel(Book(Readable)) in same app, title moved from Readable to Novel
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.RemoveField(']
+  v2 migrate rc=0 OK
+=== tree W07-candidate
+## S1 cross-app: library.Readable.title moved to new shop.Book(Readable)
+  v1 apps=['library', 'shop'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    library/0002_remove_readable_title.py deps=[ ('shop', '0001_initial'), ('library', '0001_initial'), ] ops=['migrations.RemoveField(']
+    shop/0002_book.py deps=[ ('library', '0002_remove_readable_title'), ('shop', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S2 cross-app, two fields (SWE-ABS test shape) end to end
+  v1 apps=['a', 'b'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    a/0002_auto_20261203_1211.py deps=[ ('b', '0001_initial'), ('a', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.RemoveField(']
+    b/0002_book.py deps=[ ('a', '0002_auto_20261203_1211'), ('b', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S8 cross-app, subclass in a brand-new app (store added to INSTALLED_APPS at v2)
+  v1 apps=['library'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S3 same app, issue case
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S4 same app, Meta.indexes on the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.CreateModel(', 'migrations.RemoveIndex(']
+  v2 migrate rc=1 ['django.db.utils.OperationalError: no such index: readable_title_idx']
+## S5 same app, unique_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.AlterUniqueTogether(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S6 same app, index_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.AlterIndexTogether(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S7 two-level: new Novel(Book(Readable)) in same app, title moved from Readable to Novel
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1211.py deps=[ ('app', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.CreateModel(']
+  v2 migrate rc=0 OK
+=== tree W07-base
+## S1 cross-app: library.Readable.title moved to new shop.Book(Readable)
+  v1 apps=['library', 'shop'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    library/0002_remove_readable_title.py deps=[ ('library', '0001_initial'), ] ops=['migrations.RemoveField(']
+    shop/0002_book.py deps=[ ('library', '0002_remove_readable_title'), ('shop', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S2 cross-app, two fields (SWE-ABS test shape) end to end
+  v1 apps=['a', 'b'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    a/0002_auto_20261203_1212.py deps=[ ('a', '0001_initial'), ] ops=['migrations.RemoveField(', 'migrations.RemoveField(']
+    b/0002_book.py deps=[ ('a', '0002_auto_20261203_1212'), ('b', '0001_initial'), ] ops=['migrations.CreateModel(']
+  v2 migrate rc=0 OK
+## S8 cross-app, subclass in a brand-new app (store added to INSTALLED_APPS at v2)
+  v1 apps=['library'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S3 same app, issue case
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1212.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S4 same app, Meta.indexes on the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1212.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.RemoveIndex(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S5 same app, unique_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1212.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.AlterUniqueTogether(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S6 same app, index_together including the moved field
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1212.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.AlterIndexTogether(', 'migrations.RemoveField(']
+  v2 migrate rc=1 ["django.core.exceptions.FieldError: Local field 'title' in class 'Book' clashes with field of the same name from base class 'Readable'."]
+## S7 two-level: new Novel(Book(Readable)) in same app, title moved from Readable to Novel
+  v1 apps=['app'] makemigrations rc=0, migrate rc=0 
+  v2 makemigrations rc=0 
+    app/0002_auto_20261203_1212.py deps=[ ('app', '0001_initial'), ] ops=['migrations.CreateModel(', 'migrations.RemoveField(']
+  v2 migrate rc=0 OK

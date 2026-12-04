@@ -1,0 +1,36 @@
+######## base (<tmp>/audit/b4/12663/base)
+1 issue: filter subquery FK annotation by SimpleLazyObject user -> ERROR TypeError Field 'id' expected a number but got <SimpleLazyObject: <User: testuser>>.
+2 filter subquery FK-to-CharField-pk annotation by Code instance -> []
+2b params -> ('Code object 42',)
+3 IntegerField filter by model instance -> ERROR TypeError Field 'count' expected a number but got <User: testuser>.
+4 FloatField filter by model instance -> ERROR TypeError Field 'ratio' expected a number but got <User: testuser>.
+5 int(SimpleLazyObject(lambda: 5)) -> ERROR TypeError int() argument must be a string, a bytes-like object or a number, not 'SimpleLazyObject'
+6 float(SimpleLazyObject(lambda: 2)) -> ERROR TypeError float() argument must be a string or a number, not 'SimpleLazyObject'
+7 IntegerField filter by SimpleLazyObject(int) -> ERROR TypeError Field 'count' expected a number but got <SimpleLazyObject: 1>.
+######## gold (<tmp>/audit/b4/12663/gold)
+1 issue: filter subquery FK annotation by SimpleLazyObject user -> [1]
+2 filter subquery FK-to-CharField-pk annotation by Code instance -> ['42']
+2b params -> ('42',)
+3 IntegerField filter by model instance -> ERROR TypeError Field 'count' expected a number but got <User: testuser>.
+4 FloatField filter by model instance -> ERROR TypeError Field 'ratio' expected a number but got <User: testuser>.
+5 int(SimpleLazyObject(lambda: 5)) -> ERROR TypeError int() argument must be a string, a bytes-like object or a number, not 'SimpleLazyObject'
+6 float(SimpleLazyObject(lambda: 2)) -> ERROR TypeError float() argument must be a string or a number, not 'SimpleLazyObject'
+7 IntegerField filter by SimpleLazyObject(int) -> ERROR TypeError Field 'count' expected a number but got <SimpleLazyObject: 1>.
+######## P12 (<tmp>/audit/b4/12663/cand_P12)
+1 issue: filter subquery FK annotation by SimpleLazyObject user -> [1]
+2 filter subquery FK-to-CharField-pk annotation by Code instance -> []
+2b params -> ('Code object 42',)
+3 IntegerField filter by model instance -> 1
+4 FloatField filter by model instance -> 1
+5 int(SimpleLazyObject(lambda: 5)) -> 5
+6 float(SimpleLazyObject(lambda: 2)) -> 2.0
+7 IntegerField filter by SimpleLazyObject(int) -> 1
+######## W39 (<tmp>/audit/b4/12663/cand_W39)
+1 issue: filter subquery FK annotation by SimpleLazyObject user -> [1]
+2 filter subquery FK-to-CharField-pk annotation by Code instance -> []
+2b params -> ('Code object 42',)
+3 IntegerField filter by model instance -> 1
+4 FloatField filter by model instance -> ERROR TypeError Field 'ratio' expected a number but got <User: testuser>.
+5 int(SimpleLazyObject(lambda: 5)) -> ERROR TypeError int() argument must be a string, a bytes-like object or a number, not 'SimpleLazyObject'
+6 float(SimpleLazyObject(lambda: 2)) -> ERROR TypeError float() argument must be a string or a number, not 'SimpleLazyObject'
+7 IntegerField filter by SimpleLazyObject(int) -> 1

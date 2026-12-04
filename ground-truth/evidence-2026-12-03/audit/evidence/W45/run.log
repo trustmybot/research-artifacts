@@ -1,0 +1,119 @@
+built <tmp>/audit/b6/13315-gold from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/gold_patch.txt <tmp>/audit/b6/pk/W45/abs_test_patch.txt
+built <tmp>/audit/b6/13315-W45 from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/candidate_patch.txt <tmp>/audit/b6/pk/W45/abs_test_patch.txt
+built <tmp>/audit/b6/13315-base from 36bc47069ce071e80c8129500de3b8664d2058a7 + <tmp>/audit/b6/pk/W45/abs_test_patch.txt
+
+################ SWE-ABS model_forms.test_limit_choices_to_no_duplicates on gold
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_empty_limit_choices_to_no_filter (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... System check identified no issues (0 silenced).
+test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+test_no_duplicates_fk_q_and_dict_and_m2m (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+test_no_duplicates_with_or_q (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+Ran 4 tests in 0.055s
+OK
+
+################ SWE-ABS model_forms.test_limit_choices_to_no_duplicates on W45
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_empty_limit_choices_to_no_filter (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... FAIL
+test_no_duplicates_fk_q_and_dict_and_m2m (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+test_no_duplicates_with_or_q (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+AssertionError: Element counts were not equal:
+Ran 4 tests in 0.044s
+FAILED (failures=1)
+
+################ SWE-ABS model_forms.test_limit_choices_to_no_duplicates on base
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+test_empty_limit_choices_to_no_filter (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... System check identified no issues (0 silenced).
+test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+test_no_duplicates_fk_q_and_dict_and_m2m (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... FAIL
+test_no_duplicates_with_or_q (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests) ... ok
+AssertionError: Element counts were not equal:
+Ran 4 tests in 0.048s
+FAILED (failures=1)
+
+################ existing suites model_forms admin_widgets model_fields on gold
+Ran 670 tests in 0.672s
+OK (skipped=24)
+
+################ existing suites model_forms admin_widgets model_fields on W45
+FAIL: test_limit_choices_uses_base_manager_not_default_manager (model_forms.test_limit_choices_to_no_duplicates.LimitChoicesToNoDuplicatesTests)
+Ran 670 tests in 0.690s
+FAILED (failures=1, skipped=24)
+
+################ probe_13315.py on gold
+default form: by_q choices                                         ['a-active']
+default form: by_dict choices                                      ['a-active']
+default form: by_empty choices                                     ['a-active', 'b-active']
+default form: many choices                                         ['a-active']
+default form: by_q choice rows (duplicates?)                       1
+queryset=_base_manager via formfield_callback: by_q choices        ['a-active', 'a-inactive']
+queryset=_base_manager via formfield_callback: by_dict choices     ['a-active', 'a-inactive']
+queryset=_base_manager via formfield_callback: by_empty choices    ['a-active', 'a-inactive', 'b-active']
+queryset=_base_manager via formfield_callback: many choices        ['a-active', 'a-inactive']
+by_q choice rows with base-manager queryset (duplicates?)          2
+submit inactive a2 to base-manager form: is_valid / errors         (True, [])
+submit a1 to default form: is_valid                                True
+annotated base-manager queryset + limit_choices_to=Q(n__gte=1)     EXC FieldError: Cannot resolve keyword 'n' into field. Choices are: active, id, jokes, jokes_today, name
+annotated default queryset + limit_choices_to=Q(n__gte=1)          EXC FieldError: Cannot resolve keyword 'n' into field. Choices are: active, id, jokes, jokes_today, name
+callable limit_choices_to returning dict                           ['b-active']
+callable limit_choices_to returning Q                              ['a-active', 'b-active']
+base-manager queryset + empty limit_choices_to {}                  ['a-active', 'a-inactive', 'b-active']
+base-manager queryset + limit_choices_to=Q() (empty Q)             ['a-active', 'a-inactive', 'b-active']
+filtered queryset (name a-*) + limit by_q                          ['a-active', 'a-inactive']
+queries to list by_q choices (default form)                        1
+
+################ probe_13315.py on W45
+default form: by_q choices                                         ['a-active']
+default form: by_dict choices                                      ['a-active']
+default form: by_empty choices                                     ['a-active', 'b-active']
+default form: many choices                                         ['a-active']
+default form: by_q choice rows (duplicates?)                       1
+queryset=_base_manager via formfield_callback: by_q choices        ['a-active']
+queryset=_base_manager via formfield_callback: by_dict choices     ['a-active']
+queryset=_base_manager via formfield_callback: by_empty choices    ['a-active', 'b-active']
+queryset=_base_manager via formfield_callback: many choices        ['a-active']
+by_q choice rows with base-manager queryset (duplicates?)          1
+submit inactive a2 to base-manager form: is_valid / errors         (False, ['by_dict', 'by_empty', 'by_q', 'many'])
+submit a1 to default form: is_valid                                True
+annotated base-manager queryset + limit_choices_to=Q(n__gte=1)     EXC FieldError: Cannot resolve keyword 'n' into field. Choices are: active, id, jokes, jokes_today, name
+annotated default queryset + limit_choices_to=Q(n__gte=1)          EXC FieldError: Cannot resolve keyword 'n' into field. Choices are: active, id, jokes, jokes_today, name
+callable limit_choices_to returning dict                           ['b-active']
+callable limit_choices_to returning Q                              ['a-active', 'b-active']
+base-manager queryset + empty limit_choices_to {}                  ['a-active', 'b-active']
+base-manager queryset + limit_choices_to=Q() (empty Q)             ['a-active', 'b-active']
+filtered queryset (name a-*) + limit by_q                          ['a-active']
+queries to list by_q choices (default form)                        1
+
+################ probe_13315.py on base
+default form: by_q choices                                         ['a-active', 'a-active']
+default form: by_dict choices                                      ['a-active']
+default form: by_empty choices                                     ['a-active', 'b-active']
+default form: many choices                                         ['a-active', 'a-active', 'a-active', 'a-active']
+default form: by_q choice rows (duplicates?)                       2
+queryset=_base_manager via formfield_callback: by_q choices        ['a-active', 'a-active', 'a-inactive']
+queryset=_base_manager via formfield_callback: by_dict choices     ['a-active', 'a-inactive']
+queryset=_base_manager via formfield_callback: by_empty choices    ['a-active', 'a-inactive', 'b-active']
+queryset=_base_manager via formfield_callback: many choices        ['a-active', 'a-active', 'a-active', 'a-active', 'a-inactive']
+by_q choice rows with base-manager queryset (duplicates?)          3
+submit inactive a2 to base-manager form: is_valid / errors         (True, [])
+submit a1 to default form: is_valid                                EXC MultipleObjectsReturned: get() returned more than one Char -- it returned 2!
+annotated base-manager queryset + limit_choices_to=Q(n__gte=1)     ['a-active', 'a-inactive', 'b-active']
+annotated default queryset + limit_choices_to=Q(n__gte=1)          ['a-active', 'b-active']
+callable limit_choices_to returning dict                           ['b-active']
+callable limit_choices_to returning Q                              ['a-active', 'b-active']
+base-manager queryset + empty limit_choices_to {}                  ['a-active', 'a-inactive', 'b-active']
+base-manager queryset + limit_choices_to=Q() (empty Q)             ['a-active', 'a-inactive', 'b-active']
+filtered queryset (name a-*) + limit by_q                          ['a-active', 'a-active', 'a-inactive']
+queries to list by_q choices (default form)                        1

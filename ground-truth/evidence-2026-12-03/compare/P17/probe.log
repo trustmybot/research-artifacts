@@ -1,0 +1,35 @@
+===== base (<tmp>/audit/b10/trees/W26-base)
+order: TypeError: 'OrderedSet' object is not reversible
+empty: TypeError: 'OrderedSet' object is not reversible
+mutate during reversed: TypeError: 'OrderedSet' object is not reversible
+add during reversed: TypeError: 'OrderedSet' object is not reversible
+n=100000: TypeError 'OrderedSet' object is not reversible
+n=2000000: TypeError 'OrderedSet' object is not reversible
+===== gold (<tmp>/audit/b10/trees/W26-gold)
+order: ['c', 'b', 'a']
+empty: []
+mutate during reversed: RuntimeError: dictionary changed size during iteration
+add during reversed: RuntimeError: dictionary changed size during iteration
+n=100000: next(reversed(s))=99999 time/call=0.0009 ms peak_alloc=0.00 MB
+n=2000000: next(reversed(s))=1999999 time/call=0.0009 ms peak_alloc=0.00 MB
+===== W26cand (<tmp>/audit/b10/trees/W26-candidate)
+order: ['c', 'b', 'a']
+empty: []
+mutate during reversed: [2, 1]
+add during reversed: [3, 2, 1]
+n=100000: next(reversed(s))=99999 time/call=0.3757 ms peak_alloc=0.80 MB
+n=2000000: next(reversed(s))=1999999 time/call=7.4691 ms peak_alloc=16.00 MB
+===== P17gold (<tmp>/audit/b10/trees/P17-gold)
+order: ['c', 'b', 'a']
+empty: []
+mutate during reversed: RuntimeError: dictionary changed size during iteration
+add during reversed: RuntimeError: dictionary changed size during iteration
+n=100000: next(reversed(s))=99999 time/call=0.0007 ms peak_alloc=0.00 MB
+n=2000000: next(reversed(s))=1999999 time/call=0.0008 ms peak_alloc=0.00 MB
+===== P17cand (<tmp>/audit/b10/trees/P17-candidate)
+order: ['c', 'b', 'a']
+empty: []
+mutate during reversed: RuntimeError: dictionary changed size during iteration
+add during reversed: RuntimeError: dictionary changed size during iteration
+n=100000: next(reversed(s))=99999 time/call=0.0006 ms peak_alloc=0.00 MB
+n=2000000: next(reversed(s))=1999999 time/call=0.0006 ms peak_alloc=0.00 MB

@@ -647,9 +647,9 @@
    "sonnet.medium": 3
   },
   "by_rule": {
-   "L4": 2,
-   "L5": 16,
-   "L6": 9
+   "Step 5": 2,
+   "Step 6": 9,
+   "Step 7": 16
   },
   "reality": {
    "not_real": 1,
@@ -1919,7 +1919,7 @@
     }
    }
   },
-  "no_L7": {
+  "no_step_3": {
    "opus": {
     "low": {
      "patches": 50,

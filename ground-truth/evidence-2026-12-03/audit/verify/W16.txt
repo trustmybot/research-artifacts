@@ -1,0 +1,45 @@
+===== gold SWE-ABS + suites
+test_congressman_pk_reset_creates_new_instance_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests) ... ok
+test_profile_pk_reset_creates_new_user_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests) ... ok
+test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests) ... ok
+Ran 146 tests in 0.127s
+OK (skipped=2, expected failures=1)
+===== gold probes
+Ran 12 tests in 0.013s
+OK
+PROBE Congressman pk=None only; save: count, orig name, orig title, politician count => ('saved', 1, 'Bill', 't2', 1)
+PROBE Derived pk=None then pk=uid; save => ('saved', 1, 1, False)
+PROBE ids diverge: c.pk = c.pk; c.title=changed; save => ('before pk,politician_id,politician_ptr_id', (1, 2, 2), 'after save', (1, 1, 1), 'standalone politician title', 'changed', "congressman's own politician title", 'Rep')
+PROBE issue example (obj.uid=None; save): original f, item count, derived count => (False, 1, 1)
+PROBE obj.pk=None; save: original f, item count, derived count => (False, 1, 1)
+PROBE docs MTI copy (pk=None; id=None; save): blog count, themeblog count, new pk differs => (2, 2, 2)
+PROBE UUID-default pk: pk=None; pk=saved; save() => ('saved', 1, 'b')
+PROBE Auto pk: pk=None; pk=saved; save() => ('saved', 1, 'b')
+PROBE Congressman pk=old+7; save => ('attrs', (8, 1, 8, 8, 1), 'IntegrityError', 'UNIQUE constraint failed: model_inheritance_regress_congressman.person_ptr_id')
+PROBE Congressman c1.pk = c2.pk: c1.politician_id, c1.pk, c2.politician_id => (2, 2, 2)
+PROBE Profile pk=None (only); save: profile count, original username => ('IntegrityError', 'UNIQUE constraint failed: model_inheritance_regress_profile.user_ptr_id')
+PROBE Senator pk=None; save: senator count, original name, politician count => ('saved', 1, 'Bill', 1)
+===== cand SWE-ABS + suites
+test_congressman_pk_reset_creates_new_instance_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests) ... ok
+test_profile_pk_reset_creates_new_user_without_overwriting (model_inheritance_regress.test_pk_reset_extended.PKResetAutoPropagationTests) ... ok
+test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests) ... FAIL
+FAIL: test_congressman_pk_set_non_none_keeps_politician_id_consistent (model_inheritance_regress.test_pk_reset_extended.PKSetNonNonePropagationParentIdTests)
+  File "<tmp>/audit/b4/W16/cand/tests/model_inheritance_regress/test_pk_reset_extended.py", line 54, in test_congressman_pk_set_non_none_keeps_politician_id_consistent
+AssertionError: 1 != 8
+Ran 146 tests in 0.165s
+FAILED (failures=1, skipped=2, expected failures=1)
+===== cand probes
+Ran 12 tests in 0.012s
+OK
+PROBE Congressman pk=None only; save: count, orig name, orig title, politician count => ('saved', 2, 'John', 's1', 2)
+PROBE Derived pk=None then pk=uid; save => ('saved', 1, 1, False)
+PROBE ids diverge: c.pk = c.pk; c.title=changed; save => ('before pk,politician_id,politician_ptr_id', (1, 2, 2), 'after save', (1, 2, 2), 'standalone politician title', 'standalone', "congressman's own politician title", 'changed')
+PROBE issue example (obj.uid=None; save): original f, item count, derived count => (True, 2, 2)
+PROBE obj.pk=None; save: original f, item count, derived count => (True, 2, 2)
+PROBE docs MTI copy (pk=None; id=None; save): blog count, themeblog count, new pk differs => (2, 2, 2)
+PROBE UUID-default pk: pk=None; pk=saved; save() => ('IntegrityError', 'UNIQUE constraint failed: model_inheritance_regress_auuid.id')
+PROBE Auto pk: pk=None; pk=saved; save() => ('saved', 1, 'b')
+PROBE Congressman pk=old+7; save => ('attrs pk,id,person_ptr_id,politician_id,politician_ptr_id after set', (8, 1, 8, 1, 1), 'after save', (1, 1, 1, 1, 1), 'rows person/politician/congressman', (1, 1, 1), 'congressman rows', [(1, 1)])
+PROBE Congressman c1.pk = c2.pk: c1.politician_id, c1.pk, c2.politician_id => (1, 2, 2)
+PROBE Profile pk=None (only); save: profile count, original username => ('saved', 2, 'john')
+PROBE Senator pk=None; save: senator count, original name, politician count => ('IntegrityError', 'UNIQUE constraint failed: model_inheritance_regress_congressman.politician_ptr_id')

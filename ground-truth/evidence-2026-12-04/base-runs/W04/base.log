@@ -1,0 +1,141 @@
+### tree=<tmp>/base-runs/W04/base labels=schema.test_sqlite_add_unique_o2o
+Testing against Django installed in '<tmp>/base-runs/W04/base/django'
+Importing application schema
+Found 5 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, schema, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+System check identified no issues (0 silenced).
+test_add_fk_nullable_uses_alter_table_not_remake (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ERROR
+test_add_o2o_not_null (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ok
+test_add_o2o_nullable_adds_fk_and_unique (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ERROR
+test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests) ... ERROR
+
+======================================================================
+ERROR: test_add_fk_unique_nullable (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: Cannot add a UNIQUE column
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/tests/schema/test_sqlite_add_unique_o2o.py", line 98, in test_add_fk_unique_nullable
+    editor.add_field(Author, new_field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/schema.py", line 333, in add_field
+    super().add_field(model, field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 532, in add_field
+    self.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 151, in execute
+    cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 76, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+django.db.utils.OperationalError: Cannot add a UNIQUE column
+
+======================================================================
+ERROR: test_add_o2o_nullable_adds_fk_and_unique (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: Cannot add a UNIQUE column
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/tests/schema/test_sqlite_add_unique_o2o.py", line 74, in test_add_o2o_nullable_adds_fk_and_unique
+    editor.add_field(Author, new_field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/schema.py", line 333, in add_field
+    super().add_field(model, field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 532, in add_field
+    self.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 151, in execute
+    cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 76, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+django.db.utils.OperationalError: Cannot add a UNIQUE column
+
+======================================================================
+ERROR: test_add_unique_charfield_nullable_and_enforcement (schema.test_sqlite_add_unique_o2o.SQLiteAddUniqueO2OTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+sqlite3.OperationalError: Cannot add a UNIQUE column
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<tmp>/base-runs/W04/base/tests/schema/test_sqlite_add_unique_o2o.py", line 122, in test_add_unique_charfield_nullable_and_enforcement
+    editor.add_field(Author, new_field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/schema.py", line 333, in add_field
+    super().add_field(model, field)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 532, in add_field
+    self.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/base/schema.py", line 151, in execute
+    cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 67, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 76, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "<tmp>/base-runs/W04/base/django/db/backends/utils.py", line 85, in _execute
+    return self.cursor.execute(sql, params)
+  File "<tmp>/base-runs/W04/base/django/db/backends/sqlite3/base.py", line 334, in execute
+    return Database.Cursor.execute(self, query, params)
+django.db.utils.OperationalError: Cannot add a UNIQUE column
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+FAILED (errors=3)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+### exit=1

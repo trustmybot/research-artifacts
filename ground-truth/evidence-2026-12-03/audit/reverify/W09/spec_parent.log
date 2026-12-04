@@ -1,0 +1,6 @@
+=== tree W09-gold
+__main__ module -> parent ''
+__main__ package -> parent '__main__'
+top_level_pkg.__main__ module -> parent 'top_level_pkg'
+singlemodule module -> parent ''
+setting parent: AttributeError can't set attribute

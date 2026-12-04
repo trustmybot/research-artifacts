@@ -1,0 +1,12 @@
+===== base (<tmp>/audit/b11/base14855)
+/admin/ book change page: status=200 author readonly field = <a href="/admin/w23app/author/1/change/">Ann</a>
+/custom-full/ book change page: status=200 author readonly field = <a href="/admin/w23app/author/1/change/">Ann</a>
+/custom-partial/ book change page: status=200 author readonly field = <a href="/admin/w23app/author/1/change/">Ann</a>
+===== gold (<tmp>/audit/b11/t14855/gold)
+/admin/ book change page: status=200 author readonly field = <a href="/admin/w23app/author/1/change/">Ann</a>
+/custom-full/ book change page: status=200 author readonly field = <a href="/custom-full/w23app/author/1/change/">Ann</a>
+/custom-partial/ book change page: status=200 author readonly field = Ann
+===== cand (<tmp>/audit/b11/t14855/W23)
+/admin/ book change page: status=200 author readonly field = <a href="/admin/w23app/author/1/change/">Ann</a>
+/custom-full/ book change page: status=200 author readonly field = <a href="/custom-full/w23app/author/1/change/">Ann</a>
+/custom-partial/ book change page: status=200 author readonly field = Ann

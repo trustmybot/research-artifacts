@@ -1,0 +1,53 @@
+{
+ "sheet": "P02",
+ "instance_id": "django__django-12304",
+ "agent_id": "20250519_trae",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.1",
+ "python": "py3.8",
+ "test_labels": [
+  "model_enums.test_templates_enums"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 7,
+   "failed": [
+    "test_conditional_comparisons_in_template (model_enums.test_templates_enums.TemplateEnumsTests)",
+    "test_direct_member_rendering_uses_value_str (model_enums.test_templates_enums.TemplateEnumsTests)",
+    "test_integerchoices_member_access_in_template (model_enums.test_templates_enums.TemplateEnumsTests)",
+    "test_iteration_over_choices_in_template (model_enums.test_templates_enums.TemplateEnumsTests)",
+    "test_other_base_types_member_access_in_template (model_enums.test_templates_enums.TemplateEnumsTests)",
+    "test_subclass_override_is_enforced_by_metaclass (model_enums.test_templates_enums.ForceDoNotCallTests)",
+    "test_textchoices_member_access_in_template (model_enums.test_templates_enums.TemplateEnumsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 7,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

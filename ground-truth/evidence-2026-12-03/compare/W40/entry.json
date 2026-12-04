@@ -1,0 +1,14 @@
+{"sheet": "W40", "instance": "django__django-16527", "agent": "20250915_JoyCode",
+"differences": [
+{"where": "django/contrib/admin/templatetags/admin_modify.py submit_row",
+ "gold": "show_save_as_new requires has_add_permission and no longer requires has_change_permission.",
+ "candidate": "show_save_as_new requires both has_add_permission and has_change_permission.",
+ "kind": "result",
+ "input": "submit_row(Context(change=True, save_as=True, is_popup=False, has_add_permission=True, has_change_permission=False, ...))['show_save_as_new'] (a user with add+view but no change permission)",
+ "base": "False",
+ "gold_outcome": "True",
+ "candidate_outcome": "False",
+ "shown": true, "more_work_by": null,
+ "log_paths": ["<scratch>/compare/W40/probe.log"]}
+],
+"summary": "Both hide 'Save as new' from users without add permission. The candidate also keeps hiding it from users who have add but not change permission, where gold shows it."}

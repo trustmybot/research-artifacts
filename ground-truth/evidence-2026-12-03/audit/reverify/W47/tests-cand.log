@@ -1,0 +1,38 @@
+### W47-cand: admin_widgets.test_empty_label_overrides
+test_foreignkey_without_radio_fields_uses_default_empty_label (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+test_radio_fields_blank_false_ignores_empty_label_override (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+test_radio_fields_blank_false_ignores_kwargs_override (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+test_radio_fields_blank_true_default_empty_label_is_None_string (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+test_radio_fields_foreignkey_formfield_overrides_custom_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... FAIL
+test_radio_fields_foreignkey_formfield_overrides_none_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... FAIL
+test_radio_fields_foreignkey_kwargs_override_custom_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests) ... ok
+
+======================================================================
+FAIL: test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W47-cand/tests/admin_widgets/test_empty_label_overrides.py", line 40, in test_radio_fields_foreignkey_formfield_overrides_empty_string_blank_true
+    self.assertEqual(ff.empty_label, "")
+AssertionError: 'None' != ''
+- None
++ 
+
+
+======================================================================
+FAIL: test_radio_fields_foreignkey_formfield_overrides_none_blank_true (admin_widgets.test_empty_label_overrides.RadioFieldsEmptyLabelOverrideTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b14/trees/W47-cand/tests/admin_widgets/test_empty_label_overrides.py", line 51, in test_radio_fields_foreignkey_formfield_overrides_none_blank_true
+    self.assertIsNone(ff.empty_label)
+AssertionError: 'None' is not None
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=2)
+Testing against Django installed in '<tmp>/audit/b14/trees/W47-cand/django'
+Importing application admin_widgets
+Found 8 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (1 silenced).

@@ -1,0 +1,96 @@
+=== tree gold
+test_serialize_classmethod_reference (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_default_without_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_in_nested_structure (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_members_by_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_preserves_member_case (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_aliases_uses_canonical_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_custom_str (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_fields_with_enum_defaults_and_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_intenum_negative_values (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_regexflag_member_and_validator_with_flag (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_translated_enum_non_ascii (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_types_with_type_serializer (migrations.test_writer_ext.EnumSerializationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+Testing against Django installed in '<tmp>/audit/b3/trees/11815/gold/django'
+Importing application migrations
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+=== tree P30
+test_serialize_classmethod_reference (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_default_without_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_in_nested_structure (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_members_by_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_preserves_member_case (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_aliases_uses_canonical_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_custom_str (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_fields_with_enum_defaults_and_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_intenum_negative_values (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_regexflag_member_and_validator_with_flag (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_translated_enum_non_ascii (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_types_with_type_serializer (migrations.test_writer_ext.EnumSerializationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
+Testing against Django installed in '<tmp>/audit/b3/trees/11815/P30/django'
+Importing application migrations
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+=== tree W18
+test_serialize_classmethod_reference (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... FAIL
+test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests) ... FAIL
+test_serialize_enum_default_without_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_in_nested_structure (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_members_by_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_preserves_member_case (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_aliases_uses_canonical_name (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_enum_with_custom_str (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_fields_with_enum_defaults_and_choices (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_intenum_negative_values (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_regexflag_member_and_validator_with_flag (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_translated_enum_non_ascii (migrations.test_writer_ext.EnumSerializationTests) ... ok
+test_serialize_types_with_type_serializer (migrations.test_writer_ext.EnumSerializationTests) ... ok
+
+======================================================================
+FAIL: test_serialize_combined_custom_intflag_member (migrations.test_writer_ext.EnumSerializationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b3/trees/11815/W18/tests/migrations/test_writer_ext.py", line 367, in test_serialize_combined_custom_intflag_member
+    self.assertEqual(s, "migrations.test_writer_ext.LocalFlag[None]")
+AssertionError: 'migrations.test_writer_ext.LocalFlag(3)' != 'migrations.test_writer_ext.LocalFlag[None]'
+- migrations.test_writer_ext.LocalFlag(3)
+?                                     ^^^
++ migrations.test_writer_ext.LocalFlag[None]
+?                                     ^^^^^^
+
+
+======================================================================
+FAIL: test_serialize_combined_intflag_member (migrations.test_writer_ext.EnumSerializationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<tmp>/audit/b3/trees/11815/W18/tests/migrations/test_writer_ext.py", line 357, in test_serialize_combined_intflag_member
+    self.assertEqual(s, "re.RegexFlag[None]")
+AssertionError: 're.RegexFlag(24)' != 're.RegexFlag[None]'
+- re.RegexFlag(24)
++ re.RegexFlag[None]
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+FAILED (failures=2)
+Testing against Django installed in '<tmp>/audit/b3/trees/11815/W18/django'
+Importing application migrations
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).

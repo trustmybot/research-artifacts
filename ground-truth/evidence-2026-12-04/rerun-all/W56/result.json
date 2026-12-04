@@ -1,0 +1,96 @@
+{
+ "sheet": "W56",
+ "instance_id": "django__django-13807",
+ "agent_id": "20250901_warp",
+ "label": "correct",
+ "rule": "Step 4",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "backends.sqlite.test_check_constraints_keywords"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_check_constraints_legacy_path_keywords (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_check_constraints_legacy_path_keywords",
+  "test_check_constraints_multiple_tables_mixed_order",
+  "test_check_constraints_no_violation",
+  "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations",
+  "test_check_constraints_with_keyword_table_in_list",
+  "test_check_constraints_with_table_names_none_checks_all"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

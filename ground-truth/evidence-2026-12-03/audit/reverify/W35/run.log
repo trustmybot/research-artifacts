@@ -1,0 +1,76 @@
+
+################ SWE-ABS model_fields.test_field_ordering_equality on gold
+Field instances from abstract models are not equal across different ... ok
+__eq__ should return True when comparing two references to the same ... ok
+__eq__ should return NotImplemented for non-Field types, which Python ... ok
+With equal creation_counters and identical app_label, fields are ordered ... ok
+If creation_counters are equal but only one field has a model attribute, ... ok
+With equal creation_counters, ordering must be by (app_label, model_name). ... ok
+When creation_counters are equal and both fields have a model, __lt__ ... ok
+When two models across different apps share the same class name and ... ok
+For fields with different creation_counters, ordering should be driven ... ok
+When both fields have no model and equal creation_counters, __lt__ ... ok
+Ran 10 tests in 0.002s
+OK
+
+################ SWE-ABS model_fields.test_field_ordering_equality on W35
+Field instances from abstract models are not equal across different ... ok
+__eq__ should return True when comparing two references to the same ... ok
+__eq__ should return NotImplemented for non-Field types, which Python ... ok
+With equal creation_counters and identical app_label, fields are ordered ... ok
+If creation_counters are equal but only one field has a model attribute, ... ok
+With equal creation_counters, ordering must be by (app_label, model_name). ... FAIL
+When creation_counters are equal and both fields have a model, __lt__ ... ok
+When two models across different apps share the same class name and ... FAIL
+For fields with different creation_counters, ordering should be driven ... ok
+When both fields have no model and equal creation_counters, __lt__ ... ok
+AssertionError: <django.db.models.fields.IntegerField: fld> not less than <django.db.models.fields.IntegerField: fld>
+AssertionError: <django.db.models.fields.IntegerField: shared> not less than <django.db.models.fields.IntegerField: shared>
+Ran 10 tests in 0.004s
+FAILED (failures=2)
+
+################ existing suites model_fields model_inheritance model_forms migrations invalid_models_tests model_meta on gold
+Ran 1468 tests in 5.280s
+OK (skipped=23)
+
+################ existing suites model_fields model_inheritance model_forms migrations invalid_models_tests model_meta on W35
+FAIL: test_ordering_prefers_app_label_even_when_model_name_order_is_opposite (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+FAIL: test_same_class_name_across_different_apps_orders_by_app_label_and_hashes_differ (model_fields.test_field_ordering_equality.FieldEqualityOrderingTests)
+Ran 1468 tests in 4.003s
+FAILED (failures=2, skipped=23)
+
+################ probe_13401.py on gold
+same class name Profile in apps shop and blog (natural abstract inheritance, no forced counters):
+   counters equal: True
+   a==b False  a<b False  b<a True  a>b True  b>a False
+   sorted([a,b]) apps: ['blog', 'shop']  sorted([b,a]) apps: ['blog', 'shop']
+   len({a,b}): 2  max(a,b) app: shop  max(b,a) app: shop
+class-name order opposite to app_label order (ZzzThing in aaa, AaaThing in zzz):
+   counters equal: True
+   a==b False  a<b True  b<a False  a>b False  b>a True
+   sorted([a,b]) apps: ['aaa', 'zzz']  sorted([b,a]) apps: ['aaa', 'zzz']
+   len({a,b}): 2  max(a,b) app: zzz  max(b,a) app: zzz
+hash stability across contribute_to_class (reviewer tests-haiku):
+   field found in set after binding: False  dict lookup ok: False
+abstract field (abstract model outside any installed app, app_label None) vs concrete child field:
+   TypeError: '<' not supported between instances of 'NoneType' and 'str'
+unbound fields with equal counters:
+   u1==u2 True  u1<u2 False  u2<u1 False  len set 1
+
+################ probe_13401.py on W35
+same class name Profile in apps shop and blog (natural abstract inheritance, no forced counters):
+   counters equal: True
+   a==b False  a<b False  b<a False  a>b True  b>a True
+   sorted([a,b]) apps: ['shop', 'blog']  sorted([b,a]) apps: ['blog', 'shop']
+   len({a,b}): 2  max(a,b) app: blog  max(b,a) app: shop
+class-name order opposite to app_label order (ZzzThing in aaa, AaaThing in zzz):
+   counters equal: True
+   a==b False  a<b False  b<a True  a>b True  b>a False
+   sorted([a,b]) apps: ['zzz', 'aaa']  sorted([b,a]) apps: ['zzz', 'aaa']
+   len({a,b}): 2  max(a,b) app: aaa  max(b,a) app: aaa
+hash stability across contribute_to_class (reviewer tests-haiku):
+   field found in set after binding: False  dict lookup ok: False
+abstract field (abstract model outside any installed app, app_label None) vs concrete child field:
+   af==cf False  af<cf True  cf<af False  len set 2
+unbound fields with equal counters:
+   u1==u2 True  u1<u2 False  u2<u1 False  len set 1

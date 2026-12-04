@@ -1,0 +1,18 @@
+===== W60 base
+1 issue ERROR OperationalError near "THEN": syntax error
+2 match-all second ERROR OperationalError near "THEN": syntax error
+3 default Exists(none()) -> rows [(1, False), (2, False)] | sql: SELECT "w60app_item"."id", 0 AS "a"
+4 filter with Case default Exists(none()) ERROR EmptyResultSet 
+5 When subclass template -> rows [(1, 10), (2, 30)] | sql: SELECT "w60app_item"."id", CASE WHEN /*mywhen*/ "w60app_item"."n" = 1 THEN 10 ELSE 30 END AS "a"
+===== W60 gold
+1 issue -> rows [(1, True), (2, True)] | sql: SELECT "w60app_item"."id", CASE WHEN True THEN True ELSE False END AS "a"
+2 match-all second -> rows [(1, 10), (2, 20)] | sql: SELECT "w60app_item"."id", CASE WHEN "w60app_item"."n" = 1 THEN 10 WHEN True THEN 20 ELSE 30 END AS "a"
+3 default Exists(none()) -> rows [(1, False), (2, False)] | sql: SELECT "w60app_item"."id", 0 AS "a"
+4 filter with Case default Exists(none()) ERROR EmptyResultSet 
+5 When subclass template -> rows [(1, 10), (2, 30)] | sql: SELECT "w60app_item"."id", CASE WHEN /*mywhen*/ "w60app_item"."n" = 1 THEN 10 ELSE 30 END AS "a"
+===== W60 cand
+1 issue -> rows [(1, True), (2, True)] | sql: SELECT "w60app_item"."id", True AS "a"
+2 match-all second -> rows [(1, 10), (2, 20)] | sql: SELECT "w60app_item"."id", CASE WHEN "w60app_item"."n" = 1 THEN 10 ELSE 20 END AS "a"
+3 default Exists(none()) -> rows [(1, True), (2, True)] | sql: SELECT "w60app_item"."id", True AS "a"
+4 filter with Case default Exists(none()) -> rows [1, 2] | sql: SELECT "w60app_item"."id"
+5 When subclass template -> rows [(1, 10), (2, 30)] | sql: SELECT "w60app_item"."id", CASE WHEN "w60app_item"."n" = 1 THEN 10 ELSE 30 END AS "a"

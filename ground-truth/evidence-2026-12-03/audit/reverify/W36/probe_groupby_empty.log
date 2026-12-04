@@ -1,0 +1,21 @@
+=== tree W36-gold
+wrapped Subquery, no rows match                  GROUP BY "e"          rows=[]
+unwrapped Subquery, no rows match (reference)    GROUP BY "e"          rows=[]
+wrapped Exists, no rows match                    GROUP BY "e"          rows=[]
+unwrapped Exists, no rows match (reference)      GROUP BY "e"          rows=[]
+wrapped Subquery, rows match                     GROUP BY "e"          rows=[{'e': 't', 's': 3, 'c': 2}]
+wrapped Exists, rows match                       GROUP BY "e"          rows=[{'e': True, 'c': 2}]
+=== tree W36-candidate
+wrapped Subquery, no rows match                  GROUP BY (none)       rows=[{'e': 't', 's': None, 'c': 0}]
+unwrapped Subquery, no rows match (reference)    GROUP BY "e"          rows=[]
+wrapped Exists, no rows match                    GROUP BY (none)       rows=[{'e': True, 'c': 0}]
+unwrapped Exists, no rows match (reference)      GROUP BY "e"          rows=[]
+wrapped Subquery, rows match                     GROUP BY (none)       rows=[{'e': 't', 's': 3, 'c': 2}]
+wrapped Exists, rows match                       GROUP BY (none)       rows=[{'e': True, 'c': 2}]
+=== tree W36-base
+wrapped Subquery, no rows match                  GROUP BY (SELECT U0." rows=[]
+unwrapped Subquery, no rows match (reference)    GROUP BY "e"          rows=[]
+wrapped Exists, no rows match                    GROUP BY EXISTS(SELEC rows=[]
+unwrapped Exists, no rows match (reference)      GROUP BY "e"          rows=[]
+wrapped Subquery, rows match                     GROUP BY (SELECT U0." rows=[{'e': 't', 's': 3, 'c': 2}]
+wrapped Exists, rows match                       GROUP BY EXISTS(SELEC rows=[{'e': True, 'c': 2}]

@@ -1,0 +1,75 @@
+=================== tests gold
+Ran 43 tests in 0.012s
+OK
+=================== tests cand
+test_add_remove_index_name_differs_only_by_case_does_not_optimize (migrations.test_optimizer.OptimizerTests) ... FAIL
+AssertionError: Lists differ: ["migrations.AddIndex(\n    model_name='Po[155 chars]\n)"] != []
++ []
+- ['migrations.AddIndex(\n'
+-  "    model_name='Pony',\n"
+-  "    index=models.Index(fields=['weight'], name='Idx_Pony_Weight'),\n"
+-  ')',
+-  'migrations.RemoveIndex(\n'
+-  "    model_name='Pony',\n"
+-  "    name='idx_pony_weight',\n"
+-  ')']
+Ran 43 tests in 0.012s
+FAILED (failures=1)
+=================== probe gold
+P1 SWE-ABS shape: AddIndex Idx_Pony_Weight + RemoveIndex idx_pony_weight, Pony already has idx_pony_weight
+   optimized ops: ['Create index Idx_Pony_Weight on field(s) weight of model Pony', 'Remove index idx_pony_weight from Pony']
+   final state, original ops : {'pony': ['Idx_Pony_Weight'], 'rider': []}
+   final state, optimized ops: {'pony': ['Idx_Pony_Weight'], 'rider': []}
+P2 reviewer tests-haiku: AddIndex Foo + RemoveIndex foo, state has foo
+   optimized ops: ['Create index Foo on field(s) weight of model Pony', 'Remove index foo from Pony']
+   final state, original ops : {'pony': ['Foo'], 'rider': []}
+   final state, optimized ops: {'pony': ['Foo'], 'rider': []}
+P3 exact names: AddIndex idx + RemoveIndex idx (the issue)
+   optimized ops: []
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P4 model name differs only by case: AddIndex('Pony', idx) + RemoveIndex('pony', idx)
+   optimized ops: []
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P5 different model, same index name: AddIndex('Pony', idx) + RemoveIndex('Rider', idx), Rider has no idx
+   optimized ops: []
+   final state, original ops : {'pony': ['idx'], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P6 AddIndex, unrelated AddField on Rider, RemoveIndex
+   optimized ops: ['Create index idx on field(s) weight of model Pony', 'Add field age to Rider', 'Remove index idx from Pony']
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P7 AddIndex, RenameIndex in between, RemoveIndex old name
+   optimized ops: ['Create index idx on field(s) weight of model Pony', 'Rename index idx on Pony to idx2', 'Remove index idx from Pony']
+   final state, original ops : {'pony': ['idx2'], 'rider': []}
+   final state, optimized ops: {'pony': ['idx2'], 'rider': []}
+=================== probe cand
+P1 SWE-ABS shape: AddIndex Idx_Pony_Weight + RemoveIndex idx_pony_weight, Pony already has idx_pony_weight
+   optimized ops: []
+   final state, original ops : {'pony': ['Idx_Pony_Weight'], 'rider': []}
+   final state, optimized ops: {'pony': ['idx_pony_weight'], 'rider': []}
+P2 reviewer tests-haiku: AddIndex Foo + RemoveIndex foo, state has foo
+   optimized ops: []
+   final state, original ops : {'pony': ['Foo'], 'rider': []}
+   final state, optimized ops: {'pony': ['foo'], 'rider': []}
+P3 exact names: AddIndex idx + RemoveIndex idx (the issue)
+   optimized ops: []
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P4 model name differs only by case: AddIndex('Pony', idx) + RemoveIndex('pony', idx)
+   optimized ops: []
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P5 different model, same index name: AddIndex('Pony', idx) + RemoveIndex('Rider', idx), Rider has no idx
+   optimized ops: ['Create index idx on field(s) weight of model Pony', 'Remove index idx from Rider']
+   final state, original ops : {'pony': ['idx'], 'rider': []}
+   final state, optimized ops: {'pony': ['idx'], 'rider': []}
+P6 AddIndex, unrelated AddField on Rider, RemoveIndex
+   optimized ops: ['Create index idx on field(s) weight of model Pony', 'Add field age to Rider', 'Remove index idx from Pony']
+   final state, original ops : {'pony': [], 'rider': []}
+   final state, optimized ops: {'pony': [], 'rider': []}
+P7 AddIndex, RenameIndex in between, RemoveIndex old name
+   optimized ops: ['Create index idx on field(s) weight of model Pony', 'Rename index idx on Pony to idx2', 'Remove index idx from Pony']
+   final state, original ops : {'pony': ['idx2'], 'rider': []}
+   final state, optimized ops: {'pony': ['idx2'], 'rider': []}

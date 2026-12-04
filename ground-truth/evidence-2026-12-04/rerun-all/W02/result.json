@@ -1,0 +1,58 @@
+{
+ "sheet": "W02",
+ "instance_id": "django__django-14999",
+ "agent_id": "20250710_bloop",
+ "label": "correct",
+ "rule": "Step 5",
+ "overlay": "",
+ "regression": "",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "migrations.test_rename_model_noop_extra"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_noop_with_fk_and_m2m (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)",
+    "test_noop_with_self_referential_fk (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_case_only_db_table_change_executes (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_case_only_db_table_change_executes (migrations.test_rename_model_noop_extra.RenameModelNoopExtraTests)",
+   "doc": "If db_table differs only by case between old and new states, the rename",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_case_only_db_table_change_executes"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

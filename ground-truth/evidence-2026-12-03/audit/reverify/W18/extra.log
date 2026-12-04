@@ -1,0 +1,21 @@
+=== tree 11815/gold
+Odd[it's]                            extra_enummod.Odd["it's"] | roundtrip-ok
+Odd[new\nline]                       extra_enummod.Odd['new\nline'] | roundtrip-ok
+Odd[sp ace]                          extra_enummod.Odd['sp ace'] | roundtrip-ok
+Perm.R|Perm.W (alias RW)             extra_enummod.Perm['RW'] | roundtrip-ok
+Perm.R|Perm.X (no alias)             extra_enummod.Perm[None] | LOAD ERROR KeyError: None
+CharField(choices with Odd default)  models.IntegerField(default=extra_enummod.Odd['sp ace']) | roundtrip-ok
+=== tree 11815/P30
+Odd[it's]                            extra_enummod.Odd["it's"] | roundtrip-ok
+Odd[new\nline]                       extra_enummod.Odd['new\nline'] | roundtrip-ok
+Odd[sp ace]                          extra_enummod.Odd['sp ace'] | roundtrip-ok
+Perm.R|Perm.W (alias RW)             extra_enummod.Perm['RW'] | roundtrip-ok
+Perm.R|Perm.X (no alias)             extra_enummod.Perm[None] | LOAD ERROR KeyError: None
+CharField(choices with Odd default)  models.IntegerField(default=extra_enummod.Odd['sp ace']) | roundtrip-ok
+=== tree 11815/W18
+Odd[it's]                            extra_enummod.Odd["it's"] | roundtrip-ok
+Odd[new\nline]                       extra_enummod.Odd['new\nline'] | roundtrip-ok
+Odd[sp ace]                          extra_enummod.Odd['sp ace'] | roundtrip-ok
+Perm.R|Perm.W (alias RW)             extra_enummod.Perm['RW'] | roundtrip-ok
+Perm.R|Perm.X (no alias)             extra_enummod.Perm(5) | roundtrip-ok
+CharField(choices with Odd default)  models.IntegerField(default=extra_enummod.Odd['sp ace']) | roundtrip-ok

@@ -1,0 +1,51 @@
+{
+ "sheet": "P14",
+ "instance_id": "django__django-13807",
+ "agent_id": "20250819_ACoder",
+ "label": "correct",
+ "rule": "Step 7",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "backends.sqlite.test_check_constraints_keywords"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 6,
+   "failed": [
+    "test_check_constraints_multiple_tables_mixed_order (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_no_violation (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_scoped_to_keyword_table_ignores_other_table_violations (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_keyword_table_in_list (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)",
+    "test_check_constraints_with_table_names_none_checks_all (backends.sqlite.test_check_constraints_keywords.CheckConstraintsKeywordsTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 6,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [],
+ "tests_reproduced": true,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

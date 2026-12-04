@@ -1,0 +1,6 @@
+P04-gold vs P04-candidate: 20 cases, 1 differ
+## to_field FK __in qs OR count>1
+  P04-gold: result: ['b3']
+    queries: 1
+  P04-candidate: result: ['b1', 'b2', 'b3']
+    queries: 1

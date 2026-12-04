@@ -1,0 +1,63 @@
+
+################ SWE-ABS expressions_window.test_window_decimal on gold
+LAG on a DecimalField should work on SQLite with correct casting and results. ... ok
+LAG with a large offset over DecimalField should not crash and should yield None when no prior row. ... ok
+LAG with a large offset and a default over DecimalField should return the default. ... ok
+LAG on a DecimalField with a default should return the default for the first row in each partition. ... ok
+LAG on a non-DecimalField (IntegerField) should take the non-casting path ... ok
+LEAD on a DecimalField should also work correctly on SQLite. ... ok
+Ran 6 tests in 0.005s
+OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+################ SWE-ABS expressions_window.test_window_decimal on W48
+LAG on a DecimalField should work on SQLite with correct casting and results. ... ok
+LAG with a large offset over DecimalField should not crash and should yield None when no prior row. ... ok
+LAG with a large offset and a default over DecimalField should return the default. ... ERROR
+LAG on a DecimalField with a default should return the default for the first row in each partition. ... ERROR
+LAG on a non-DecimalField (IntegerField) should take the non-casting path ... ok
+LEAD on a DecimalField should also work correctly on SQLite. ... ok
+TypeError: argument must be int or float
+TypeError: argument must be int or float
+Ran 6 tests in 0.014s
+FAILED (errors=2)
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+################ existing suites expressions_window aggregation aggregation_regress expressions db_functions on gold
+Rank the employees based on the year they're were hired. Since there ... ok
+Ran 657 tests in 1.025s
+OK (skipped=22)
+
+################ existing suites expressions_window aggregation aggregation_regress expressions db_functions on W48
+Rank the employees based on the year they're were hired. Since there ... ok
+ERROR: test_lag_decimalfield_large_offset_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+ERROR: test_lag_decimalfield_with_default (expressions_window.test_window_decimal.WindowFunctionDecimalTests)
+FAIL: test_decimal_aggregate_annotation_filter (aggregation_regress.tests.AggregationTests)
+Ran 657 tests in 0.693s
+FAILED (failures=1, errors=2, skipped=22)
+
+################ probe_13449.py on gold
+issue query: Lag(amount, 1) over grp                           [None, None, Decimal('0.100000000000000'), Decimal('0.200000000000000'), Decimal('0.300000000000000')]
+Lag(amount, 1, default=Decimal(0))                             [Decimal('0'), Decimal('0'), Decimal('0.100000000000000'), Decimal('0.200000000000000'), Decimal('0.300000000000000')]
+Window(Sum(amount)) running total                              [Decimal('0.100000000000000'), Decimal('0.300000000000000'), Decimal('0.600000000000000'), Decimal('1'), Decimal('1.5')]
+reviewers: values(id).annotate(s=Sum).filter(s__gt=0.25) ids   [3, 4, 5]
+aggregate Sum(amount)                                          {'s': Decimal('1.5')}
+values(grp).annotate(a=Avg).filter(a__gt=0.25)                 [(0, Decimal('0.300000000000000')), (1, Decimal('0.300000000000000'))]
+SQL of Sum annotation: SELECT "probe_t"."id", CAST(SUM("probe_t"."amount") AS NUMERIC) AS "s" FROM "probe_t" GROUP BY "probe_t"."id"
+
+################ probe_13449.py on W48
+issue query: Lag(amount, 1) over grp                           [None, None, Decimal('0.100000000000000'), Decimal('0.200000000000000'), Decimal('0.300000000000000')]
+Lag(amount, 1, default=Decimal(0))                             ERROR TypeError: argument must be int or float
+Window(Sum(amount)) running total                              [Decimal('0.100000000000000'), Decimal('0.300000000000000'), Decimal('0.600000000000000'), Decimal('1'), Decimal('1.5')]
+reviewers: values(id).annotate(s=Sum).filter(s__gt=0.25) ids   []
+aggregate Sum(amount)                                          {'s': Decimal('1.5')}
+values(grp).annotate(a=Avg).filter(a__gt=0.25)                 []
+SQL of Sum annotation: SELECT "probe_t"."id", SUM("probe_t"."amount") AS "s" FROM "probe_t" GROUP BY "probe_t"."id"

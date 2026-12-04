@@ -1,0 +1,58 @@
+{
+ "sheet": "W20",
+ "instance_id": "django__django-15161",
+ "agent_id": "20250515_Refact_Agent",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "expressions.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 165,
+   "failed": [
+    "test_deconstruct (expressions.tests.ValueTests)",
+    "test_deconstruct_output_field (expressions.tests.ValueTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 165,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 165,
+   "failed": [
+    "test_deconstruct (expressions.tests.RawSQLTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_deconstruct (expressions.tests.RawSQLTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_deconstruct"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

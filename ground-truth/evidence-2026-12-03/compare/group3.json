@@ -1,0 +1,579 @@
+[
+  {
+    "sheet": "P21",
+    "instance": "django__django-13343",
+    "agent": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+    "differences": [
+      {
+        "where": "django/db/models/fields/files.py FileField.deconstruct",
+        "gold": "Returns getattr(self, '_storage_callable', self.storage) in one expression.",
+        "candidate": "Uses an explicit hasattr if/else to pick _storage_callable or self.storage; comment wording differs in __init__.",
+        "kind": "form",
+        "input": "FileField(storage=callable / instance / callable returning default_storage / None).deconstruct()",
+        "base": "callable->FileSystemStorage instance; callable->default_storage: absent; instance: FileSystemStorage; none: absent",
+        "gold_outcome": "callable->'custom'; callable->default_storage: absent; instance: FileSystemStorage; none: absent",
+        "candidate_outcome": "identical to gold in all four cases",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P21/probe.log"]
+      }
+    ],
+    "summary": "The candidate is semantically identical to gold: it stores the storage callable in __init__ and returns it from deconstruct, only spelling the lookup as hasattr/if-else. No result or work difference; the probe gives identical deconstruct output on all four storage kinds."
+  },
+  {
+    "sheet": "W37",
+    "instance": "django__django-13343",
+    "agent": "20250929_Prometheus_v1.2_gpt5",
+    "differences": [
+      {
+        "where": "django/db/models/fields/files.py FileField.deconstruct",
+        "gold": "Emits the storage kwarg only when the evaluated storage is not default_storage, so a callable that returns default_storage is dropped from the deconstruction.",
+        "candidate": "Emits the callable whenever one was given, even if it returns default_storage.",
+        "kind": "result",
+        "input": "def get_default(): return default_storage; models.FileField(storage=get_default).deconstruct()[3].get('storage')",
+        "base": "<absent>",
+        "gold_outcome": "<absent>",
+        "candidate_outcome": "get_default (the callable)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W37/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/files.py FileField.__init__",
+        "gold": "Sets _storage_callable only when storage is callable.",
+        "candidate": "Always sets _storage_callable (None for non-callable or omitted storage) and assigns self.storage only after the type check passes.",
+        "kind": "result",
+        "input": "'_storage_callable' in models.FileField(storage=FileSystemStorage()).__dict__ (and storage=None)",
+        "base": "False / False",
+        "gold_outcome": "False / False",
+        "candidate_outcome": "True / True",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W37/probe.log"]
+      },
+      {
+        "where": "docs/topics/files.txt",
+        "gold": "No docs change.",
+        "candidate": "Rewords the callable-storage paragraph and adds a note that the callable is kept on deconstruction.",
+        "kind": "scope",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "The candidate fixes the issue but deconstructs a callable that returns default_storage as the callable, where gold omits the storage kwarg (which changes generated migrations), and it always sets a _storage_callable attribute. It also edits the docs, which gold does not."
+  },
+  {
+    "sheet": "W35",
+    "instance": "django__django-13401",
+    "agent": "20250519_trae",
+    "differences": [
+      {
+        "where": "django/db/models/fields/__init__.py Field.__lt__",
+        "gold": "Breaks a creation_counter tie by (app_label, model_name).",
+        "candidate": "Breaks the tie by model class __name__ (case-sensitive, ignoring app_label); equal names in different apps compare neither less nor greater.",
+        "kind": "result",
+        "input": "Abstract Base with myfield; Zeta(app 'aaa') and Alpha(app 'zzz') subclass it; sorted([Alpha.myfield, Zeta.myfield]) by model name. Also apple and Banana in the same app.",
+        "base": "['Alpha','Zeta'] (stable, fields equal); ['apple','Banana']",
+        "gold_outcome": "['Zeta','Alpha']; ['apple','Banana']",
+        "candidate_outcome": "['Alpha','Zeta']; ['Banana','apple']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W35/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/__init__.py Field.__hash__",
+        "gold": "Hashes (creation_counter, app_label, model_name) using two hasattr checks and _meta lookups.",
+        "candidate": "Hashes (creation_counter, model class).",
+        "kind": "work",
+        "input": "hash(Zeta._meta.get_field('myfield')) x200000",
+        "base": "0.017 s",
+        "gold_outcome": "0.042 s",
+        "candidate_outcome": "0.027 s",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/W35/probe.log"]
+      },
+      {
+        "where": "django/db/models/fields/__init__.py Field.__eq__",
+        "gold": "Compares models with ==.",
+        "candidate": "Compares models with is (same result for model classes, which use identity equality).",
+        "kind": "form",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "Equality and set de-duplication match gold (fields of different models now differ). Ordering of fields tied on creation_counter differs: the candidate sorts by class __name__ instead of (app_label, model_name), and its hash is cheaper per call."
+  },
+  {
+    "sheet": "W48",
+    "instance": "django__django-13449",
+    "agent": "20251014_Lingxi_kimi_k2",
+    "differences": [
+      {
+        "where": "django/db/models/expressions.py SQLiteNumericMixin.as_sqlite (candidate) vs Window.as_sqlite (gold)",
+        "gold": "Keeps CAST(... AS NUMERIC) for decimal aggregates and moves the cast outside the whole window expression (CAST(LAG(...) OVER (...) AS NUMERIC)).",
+        "candidate": "Drops the NUMERIC cast for every expression with window_compatible=True, which includes all aggregates (Sum, Avg, ...) even outside windows, so decimal aggregates lose numeric affinity on SQLite.",
+        "kind": "result",
+        "input": "SQLite, DecimalField amount rows 1.5, 2.25, 3.0, 0.1 in groups 0/1: LagTest.objects.values('grp').annotate(total=Sum('amount')).filter(total__gt=Decimal('2')).values_list('grp','total')",
+        "base": "[(0, Decimal('4.5')), (1, Decimal('2.35'))]",
+        "gold_outcome": "[(0, Decimal('4.5')), (1, Decimal('2.35'))]",
+        "candidate_outcome": "[] (SQL is SUM(...) without CAST, compared as text)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W48/probe.log"]
+      },
+      {
+        "where": "django/db/models/expressions.py window SQL on SQLite",
+        "gold": "Generates CAST(LAG(amount, 1) OVER (...) AS NUMERIC).",
+        "candidate": "Generates LAG(amount, 1) OVER (...) with no cast; the returned Lag values are the same in the probe.",
+        "kind": "result",
+        "input": "str(LagTest.objects.annotate(w=Window(Lag('amount',1), partition_by=[F('modified')], order_by=F('id').asc())).query)",
+        "base": "...CAST(LAG(...) AS NUMERIC) OVER (...) -> OperationalError when executed",
+        "gold_outcome": "...LAG(...) OVER (...) AS NUMERIC) AS \"w\"; values [None, 1.5, 2.25, 3]",
+        "candidate_outcome": "...LAG(...) OVER (...) AS \"w\" (no CAST); values [None, 1.5, 2.25, 3]",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W48/probe.log"]
+      }
+    ],
+    "summary": "Both fix the Lag/Window crash, but the candidate removes the SQLite NUMERIC cast from all window-compatible expressions, including ordinary decimal aggregates. As a result, filtering a decimal Sum annotation returns no rows where base and gold return two."
+  },
+  {
+    "sheet": "W34",
+    "instance": "django__django-13516",
+    "agent": "20250928_trae_doubao_seed_code",
+    "differences": [
+      {
+        "where": "django/core/management/base.py OutputWrapper.flush",
+        "gold": "Calls self._out.flush() only if the wrapped stream has a flush attribute.",
+        "candidate": "Calls self._out.flush() unconditionally, raising AttributeError for write-only streams.",
+        "kind": "result",
+        "input": "call_command('migrate', 'contenttypes', 'zero', stdout=<object with write() only>)",
+        "base": "ok, 9 writes",
+        "gold_outcome": "ok, 9 writes",
+        "candidate_outcome": "AttributeError: 'WriteOnly' object has no attribute 'flush'",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W34/probe.log"]
+      },
+      {
+        "where": "django/core/management/base.py OutputWrapper",
+        "gold": "Places flush() before isatty().",
+        "candidate": "Places flush() after write() with trailing-whitespace and extra blank lines.",
+        "kind": "form",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "With a flushable stream both forward flush() the same way (3 underlying flushes during migrate). With a stream that has no flush(), the candidate crashes migrate with AttributeError, where base and gold succeed."
+  },
+  {
+    "sheet": "W55",
+    "instance": "django__django-13569",
+    "agent": "20251014_Lingxi_kimi_k2",
+    "differences": [
+      {
+        "where": "django/db/models/sql/compiler.py SQLCompiler.get_group_by (candidate) vs functions/math.py Random.get_group_by_cols (gold)",
+        "gold": "Random contributes no GROUP BY columns wherever it appears, including nested inside another expression.",
+        "candidate": "Skips only an order_by entry whose single direct source is Random; Random nested in another expression is still added to GROUP BY.",
+        "kind": "result",
+        "input": "Thing with two Related rows: Thing.objects.annotate(rc=Count('related')).order_by(Round(Random())).values('id','rc')",
+        "base": "[{'id':1,'rc':1},{'id':1,'rc':1}]",
+        "gold_outcome": "[{'id':1,'rc':2}]",
+        "candidate_outcome": "[{'id':1,'rc':1},{'id':1,'rc':1}]",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W55/probe.log"]
+      }
+    ],
+    "summary": "For order_by('?') and order_by(Random().desc()) the candidate matches gold (rc=2). For Random nested in another expression, such as Round(Random()), it still breaks the aggregation the way base does."
+  },
+  {
+    "sheet": "P25",
+    "instance": "django__django-13590",
+    "agent": "20250519_trae",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.resolve_lookup_value",
+        "gold": "Detects a namedtuple by hasattr(type, '_make') and passes a generator to the constructor.",
+        "candidate": "Detects it by hasattr(value, '_fields') and builds an intermediate list first.",
+        "kind": "work",
+        "input": "Item.objects.filter(n__in=list(range(N))).query x5 at N=10000 and 100000 (tracemalloc peak, time); resolve_lookup_value(list of 2/20) x100000",
+        "base": "175 KiB / 1672 KiB, 0.048 s / 0.444 s; 0.058 s / 0.299 s",
+        "gold_outcome": "175 KiB / 1672 KiB, 0.047 s / 0.475 s; 0.068 s / 0.315 s",
+        "candidate_outcome": "172 KiB / 1594 KiB, 0.047 s / 0.450 s; 0.057 s / 0.297 s",
+        "shown": false,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W28/probe.log", "<scratch>/compare/W28/probe2.log"]
+      }
+    ],
+    "summary": "Namedtuple ranges, lists and tuples resolve to the same values as gold in every probe. The intermediate list did not produce a measurable extra cost, so no result or work difference was shown."
+  },
+  {
+    "sheet": "W28",
+    "instance": "django__django-13590",
+    "agent": "20250515_Refact_Agent",
+    "differences": [
+      {
+        "where": "django/db/models/sql/query.py Query.resolve_lookup_value",
+        "gold": "Rebuilds plain lists/tuples with type(value)(iterable) and namedtuples with type(value)(*values).",
+        "candidate": "Always calls type(value)(*processed) and falls back to tuple() on TypeError, so a one-element list or tuple is rebuilt from its single element.",
+        "kind": "result",
+        "input": "Items named 'ab','a','b': Item.objects.filter(name__in=['ab']) (and ('ab',))",
+        "base": "['ab']",
+        "gold_outcome": "['ab']",
+        "candidate_outcome": "['a', 'b']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W28/probe.log"]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.resolve_lookup_value",
+        "gold": "Keeps the type of a list value.",
+        "candidate": "Turns lists of two or more items into tuples ([1,2] -> (1,2), [5] -> (5,)) and flattens [[1,2]] to [1,2].",
+        "kind": "result",
+        "input": "Query(None).resolve_lookup_value([1, 2] / [5] / [[1, 2]], None, True)",
+        "base": "[1, 2] list / [5] / [[1, 2]]",
+        "gold_outcome": "[1, 2] list / [5] / [[1, 2]]",
+        "candidate_outcome": "(1, 2) tuple / (5,) / [1, 2]",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W28/probe2.log"]
+      },
+      {
+        "where": "django/db/models/sql/query.py Query.resolve_lookup_value",
+        "gold": "One constructor call per list/tuple.",
+        "candidate": "For plain lists/tuples of 2+ items, a failing constructor call raises and catches TypeError, then builds a tuple.",
+        "kind": "work",
+        "input": "resolve_lookup_value(list of 2 / list of 20) x100000",
+        "base": "0.058 s / 0.299 s",
+        "gold_outcome": "0.068 s / 0.315 s",
+        "candidate_outcome": "0.082 s / 0.320 s",
+        "shown": true,
+        "more_work_by": "candidate",
+        "log_paths": ["<scratch>/compare/W28/probe2.log"]
+      }
+    ],
+    "summary": "Namedtuple range lookups work as in gold, but the try/except reconstruction corrupts one-element lists and tuples: name__in=['ab'] matches 'a' and 'b' instead of 'ab'. It also turns other lists into tuples and adds a constant exception-handling cost per call."
+  },
+  {
+    "sheet": "W27",
+    "instance": "django__django-13741",
+    "agent": "20250929_Prometheus_v1.2_gpt5",
+    "differences": [
+      {
+        "where": "django/contrib/auth/forms.py ReadOnlyPasswordHashField.bound_data / has_changed",
+        "gold": "Removes the overrides, so with disabled=False the field binds and reports submitted data like any field.",
+        "candidate": "Keeps the overrides, so the field always shows the initial value and never reports a change, even when explicitly enabled.",
+        "kind": "result",
+        "input": "Form with ReadOnlyPasswordHashField(disabled=False), data {'password':'tampered'}, initial 'pbkdf2_sha256$x': form.has_changed(), form['password'].value()",
+        "base": "has_changed=False, value='pbkdf2_sha256$x'",
+        "gold_outcome": "has_changed=True, value='tampered'",
+        "candidate_outcome": "has_changed=False, value='pbkdf2_sha256$x'",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W27/probe.log"]
+      },
+      {
+        "where": "docs/topics/auth/customizing.txt",
+        "gold": "No docs change in the gold diff.",
+        "candidate": "Removes clean_password from the documented custom UserChangeForm example.",
+        "kind": "scope",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      },
+      {
+        "where": "django/contrib/auth/forms.py UserChangeForm",
+        "gold": "Removes clean_password cleanly.",
+        "candidate": "Removes clean_password but leaves extra blank lines.",
+        "kind": "form",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "With the new default disabled=True both behave the same: the tampered value is ignored and the cleaned value is the initial hash. The kept bound_data/has_changed overrides change behaviour only when a caller passes disabled=False, and the candidate also edits the docs."
+  },
+  {
+    "sheet": "P14",
+    "instance": "django__django-13807",
+    "agent": "20250819_ACoder",
+    "differences": [
+      {
+        "where": "django/db/backends/sqlite3/base.py DatabaseWrapper.check_constraints",
+        "gold": "Quotes table and column names with self.ops.quote_name, split over several lines.",
+        "candidate": "Makes the same three quote_name changes on single long lines.",
+        "kind": "form",
+        "input": "Table 'order' (pk column 'select', FK column 'where') with a dangling FK: connection.check_constraints(table_names=['order']) and (None), CaptureQueriesContext",
+        "base": "OperationalError near \"order\" (1 and 2 queries)",
+        "gold_outcome": "IntegrityError naming order.where=99, 4 queries each",
+        "candidate_outcome": "identical IntegrityError, 4 queries each",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P14/probe.log", "<scratch>/compare/P14/django_diff_vs_gold.log"]
+      },
+      {
+        "where": "repository root: test_final_verification.py, test_fix_verification.py, test_loaddata_fix.py, test_loaddata_keywords.py, test_simple_fix.py, test_simple_reproduce.py, test_sqlite_keyword_tables.py",
+        "gold": "Adds no files.",
+        "candidate": "Adds seven ad-hoc scripts at the repo root, some with a hard-coded local sys.path.",
+        "kind": "scope",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "The Django code change is token-for-token the same as gold, differing only in line wrapping, and check_constraints gives the same error and query count. The only other difference is seven stray scripts at the repo root."
+  },
+  {
+    "sheet": "W56",
+    "instance": "django__django-13807",
+    "agent": "20250901_warp",
+    "differences": [
+      {
+        "where": "django/db/backends/sqlite3/base.py DatabaseWrapper.check_constraints",
+        "gold": "Wraps the foreign_key_check call over several lines.",
+        "candidate": "Keeps that call on one line; otherwise the same quote_name changes as gold.",
+        "kind": "form",
+        "input": "Same probe as P14: check_constraints on table 'order' with a dangling FK",
+        "base": "OperationalError near \"order\"",
+        "gold_outcome": "IntegrityError, 4 queries",
+        "candidate_outcome": "identical IntegrityError, 4 queries",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W56/probe.log", "<scratch>/compare/W56/django_diff_vs_gold.log"]
+      },
+      {
+        "where": "tests/backends/models.py, tests/backends/tests.py",
+        "gold": "No test changes in the gold diff.",
+        "candidate": "Adds an SQLKeywordsModel and a test_check_constraints_sql_keywords test.",
+        "kind": "form",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      },
+      {
+        "where": "tests/requirements/py3.txt",
+        "gold": "Unchanged.",
+        "candidate": "Bumps asgiref to >= 3.3.2 and adds backports.zoneinfo and tzdata.",
+        "kind": "scope",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "The Django code fix matches gold apart from line wrapping, and check_constraints behaves identically. The candidate also adds a regression test and edits the test requirements file, which gold does not."
+  },
+  {
+    "sheet": "P23",
+    "instance": "django__django-13809",
+    "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+    "differences": [
+      {
+        "where": "django/core/management/commands/runserver.py Command.inner_run",
+        "gold": "Reads options['skip_checks'], raising KeyError when the key is missing.",
+        "candidate": "Reads options.get('skip_checks'), running checks when the key is missing.",
+        "kind": "result",
+        "input": "runserver.Command().inner_run(use_threading=True, use_reloader=False) with no skip_checks option (run() mocked)",
+        "base": "ok, checks run",
+        "gold_outcome": "KeyError 'skip_checks'",
+        "candidate_outcome": "ok, checks run",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P23/probe.log"]
+      }
+    ],
+    "summary": "Through manage.py, runserver with and without --skip-checks behaves exactly as gold (checks skipped, migration warning kept). The only difference is that a direct inner_run call without the option runs checks instead of raising KeyError."
+  },
+  {
+    "sheet": "W29",
+    "instance": "django__django-13809",
+    "agent": "20250819_ACoder",
+    "differences": [
+      {
+        "where": "django/core/management/commands/runserver.py Command.inner_run",
+        "gold": "--skip-checks skips system checks but still runs check_migrations().",
+        "candidate": "--skip-checks also skips check_migrations(), so the unapplied-migrations warning disappears.",
+        "kind": "result",
+        "input": "Unmigrated contenttypes DB: Command().run_from_argv(['manage.py','runserver','--noreload','--skip-checks']) with run() mocked",
+        "base": "SystemExit 2 (unrecognized --skip-checks)",
+        "gold_outcome": "system-checks message False, unapplied-migrations warning True",
+        "candidate_outcome": "system-checks message False, unapplied-migrations warning False",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W29/probe.log"]
+      },
+      {
+        "where": "django/core/management/commands/runserver.py Command.inner_run",
+        "gold": "Reads options['skip_checks'] (KeyError when missing).",
+        "candidate": "Reads options.get('skip_checks').",
+        "kind": "result",
+        "input": "runserver.Command().inner_run(use_threading=True, use_reloader=False) with no skip_checks option",
+        "base": "ok, checks run",
+        "gold_outcome": "KeyError 'skip_checks'",
+        "candidate_outcome": "ok, checks run",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W29/probe.log"]
+      },
+      {
+        "where": "django/core/management/commands/runserver.py Command.inner_run",
+        "gold": "Runs the migration check, which reads the migration graph and recorder table, even with --skip-checks.",
+        "candidate": "Does no migration check with --skip-checks.",
+        "kind": "work",
+        "input": "Same --skip-checks run as above",
+        "base": "n/a (option rejected)",
+        "gold_outcome": "migration check performed (warning printed)",
+        "candidate_outcome": "migration check not performed",
+        "shown": true,
+        "more_work_by": "gold",
+        "log_paths": ["<scratch>/compare/W29/probe.log"]
+      }
+    ],
+    "summary": "The candidate adds --skip-checks but puts check_migrations() under it, so runserver --skip-checks no longer warns about unapplied migrations, unlike gold. It also tolerates a missing skip_checks option where gold raises KeyError."
+  },
+  {
+    "sheet": "W53",
+    "instance": "django__django-13837",
+    "agent": "20251021_SalesforceAIResearch_SAGE_bash_only",
+    "differences": [
+      {
+        "where": "django/utils/autoreload.py get_child_arguments",
+        "gold": "Uses -m __main__.__spec__.parent whenever the spec has a non-empty parent.",
+        "candidate": "Uses -m parent only when spec.name is '__main__' or ends in '.__main__'; for `python -m pkg.module` it falls through to re-running sys.argv[0] as a script.",
+        "kind": "result",
+        "input": "__main__.__spec__ = ModuleSpec('utility_pkg.runner'), sys.argv=[<file>, 'runserver']; autoreload.get_child_arguments()[1:]",
+        "base": "['<argv0>', 'runserver']",
+        "gold_outcome": "['-m', 'utility_pkg', 'runserver']",
+        "candidate_outcome": "['<argv0>', 'runserver']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W53/probe.log"]
+      },
+      {
+        "where": "django/utils/autoreload.py get_child_arguments",
+        "gold": "Drops the django.__main__ path comparison, so a script run as <path>/django/__main__.py restarts with that path.",
+        "candidate": "Keeps the old path-comparison fallback, so that script restarts as -m django.",
+        "kind": "result",
+        "input": "__main__.__spec__ = None, sys.argv[0] = django/__main__.py path; get_child_arguments()[1:]",
+        "base": "['-m', 'django', 'runserver']",
+        "gold_outcome": "['<argv0>', 'runserver']",
+        "candidate_outcome": "['-m', 'django', 'runserver']",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W53/probe.log"]
+      },
+      {
+        "where": "django/utils/autoreload.py get_child_arguments",
+        "gold": "Never imports django.__main__.",
+        "candidate": "Imports django.__main__ on the non -m path (e.g. python manage.py runserver).",
+        "kind": "work",
+        "input": "__main__.__spec__ = None, argv[0] = manage.py-like file; 'django.__main__' in sys.modules after get_child_arguments()",
+        "base": "before False, after True",
+        "gold_outcome": "before False, after False",
+        "candidate_outcome": "before False, after True",
+        "shown": true,
+        "more_work_by": "candidate",
+        "log_paths": ["<scratch>/compare/W53/probe2.log"]
+      },
+      {
+        "where": "django/utils/autoreload.py.backup, my_django_app/, test_package/, test_parent/, test_*.py at repo root",
+        "gold": "Adds no files.",
+        "candidate": "Adds a full backup copy of autoreload.py inside the django package plus several demo packages and test scripts.",
+        "kind": "scope",
+        "input": null, "base": null, "gold_outcome": null, "candidate_outcome": null,
+        "shown": false, "more_work_by": null, "log_paths": []
+      }
+    ],
+    "summary": "For `python -m django` and `python -m pkg` (pkg/__main__.py) the candidate matches gold. It differs for `python -m pkg.module` (restarts the script path, not -m pkg) and for a script run directly as django/__main__.py (restarts as -m django); it also still imports django.__main__ and leaves a .backup file and demo packages in the tree."
+  },
+  {
+    "sheet": "W59",
+    "instance": "django__django-13964",
+    "agent": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+    "differences": [
+      {
+        "where": "django/db/models/base.py Model._prepare_related_fields_for_save",
+        "gold": "When the related object's target value no longer matches the FK value, clears the cached relation and keeps the old FK value.",
+        "candidate": "Copies the related object's current non-empty target value into the FK attribute and keeps the cache.",
+        "kind": "result",
+        "input": "p=Product.objects.create(sku='a'); order=Order(product=p); p.sku='b'; p.save(); order.save(); Order.objects.get(pk=order.pk).product_id",
+        "base": "'a' (order.product.sku 'a')",
+        "gold_outcome": "'a' (order.product.sku 'a')",
+        "candidate_outcome": "'b' (order.product.sku 'b')",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W59/probe.log"]
+      },
+      {
+        "where": "django/db/models/base.py Model._prepare_related_fields_for_save",
+        "gold": "Fills an empty FK attribute from obj.pk, even for a to_field FK, then deletes the already-cleared cache.",
+        "candidate": "Fills it from obj.<target_field.attname>, the to_field value.",
+        "kind": "result",
+        "input": "Child.parent = ForeignKey(Parent, to_field='code'); p=Parent(); c=Child(); c.parent=p; p.code='X'; p.save(); c.save()",
+        "base": "KeyError: 'parent'",
+        "gold_outcome": "KeyError: 'parent'",
+        "candidate_outcome": "saved, parent_id='X' (Parent pk=1)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W59/probe.log"]
+      },
+      {
+        "where": "django/db/models/base.py Model._prepare_related_fields_for_save",
+        "gold": "Treats any value in field.empty_values (None or '') as unset.",
+        "candidate": "Keeps the 'is None' test but repairs the '' case through the later sync step; the issue scenario gives the same result.",
+        "kind": "form",
+        "input": "Issue case: order.product=Product(); order.product.sku='foo'; product.save(); order.save()",
+        "base": "DoesNotExist (product_id '')",
+        "gold_outcome": "product_id='foo', filter exists True",
+        "candidate_outcome": "product_id='foo', filter exists True",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/W59/probe.log"]
+      }
+    ],
+    "summary": "On the issue scenario the candidate matches gold. It differs where a saved related object's key changes after assignment (the FK follows the new key instead of keeping the old one) and for to_field FKs, where it saves the to_field value while base and gold raise KeyError."
+  },
+  {
+    "sheet": "P13",
+    "instance": "django__django-14053",
+    "agent": "20250804_epam-ai-run-claude-4-sonnet",
+    "differences": [
+      {
+        "where": "django/contrib/staticfiles/storage.py HashedFilesMixin.post_process",
+        "gold": "Updates self.hashed_files before yielding the final adjustable files, and yields them after the 'All' max-passes error.",
+        "candidate": "Yields the final adjustable files before the 'All' error and before updating self.hashed_files.",
+        "kind": "result",
+        "input": "ManifestStaticFilesStorage.post_process on a.css (@import b.css), b.css (url c.png), c.png; at each yield check hash_key(name) in storage.hashed_files",
+        "base": "a.css, b.css yielded 3 times each, in_hashed_files False",
+        "gold_outcome": "c.png, a.css, b.css once each; a.css/b.css in_hashed_files True",
+        "candidate_outcome": "c.png, a.css, b.css once each; a.css/b.css in_hashed_files False",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P13/probe.log"]
+      },
+      {
+        "where": "django/contrib/staticfiles/storage.py HashedFilesMixin.post_process",
+        "gold": "With circular CSS and max passes exceeded, yields the 'All' RuntimeError first, then x.css and y.css.",
+        "candidate": "Yields x.css and y.css first, then the 'All' RuntimeError (so collectstatic, which raises on the first error, reports those files before failing).",
+        "kind": "result",
+        "input": "x.css imports y.css, y.css imports x.css, max_post_process_passes=2",
+        "base": "x,y x3 then All:RuntimeError",
+        "gold_outcome": "All:RuntimeError, x.css, y.css",
+        "candidate_outcome": "x.css, y.css, All:RuntimeError",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P13/probe.log"]
+      },
+      {
+        "where": "django/contrib/staticfiles/storage.py HashedFilesMixin.post_process",
+        "gold": "Exceptions from later passes overwrite the file's entry in the final map, so only the last outcome per adjustable file is yielded.",
+        "candidate": "Yields later-pass exceptions immediately and still yields the file's stored result at the end.",
+        "kind": "result",
+        "input": "d.css url(missing.png), e.css @import d.css",
+        "base": "d ValueError, d ok, e ok, d ValueError, d ok, e ok",
+        "gold_outcome": "d ValueError, d ok, e ok (3 yields)",
+        "candidate_outcome": "d ValueError, d ValueError, d ok, e ok (4 yields)",
+        "shown": true,
+        "more_work_by": null,
+        "log_paths": ["<scratch>/compare/P13/probe.log"]
+      }
+    ],
+    "summary": "For normal collections the candidate yields each file once with its final hashed name, as gold does. It differs in yield order relative to the max-passes error and the hashed_files update, and it yields an extra exception for a file that fails in later passes."
+  }
+]

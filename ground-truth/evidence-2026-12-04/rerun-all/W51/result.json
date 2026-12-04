@@ -1,0 +1,78 @@
+{
+ "sheet": "W51",
+ "instance_id": "django__django-16032",
+ "agent_id": "20250623_warp",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "annotations.test_alias_in_subquery"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 125,
+   "failed": [
+    "test_alias_before_annotate_still_allows_in_subquery (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_annotation_and_alias_filter_in_subquery_pk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_annotation_and_alias_filter_related_in_subquery_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_multiple_alias_calls_with_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_rhs_without_explicit_select_uses_set_values_for_fk_in (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_set_values_to_lhs_field_name_when_local_pk_o2o_forward (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)",
+    "test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)",
+    "test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 125,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 125,
+   "failed": [
+    "test_alias_after_annotate_non_pk_target_field_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+    "test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)",
+    "test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_alias_after_annotate_non_pk_target_field_in_lookup (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+   "doc": "Exercise the branch where the LHS target field is not a primary key.",
+   "base": "pass"
+  },
+  {
+   "test": "test_set_values_to_target_field_for_non_pk_to_field_forward_fk (annotations.test_alias_in_subquery.RelatedInTargetFieldSelectionTests)",
+   "doc": "Forward FK to a unique non-PK to_field: RelatedIn should select the",
+   "base": "fail"
+  },
+  {
+   "test": "test_values_no_fields_rhs_related_in_raises_operational_error (annotations.test_alias_in_subquery.AliasInSubqueryTests)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_alias_after_annotate_non_pk_target_field_in_lookup",
+  "test_set_values_to_target_field_for_non_pk_to_field_forward_fk",
+  "test_values_no_fields_rhs_related_in_raises_operational_error"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

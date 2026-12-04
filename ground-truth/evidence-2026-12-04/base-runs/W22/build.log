@@ -1,0 +1,6 @@
+### base copied from <tmp>/audit/b11/t14787/base
+patching file 'tests/decorators/test_method_decorator_wrapper_assignments.py'
+### applied SWE-ABS test patch <tmp>/audit/b11/pk/W22/abs_test_patch.txt
+### test file same as gold: tests/decorators/test_method_decorator_wrapper_assignments.py
+### non-test differences base copy vs source:
+Only in <tmp>/base-runs/W22/base/tests/decorators: test_method_decorator_wrapper_assignments.py

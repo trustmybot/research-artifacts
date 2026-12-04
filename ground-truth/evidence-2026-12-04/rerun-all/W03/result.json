@@ -1,0 +1,65 @@
+{
+ "sheet": "W03",
+ "instance_id": "django__django-13158",
+ "agent_id": "20250611_moatless_claude-4-sonnet-20250514",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "queries.test_combined_none"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_difference_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_intersection_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_modelform_union_queryset_empty_submission_assigns_no_m2m (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_all_none (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_chaining_and_ordering (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_multiple_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_two_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_with_values (queries.test_combined_none.CombinedQuerySetNoneTests)",
+    "test_union_none_with_values_list_flat (queries.test_combined_none.CombinedQuerySetNoneTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 10,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 10,
+   "failed": [
+    "test_none_clone_preserves_tuple_type_for_combined_queries (queries.test_combined_none.CombinedQuerySetNoneTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_none_clone_preserves_tuple_type_for_combined_queries (queries.test_combined_none.CombinedQuerySetNoneTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_none_clone_preserves_tuple_type_for_combined_queries"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": true
+}

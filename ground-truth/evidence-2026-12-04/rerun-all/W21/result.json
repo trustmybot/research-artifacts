@@ -1,0 +1,73 @@
+{
+ "sheet": "W21",
+ "instance_id": "django__django-15563",
+ "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "4.1",
+ "python": "py3.10",
+ "test_labels": [
+  "model_inheritance_regress.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 38,
+   "failed": [
+    "test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)",
+    "test_mti_update_multiple_levels_and_unrelated_rows (model_inheritance_regress.tests.ModelInheritanceTest)",
+    "test_mti_update_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 38,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 38,
+   "failed": [
+    "test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)",
+    "test_mti_update_grand_parent_through_child_filtered (model_inheritance_regress.tests.ModelInheritanceTest)",
+    "test_mti_update_multiple_levels_and_unrelated_rows (model_inheritance_regress.tests.ModelInheritanceTest)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest)",
+   "doc": "",
+   "base": "fail"
+  },
+  {
+   "test": "test_mti_update_grand_parent_through_child_filtered (model_inheritance_regress.tests.ModelInheritanceTest)",
+   "doc": "",
+   "base": "pass"
+  },
+  {
+   "test": "test_mti_update_multiple_levels_and_unrelated_rows (model_inheritance_regress.tests.ModelInheritanceTest)",
+   "doc": "",
+   "base": "fail"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_mti_update_grand_parent_through_child",
+  "test_mti_update_grand_parent_through_child_filtered",
+  "test_mti_update_multiple_levels_and_unrelated_rows"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

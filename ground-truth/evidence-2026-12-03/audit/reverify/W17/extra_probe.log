@@ -1,0 +1,12 @@
+===== W17 gold
+PROBE three-level nested classmethod: models.CharField(default=w17x.defs.A.B.C.cm, max_length=5) -> loads, default()='deep', same object=True
+PROBE enum nested in class, classmethod default: models.CharField(default=w17x.defs.Profile.Kind.default, max_length=5) -> loads, default()='x', same object=True
+PROBE local class shadowing module-level Gen: models.CharField(default=w17x.defs.make_generic.<locals>.Gen.cm, max_length=5) -> SyntaxError: invalid syntax (<string>, line 3)
+===== W17 candidate
+PROBE three-level nested classmethod: models.CharField(default=w17x.defs.A.B.C.cm, max_length=5) -> loads, default()='deep', same object=True
+PROBE enum nested in class, classmethod default: models.CharField(default=w17x.defs.Profile.Kind.default, max_length=5) -> loads, default()='x', same object=True
+PROBE local class shadowing module-level Gen: models.CharField(default=w17x.defs.Gen.cm, max_length=5) -> loads, default()='module-level Gen', same object=False
+===== W17 base
+PROBE three-level nested classmethod: models.CharField(default=w17x.defs.C.cm, max_length=5) -> AttributeError: module 'w17x.defs' has no attribute 'C'
+PROBE enum nested in class, classmethod default: models.CharField(default=w17x.defs.Kind.default, max_length=5) -> AttributeError: module 'w17x.defs' has no attribute 'Kind'
+PROBE local class shadowing module-level Gen: models.CharField(default=w17x.defs.Gen.cm, max_length=5) -> loads, default()='module-level Gen', same object=False

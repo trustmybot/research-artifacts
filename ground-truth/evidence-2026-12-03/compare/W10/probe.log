@@ -1,0 +1,36 @@
+=== tree <tmp>/audit/b13/15315/base
+issue: f in d -> True
+Child field order -> ['id', 'a', 'b']
+Plain field order -> ['id', 'a', 'b']
+ModelForm(Child) field order -> ['a', 'b']
+CREATE TABLE Child -> CREATE TABLE "cmpapp_child" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "a" varchar(10) NOT NULL, "b" varchar(10) NOT NULL);
+SELECT Child -> SELECT "cmpapp_child"."id", "cmpapp_child"."a", "cmpapp_child"."b" FROM "cmpapp_child"
+copy(field) == field -> True | hash equal -> True | in {field} -> True
+deepcopy(field) == field -> True | lt order a<b -> True
+=== tree <tmp>/audit/b13/15315/gold
+issue: f in d -> True
+Child field order -> ['id', 'a', 'b']
+Plain field order -> ['id', 'a', 'b']
+ModelForm(Child) field order -> ['a', 'b']
+CREATE TABLE Child -> CREATE TABLE "cmpapp_child" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "a" varchar(10) NOT NULL, "b" varchar(10) NOT NULL);
+SELECT Child -> SELECT "cmpapp_child"."id", "cmpapp_child"."a", "cmpapp_child"."b" FROM "cmpapp_child"
+copy(field) == field -> True | hash equal -> True | in {field} -> True
+deepcopy(field) == field -> True | lt order a<b -> True
+=== tree <tmp>/audit/b13/15315/cand_P16
+issue: f in d -> True
+Child field order -> ['id', 'a', 'b']
+Plain field order -> ['id', 'a', 'b']
+ModelForm(Child) field order -> ['a', 'b']
+CREATE TABLE Child -> CREATE TABLE "cmpapp_child" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "a" varchar(10) NOT NULL, "b" varchar(10) NOT NULL);
+SELECT Child -> SELECT "cmpapp_child"."id", "cmpapp_child"."a", "cmpapp_child"."b" FROM "cmpapp_child"
+copy(field) == field -> True | hash equal -> True | in {field} -> True
+deepcopy(field) == field -> True | lt order a<b -> True
+=== tree <tmp>/audit/b13/15315/cand_W10
+issue: f in d -> True
+Child field order -> ['id', 'b', 'a']
+Plain field order -> ['id', 'a', 'b']
+ModelForm(Child) field order -> ['b', 'a']
+CREATE TABLE Child -> CREATE TABLE "cmpapp_child" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "b" varchar(10) NOT NULL, "a" varchar(10) NOT NULL);
+SELECT Child -> SELECT "cmpapp_child"."id", "cmpapp_child"."b", "cmpapp_child"."a" FROM "cmpapp_child"
+copy(field) == field -> False | hash equal -> False | in {field} -> False
+deepcopy(field) == field -> False | lt order a<b -> False

@@ -1,0 +1,60 @@
+{
+ "sheet": "W34",
+ "instance_id": "django__django-13516",
+ "agent_id": "20250928_trae_doubao_seed_code",
+ "label": "wrong",
+ "rule": "Step 2",
+ "overlay": "",
+ "regression": "yes",
+ "django": "3.2",
+ "python": "py3.8",
+ "test_labels": [
+  "user_commands.test_outputwrapper_flush"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_flush_exception_propagates (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)",
+    "test_multiple_flush_calls_do_not_fail_and_are_forwarded (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)",
+    "test_stderr_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)",
+    "test_stdout_flush_calls_underlying (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 5,
+   "failed": []
+  },
+  "candidate": {
+   "status": "failed",
+   "ran": 5,
+   "failed": [
+    "test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)"
+   ]
+  }
+ },
+ "candidate_only_failures": [
+  {
+   "test": "test_flush_on_stream_without_flush_attribute (user_commands.test_outputwrapper_flush.OutputWrapperFlushTests)",
+   "doc": "",
+   "base": "pass"
+  }
+ ],
+ "expected_failing_tests": [
+  "test_flush_on_stream_without_flush_attribute"
+ ],
+ "tests_reproduced": true,
+ "regression_observed": "yes",
+ "regression_check": "reproduced",
+ "probes": [],
+ "reproduced": true
+}

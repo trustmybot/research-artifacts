@@ -1,0 +1,50 @@
+{
+ "sheet": "W52",
+ "instance_id": "django__django-15916",
+ "agent_id": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+ "label": "wrong",
+ "rule": "Step 3",
+ "overlay": "",
+ "regression": "",
+ "django": "4.2",
+ "python": "py3.10",
+ "test_labels": [
+  "model_forms.tests"
+ ],
+ "build": [
+  "base: tests: applied with git apply",
+  "gold: source: applied with git apply",
+  "gold: tests: applied with git apply",
+  "candidate: source: applied with git apply",
+  "candidate: tests: applied with git apply"
+ ],
+ "tests": {
+  "base": {
+   "status": "failed",
+   "ran": 152,
+   "failed": [
+    "test_factory_does_not_use_base_form_class_attr_callback (model_forms.tests.FormfieldCallbackPrecedenceTests)"
+   ]
+  },
+  "gold": {
+   "status": "ok",
+   "ran": 152,
+   "failed": []
+  },
+  "candidate": {
+   "status": "ok",
+   "ran": 152,
+   "failed": []
+  }
+ },
+ "candidate_only_failures": [],
+ "expected_failing_tests": [
+  "test_class_attr_callable_does_not_override_meta_callback",
+  "test_factory_does_not_use_base_form_class_attr_callback"
+ ],
+ "tests_reproduced": false,
+ "regression_observed": "",
+ "regression_check": "",
+ "probes": [],
+ "reproduced": false
+}
