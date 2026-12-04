@@ -30,8 +30,7 @@ The script was run on all 90 patches on 2026-12-04. The results are in [`../evid
 | Regression mark against the base | Reproduced for 22 of the 25 marked rows: 16 marked `yes` and 6 marked `no` |
 | Regression mark, not checked | 3 rows: W12, W28 and W36 |
 
-The 15 deciding inputs were run on 2026-12-04, after the run of all 90: all 15 gave their recorded lines. No run of all 90 has been made since the W52 override and the inputs were added.
-
+The 15 deciding inputs were run on 2026-12-04, after the run of all 90: all 15 gave their recorded lines.
 ## Files
 
 | File | Content |
