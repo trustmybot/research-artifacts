@@ -24,6 +24,7 @@ The ground truth has tags of its own, `ground-truth-v<N>`:
 |---|---|
 | `ground-truth-v1.0` | The labels after the reviewer round of 2026-12-04 (51 wrong, 39 correct), the re-run script and the evidence |
 | `ground-truth-v1.1` | The same labels; the re-run script also runs the deciding inputs of 15 patches |
+| `ground-truth-v1.2` | The same labels; the findings of W36 and W16 are worded to match their evidence, and this table is added |
 
 ## Running
 
