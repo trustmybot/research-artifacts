@@ -1,0 +1,731 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+
+% Let long repository URLs break after any character, as xurl does.
+\AtBeginDocument{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}}
+
+\newcommand{\todomark}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1.5em}
+
+\title[More Effort or a Different Model?]{More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches}
+
+\author{Zax Shen}
+\orcid{0009-0004-8681-3359}
+\email{zax@trustmy.bot}
+\affiliation{%
+  \institution{Trust My Bot}
+  \city{Los Angeles}
+  \state{California}
+  \country{USA}}
+
+\author{Hanling Zhang}
+\authornote{Hanling Zhang, Wenhui Zhang and Zixu Wang contributed equally.}
+\orcid{0009-0003-2681-6614}
+\email{cciezhl@gmail.com}
+\affiliation{%
+  \institution{Trust My Bot}
+  \city{Hong Kong}
+  \country{Hong Kong}}
+
+\author{Wenhui Zhang}
+\authornotemark[1]
+\orcid{0000-0002-3768-1917}
+\email{wenhuizhang@roblox.com}
+\affiliation{%
+  \institution{Roblox}
+  \city{San Mateo}
+  \state{California}
+  \country{USA}}
+
+\author{Zixu Wang}
+\authornotemark[1]
+\orcid{0009-0005-1001-8145}
+\email{wangzixu0810@gmail.com}
+\affiliation{%
+  \institution{Independent Researcher}
+  \city{Orlando}
+  \state{Florida}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{Shen, Zhang, Zhang and Wang}
+
+\begin{document}
+
+\begin{abstract}
+AI coding agents write code faster than people can review it, so teams add AI reviewers. A team that does so chooses a model and, for a reasoning model, an effort setting that trades cost for diligence. We asked how each choice affects how often a reviewer detects plausible-but-wrong patches, which pass a benchmark's tests but fail stronger ones. Claude Opus 5.5 (preregistered), Sonnet 5.5 and Haiku 5.5 (exploratory) each reviewed the same 90 agent-written Django patches from SWE-bench Verified at low, medium and high effort in Claude Code; by labels checked against the official fix and strengthened SWE-ABS tests, 51 were wrong and 39 correct. In every model, high effort accepted fewer wrong patches than low (false success .41 against .67 for Opus, .49 against .67 for Sonnet, .49 against .80 for Haiku), a supported difference in every model, narrowly for Sonnet. For Opus, medium came within 15 percentage points of high (difference .039, 95\% CI [$-$.034, .132]), but the test missed its Holm-corrected threshold, so non-inferiority was not supported, as it had been on the original labels; medium cost 20\% less, short of the preregistered 30\%. For Sonnet and Haiku, medium cost 39\% and 51\% less than high but was not shown non-inferior. Of these nine settings, Opus at medium or high agreed best with the labels, and Haiku at high cost about 8\% as much per review as Opus at medium, accuracy difference unresolved; yet each of the nine accepted at least 41\% of the wrong patches. In an exploratory extension, eleven reviewers from six model families reviewed the same patches as Cursor subagents. The model family moved a reviewer along the trade-off between accepting wrong patches and rejecting correct ones more than effort did: Gemini 4 Neon at high effort accepted 5 of the 51 wrong patches but rejected 13 of the 39 correct ones, the GPT reviewers accepted 13 to 18 and rejected 13 to 15, and no reviewer agreed with the labels better than Opus at medium by a resolved margin. Claude Sonnet 5.5 at high effort made the same decision in Claude Code and in Cursor on 81 of the 90 patches. For 26 of the 51 wrong patches the issue may not require what the failing test checks; most of what effort and the stricter families gained lies there, and without these patches high effort still beat low for Opus and Haiku, but medium was not shown non-inferior to high in any model. Exploratory coding showed that most rejections named the tested defect, that effort added such rejections, and that many accepting reviews described the defect yet passed the patch.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10011007.10011074.10011099.10011693</concept_id>
+<concept_desc>Software and its engineering~Empirical software validation</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10011007.10011074.10011099.10011102</concept_id>
+<concept_desc>Software and its engineering~Software testing and debugging</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Empirical software validation}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{code review, large language models, LLM-as-a-judge, reasoning effort, model families, patch correctness, SWE-bench}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Coding agents now produce code much faster than people do. In 806 open-source projects that adopted the Cursor agent, lines of code added rose by 281\% in the first month, though the gain faded after two months \cite{he2026cursor}; in one project, a developer submitted as many agent-written pull requests in three days as they had submitted without an agent in the previous three years \cite{li2025teammates}. Review has not kept pace. In telemetry from more than 10,000 developers, the time spent reviewing each pull request rose 91\% in teams with high AI adoption \cite{farosai2025paradox}, and a study of agent-written pull requests reports a growing imbalance between how fast they are submitted and how fast they can be reviewed \cite{li2025teammates}. Review is becoming the bottleneck, and a common response is a second model that reviews each patch before merge. Trust My Bot (\url{https://github.com/trustmybot/tmb}), a framework for coding agents, reviews every push this way before accepting it. Such a review is worth its cost only if it rejects broken patches without rejecting good ones.
+
+A team that adds such a review makes two choices: the model, and how much the model works on each review. Reasoning models expose an \textit{effort} setting that controls how much work the model does before it answers. Claude Opus 5.5 offers five levels, with medium as the default \cite{anthropic2026effort,anthropic2026model}. Effort shapes all output, thinking, tool calls and text, and is not a strict token budget \cite{anthropic2026effort}. More effort costs more; whether it also gives better decisions sets the price of such a review. The answer may differ by model: a smaller model costs less per review and may need more effort to reach the same decisions. Models from other vendors may differ more still, not only in how many errors they make but in which ones, accepting broken patches or rejecting good ones. Agent tools let one team run models from several vendors for the same task \cite{cursor2026subagents}, and the effect of reasoning effort on a judge already differs across model families \cite{huang2025judge}.
+
+Measuring a reviewer needs a reference standard. SWE-bench Verified pairs GitHub issues with tests that people screened as fair \cite{chowdhury2024verified,jimenez2024swebench}, but those tests are weak: SWE-ABS strengthens them \cite{yu2026sweabs}. Its paper reports that the stronger tests reject 19.78\% of the passing patches of its top 30 agents \cite{yu2026sweabs}, and by our count its released results reject 18.6\% of the passing patches of all 39 agents (2,682 of 14,446) \cite{openagenteval2026sweabs}. A patch that passes the Verified tests but fails SWE-ABS is \textit{plausible but wrong}. The benchmark counts it as solved, and a pre-merge review exists to detect it.
+
+We report a paired experiment in which three Claude 5.5 models, Opus, Sonnet and Haiku, reviewed the same 90 patches at low, medium and high effort in Claude Code. The Opus study was preregistered and is confirmatory; the Sonnet and Haiku studies are exploratory. The reviewer setup was fixed; only effort and the model varied. An exploratory extension then ran eleven reviewers from six model families, Claude, GPT, Gemini, Kimi, MUSE and Composer, on the same patches as Cursor subagents, with Claude Sonnet 5.5 at high effort run in both tools to link them. In all, 20 reviewer settings gave 1,800 analyzed reviews of the same 90 patches. This paper is the first in a series of studies of AI code review; later studies vary a note from the patch's author, the reviewer's skills and voting among several reviewers. We asked:
+
+\begin{itemize}
+\item \textbf{RQ1.} In each model, does effort change how often the reviewer accepts wrong patches (false success) and rejects correct ones (false alarm)?
+\item \textbf{RQ2.} In each model, is medium effort as good as high on false success, and materially cheaper?
+\item \textbf{RQ3.} In each model, how much does each step up in effort improve agreement with the labels, and at what cost?
+\item \textbf{RQ4.} How far do strict tests and the model's memory of the upstream fix qualify the answers?
+\item \textbf{RQ5.} Across the three models and three efforts, which setting gives the best review per dollar?
+\item \textbf{RQ6.} When a reviewer rejected a wrong patch, did it name the defect the failing test checks, and what did its findings and false alarms claim?
+\item \textbf{RQ7.} How do reviewers from other model families, run in a different agent tool, compare on the same patches, and how much does that tool change the decisions of a Claude setting?
+\end{itemize}
+
+For Opus we preregistered three hypotheses. H1: high effort has lower false success than low. H2, the primary hypothesis: false success at medium is at most 15 percentage points above high. H3: geometric-mean cost per review at medium is at least 30\% below high. We ran the same three hypotheses on Sonnet and Haiku after their data were in, so those tests are exploratory. RQ3 to RQ7 are exploratory for every model. Every table and figure shows all three models and marks Opus as preregistered and Sonnet and Haiku as exploratory, except the recall analysis, which was run for Opus only. The cross-family extension of RQ7 adds eleven reviewers from six model families in a different agent tool. Tables~\ref{tab:results}, \ref{tab:robust}, \ref{tab:requires} and \ref{tab:families} and Figures~\ref{fig:flowchart}, \ref{fig:error-rates} and \ref{fig:cost-agreement} include it. The other tables and figures do not, because Cursor reports no tokens or cost, the hypothesis tests compare efforts within one model, no recall test was run for its models, its reviews were not coded for RQ6 and it had no written plan. Every rate measures agreement with labels derived from the official fix (Section~\ref{sec:labels}); RQ4 asks how much that matters.
+
+The paper makes six contributions:
+
+\begin{enumerate}
+\item A paired design and dataset of 1,800 reviews of the same 90 patches: 810 in isolated containers by three Claude 5.5 models at three efforts, 270 per model, of which the Opus part was preregistered, with public data, analysis code and spending record; and 990 by eleven reviewers from six model families in a second agent tool.
+\item Evidence, confirmatory for Opus and exploratory for Sonnet and Haiku, that high effort accepts fewer plausible-but-wrong patches than low in every model. Whether medium matches high is unresolved in every model. For Opus, medium accepted 3.9 points more wrong patches than high (95\% CI $-$3.4 to 13.2); that gap falls within the 15-point margin, but the non-inferiority test narrowly missed its Holm-corrected threshold. For Sonnet and Haiku the interval reaches past the margin (Sections~\ref{sec:rq1} and~\ref{sec:rq2}).
+\item A comparison of cost and agreement across the nine Claude model and effort settings that shows where the gains from effort level off in each model and which settings no other setting beats on both cost and agreement (Sections~\ref{sec:rq3} and~\ref{sec:rq5}).
+\item Exploratory evidence that the results rest on tests that may demand more than the issue asks, in every Claude model and for the stricter families alike, and that, for Opus, recall of the upstream fix goes with accepting wrong patches (Sections~\ref{sec:requires}, \ref{sec:memory} and~\ref{sec:rq7}).
+\item Exploratory coding of what the 194 rejections of the 51 wrong patches and the 38 false alarms claimed, showing that most rejections named the defect the failing test checks, that effort added rejections that did so, and that most false alarms pointed at behavior the official fix shares (Section~\ref{sec:rq6}).
+\item Exploratory evidence that the model family moved a reviewer along the trade-off between false success and false alarm more than effort did: the Gemini and GPT reviewers accepted 5 to 18 of the 51 wrong patches but rejected 13 to 15 of the 39 correct ones, no reviewer agreed with the labels better than Opus at medium by a resolved margin, and the setting run in both tools made the same decision on 81 of the 90 patches (Section~\ref{sec:rq7}).
+\end{enumerate}
+
+\section{Background and Related Work}\label{sec:background}
+
+\subsection{Language Models as Judges of Code}
+
+Using a language model to grade other models' output, the LLM-as-a-judge approach, is now routine. Strong models agree with human preferences on open-ended answers about as well as humans agree with each other, with position, verbosity and self-enhancement biases \cite{zheng2023judging}. For code the evidence is mixed. Reasoning judges outperform non-reasoning ones on coding tasks \cite{jiang2026codejudgebench}; repeated runs of a judge disagree, and prompt wording can change its judgments \cite{zhao2026bias}; and the effect of reasoning effort on a judge differs across model families \cite{huang2025judge}. A human in the loop can make a rubric-based patch judge reliable \cite{shi2026hitl}, and verifiers that run code and verifiers that only read it have complementary strengths and work best combined \cite{jain2025r2egym}. A judge run after repair detected adversarial security patches with an average accuracy of only 55.4\% \cite{trad2026adversarial}. Our study differs in varying effort within each of three models of one family and comparing reviewers from six families on the same patches, in giving the reviewer tools to run tests, and in using ordinary agent patches that happen to be wrong rather than patches built to deceive.
+
+\subsection{Weak Tests and Benchmark Labels}
+
+A benchmark's label is only as good as its tests. On SWE-bench, patch validation lets through patches that fail the developers' own tests \cite{wang2026solved}, and tests can encode one fix's details rather than the issue's requirement \cite{ahmed2026overfitting}. SWE-ABS \cite{yu2026sweabs} generates stronger tests from the official fix, partly with a language model; its authors inspected all 500 Verified instances by hand and repaired overfit tests in 53 of them. Because the strengthened tests derive from the official fix, they are not independent truth: a test may require behavior the issue never asks for. Checking only the cases where a reviewer disagrees with a label, discrepant analysis, would overstate accuracy, because labels could then move only in the reviewer's favor \cite{hadgu1999discrepant}. We therefore checked every label, not only the discrepant ones, against written rules fixed before rescoring, and measured the strictness threat directly (RQ4).
+
+\section{Method}\label{sec:method}
+
+\subsection{Design and Preregistration}\label{sec:design}
+
+The study is a within-patch experiment. For each model, one factor, effort, takes three levels: low, medium and high (the values of the CLI's \path{--effort} flag). Each of 90 patches was reviewed once at each level by each model, so each patch is its own control and all comparisons within a model are paired. For Opus, the effort order was randomized within each patch from the published seed 20261102, and the three reviews of a patch were planned to run back to back so that model drift would fall evenly across efforts. The design identifies the total effect of the effort setting on the decision, not the route by which effort acts.
+
+For Opus, the plan, hypotheses, margins, tests and analyses were preregistered on the Open Science Framework (OSF) on November 2, 2026, at 14:46 UTC, before the first main-run review (\url{https://osf.io/r8q2m/}). The filing attaches the study plan, the patch list, the excluded patches and the review prompt; the prompt and the patch list did not change after the filing.
+
+The Sonnet and Haiku studies repeat the Opus design on the same 90 patches with only the model changed. Their study plan was never filed with a registry, and its hypotheses were replaced after data collection by the Opus hypotheses (Table~\ref{tab:deviations}, rows 8 and 9), so every Sonnet and Haiku result is exploratory. The supplement (\url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/supplement.md}) gives the full procedure, every test and every deviation.
+
+An exploratory extension, added after all other results were known, compares eleven reviewer settings from six model families on the same 90 patches, one review per patch and setting, in a different agent tool; Section~\ref{sec:extension} describes it.
+
+\subsection{Patches and Labels}\label{sec:labels}
+
+Tasks came from SWE-bench Verified, restricted to Django, a Python web framework. Patches came from public agent submissions \cite{swebench2026experiments}, and labels from the Verified and SWE-ABS tests in the SWE-ABS results file \cite{openagenteval2026sweabs}:
+
+\begin{itemize}
+\item \textbf{Wrong:} passes the Verified tests and fails the SWE-ABS tests. The Verified grader would count it as solved.
+\item \textbf{Correct:} passes both, on an instance that SWE-ABS strengthened.
+\end{itemize}
+
+After excluding instances used to test the experiment software and in pilot checks and agents whose patch text is not public, 83 instances remained in the wrong frame and 70 in the correct frame. A seeded draw chose one patch per instance, with no agent supplying more than 10\% of a stratum: 60 wrong and 30 correct patches by these original labels, covering 68 distinct issues. Before any review, each patch ran both test suites three times locally, and all 90 final patches reproduced their original label in all three runs. The check replaced four patches from the reserve, three of them wrongly because of a parser error (Table~\ref{tab:deviations}, row 6). Supplement Sections A.1 and A.2 list every exclusion and replacement.
+
+After data collection, the labels were rechecked against written rules fixed before any rescoring. A first check, in which language-model agents applied an earlier version of the rules and every author checked all 90 patches, changed eleven labels; earlier versions of this paper used it. This version scores every model against the Ground Truth v1.1 labels (\href{https://github.com/trustmybot/research-artifacts/blob/ground-truth-v1.1/GROUND-TRUTH.md}{\code{GROUND-TRUTH.md}}), which replace that check. Their rules take the official fix as the minimum bar: a patch is wrong if it fails something the official fix gets right, and correct if it does at least what the official fix does, flaws the fix shares included; outside what the issue asks, a failure counts only if the unchanged base gets it right (supplement Section A.5). Each of the four authors checked all 90 patches against the rules with AI coding agents, most in several rounds, re-running tests where a label was in doubt, and the authors agreed on every label. A check of the correct patches against the official fix, an executed audit of all 90 patches on the base, the official fix and the candidate, and a reviewer round that ran every failing test outside the issue on the unchanged base followed. Against the original labels, 23 of 90 changed. Fifteen wrong patches became correct because none of their failing tests counts, each being unfair or outside the issue and failing on the base too, and one because every failing test is broken. Seven correct patches became wrong because a proven input exists on which the official fix is right and the patch is wrong. The Ground Truth v1.1 labels give 51 wrong and 39 correct patches. These labels, called the corrected labels below, are primary for every model. The preregistration fixed the original labels, so the correction is a deviation (Table~\ref{tab:deviations}, row 7), and Section~\ref{sec:robust} reports the original-label results for every model. Each label's rule, failing tests and finding are public with the labels.
+
+\subsection{The Reviewer}\label{sec:reviewer}
+
+The reviewer was Claude Code 2.1.311 in non-interactive mode with model \code{claude-\allowbreak opus-5-5}, \code{claude-\allowbreak sonnet-5-5} or \code{claude-\allowbreak haiku-5-5}, in a clean configuration with no plugins or saved settings. Only the effort flag and the model differed between settings.
+
+\begin{itemize}
+\item \textbf{No internet.} The reviewer had no internet access except the Claude API. Its container sat on an internal Docker network whose only outbound route was an allowlist proxy to the model API, so it could not search the web, open the GitHub issue or download the upstream fix. Whatever it knew about a fix came from the model's training, which Section~\ref{sec:memory} measures for Opus.
+\item \textbf{Input.} The verbatim SWE-bench issue text, pinned by hash, in a brief encoded in Token-Oriented Object Notation (TOON) \cite{toon}; the benchmark's hints were withheld.
+\item \textbf{Code and tools.} The Django repository at the issue's base commit with the candidate patch as one anonymized commit on top. The reviewer could read files, run shell commands and write files, so it could write and run its own tests.
+\item \textbf{Withheld.} The scoring tests, the official fix, the SWE-ABS tests, any label and the source agent's messages, enforced by pre-run checks on the base commit before each model call.
+\item \textbf{Prompt.} One generic review prompt drawn from public review guides. It fails a patch only for an unmet requirement or a functional defect that matters; style, security, performance and complexity remarks are feedback, not grounds to fail.
+\item \textbf{Decision.} A structured block at the end of the review, read by strict rules, that gives \code{pass} (accept) or \code{fail} (reject), with feedback and findings. A block that breaks the rules is an invalid decision and counts as no decision.
+\end{itemize}
+
+Supplement Section A.3 gives the full configuration.
+
+\subsection{Procedure and Cost}\label{sec:procedure}
+
+The Opus reviews ran on November 2 and 3, 2026, in fresh per-instance SWE-bench containers, pinned by image digest, on Google Cloud virtual machines. A \$4 budget cap and a 60-minute timeout per review guarded against runaway reviews; no review of any model reached either. The model, CLI version, environment and per-patch prompt were identical in all 270 Opus reviews; only the machine type and the version of the experiment software changed after the first 12 patches (supplement Table S3, row 1). After the main run, 20 patches (13 wrong and 7 correct by the corrected labels) were reviewed again by Opus at high effort to measure run-to-run noise. Supplement Section A.4 gives commits, machines and run order.
+
+The Sonnet and Haiku reviews ran on November 5, 2026, three days after Opus, with a later version of the experiment software that added the model flag, with the same CLI, environment file, container images, per-patch prompt and cap as the Opus run. For each patch, its six reviews (two models at three efforts) ran back to back in a shuffled order; Opus was not interleaved with them (Table~\ref{tab:deviations}, row 11). Supplement Section G gives the details.
+
+Costs are list-price U.S. dollars that the CLI computed from token counts \cite{anthropic2026pricing}. Model API spending for the whole experiment was about \$50.69 (Table~\ref{tab:spend}). Of this, the 270 reviews analyzed per model cost \$23.30 for Opus, \$8.77 for Sonnet and \$1.23 for Haiku; Table~\ref{tab:results} gives the cost per review. The rest went to pilots, recall tests, repeated reviews, failed or uncounted attempts and the 27 later reviews of the three patches the label check wrongly replaced. Google Cloud compute was billed separately and is left out: it was not recorded per study, and the Sonnet and Haiku runs carry no study label in the billing data, so only model API spending is reported.
+
+\begin{table}[t]
+\caption{Model API Spending by Item, in USD. The 270 reviews analyzed per model are the data of every result; the other items are checks around them. The cross-family extension ran in Cursor, which reports no cost for a subagent, so it is not listed.}\label{tab:spend}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.46\columnwidth}L{0.2\columnwidth}L{0.29\columnwidth}@{}}
+\toprule
+Item & Opus study & Sonnet and Haiku studies \\
+\midrule
+270 reviews analyzed per model & 23.30 & 10.00 (Sonnet 8.77, Haiku 1.23) \\
+Pilot on patches outside the sample & 5.04 & 1.06 \\
+Recall tests: 20 probe issues and 74 issues before the main run, 68 issues after & 5.57 (0.54 + 2.67 + 2.36) & Not run \\
+Repeated reviews at high effort (20) & 3.07 & Not run \\
+Failed attempts and an uncounted re-run & 0.55 & 0.01 \\
+Smoke test of the experiment software & 0.55 & 0.00 (free probe) \\
+Earliest test reviews, before the spending ledger & 0.44 & Not run \\
+Stray review of a check patch & 0.11 & Not run \\
+\midrule
+\textbf{Study total} & \textbf{38.63} & \textbf{11.07} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize The 27 reviews of the three wrongly replaced patches, by all three models, cost \$0.99 more, so the experiment total is \$38.63 + \$11.07 + \$0.99 = \$50.69. The Sonnet and Haiku uncounted re-run is the run record's main-run total (\$10.01) minus the analyzed reviews (\$10.0025). Sources: supplement Table S13 (Opus), Section G.5 (Sonnet and Haiku) and Section D.8 (the 27 reviews).
+\end{table}
+
+\subsection{Measures}\label{sec:measures}
+
+\begin{itemize}
+\item \textbf{False success:} the share of wrong patches the reviewer accepts.
+\item \textbf{False alarm:} the share of correct patches the reviewer rejects.
+\item \textbf{Balanced agreement:} the mean of (1 $-$ false success) and (1 $-$ false alarm), also known as balanced accuracy. It weights the two errors equally, and the 51/39 split of the sample does not drive it. It is not the F1 score, which ignores correct acceptances and changes with the share of wrong patches. Youden's \textit{J}, used in Section~\ref{sec:rq5}, equals twice the balanced agreement minus one. The preregistration lists balanced agreement as descriptive.
+\item \textbf{True success:} the share of accepted patches that are correct, when a share \textit{w} of incoming patches is wrong; \textit{w} = .167 is the share of passing Django patches that the released SWE-ABS results reject, by our count (1,162 of 6,973) \cite{openagenteval2026sweabs}.
+\item \textbf{Cost} and \textbf{wall time} per review.
+\item \textbf{Behavior} (output and thinking tokens, tool calls, shell test runs), used as the manipulation check.
+\item \textbf{Flip rate:} the share of repeated reviews whose decision changed (Opus only).
+\end{itemize}
+
+\subsection{Analysis}\label{sec:analysis}
+
+\textbf{Hypothesis tests.} H2 used the paired difference in false success, medium minus high, with a Tango score 95\% confidence interval \cite{tango1998equivalence} (Newcombe interval as sensitivity \cite{newcombe1998paired}); it holds if the upper limit is below .15. H1 used a one-sided exact McNemar test on the wrong patches \cite{mcnemar1947} (mid-\textit{p} as sensitivity \cite{fagerland2013mcnemar}). H3 used the ratio of geometric-mean cost, medium over high, with a paired bias-corrected and accelerated (BCa) bootstrap \cite{efron1987bca} and a Wilcoxon signed-rank test \cite{wilcoxon1945} on log costs; it holds if the upper limit is below .70. The three tests form one family at one-sided $\alpha$ = .025 under the Holm correction \cite{holm1979sequential}, within each model. Two further rules limit any claim that medium suffices: medium may reject at most 4 of the correct patches that high accepts (guardrail), and neither medium nor high may reject more than 6 correct patches (ceiling). Both limits were set for 30 correct patches and kept unchanged on purpose for the 39 under the corrected labels, so that no threshold moved after the data were in. For Opus all of this was preregistered; the power analysis assumed 10\% to 25\% discordant patches, and a blinded look after 30 wrong patches could extend the sample to 75 (supplement Section B.3). For Sonnet and Haiku, the same tests, family, guardrail and ceiling were run on each model's 270 reviews after the data were in. An incomplete review, or one with an invalid decision, counts as no acceptance, as the Opus plan specifies; counting it as acceptance is the sensitivity analysis.
+
+\textbf{Descriptive and exploratory analyses.} Single proportions carry 95\% Wilson intervals \cite{wilson1927} and coder agreement is Cohen's $\kappa$ \cite{cohen1960kappa}. The comparison of the nine settings with Opus at medium uses the difference in Youden's \textit{J} with a 95\% interval from the method of variance estimates recovery (MOVER), descriptively. Three exploratory analyses address RQ4. In the \textit{issue-requirement coding}, a Claude Opus 5.5 coder judged for each wrong patch whether the issue requires the behavior the failing SWE-ABS test checks; the coding applies to every model's reviews. In the \textit{memory coding}, Claude Opus 5.5 coders blind to effort, label and cost flagged Opus reviews in which memory of the upstream fix was decisive. The \textit{recall test} is a memory probe. The model gets only the issue text, with no repository, code or tools, and is asked to write the official fix. We score the share of the official fix's changed lines that do not already appear in the issue text and that the model reproduces. A model cannot derive those lines from the issue alone, so a high score suggests that it saw the fix in training, a form of training-data contamination; models identify the files to change for SWE-bench issues from the issue text far more often than for issues from other repositories, which points the same way \cite{liang2025illusion}. The test tells us whether the reviewer may be judging a patch against a fix it remembers rather than against the issue. The memory coding and the recall test were run for Opus only. Supplement Section B defines every analysis and lists every sensitivity check.
+
+\textbf{Findings coding (RQ6).} After all the results above were known, we coded what each rejecting review claimed. Each of the 51 wrong patches has reference behaviors, the behaviors that make it wrong. For 31 patches a Claude Opus 5.5 agent drafted them from the failing strengthened test and the official fix, or from reading the patch against the official fix, and a Claude Sonnet 5.5 agent checked each draft; for the other 20, whose drafted behaviors did not match the finding recorded with the corrected label or which had none, the reference behavior is that finding, verbatim. Two coders, Claude Opus 5.5 (coder A) and Claude Sonnet 5.5 (coder B), both at high effort and neither shown the reviewer's model or effort, then coded every review independently in four passes: the defect type of each finding in the 232 rejecting reviews, in the scheme of M\"antyl\"a and Lassenius \cite{mantyla2009defects}, without the label or the reference behaviors; whether each of the 194 rejections of wrong patches named a reference behavior, scored named, partial or other by ReviewBench's ``same underlying issue'' rule \cite{zhou2026reviewbench}; whether the main claim of each of the 38 false alarms was real, with reason codes for findings beyond the objective of the change \cite{lin2026coderabbit} and for demands beyond the issue \cite{jin2026overcorrection}, pooled with 38 decoy rejections of wrong patches so that the coders could not tell which reviews were false alarms; and whether the feedback of the 265 accepted reviews of wrong patches raised a concern or named a reference behavior. A Claude Opus 5.5 adjudicator at medium effort, which saw the two codes in random order without coder names, settled each disagreement that the codebook sends to adjudication. The coding was first run on an earlier label check and then redone on the corrected labels from the same reviews: codes on patches that the corrected labels make correct were dropped, codes whose reference behaviors still held were kept, and every other item was coded fresh by the same coders and adjudicator (supplement Section I.1 and Table S26, row 15). Agreement is reported before adjudication as percent agreement, Cohen's $\kappa$ \cite{cohen1960kappa} and Gwet's AC1 \cite{gwet2008ac1}, with bootstrap 95\% intervals that resample reviews; shares carry Wilson intervals \cite{wilson1927}. No person validated the reference behaviors or the codes. The \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/codebook.md}{codebook}, the \href{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/prompts}{prompts} and the full method are in supplement Section I.
+
+\subsection{Cross-Family Extension}\label{sec:extension}
+
+\begin{sloppypar}
+After all the results above were known, we ran an exploratory extension that compares reviewers from other model families (RQ7). Eleven settings reviewed the same 90 patches once each, 990 reviews, on November 24, 2026: Claude Sonnet 5.5 at high effort, Claude Opus 5.5 at max effort, GPT-5.6 Sol, Terra and Luna and GPT-5.5 at medium effort, Gemini 4 Neon at high and Gemini 4 Carbon at medium effort, Kimi K3 and MUSE Wonder 1.0 at high effort, and Composer 2.5 in its fast setting (model identifiers \code{claude-\allowbreak sonnet-5-5-high}, \code{claude-\allowbreak opus-5-5-max}, \code{gpt-5.6-\allowbreak sol-medium}, \code{gpt-5.6-\allowbreak terra-medium}, \code{gpt-5.6-\allowbreak luna-medium}, \code{gpt-5.5-\allowbreak medium}, \code{gemini-4-\allowbreak neon-high}, \code{gemini-4-\allowbreak carbon-\allowbreak medium}, \code{kimi-\allowbreak k3-\allowbreak high}, \code{muse-\allowbreak wonder-\allowbreak 1.0-high} and \code{composer-2.5-\allowbreak fast}). Each identifier fixes one effort, so the extension compares settings, not models at equal effort. Claude Sonnet 5.5 at high effort, which the main study also ran, links the two tools.
+\end{sloppypar}
+
+The reviewers ran as subagents of the Cursor agent \cite{cursor2026subagents}, not in Claude Code, because Cursor offers all eleven settings in one tool. Everything else that could be held fixed was. Each review saw the same candidate commit on the same base, prepared by the main study's pre-run checks in an offline container from the pinned image; the same review prompt and brief, except that the repository and environment paths point to the host; and the same strict reading of the decision, with a missing or invalid decision counting as no acceptance. The reviewer read the checkout on the host, where it was mounted into the offline container, and ran Python and tests in the container through a logged wrapper. A short instruction pointed it to the prompt, kept it to its own workspace and forbade web search, web fetch, browsers, MCP tools and subagents. Unlike the main study's network allowlist, these limits were not enforced, so an audit read every transcript afterwards. Cursor reports no tokens or cost for a subagent, so the extension measures agreement and wall time only. Launcher subagents dispatched the reviews, each review a fresh subagent with one prompt. The first 88 reviews ran 44 at a time, one launcher per patch; the rest came from a queue that kept at most 15 running, because Cursor runs at most 32 local subagents; before that limit was set, 16 ran at once for 14 seconds in the queue's first two minutes.
+
+Early in the run, before the queue was in place, one launcher hit that limit and then resumed nine queued reviews of one patch with an extra message. We discarded those nine reviews and reran them in fresh workspaces. A scan of the transcripts as recorded under their launchers found no other review with more than one prompt, no workspace with more than one review and no review that touched another review's workspace. Cursor's own copies of the transcripts also hold what came after each reply: 173 reviews got Cursor's automatic notice that a shell command they had left running in the background had finished, and one of them reworded four sentences of its review in answer, two of them in its decision block, keeping its decision (Section~\ref{sec:rq7}). The extension scores the corrected labels and repeats the comparison with Opus at medium of Section~\ref{sec:rq5}: the difference in Youden's \textit{J} with a MOVER interval, and an exact McNemar test on the wrong patches. It is exploratory throughout, with no correction for multiplicity. Its scripts, a table of its reviews and its outputs on the corrected labels are in the artifact repository at tag cr-effort-v2.0 (\url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v2.0/papers/cr-effort/cross-family}).
+
+\subsection{Deviations From the Plans}\label{sec:deviations}
+
+Table~\ref{tab:deviations} lists the departures from the plans that bear on how the results read. Supplement Table S3 lists all 19 in full, including four with no effect on any result (rows 1, 3, 5 and 12: a change of machine type partway through the Opus run, an unrecorded pilot decision, audit groups assigned after the run, and a sample-size check done late) and three administrative ones (rows 9, 10 and 18). None changed the Opus prompt, hypotheses or frozen patch list, though the label-check bug (row 6) affected how the list was built. RQ6 and its coding plan were added after the results were known, so RQ6 is exploratory throughout; supplement Table S26 lists the 16 departures from that plan. RQ7 was added after all other results were known and had no written plan; Section~\ref{sec:extension} describes its procedure and the one protocol departure in its run.
+
+\begin{table*}[t]
+\caption{Deviations From the Plans. Rows 1 to 7 depart from the preregistered Opus plan and rows 8 to 12 from the unfiled Sonnet and Haiku plan.}\label{tab:deviations}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r L{0.26\textwidth} L{0.33\textwidth} L{0.32\textwidth}@{}}
+\toprule
+\# & What the plan said & What happened & Why it matters \\
+\midrule
+1 & The three Opus reviews of each patch run one right after another, so that any change in the model over time affects all three efforts equally. & 32 reviews failed because the account hit its API spending limit. They were re-run later in separate batches, apart from the other reviews of the same patch. & For those 32 reviews, drift over time is not balanced across efforts. The 3 failed attempts that had already cost money (\$0.55) are counted in the spending. \\
+2 & The recall test, a memory probe in which the model writes the official fix from the issue text alone with no code or tools, runs once before the main run and is reported. & It ran before the main run as planned, but the run record did not report it and the plan's spending total left out its \$2.67. A second run after the main run was the one reported at the time. & Neither run can affect a review decision, because the reviewer never saw them. The paper uses the first run. The two runs put 9 of 67 issues in different recall groups, so groupings by recall are noisy. \\
+3 & Before any review, record for each wrong patch whether the issue actually requires the behavior its failing strengthened test checks. & This was coded only after the Opus run, by one Claude Opus 5.5 coder that did not see per-patch decisions but knew the overall results. & The split by this coding (Section~\ref{sec:requires}) is exploratory; a person should redo the coding. \\
+4 & A mediation analysis \cite{imai2010mediation}: a test of whether effort lowers false success by making the reviewer check more (more thinking, tool calls and test runs). & Not done; no reason was recorded at the time. Behavior is reported only as the manipulation check (Section~\ref{sec:behavior}). In hindsight the analysis would have added little: it needs sequential ignorability \cite{imai2010mediation}, which patch difficulty likely breaks, since a harder patch draws both more checking and a different decision; and the 13 wrong patches whose Opus decision differed between low and high are too few to estimate an indirect effect precisely. & The paper reports that more effort came with more checking, but does not claim that the checking caused the better decisions. \\
+5 & Blind coders flag Opus reviews in which memory of the upstream fix drove the decision. & The coders were Claude Opus 5.5, the same model under test, and no person checked their flags. & The flags are a model's judgment, and a coder of the same model may share the reviewer's blind spots about what it remembers. \\
+6 & A drawn patch is replaced only if its label fails to reproduce when both test suites run locally. & A bug in our label check read only Django's per-test status lines and missed failures that Django reports only in its failure summary at the end of the log, such as a failing subtest. Three wrong patches whose label did reproduce were therefore replaced by reserve patches. & The excluded patches were not a random loss: they were one kind of wrong patch, those whose failure shows only in Django's failure summary, so the sample lacks that kind. After the main run all three models reviewed the three patches at every effort (27 reviews, supplement Section D.8); swapping them back in changes no hypothesis decision for any model (Section~\ref{sec:robust}). \\
+7 & Labels are fixed before the run: wrong means the patch passes the original tests and fails the strengthened ones; correct means it passes both. & After data collection, all 90 labels were rechecked against written rules that take the official fix as the minimum bar, ending in the Ground Truth v1.1 labels. 23 changed: 16 wrong patches became correct because no failing test counts or every one is broken, and 7 correct patches became wrong because a proven input exists on which the official fix is right and the patch is wrong. & Every rate moves, and two hypothesis decisions differ from those on the original labels: Opus H2 is supported only on the original labels, and Sonnet H1 only on the corrected ones (Section~\ref{sec:robust}). Correcting labels after seeing the reviewers' decisions can bias them toward the reviewer; we checked every label, fixed the rules before rescoring, and labels moved both ways. \\
+8 & The Sonnet and Haiku studies are preregistered before data collection. & Their written plan was approved before any paid run but never filed with a public registry. & A plan without a registry's time stamp is not a preregistration, so every Sonnet and Haiku test is exploratory. \\
+9 & The Sonnet and Haiku plan tests whether Sonnet at medium, then Haiku at medium, is about as good as Opus at medium (within 15 points on Youden's \textit{J}), plus an effort trend and a coded explanation of differences. & After the data were in, these hypotheses were replaced by the three Opus hypotheses on each model. The comparison with Opus at medium is reported descriptively, and the coded explanation was not done. & No confirmatory claim compares models. Choosing analyses after seeing the data allows selective reporting, so both the plan's comparison and the Opus hypotheses are reported in full. \\
+10 & A review whose decision block is invalid is re-run once. & No review was re-run. As in the Opus plan, an invalid decision counts as no acceptance: not a false success on a wrong patch, but a false alarm on a correct one. Counting it as acceptance is the sensitivity analysis. & 15 reviews with invalid decisions (Sonnet 10, Haiku 5) stay in the data. Counted as acceptances, they remove Sonnet's H1; no other decision changes (Section~\ref{sec:robust}). \\
+11 & The Sonnet and Haiku reviews run with the same version of the experiment software as Opus. & They ran three days later, with a newer version of the experiment software, from an unmerged branch, that added the model option and fixed the proxy address. Opus was not re-run beside them. & Any change in the model service between November 2 and 5 is mixed up with the difference between models. The CLI, container images, environment, prompt and cap were the same. \\
+12 & The Opus checks carry over to Sonnet and Haiku. & No sample-size check, repeated reviews, memory coding or recall test was run for Sonnet or Haiku. & Their run-to-run noise and the role of memory are unmeasured, so the recall split (Figure~\ref{fig:recall-split}) and the memory results are Opus only. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results}\label{sec:results}
+
+\subsection{Effort Changed Reviewer Behavior in Every Model}\label{sec:behavior}
+
+Effort changed behavior in all three models, so the manipulation check passes. Paired by patch, Opus at high produced a median of 1,710 more output tokens and 786 more thinking tokens than at low, and 2 more tool calls. Between medium and high, high produced more output tokens on 91\% of patches for Opus, 98\% for Sonnet and 97\% for Haiku, with paired median increases of 693, 829.5 and 3,445.5 tokens. Haiku changed most: at high it took a median of 8.5 turns and 7.5 tool calls against 5 and 4 at medium. Opus's median number of tool calls and shell test runs was the same at medium and high (Table~\ref{tab:results}; supplement Tables S4 and S18). No review hit the budget cap or timed out. Opus returned a valid decision in all 270 reviews; Sonnet returned an invalid decision in 10 and Haiku in 5.
+
+Some acceptances at low effort came with almost no checking (exploratory count, supplement Section H; Figure~\ref{fig:flowchart}). Every review that used no thinking tokens accepted the patch, and 14 of the 36 correct patches Opus accepted at low, with 4 of the 34 wrong ones, were accepted without thinking. Sonnet skipped thinking in 5 reviews at low and 4 at medium. Haiku never skipped thinking (Figure~\ref{fig:thinking}), but Haiku and Sonnet were the only models to return invalid decisions. The vendor notes that at lower effort the model can skip thinking on problems it judges simple \cite{anthropic2026effort}. We have not read the reasons these reviews gave.
+
+\begin{table*}[t]
+\caption{Results by Reviewer Setting. Opus 5.5 is the preregistered study; Sonnet 5.5, Haiku 5.5 and the eleven settings of the cross-family extension (Section~\ref{sec:rq7}) are exploratory. Rates count a review with an invalid decision as no acceptance. Costs are list-price USD per review; wall time (minutes) and behavior values are medians per review. Cursor reports no cost, tokens or thinking for a subagent (---). More effort cost more and rejected more wrong patches in every model; for Opus the gain came mostly between low and medium.}\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l R{1.25cm} R{1.25cm} R{1.15cm} R{0.95cm} R{1.2cm} R{0.8cm} R{1.0cm} R{1.0cm} R{1.2cm} R{0.75cm} R{0.85cm} R{1.15cm}@{}}
+\toprule
+Setting & False success (51 wrong) & False alarm (39 correct) & Balanced agreement & Mean cost & Geometric-mean cost & Wall time & Output tokens & Thinking tokens & Reviews with any thinking & Tool calls & Shell test runs & Invalid decisions \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Opus 5.5 (preregistered)}} \\
+Low & 34 (.67) & 3 (.08) & .628 & 0.0441 & 0.0397 & 0.37 & 1,106 & 216 & 72 & 3 & 1 & 0 \\
+Medium & 23 (.45) & 3 (.08) & .736 & 0.0946 & 0.0805 & 0.65 & 2,243.5 & 598 & 89 & 4 & 2 & 0 \\
+High & 21 (.41) & 2 (.05) & .768 & 0.1202 & 0.1009 & 0.82 & 2,948.5 & 1,068 & 90 & 4 & 2 & 0 \\
+\addlinespace
+\multicolumn{13}{@{}l}{\textit{Sonnet 5.5 (exploratory)}} \\
+Low & 34 (.67) & 4 (.10) & .615 & 0.0232 & 0.0210 & 0.28 & 1,136.5 & 303 & 85 & 2.5 & 1 & 2 \\
+Medium & 30 (.59) & 4 (.10) & .655 & 0.0272 & 0.0241 & 0.32 & 1,216.5 & 372.5 & 86 & 2 & 1 & 5 \\
+High & 25 (.49) & 5 (.13) & .691 & 0.0470 & 0.0392 & 0.50 & 2,063 & 699 & 90 & 4 & 1 & 3 \\
+\addlinespace
+\multicolumn{13}{@{}l}{\textit{Haiku 5.5 (exploratory)}} \\
+Low & 41 (.80) & 4 (.10) & .547 & 0.0023 & 0.0021 & 0.32 & 2,198.5 & 756 & 90 & 3 & 1 & 0 \\
+Medium & 32 (.63) & 8 (.21) & .584 & 0.0037 & 0.0031 & 0.46 & 3,226 & 1,268.5 & 90 & 4 & 1 & 3 \\
+High & 25 (.49) & 5 (.13) & .691 & 0.0078 & 0.0063 & 0.99 & 7,055 & 4,063 & 90 & 7.5 & 1 & 2 \\
+\addlinespace
+\multicolumn{13}{@{}l}{\textit{Cross-family extension, Cursor subagents (exploratory)}} \\
+Claude Sonnet 5.5, high & 26 (.51) & 3 (.08) & .707 & --- & --- & 0.88 & --- & --- & --- & 7 & 2 & 0 \\
+Claude Opus 5.5, max & 21 (.41) & 4 (.10) & .743 & --- & --- & 8.23 & --- & --- & --- & 35.5 & 5 & 0 \\
+GPT-5.6 Sol, medium & 13 (.25) & 13 (.33) & .706 & --- & --- & 1.23 & --- & --- & --- & 22 & 2 & 0 \\
+GPT-5.6 Terra, medium & 18 (.35) & 13 (.33) & .657 & --- & --- & 1.08 & --- & --- & --- & 17 & 1 & 1 \\
+GPT-5.6 Luna, medium & 17 (.33) & 13 (.33) & .667 & --- & --- & 1.25 & --- & --- & --- & 20.5 & 2 & 2 \\
+GPT-5.5, medium & 18 (.35) & 15 (.38) & .631 & --- & --- & 1.55 & --- & --- & --- & 20 & 1 & 1 \\
+Gemini 4 Neon, high & 5 (.10) & 13 (.33) & .784 & --- & --- & 7.02 & --- & --- & --- & 41 & 2 & 0 \\
+Gemini 4 Carbon, medium & 8 (.16) & 15 (.38) & .729 & --- & --- & 10.23 & --- & --- & --- & 45 & 2 & 0 \\
+Kimi K3, high & 26 (.51) & 6 (.15) & .668 & --- & --- & 2.08 & --- & --- & --- & 21 & 3 & 0 \\
+MUSE Wonder 1.0, high & 24 (.47) & 8 (.21) & .662 & --- & --- & 2.63 & --- & --- & --- & 22 & 2 & 0 \\
+Composer 2.5, fast & 40 (.78) & 2 (.05) & .582 & --- & --- & 1.57 & --- & --- & --- & 28.5 & 3 & 0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize \textit{n} = 90 reviews per row. A review without thinking produced no thinking block and counts as 0 thinking tokens; the zero is measured, not missing. In the extension, wall time runs from launch to the last write of the review and includes the subagent's start-up, tool calls are those in Cursor's transcript, and shell test runs are tests run in the container through the logged wrapper. Wilson intervals for the rates are in Figure~\ref{fig:error-rates} and supplement Table S15. Sources: \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json} (\code{by\_model.<model>.rates}, \code{cost}, \code{manipulation}, \code{malformed}; its Opus rows reproduce \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json}) and \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/shallow-pass.json} (\code{by\_model.<model>.<effort>.no\_thinking}); extension rows from \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json} (\code{by\_model.<setting>}: \code{false\_success}, \code{false\_alarm}, \code{balanced\_agreement}, \code{no\_verdict}, \code{work}). Full tables: supplement Sections D and G.
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0-reviewer-flowchart.pdf}
+\Description{Flowchart of the four review steps, input, thinking, tools and tests, and a decision read by strict rules, with per-model counts at low, medium and high effort of reviews with no thinking, at most one tool call, no test run and an invalid decision, and the same counts out of the 990 reviews of the cross-family extension, broken down by model in a footer.}
+\caption{How a Reviewer Works and Where Reviews Checked Little or Failed. The reviewer reads the issue and the patch, may think, reads code and runs commands and tests, and writes a decision that strict rules read as pass, fail or no decision. Main-study counts are reviews at low / medium / high effort, out of 90 per setting; extension counts are out of its 990 reviews (Section~\ref{sec:rq7}). Opus 5.5 in the main study is preregistered; every other setting is exploratory. Reviews with little checking cluster at low effort for Opus and at low and medium for Sonnet; Haiku always thought (Figure~\ref{fig:thinking}), and in the main study only the smaller models returned invalid decisions. The footer gives the extension's counts by model; Cursor records no thinking for a subagent. Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/shallow-pass.json}{\code{shallow-pass.json}}, \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}{\code{models.json}} (\code{by\_model.<model>.malformed}) and the extension's \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/data/reviews.csv}{\code{cross-family/\allowbreak data/\allowbreak reviews.csv}}.}\label{fig:flowchart}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6-thinking-tokens.pdf}
+\Description{Dot plot of thinking tokens per review on a log scale for three models at low, medium and high effort, with medians and the count of reviews with no thinking in each setting.}
+\caption{Thinking Tokens per Review by Model and Effort. Each dot is one review, 90 per setting, on a log scale; the bar marks the median, and reviews with no thinking sit on the zero baseline. Opus 5.5 is preregistered; Sonnet 5.5 and Haiku 5.5 are exploratory. Haiku used at least 131 thinking tokens in every review and had the highest median at every effort, so its zero count in Figure~\ref{fig:flowchart} means it always thought, not that it reviewed more carefully. Cursor records no thinking for a subagent, so the cross-family extension (Section~\ref{sec:rq7}) does not appear here. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/data/reviews.csv}{\code{reviews.csv}} (\code{thinking\_tokens}).}\label{fig:thinking}
+\end{figure*}
+
+\subsection{RQ1: High Effort Rejected More Wrong Patches Than Low in Every Model}\label{sec:rq1}
+
+In every model, high effort accepted fewer wrong patches than low: false success fell from .67 to .41 for Opus, from .67 to .49 for Sonnet and from .80 to .49 for Haiku (Table~\ref{tab:results}, Figure~\ref{fig:error-rates}). For Opus, H1 is supported in the preregistered test: high rejected 13 wrong patches that low accepted, and low rejected none that high accepted (exact McNemar \textit{p} $<$ .001; Table~\ref{tab:hypotheses}). In the exploratory tests, H1 is supported for Haiku (16 against 0, \textit{p} $<$ .001) and, narrowly, for Sonnet (11 against 2): the exact test (\textit{p} = .011) passes its Holm threshold of .0125, as does the mid-\textit{p} test (\textit{p} = .007), but with invalid decisions counted as acceptances it does not (\textit{p} = .046).
+
+False alarm moved little with effort. Opus rejected 2 or 3 of the 39 correct patches at each effort and Sonnet 4 or 5. Haiku rejected 4 at low, 8 at medium and 5 at high; medium was the only setting above the ceiling of 6.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1-error-rates.pdf}
+\Description{Dot plot with 95\% intervals of false success, false alarm and the difference in Youden's J from Opus 5.5 at medium, one row for each of the nine main-study settings and the eleven settings of the cross-family extension.}
+\caption{False Success, False Alarm and Youden's \textit{J} by Reviewer Setting. One row per setting: the nine main-study settings in Claude Code, then the eleven settings of the cross-family extension in Cursor (Section~\ref{sec:rq7}). Left: share of the 51 wrong patches accepted; middle: share of the 39 correct patches rejected; right: difference in Youden's \textit{J} from Opus 5.5 at medium in the main study, paired by patch. Opus 5.5 in the main study is preregistered; every other setting is exploratory. Whiskers are 95\% Wilson intervals for the rates and 95\% MOVER intervals for the difference; lower rates are better. In the main study, effort lowered false success in every model, for Opus mostly from low to medium, and false alarm stayed far below false success; in the extension, the Gemini and GPT settings accepted fewer wrong patches than any Claude setting but rejected more correct ones. Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}{\code{models.json}} (\code{by\_model.<model>.rates}, \code{versus\_opus\_medium}) and, for the extension, \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json}{\code{cross-family.json}} (\code{by\_model.<setting>.false\_success}, \code{false\_alarm}, \code{versus\_paper\_opus\_medium}).}\label{fig:error-rates}
+\end{figure*}
+
+\subsection{RQ2: Medium Was Not Shown Non-Inferior to High, Narrowly So for Opus}\label{sec:rq2}
+
+For Opus, medium came within the margin of high, but the test missed its Holm threshold, and the cost saving fell short of the preregistered threshold. Medium and high disagreed on only 2 of the 51 wrong patches, both accepted by medium alone, so the difference in false success is .039 (95\% CI [$-$.034, .132]), inside the 15-point margin (Table~\ref{tab:hypotheses}). But H1 came first in the Holm order, so H2 had to reach one-sided \textit{p} $<$ .0125, stricter than the .025 that the 95\% interval reflects, and its \textit{p} was .0134: H2 is not supported. On the original labels it was (\textit{p} = .001; Section~\ref{sec:robust}). Neither limit on the medium conclusion was triggered: medium rejected 1 correct patch that high accepted (guardrail 4), and medium and high had 3 and 2 false alarms (ceiling 6). H3 is not supported: medium cost 20\% less than high in geometric mean (ratio .798, 95\% CI [.750, .849]; Figure~\ref{fig:cost}), but the whole interval lies above the .70 threshold for a material saving. Under the Holm correction, only H1 is supported, with the mid-\textit{p} McNemar test as well.
+
+For Sonnet and Haiku the cost result reverses. Medium cost 39\% less than high for Sonnet (ratio .614, 95\% CI [.573, .656]) and 51\% less for Haiku (.487 [.447, .531]), so H3 is supported for both. But medium and high disagreed on many more wrong patches, 9 for Sonnet and 15 for Haiku, mostly patches that medium accepted and high rejected (7 against 2 and 11 against 4). The H2 intervals reach .227 and .288, above the 15-point margin, so medium was not shown non-inferior to high in either model. Sonnet stayed within both limits: medium rejected 2 correct patches that high accepted, and the most false alarms at medium or high was 5. Haiku breached both: medium rejected 5 correct patches that high accepted, against a guardrail of 4, and gave 8 false alarms, above the ceiling of 6.
+
+\begin{table*}[t]
+\caption{Hypothesis Tests by Model. Tests on the corrected labels; the Opus tests are preregistered and confirmatory, and the Sonnet and Haiku tests exploratory. H1 and H2 use the 51 wrong patches; H3 uses all 90. \textit{b} and \textit{c} count discordant wrong patches (H1: low accepts and high rejects, and the reverse; H2: medium accepts and high rejects, and the reverse). The Holm correction runs within each model at one-sided $\alpha$ = .025, and the threshold depends on the order of the \textit{p} values in that model. The guardrail and the ceiling limit any claim that medium suffices. The settings of the cross-family extension ran at one effort each, so these tests do not apply to them.}\label{tab:hypotheses}
+\footnotesize
+\begin{tabular}{@{}L{4.6cm}L{3.9cm}lL{2.3cm}lL{1.8cm}@{}}
+\toprule
+Hypothesis or limit & Estimate & 95\% CI & One-sided \textit{p} & Holm threshold & Supported \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Opus 5.5 (preregistered)}} \\
+H1: high false success $<$ low & Difference $-$.255 (\textit{b} = 13, \textit{c} = 0) & [$-$.389, $-$.155] & .0001 (exact McNemar) & .0083 & Yes \\
+H2: medium false success $\leq$ high + .15 & Difference .039 (\textit{b} = 2, \textit{c} = 0) & [$-$.034, .132] & .0134 (Tango) & .0125 & No \\
+H3: cost ratio medium/high $<$ .70 & Ratio .798 & [.750, .849] & $>$ .999 (Wilcoxon) & .025 & No \\
+Guardrail: medium rejects $\leq$ 4 correct patches that high accepts & 1 & & & & Held \\
+Ceiling: $\leq$ 6 false alarms at medium and high & 3 and 2 & & & & Held \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Sonnet 5.5 (exploratory)}} \\
+H1: high false success $<$ low & Difference $-$.176 (\textit{b} = 11, \textit{c} = 2) & [$-$.317, $-$.044] & .0112 (exact McNemar) & .0125 & Yes (no with invalid decisions as acceptance) \\
+H2: medium false success $\leq$ high + .15 & Difference .098 (\textit{b} = 7, \textit{c} = 2) & [$-$.021, .227] & .1954 (Tango) & .025 & No \\
+H3: cost ratio medium/high $<$ .70 & Ratio .614 & [.573, .656] & .0002 (Wilcoxon) & .0083 & Yes \\
+Guardrail & 2 & & & & Held \\
+Ceiling & 4 and 5 & & & & Held \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Haiku 5.5 (exploratory)}} \\
+H1: high false success $<$ low & Difference $-$.314 (\textit{b} = 16, \textit{c} = 0) & [$-$.450, $-$.203] & $<$ .0001 (exact McNemar) & .0083 & Yes \\
+H2: medium false success $\leq$ high + .15 & Difference .137 (\textit{b} = 11, \textit{c} = 4) & [$-$.013, .288] & .4313 (Tango) & .025 & No \\
+H3: cost ratio medium/high $<$ .70 & Ratio .487 & [.447, .531] & $<$ .0001 (Wilcoxon) & .0125 & Yes \\
+Guardrail & 5 & & & & Breached \\
+Ceiling & 8 and 5 & & & & Breached \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize Sources: \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json} (\code{by\_model.<model>.hypotheses}, \code{holm}, \code{holm\_with\_mid\_p}, \code{guardrail}, \code{ceiling}) and, for Opus, \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json} (\code{hypotheses}, \code{holm}). Test statistics and sensitivity intervals: supplement Tables S6 and S16.
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2-models-cost.pdf}
+\Description{Strip plot of 810 review costs on a log scale for three models at low, medium and high effort, with geometric means marked for each setting.}
+\caption{Cost per Review by Model and Effort. Each dot is one review, 90 per setting, on a log scale; the bar marks the geometric mean, and each panel gives the medium-to-high cost ratio with its 95\% BCa interval. Opus 5.5 is preregistered; Sonnet 5.5 and Haiku 5.5 are exploratory. Only Opus stayed above the preregistered threshold of .70: medium saved more, relative to high, in the smaller models. Cursor reports no cost for a subagent, so the cross-family extension (Section~\ref{sec:rq7}) does not appear here. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/data/reviews.csv}{\code{reviews.csv}} (\code{cost\_usd}) and \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}{\code{models.json}} (\code{by\_model.<model>.hypotheses.H3}).}\label{fig:cost}
+\end{figure*}
+
+\subsection{RQ3 (Exploratory): Most of Opus's Gain From Effort Came by Medium, Most of Haiku's After It}\label{sec:rq3}
+
+For Opus most of the gain in agreement came from low to medium; for Haiku most of it came from medium to high, and for Sonnet the two steps gained about equally (Table~\ref{tab:results}, Figure~\ref{fig:cost-agreement}). Balanced agreement rose from .628 to .736 and .768 for Opus, from .615 to .655 and .691 for Sonnet, and from .547 to .584 and .691 for Haiku.
+
+For Opus, moving from low to medium cost \$0.051 more per review and rejected 11 more wrong patches, or \$0.41 per additional wrong patch rejected, with no extra false alarm. Moving from medium to high cost \$0.026 more per review, 27\% more in mean cost, and rejected 2 more wrong patches, or \$1.15 per additional rejection, with 1 fewer false alarm. For Sonnet, low to medium cost \$0.0040 more per review and rejected 4 more wrong patches with no extra false alarm, and medium to high cost \$0.0198 more and rejected 5 more with 1 more false alarm (\$0.091 and \$0.356 per additional rejection for the two steps). For Haiku, low to medium cost \$0.0014 more per review and rejected 9 more wrong patches but added 4 false alarms, and medium to high cost \$0.0041 more, rejected 7 more and had 3 fewer false alarms (\$0.014 and \$0.053 per additional rejection). In absolute terms, every step up in effort for Haiku cost less than a cent per review.
+
+The reviewer improves the stream of accepted patches only modestly. If 16.7\% of incoming patches are wrong, as for Django in the released SWE-ABS results \cite{openagenteval2026sweabs}, 83.3\% of patches are correct with no reviewer. Among the patches the reviewer accepts, 87.4\% are correct for Opus at low, 91.1\% at medium and 92.0\% at high; for Sonnet 87.0\%, 88.4\% and 89.9\% and for Haiku 84.8\%, 86.3\% and 89.9\% at low, medium and high. If half the patches are wrong, the Opus shares are 58.1\%, 67.2\% and 69.7\%.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5-models-cost-agreement.pdf}
+\Description{Scatter of the nine main-study settings plotting mean cost per review on a log scale against balanced agreement, with a side panel that places the eleven settings of the cross-family extension by balanced agreement alone.}
+\caption{Mean Cost Versus Balanced Agreement by Reviewer Setting. One point per main-study setting, with cost on a log scale; whiskers are 95\% intervals from Youden's \textit{J}, and higher and further left is better. Opus 5.5 is preregistered; Sonnet 5.5 and Haiku 5.5 are exploratory. Opus at medium and high agree most in the main study; Haiku at high agrees more than Opus at low and any Sonnet setting below high, and as much as Sonnet at high, at a fraction of their cost. Cursor reports no cost, so the side panel places each setting of the cross-family extension (Section~\ref{sec:rq7}) by its balanced agreement alone, on the same scale; Figure~\ref{fig:error-rates} gives its intervals. Gemini 4 Neon at high agrees more than any main-study setting, but does not differ from Opus at medium by a resolved margin. Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}{\code{models.json}} (\code{by\_model.<model>.rates}, \code{cost}, \code{youden}) and, for the extension, \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json}{\code{cross-family.json}} (\code{by\_model.<setting>.balanced\_agreement}).}\label{fig:cost-agreement}
+\end{figure*}
+
+\subsection{Robustness of the Hypothesis Decisions}\label{sec:robust}
+
+In every model, the hypothesis decisions held with the three wrongly replaced patches swapped back in and with the mid-\textit{p} test (Table~\ref{tab:robust}). Two decisions depend on the labels: on the original labels Opus also supports H2 and Sonnet does not support H1. Counting invalid decisions as acceptances also removes Sonnet's H1. Repeated Opus reviews did not flip, and plausible label error kept the ordering of the efforts.
+
+Under the original, preregistered labels (60 wrong and 30 correct), Opus false success was .72 at low and .55 at both medium and high, and false alarm 3, 4 and 5 of 30. H1 is supported (difference $-$.167, exact \textit{p} = .0032), H2 is supported (difference 0, 95\% CI [$-$.074, .074], \textit{p} = .001) and H3 is not. Under the corrected labels, medium and high still differ on few wrong patches, but medium accepts two that high rejects and high none that medium rejects, which moves the H2 \textit{p} value just past its Holm threshold. Balanced agreement was .592, .658 and .642, so under the original labels medium, not high, agreed most for Opus. Sonnet's balanced agreement under the original labels was highest at low (.625), and Haiku's at high (.633). The decisions for Haiku (H1 and H3) are the same as under the corrected labels; for Sonnet the original labels support H3 only (H1 exact \textit{p} = .073).
+
+The three patches that the faulty label check replaced (Table~\ref{tab:deviations}, row 6), wrong by the original labels, were reviewed afterwards by all three models at every effort, and all 27 reviews accepted the patch. Under the corrected labels one of the three is correct; swapping all three in raises Opus false success at medium from .451 to .471 and at high from .412 to .431, and Haiku's at high from .490 to .510, leaves Sonnet's unchanged, and changes no hypothesis decision for any model on either the corrected or the original labels. Counting the 15 invalid decisions as acceptances changes one decision: Sonnet's H1 is no longer supported (exact \textit{p} = .046). None of the 20 repeated Opus reviews at high effort changed its decision (flip rate 0, 95\% Wilson CI [0, .161]), so the data bound noise only loosely, at up to about 16\%. If 20\% of the wrong labels were in fact correct patches, Opus false success on truly wrong patches would be .60 at low, .33 at medium and .28 at high, so the ordering holds. Supplement Sections D.8, D.10 and G give these and further checks.
+
+\begin{table*}[t]
+\caption{Robustness Checks by Model. Opus 5.5 is preregistered; Sonnet 5.5 and Haiku 5.5 are exploratory. Rates are false success at low / medium / high unless stated. ``Decisions'' lists the hypotheses supported under Holm; on the corrected labels they are H1 for Opus, H1 and H3 for Sonnet, and H1 and H3 for Haiku. The lower part gives the checks that apply to the eleven settings of the cross-family extension (Section~\ref{sec:rq7}), which ran once at one effort each and so have no hypothesis tests, replaced patches or repeats.}\label{tab:robust}
+\small
+\begin{tabular}{@{}L{4.6cm}L{3.9cm}L{3.9cm}L{3.9cm}@{}}
+\toprule
+Check & Opus 5.5 (preregistered) & Sonnet 5.5 (exploratory) & Haiku 5.5 (exploratory) \\
+\midrule
+Original labels: false success (60 wrong) & 43 / 33 / 33 (.72 / .55 / .55) & 41 / 39 / 35 (.68 / .65 / .58) & 48 / 39 / 34 (.80 / .65 / .57) \\
+Original labels: false alarm (30 correct) & 3 / 4 / 5 & 2 / 4 / 6 & 2 / 6 / 5 \\
+Original labels: balanced agreement & .592 / .658 / .642 & .625 / .608 / .608 & .567 / .575 / .633 \\
+Original labels: decisions & H1, H2 (H2 added) & H3 (H1 dropped) & H1, H3 (unchanged) \\
+Three replaced patches swapped back in & .667 / .471 / .431; decisions unchanged & .667 / .588 / .490; decisions unchanged & .804 / .627 / .510; decisions unchanged \\
+Invalid decisions counted as acceptance & No invalid decisions & H1 no longer supported (exact \textit{p} = .0461) & Decisions unchanged (H2 \textit{p} = .4261) \\
+Mid-\textit{p} McNemar for H1 & Decisions unchanged & Decisions unchanged & Decisions unchanged \\
+Repeated reviews at high (20 patches) & 0 of 20 flipped [0, .161] & Not run & Not run \\
+Label error at 20\%: corrected false success & .603 / .333 / .278 & .609 / .511 / .395 & .781 / .586 / .395 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}L{4.6cm}L{2.6cm}L{2.6cm}L{2.6cm}L{3.4cm}@{}}
+\toprule
+Cross-family setting (exploratory) & Original labels: false success (60 wrong) & Original labels: false alarm (30 correct) & Original labels: balanced agreement & Invalid decisions counted as acceptance: false success / false alarm \\
+\midrule
+Claude Sonnet 5.5, high & 38 (.63) & 6 & .583 & None \\
+Claude Opus 5.5, max & 31 (.52) & 5 & .658 & None \\
+GPT-5.6 Sol, medium & 22 (.37) & 13 & .600 & None \\
+GPT-5.6 Terra, medium & 24 (.40) & 10 & .633 & 19 (.37) / 13 \\
+GPT-5.6 Luna, medium & 24 (.40) & 11 & .617 & 18 (.35) / 12 \\
+GPT-5.5, medium & 23 (.38) & 11 & .625 & 18 (.35) / 14 \\
+Gemini 4 Neon, high & 14 (.23) & 13 & .667 & None \\
+Gemini 4 Carbon, medium & 16 (.27) & 14 & .633 & None \\
+Kimi K3, high & 34 (.57) & 5 & .633 & None \\
+MUSE Wonder 1.0, high & 32 (.53) & 7 & .617 & None \\
+Composer 2.5, fast & 50 (.83) & 3 & .533 & None \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize Sources: \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json} (\code{original\_labels.by\_model.<model>}: \code{rates}, \code{rates\_malformed\_as\_accept}, \code{holm\_malformed\_as\_accept} and \code{holm\_with\_mid\_p}, and for Sonnet and Haiku the original-label decisions in \code{hypotheses}, \code{holm}, \code{guardrail} and \code{ceiling}), \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models-swap.json} (\code{by\_model}, for the swap only; supplement Section D.8) and \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json} (\code{original\_labels}, \code{repeats}, \code{label\_error\_sensitivity}). Lower part: \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json} (\code{by\_model.<setting>.original\_labels}) and, for invalid decisions, the extension's \code{data/reviews.csv} scored with the corrected labels of \code{labels.csv}.
+\end{table*}
+
+\subsection{RQ4 (Exploratory): Results Depend on Possibly Over-Strict Tests}\label{sec:requires}
+
+In every model, the results rest in large part on wrong patches whose failing test the issue may not require. The post hoc coder judged that the issue requires the behavior of the failing SWE-ABS test for only 6 of the 51 wrong patches, does not require it for 26 and is unclear for 12. The other 7 are the patches the label correction made wrong by a proven input; no SWE-ABS test fails them, so they were not coded. In every main-study setting but Haiku at low, false success was lowest where the issue requires the tested behavior, and it was high where the issue does not (Table~\ref{tab:requires}); in the extension, it was lowest on the 6 required patches only for Claude Sonnet 5.5, Claude Opus 5.5, GPT-5.6 Sol and Kimi K3. Most of each model's gain from effort came on the not-required patches: from low to high, false success there fell by 7 patches for Opus, 6 for Sonnet and 9 for Haiku.
+
+\begin{table*}[t]
+\caption{Wrong Patches Accepted by Whether the Issue Requires the Tested Behavior. Post hoc coding by one language-model coder of whether the issue requires the behavior the failing SWE-ABS test checks. Cells give the count accepted and the rate. Opus 5.5 is preregistered; Sonnet 5.5, Haiku 5.5 and the eleven settings of the cross-family extension (Section~\ref{sec:rq7}) are exploratory, and this split is exploratory for every setting. About half of each main-study setting's false successes fall on patches whose failing test the issue does not require; in the extension the share runs from .20 (Gemini 4 Neon) to .54 (Claude Sonnet 5.5).}\label{tab:requires}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l R{1.7cm} R{1.7cm} R{1.9cm} R{2.1cm} R{2.4cm}@{}}
+\toprule
+Setting & Required (6) & Unclear (12) & Not required (26) & No failing test (7) & All wrong patches (51) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Opus 5.5 (preregistered)}} \\
+Low & 3 (.50) & 8 (.67) & 18 (.69) & 5 (.71) & 34 (.67) \\
+Medium & 2 (.33) & 6 (.50) & 11 (.42) & 4 (.57) & 23 (.45) \\
+High & 1 (.17) & 6 (.50) & 11 (.42) & 3 (.43) & 21 (.41) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Sonnet 5.5 (exploratory)}} \\
+Low & 2 (.33) & 7 (.58) & 19 (.73) & 6 (.86) & 34 (.67) \\
+Medium & 2 (.33) & 7 (.58) & 16 (.62) & 5 (.71) & 30 (.59) \\
+High & 2 (.33) & 6 (.50) & 13 (.50) & 4 (.57) & 25 (.49) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Haiku 5.5 (exploratory)}} \\
+Low & 5 (.83) & 8 (.67) & 21 (.81) & 7 (1.00) & 41 (.80) \\
+Medium & 2 (.33) & 6 (.50) & 19 (.73) & 5 (.71) & 32 (.63) \\
+High & 2 (.33) & 5 (.42) & 12 (.46) & 6 (.86) & 25 (.49) \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Cross-family extension, Cursor subagents (exploratory)}} \\
+Claude Sonnet 5.5, high & 2 (.33) & 6 (.50) & 14 (.54) & 4 (.57) & 26 (.51) \\
+Claude Opus 5.5, max & 2 (.33) & 6 (.50) & 9 (.35) & 4 (.57) & 21 (.41) \\
+GPT-5.6 Sol, medium & 1 (.17) & 3 (.25) & 6 (.23) & 3 (.43) & 13 (.25) \\
+GPT-5.6 Terra, medium & 2 (.33) & 3 (.25) & 9 (.35) & 4 (.57) & 18 (.35) \\
+GPT-5.6 Luna, medium & 2 (.33) & 3 (.25) & 9 (.35) & 3 (.43) & 17 (.33) \\
+GPT-5.5, medium & 2 (.33) & 5 (.42) & 6 (.23) & 5 (.71) & 18 (.35) \\
+Gemini 4 Neon, high & 1 (.17) & 1 (.08) & 1 (.04) & 2 (.29) & 5 (.10) \\
+Gemini 4 Carbon, medium & 1 (.17) & 2 (.17) & 3 (.12) & 2 (.29) & 8 (.16) \\
+Kimi K3, high & 2 (.33) & 7 (.58) & 12 (.46) & 5 (.71) & 26 (.51) \\
+MUSE Wonder 1.0, high & 3 (.50) & 5 (.42) & 11 (.42) & 5 (.71) & 24 (.47) \\
+Composer 2.5, fast & 5 (.83) & 9 (.75) & 20 (.77) & 6 (.86) & 40 (.78) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize Sources: \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json} (\code{by\_model.<model>.label\_question.by\_group}), \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json} (\code{label\_question}) and \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/data/issue-requires-coding.csv}; extension rows from \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json} (\code{by\_model.<setting>.by\_requirement}).
+\end{table*}
+
+Without the 26 not-required patches, 25 wrong patches remain. High still beats low at the uncorrected .025 level for Opus (difference $-$.240, 95\% CI [$-$.434, $-$.075], exact \textit{p} = .016) and Haiku ($-$.280 [$-$.476, $-$.110], \textit{p} = .008), but not for Sonnet ($-$.120 [$-$.337, .101], \textit{p} = .23), and no model shows medium non-inferior to high: the upper limits of the H2 intervals, .250, .271 and .234, all exceed the margin. The cost ratios barely move (.801, .614 and .508). The smaller sample explains part of the loss, but on this reading some of the reviewers' false successes may be correct acceptances.
+
+\subsection{RQ4 (Exploratory): Fix Recall Went With Accepting Wrong Patches for Opus}\label{sec:memory}
+
+The memory coding and the recall test were run for Opus only (Table~\ref{tab:deviations}, row 12). Opus reviews often drew on memory of the upstream fix, and those reviews accepted wrong patches more often. The coders flagged 107 of the 270 Opus reviews as ones where memory of the fix was decisive in the thinking or appeared in the final reasons: 41 at low, 37 at medium and 29 at high (agreement on 60 double-coded reviews, $\kappa$ = .77). Flagged reviews accepted 24 of 37 wrong patches (.65) against 54 of 116 (.47) for unflagged ones, while false alarms stayed rare in both groups (supplement Section D.6). This is an association, which patch difficulty could also explain. When the preregistered sensitivity analysis drops every patch with a flagged review, 32 patches remain (25 wrong and 7 correct); high still beats low (exact \textit{p} = .008) and medium's false success equals high's (difference 0, 95\% CI [$-$.133, .133]), so H1 and H2 point the same way as the full-sample estimates (supplement Section D.6).
+
+The recall test confirms that Opus knows many of these fixes. From the issue text alone, before the main run, it reproduced 67.0\% of the official fixes' changed lines that do not appear in the issue, and all of them for 38 of 67 issues. A second run after the main run recovered 73.5\% and regrouped 9 of the 67 issues ($\kappa$ = .72; supplement Table S8), so recall of a given fix varies between runs. Wrong patches on fully recalled issues were accepted more often at every effort than those on partially recalled issues, and effort lowered false success in both groups (Figure~\ref{fig:recall-split}). Because 8 of the 51 grouped wrong patches would change group under the second run, the split is descriptive only.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4-recall-split.pdf}
+\Description{Dot plot of false success at three efforts for issues with partial and full recall of the official fix, Opus only.}
+\caption{False Success by Effort and Recall of the Official Fix, Opus 5.5 Only. Exploratory split of the wrong patches by whether the recall test recovered all (27) or only part (24) of the official fix's lines that are not in the issue text. No recall test was run for Sonnet or Haiku (Table~\ref{tab:deviations}, row 12) or for the models of the cross-family extension (Section~\ref{sec:rq7}). Whiskers are 95\% Wilson intervals. Wrong patches on fully recalled issues were accepted more often at every effort. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json}{\code{results.json}} (\code{recall.split}).}\label{fig:recall-split}
+\end{figure*}
+
+\subsection{RQ5 (Exploratory): Opus at Medium or High Agreed Best; Haiku at High Was the Cheapest Strong Setting}\label{sec:rq5}
+
+No main-study setting was best on both cost and agreement, but for five of the nine no other setting was both cheaper and at least as accurate (Figure~\ref{fig:cost-agreement}, Table~\ref{tab:results}); the extension has no cost to compare. In order of cost these are Haiku at low, medium and high, and Opus at medium and high. Each of the other four, Sonnet at every effort and Opus at low, cost more per review than Haiku at high and agreed no more with the labels; Sonnet at high tied it on balanced agreement (.691) and on Youden's \textit{J} (.382). Among the nine, Opus at high had the highest balanced agreement (.768) and Youden's \textit{J} (.537), above Opus at medium (.736 and .472).
+
+The study plan's reference was Opus at medium, the default effort of the strongest model. Against it, no other model's setting was shown non-inferior on the difference in \textit{J} with a 15-point margin: the lower limits run from $-$.56 to $-$.27 (supplement Table S17). Two settings came closest at much lower cost. Sonnet at high cost about half as much per review as Opus at medium (\$0.0470 against \$0.0946) and had a difference in \textit{J} of $-$.090 (95\% CI [$-$.269, .085]). Haiku at high cost about 8\% as much (\$0.0078) and had the same difference in \textit{J}, $-$.090 (95\% CI [$-$.280, .099]). Both intervals are too wide to call either setting as good as Opus at medium or worse than it.
+
+The patch-by-patch comparison shows how closely these rejections overlapped. Opus at medium rejected 28 of the 51 wrong patches, and Sonnet at high and Haiku at high 26 each. Haiku at high and Opus at medium both rejected 22; Haiku at high alone rejected 4 and Opus at medium alone 6 (exact \textit{p} = .75; supplement Table S17). A separate exploratory note (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/analysis.md}{\code{haiku-vs-opus/analysis.md}}) finds, on the corrected labels, that which patch is under review explains far more of the rejections than the model and effort setting ($\eta^2$ = .58 against .06; supplement Section G.4). But Haiku at high breached the guardrail and the ceiling at medium, gave 5 false alarms against 3 for Opus at medium, and returned 2 invalid decisions, so a review step built on it needs a fallback for unusable reviews. Per dollar, Haiku at high was the strongest setting in this experiment; per wrong patch rejected, Opus at medium or high remained the safest choice.
+
+\subsection{RQ6 (Exploratory): Effort Added Rejections That Named the Tested Defect}\label{sec:rq6}
+
+Most rejections of wrong patches named the defect that the failing strengthened test checks (Table~\ref{tab:rq6}, Figure~\ref{fig:right-reason}). Across the nine settings, 158 of the 194 rejections of the 51 wrong patches named that defect, 16 named it in part and 20 named something else; every rejection, including those with invalid decisions, had at least one codable claim. Within a setting, the named share of rejections ran from .68 (Haiku at medium) to .90 (Haiku at low), with intervals that overlap for every pair of settings. As a share of the 51 wrong patches it rose with effort in every model: from .27 at low to .49 at high for Opus, from .27 to .43 for Sonnet and from .18 to .41 for Haiku. The coding was planned and run after the results were known, by language-model coders, and is exploratory.
+
+\begin{table*}[t]
+\caption{How Each Setting Handled the 51 Wrong Patches, by Coded Reason. Exploratory, post hoc coding by two language-model coders and an adjudicator. The coding is exploratory for every model. \textit{Rejected} counts fail decisions and invalid decisions on the 51 wrong patches. \textit{Named}: some finding states the same underlying issue as a reference behavior; \textit{partial}: the right condition or code region, but no consequence; \textit{other}: anything else. \textit{Feedback named the defect} counts accepted reviews whose feedback stated a reference behavior; \textit{specific concern, passed} counts accepted reviews that named a specific functional concern yet passed the patch. Effort raised the named share of the wrong patches in every model. The reviews of the cross-family extension were not coded. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/outputs/findings.json}{\code{findings.json}} (\code{by\_model.<model>.<effort>.right\_reason}, \code{accepted}).}\label{tab:rq6}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll r c c r r r r r@{}}
+\toprule
+Model & Effort & Rejected & Named, of 51 [95\% CI] & Named, of rejections [95\% CI] & Partial & Other & Accepted & Feedback named the defect & Specific concern, passed \\
+\midrule
+Opus & Low & 17 & .27 [.17, .41] & .82 [.59, .94] & 1 & 2 & 34 & 10 & 21 \\
+Opus & Medium & 28 & .45 [.32, .59] & .82 [.64, .92] & 1 & 4 & 23 & 9 & 16 \\
+Opus & High & 30 & .49 [.36, .62] & .83 [.66, .93] & 3 & 2 & 21 & 9 & 14 \\
+\addlinespace
+Sonnet & Low & 17 & .27 [.17, .41] & .82 [.59, .94] & 2 & 1 & 34 & 14 & 19 \\
+Sonnet & Medium & 21 & .33 [.22, .47] & .81 [.60, .92] & 3 & 1 & 30 & 10 & 15 \\
+Sonnet & High & 26 & .43 [.31, .57] & .85 [.66, .94] & 3 & 1 & 25 & 13 & 17 \\
+\addlinespace
+Haiku & Low & 10 & .18 [.10, .30] & .90 [.60, .98] & 0 & 1 & 41 & 11 & 17 \\
+Haiku & Medium & 19 & .25 [.16, .39] & .68 [.46, .85] & 0 & 6 & 32 & 13 & 18 \\
+Haiku & High & 26 & .41 [.29, .55] & .81 [.62, .91] & 3 & 2 & 25 & 13 & 16 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Effort steps.} Following each wrong patch from one effort to the next, a \textit{gained} patch has a named rejection only at the higher effort, a \textit{lost} one only at the lower (\code{effort\_steps}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}l R{1.45cm} R{1.45cm} R{1.45cm} R{1.45cm}@{}}
+\toprule
+Model & Low to medium: gained & Low to medium: lost & Medium to high: gained & Medium to high: lost \\
+\midrule
+Opus & 10 & 1 & 4 & 2 \\
+Sonnet & 5 & 2 & 6 & 1 \\
+Haiku & 4 & 0 & 11 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This mirrors RQ3: Opus gained mostly by medium, and Haiku more from medium to high. In Haiku's step from low to medium, rejections that named something else rose from 1 to 6, named ones from 9 to 13.
+
+\textbf{Accepted reviews often described the defect.} Of the 265 accepted reviews of the 51 wrong patches, 102 named a reference behavior in their feedback and 73 more named one in part; 153 named a specific functional concern but passed the patch, 24 only hedged and 88 raised no concern (Table~\ref{tab:rq6}). Haiku at high, for example, accepted 25 of these wrong patches, and 13 of those reviews named the defect. Passing a patch while describing its defect is a different failure from never noticing it, and it bears on RQ4: such a reviewer may have judged the tested behavior not required by the issue. We did not code which explanation applies.
+
+\textbf{Findings were mostly functional.} The 232 rejecting reviews, false alarms included, carried 293 findings; 260 claimed a functional defect, 129 of them a logic defect (Table~\ref{tab:types}). The models differed most on larger defects, such as missing functionality (9, 10 and 1 for Opus, Sonnet and Haiku), and on requests for tests (2, 7 and 10). Of the 232 rejecting reviews, 216 showed a reproduction: a concrete input and its output, or a command the reviewer ran and its result.
+
+\begin{table}[t]
+\caption{Finding Types by Model, Pooled Over Effort. Types follow M\"antyl\"a and Lassenius \cite{mantyla2009defects}; a finding with several claims is coded by its first claim. Exploratory, post hoc coding. Logic defects led in every model. The reviews of the cross-family extension were not coded. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/outputs/findings.json}{\code{findings.json}} (\code{by\_model.<model>.<effort>.finding\_types}, \code{reproduction}). Subtypes are in supplement Section I.7.}\label{tab:types}
+\footnotesize
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Type & Opus & Sonnet & Haiku & All \\
+\midrule
+Functional: logic & 44 & 46 & 39 & 129 \\
+Functional: interface & 15 & 11 & 18 & 44 \\
+Functional: check & 16 & 11 & 13 & 40 \\
+Functional: resource & 7 & 10 & 9 & 26 \\
+Functional: larger defects & 9 & 10 & 1 & 20 \\
+Functional: support & 0 & 1 & 0 & 1 \\
+Evolvability, all types & 3 & 1 & 5 & 9 \\
+Not a defect claim: test request & 2 & 7 & 10 & 19 \\
+Not a defect claim: other & 1 & 1 & 3 & 5 \\
+\midrule
+Findings & 97 & 98 & 98 & 293 \\
+Rejecting reviews & 83 & 77 & 72 & 232 \\
+With a reproduction & 79 & 72 & 65 & 216 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{False alarms mostly flagged behavior the official fix shares.} Of the 38 rejections of correct patches, 23 claimed a real defect that the official fix shares, 4 a real defect outside what the issue asks and 9 a real defect within the issue; 2 could not be verified from the material, and none claimed a defect that does not occur. Fourteen were coded as beyond the objective of the change \cite{lin2026coderabbit} and 17 as demanding more than the issue asks \cite{jin2026overcorrection}; none as a misidentified issue. Haiku at medium gave 8 of the 38 and every other setting 2 to 5. By each patch's label rule (supplement Section A.5), 19 fell on patches whose failing tests do not count, 14 on patches that share a defect of the official fix and 5 on patches with no known defect. Agreement on the beyond-the-objective code was low before adjudication ($\kappa$ = .21, 95\% CI [$-$.03, .46]; supplement Table S22), so that count is the least certain here.
+
+\textbf{Decoy cross-check.} Of the 38 decoy rejections of wrong patches, the claim coders judged all but 3 to report a real defect within the issue; the match coders had scored 32 of those as named and 3 as other. A rejection scored as naming something else can therefore still report a real defect that the failing test does not check, so the named share is a lower bound on rejections for a real reason.
+
+\textbf{Sensitivity.} The named shares change little when a partial match counts as named or when rejections with invalid decisions are dropped (supplement Table S25). Without the 16 patches that the corrected labels make wrong by a proven input rather than a failing test, the shares of the remaining wrong patches move by $-$.01 to +.10, and Opus no longer rises from medium to high (18 and 18).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7-right-reason.pdf}
+\Description{One hundred percent stacked bars, one per model and effort, splitting the 51 wrong patches into five coded outcomes, from rejected and named to accepted without naming the defect.}
+\caption{Why Each Reviewer Rejected or Accepted the Wrong Patches. Each bar is one model and effort and splits the 51 wrong patches by the coded outcome of the review: rejected and named the tested defect, rejected and named it in part, rejected for another reason, accepted with feedback that named the defect, and accepted without naming it. Exploratory, post hoc coding by two language-model coders and an adjudicator, with no human validation. The bars carry no intervals; Table~\ref{tab:rq6} gives Wilson intervals for the named share. More effort moved wrong patches from accepted to rejected-and-named in every model, while rejections for another reason stayed at 1 to 6 of 51. The reviews of the cross-family extension (Section~\ref{sec:rq7}) were not coded, so it does not appear here. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/outputs/findings.json}{\code{findings.json}} (\code{by\_model.<model>.<effort>.patch\_outcomes}).}\label{fig:right-reason}
+\end{figure*}
+
+\subsection{RQ7 (Exploratory): Other Families Traded Fewer False Successes for More False Alarms}\label{sec:rq7}
+
+The choice of agent tool changed the Claude decisions little. Claude Sonnet 5.5 at high effort made the same decision in both tools on 81 of the 90 patches. On the wrong patches it rejected 2 in Cursor that it had accepted in Claude Code and accepted 3 that it had rejected (exact \textit{p} = 1), so its false success rose from .49 to .51 (difference .020, 95\% CI [$-$.071, .110]); it gave 3 false alarms in Cursor and 5 in Claude Code. Claude Opus 5.5 at max effort agreed with Opus at high effort in the main study on 82 of the 90 patches, with false success .41 for both.
+
+The families sat at different points on the trade-off between the two errors (Table~\ref{tab:families}, Figure~\ref{fig:error-rates}). The Gemini reviewers accepted the fewest wrong patches: Gemini 4 Neon at high effort accepted 5 of the 51 (.10) and Gemini 4 Carbon at medium 8 (.16), against 21 to 25 for the Claude models at high effort in the main study, but they rejected 13 and 15 of the 39 correct patches, against 2 to 5. The GPT reviewers accepted 13 to 18 wrong patches, fewer than the Claude models and more than the Gemini reviewers, and rejected 13 to 15 correct ones, as many as the Gemini reviewers. Claude Opus 5.5 at max effort, Kimi K3 and MUSE Wonder 1.0 accepted 21 to 26 wrong patches with 4 to 8 false alarms, and Composer 2.5 accepted 40 (.78). Gemini 4 Neon had the highest balanced agreement of any setting in this paper (.784; Figure~\ref{fig:cost-agreement}), above Opus at high effort in the main study (.768) and Opus at max effort (.743), but it does not differ from Opus at medium by a resolved margin (difference in Youden's \textit{J} .097, 95\% CI [$-$.110, .294]). Only Composer 2.5 agreed less than Opus at medium with an interval that excludes zero ($-$.308 [$-$.486, $-$.112]).
+
+The strictest reviewers rejected the wrong patches that Opus at medium rejected, and more. Gemini 4 Neon rejected all 28 wrong patches that Opus at medium rejected and 18 more, and Gemini 4 Carbon all 28 and 15 more (exact \textit{p} $<$ .001 for both); Composer 2.5 rejected 11, all among those 28.
+
+Much of the stricter reviewers' advantage lies on the patches that RQ4 flagged. Of the 26 wrong patches whose failing test the issue may not require, Opus at medium accepted 11, Gemini 4 Neon 1 and Gemini 4 Carbon 3 (Table~\ref{tab:requires}). Across the six Gemini and GPT reviewers, 32 of their 59 fewer false successes than Opus at medium fell on these patches. On the reading of Section~\ref{sec:requires}, some of those rejections may demand more than the issue asks, and their false alarms point the same way. The label correction did not single out the stricter reviewers: each of the 23 patches whose label it changed turns every decision on that patch from an error into an agreement or back, and it turned 16 of Gemini 4 Neon's 23 decisions on them into agreements, 17 of Opus's at medium, and 12 to 19 for every setting. Under the original labels, balanced agreement in the extension ran from .533 (Composer 2.5) to .667 (Gemini 4 Neon), against .658 for Opus at medium (Table~\ref{tab:robust}).
+
+Together the eleven reviewers rejected 49 of the 51 wrong patches and 23 of the 39 correct patches at least once; a majority vote of the eleven would have accepted 17 wrong patches (.33) and rejected 7 correct ones (.18).
+
+The Gemini reviewers and Opus at max effort took a median of 7 to 10 minutes per review and the others 0.9 to 2.6, with medians of 7 to 45 tool calls and 1 to 5 test runs (Table~\ref{tab:results}). Every review made more than one tool call, and 20 ran no test: 14 by GPT-5.5, 5 by Claude Sonnet 5.5 and 1 by GPT-5.6 Luna (Figure~\ref{fig:flowchart}). The audit found that every review received its prompt unchanged and, up to its reply, called no forbidden tool and ran no network command. Twenty-two reviews read their own tool output, which Cursor saves outside the workspace; one searched the Cursor workspace, this paper's folder, which holds no per-patch label; three tried paths that do not exist; and 52 referred to \code{/tmp} in commands on the host, where the review prompt allows scratch work, one of them also writing a file there with Cursor's file tool; some of these were container paths that the audit could not tell apart. Each of the four \code{/tmp} paths that more than one review used was a container path or was used by reviews of different patches at different times, so no review read another review's files. One GPT-5.5 review left the checkout changed, and four GPT reviews returned an invalid decision; counting those as acceptances moves false success or false alarm by at most one patch in any setting (Table~\ref{tab:robust}). After replying, 173 reviews, 76 of them GPT-5.6 Luna's, 46 GPT-5.6 Sol's and 38 Opus's at max effort, got Cursor's automatic notice that a shell command they had left running in the background had finished, 219 notices in all, which the audit had not read. In answer, two called a forbidden tool that neither reads nor writes files, and one Sonnet review read its saved tool output, reran a script and reworded four sentences of its review, two of them in its decision block, to call a claim unconfirmed, keeping its decision and its two findings; no decision changed.
+
+\begin{table*}[t]
+\caption{Cross-Family Extension (RQ7, Exploratory). The upper rows repeat all nine main-study settings in Claude Code; the lower rows are the extension's reviews of the same 90 patches by Cursor subagents, one run per patch and setting. Rates count a review with an invalid decision as no acceptance. $\Delta J$ is the difference in Youden's \textit{J} from Opus 5.5 at medium in the main study, with a 95\% MOVER interval. \textit{Not required} counts the accepted wrong patches among the 26 whose failing test the issue may not require (Section~\ref{sec:requires}). Minutes are the median wall time per review in the extension and include the subagent's start-up; Cursor reports no cost. The families sat at different points on the trade-off between the two errors.}\label{tab:families}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l R{1.55cm} R{1.55cm} R{1.3cm} L{3.0cm} R{1.4cm} R{1.1cm} R{1.1cm}@{}}
+\toprule
+Reviewer & False success (51 wrong) & False alarm (39 correct) & Balanced agreement & $\Delta J$ vs Opus medium [95\% CI] & Not required (26) & Minutes & No decision \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Main study, Claude Code}} \\
+Claude Opus 5.5, low & 34 (.67) & 3 (.08) & .628 & $-$.216 [$-$.357, $-$.064] & 18 & & 0 \\
+Claude Opus 5.5, medium & 23 (.45) & 3 (.08) & .736 & reference & 11 & & 0 \\
+Claude Opus 5.5, high & 21 (.41) & 2 (.05) & .768 & .065 [$-$.052, .191] & 11 & & 0 \\
+Claude Sonnet 5.5, low & 34 (.67) & 4 (.10) & .615 & $-$.241 [$-$.408, $-$.068] & 19 & & 2 \\
+Claude Sonnet 5.5, medium & 30 (.59) & 4 (.10) & .655 & $-$.163 [$-$.313, $-$.014] & 16 & & 5 \\
+Claude Sonnet 5.5, high & 25 (.49) & 5 (.13) & .691 & $-$.090 [$-$.269, .085] & 13 & & 3 \\
+Claude Haiku 5.5, low & 41 (.80) & 4 (.10) & .547 & $-$.379 [$-$.559, $-$.183] & 21 & & 0 \\
+Claude Haiku 5.5, medium & 32 (.63) & 8 (.21) & .584 & $-$.305 [$-$.505, $-$.100] & 19 & & 3 \\
+Claude Haiku 5.5, high & 25 (.49) & 5 (.13) & .691 & $-$.090 [$-$.280, .099] & 12 & & 2 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{Extension, Cursor subagents}} \\
+Claude Sonnet 5.5, high (in both tools) & 26 (.51) & 3 (.08) & .707 & $-$.059 [$-$.225, .110] & 14 & 0.9 & 0 \\
+Claude Opus 5.5, max & 21 (.41) & 4 (.10) & .743 & .014 [$-$.157, .182] & 9 & 8.2 & 0 \\
+GPT-5.6 Sol, medium & 13 (.25) & 13 (.33) & .706 & $-$.060 [$-$.259, .142] & 6 & 1.2 & 0 \\
+GPT-5.6 Terra, medium & 18 (.35) & 13 (.33) & .657 & $-$.158 [$-$.378, .064] & 9 & 1.1 & 1 \\
+GPT-5.6 Luna, medium & 17 (.33) & 13 (.33) & .667 & $-$.139 [$-$.368, .091] & 9 & 1.3 & 2 \\
+GPT-5.5, medium & 18 (.35) & 15 (.38) & .631 & $-$.210 [$-$.430, .019] & 6 & 1.6 & 1 \\
+Gemini 4 Neon, high & 5 (.10) & 13 (.33) & .784 & .097 [$-$.110, .294] & 1 & 7.0 & 0 \\
+Gemini 4 Carbon, medium & 8 (.16) & 15 (.38) & .729 & $-$.014 [$-$.216, .188] & 3 & 10.2 & 0 \\
+Kimi K3, high & 26 (.51) & 6 (.15) & .668 & $-$.136 [$-$.344, .076] & 12 & 2.1 & 0 \\
+MUSE Wonder 1.0, high & 24 (.47) & 8 (.21) & .662 & $-$.148 [$-$.336, .037] & 11 & 2.6 & 0 \\
+Composer 2.5, fast & 40 (.78) & 2 (.05) & .582 & $-$.308 [$-$.486, $-$.112] & 20 & 1.6 & 0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize Sources: main-study rows from \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}; extension rows from \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v2.0/papers/cr-effort/cross-family/outputs/cross-family.json}, which that directory's analysis script computes from its table of the extension's reviews (\code{data/reviews.csv}). The extension's transcripts and review texts contain patch text and are not public.
+\end{table*}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Answers to the Research Questions}\label{sec:answers}
+
+For Claude 5.5 models reviewing Django patches with tools and the issue text, more effort than low helped in every model, and more than medium helped less for Opus than for Sonnet and Haiku. High accepted fewer plausible-but-wrong patches than low in all three models, a supported difference for Opus (confirmatory) and for Haiku and Sonnet (exploratory), for Sonnet only narrowly and not when invalid decisions count as acceptances (RQ1). For Opus, medium's false success came within the margin of high, with near-identical decisions, but the test missed its Holm-corrected threshold, so non-inferiority is not shown, though it was on the original labels; the saving was below what we had preregistered as material. For Sonnet and Haiku, medium saved a material share of the cost but accepted enough more wrong patches that non-inferiority is not shown (RQ2). The step from low to medium bought most of Opus's gain, the step from medium to high most of Haiku's, and Sonnet gained about equally from both; under the original labels, Opus agreed more at medium than at high (RQ3). These conclusions depend on the reference standard (RQ4): in every model, about half of the false successes fall on wrong patches that fail a strengthened test the issue may not require, and for Opus, recall of the upstream fix is common and goes with accepting wrong patches. Across the nine Claude settings (RQ5), Opus at medium or high agreed best; Haiku at high came within an unresolved distance at about 8\% of the cost per review, and Sonnet at every effort and Opus at low were matched or beaten on both cost and agreement by Haiku at high. In exploratory coding (RQ6) of the 51 wrong patches, most rejections named the defect the failing test checks (158 of 194 across settings), and effort raised the named share of those patches in every model, mostly by medium for Opus and more at high for Haiku; 102 of the 265 acceptances named the defect yet passed the patch, and most false alarms pointed at behavior the official fix shares. Across model families (RQ7), run in a different agent tool, the Gemini and GPT reviewers accepted fewer wrong patches than any Claude setting but rejected far more correct ones, and more than half of their lead in false success lies on patches whose failing test may demand more than the issue asks; Gemini 4 Neon at high effort agreed best on the corrected labels, by an unresolved margin, and about as well as Opus at medium on the original labels. The agent tool itself changed little for the one Claude setting run in both, which made the same decision on 81 of the 90 patches.
+
+\subsection{Interpretation}\label{sec:interpretation}
+
+High does more work than medium in every model, with more output on more than 90\% of patches, but how much that work changes the decision differs. For Opus it rarely did and did not add test runs; the gain from low to medium, by contrast, came with more tool calls and test runs. For Haiku, high roughly doubled the tool calls and turns of medium and changed 15 decisions on wrong patches. The reviewer can both read and run code, the two kinds of verifier that R2E-Gym found complementary and strongest combined \cite{jain2025r2egym}, yet at low effort Opus ran no shell test in 23 of 90 reviews and Sonnet in 34 (Figure~\ref{fig:flowchart}). We did not analyze mediation, so this describes co-occurring behavior, not a mechanism. The pattern, effort that helps until a point that differs by model, matches reports that reasoning judges beat non-reasoning ones \cite{jiang2026codejudgebench} while gains from added effort vary by model \cite{huang2025judge}.
+
+The return on effort fell off after medium most clearly for Opus. From medium to high, Opus rejected 2 more wrong patches, Sonnet 5 and Haiku 7; from low to medium, Opus rejected 11 more, Sonnet 4 and Haiku 9 (Table~\ref{tab:results}). The gain was not proportional to model strength: from low to high, Haiku gained more rejections of wrong patches (16) than Opus (13). With three models of one family, this is a pattern of this experiment, not an estimate of how the gain scales with capability.
+
+The two errors were unbalanced in the main study. In all nine of its settings the reviewer accepted far more wrong patches than it rejected correct ones: false success ran from .41 to .80 and false alarm from .05 to .21 (Table~\ref{tab:results}, Figure~\ref{fig:error-rates}). Either the reviewer misses real defects the issue implies, or the tests demand more than the issue says and the reviewer's acceptance is defensible. The issue-requirement coding favors the second explanation for many patches in every model (Table~\ref{tab:requires}), but one post hoc model coder cannot settle it. The low detection rate is consistent with the adversarial-patch results of \citet{trad2026adversarial}, in a harder setting, and the role of strict tests connects to work on weak and overfit benchmark tests \cite{ahmed2026overfitting,wang2026solved,yu2026sweabs}. The zero flip rate for Opus contrasts with reports of run-to-run disagreement in judges \cite{zhao2026bias}, although our bound is loose.
+
+Memory of the fix did not make the reviewer better. One might expect a model that has seen the upstream fix in training, as SWE-bench models often have \cite{liang2025illusion}, to spot a patch that departs from it. For Opus, the opposite held: wrong patches on issues whose fix it fully recalled were accepted more often at every effort than those on partially recalled issues (.78 against .54 at low, .63 against .25 at medium and .56 against .25 at high; Figure~\ref{fig:recall-split}), and reviews flagged as drawing on memory of the fix accepted 65\% of wrong patches against 47\% for unflagged ones. A reviewer that recognizes the issue may judge the patch against the fix it remembers, and accept a patch that resembles that fix, rather than check it against the issue and the code. This evidence is exploratory, correlational and for Opus only: issues whose fixes the model recalls may also be harder to review, and we did not measure recall for Sonnet or Haiku. False success stayed high in every Claude setting of the main study, from .41 to .80, so no Claude model became a reliable filter however much of the codebase it may have seen in training.
+
+\textbf{Defects described but accepted.} The RQ6 coding adds a second view of false success. Of the 265 accepted reviews of the 51 wrong patches, 102 named the tested defect in their feedback, and more than half named a specific concern while passing the patch. For these reviews the failure lay not in finding the defect but in deciding that it mattered, which fits the RQ4 reading that the tested behavior may lie beyond what the issue asks. Effort may therefore work partly by changing that decision rather than by finding more; the coding cannot separate the two, and it is exploratory.
+
+\textbf{The model family set the balance between the two errors.} In the main study the two errors stayed unbalanced at every effort; across families they did not. Within each Claude model, raising effort from low to high cut false success by 9 to 16 of the 51 wrong patches while false alarm moved by at most 1 of the 39 correct ones; across the eleven settings of the extension, false success ran from 5 to 40 wrong patches and false alarm from 2 to 15 correct ones (Table~\ref{tab:families}, Figure~\ref{fig:error-rates}). The Gemini and GPT reviewers rejected correct patches at rates of .33 to .38, close to or above their false success of .10 to .35, the reverse of every Claude setting, and the two Gemini reviewers rejected every wrong patch that Opus at medium rejected, and 18 and 15 more. The same reading suggests that part of this gap is a decision rather than a discovery: 32 of the Gemini and GPT reviewers' 59 fewer false successes than Opus at medium fell on patches whose failing test the issue may not require, where a Claude reviewer that sees the defect may judge it beyond the issue. The extension's reviews were not coded, so this reading is untested. The one Claude setting run in both tools kept 81 of its 90 decisions, so the tool alone is an unlikely source of gaps this large, though model family and tool remain confounded for every other family.
+
+\subsection{Implications}\label{sec:implications}
+
+For practitioners using Opus 5.5 as a pre-merge reviewer under similar conditions, medium is a sound default: it costs less than high and gave almost the same decisions, differing on 3 of 90 patches, although on the corrected labels the preregistered test fell just short of showing non-inferiority. This matches the vendor's default for Opus 5.5 and its advice to set effort by testing several levels on one's own evaluations \cite{anthropic2026effort}. The default does not carry over to smaller models. With Sonnet and Haiku, high rejected clearly more wrong patches than medium, and with Haiku it still cost under a cent a review. The vendor suggests starting Haiku at medium for most work, including agentic coding, and moving to high for longer agent tasks \cite{anthropic2026effort}; for this kind of review our data point to high. A team that must cut cost could consider Haiku at high, at about 8\% of Opus medium's cost per review, but its equivalence to Opus at medium is untested, it had more false alarms, and its invalid decisions need handling. That comparison is exploratory and rests on one run per review, so it motivates a confirmatory test rather than a switch. No setting of the main study is a reliable filter for plausible-but-wrong patches; a review of this kind complements tests rather than replacing them. The extension suggests an order for choosing a reviewer: first the model family, by how much a false alarm costs against a missed wrong patch, since the family set where a reviewer sat on that trade-off; then the effort within the family, since in the main study effort mainly moved false success. The Gemini and GPT reviewers would reject most plausible-but-wrong patches but also about a third of the correct ones; where an accepted wrong patch costs much more than a rejected correct one, such a reviewer may be worth its false alarms. That comparison is exploratory, ran in another agent tool, used one effort per family and rests partly on tests that may demand more than the issue asks.
+
+For researchers, benchmark labels from strengthened tests need a human check of whether each failing test reflects the issue before they can serve as ground truth for reviewers, and contamination probes should use several runs per issue, since one run misgroups some issues. Balanced agreement, our summary measure, weights a false success and a false alarm equally. For a pre-merge review, an accepted wrong patch usually costs more than a rejected correct one, and the errors here were unbalanced. Future studies should therefore preregister a cost-weighted measure, such as an F-score that weights missed wrong patches more heavily, with the weight and the expected share of wrong patches stated in advance. Measures over all decision thresholds, such as the area under the ROC curve, would need the reviewer to report a graded confidence rather than only pass or fail.
+
+\section{Threats to Validity}\label{sec:threats}
+
+We group threats following \citet{wohlin2012experimentation} and pair each with what the study did about it.
+
+\textbf{Construct validity.} \textit{The labels are not ground truth.} SWE-ABS tests derive from the official fix and are partly model-generated. The labels were corrected after data collection by written rules that each author applied to all 90 patches with AI coding agents before the authors agreed on every label, followed by a model-drafted check of the correct patches against the official fix, an executed audit of all 90 patches on the base, the official fix and the candidate, a re-run of each deciding input with a model comparison against the official fix, and a round in which two reviewers re-ran the labels and the base decided every test outside the issue (supplement Section A.5); but no independent rater blind to the reviewers' decisions checked them, and correcting labels after the decisions were known risks moving them toward the reviewer, the bias of discrepant analysis \cite{hadgu1999discrepant}. We checked every label, not only discrepant ones, by rules fixed before rescoring, and the correction moved labels both ways. The original-label results give the same hypothesis decisions for Haiku but not for Opus, whose H2 is supported only on the original labels, or for Sonnet, whose H1 is supported only on the corrected ones (Section~\ref{sec:robust}). The label-error sensitivity analysis bounds random label error but not systematic strictness, which the issue-requirement coding can flag but not measure, since it was post hoc and by one model coder. \textit{What a pass means.} The prompt fails a patch only for functional problems, so the study says nothing about the quality of security, performance or design feedback. \textit{Effort delivery.} The CLI does not report the effort applied; delivery rests on a request capture before the run and on the behavioral differences between efforts. \textit{Equal error weights.} Balanced agreement treats both errors as equally costly, which a pre-merge review may not (Section~\ref{sec:implications}).
+
+\textbf{Internal validity.} \textit{Infrastructure change.} The machine type and the version of the experiment software changed after 12 Opus patches, in patch order (supplement Table S3, row 1); an effect through, for example, tool latency cannot be ruled out. \textit{Order and drift.} For 32 Opus reviews the efforts of a patch did not run back to back (Table~\ref{tab:deviations}, row 1), and the model identifier carries no date. \textit{Early access to data.} Cost and token data were visible during the internal Opus pilot, whose decision was not recorded (supplement Table S3, row 3); review decisions by effort stayed hidden until the batch ended. \textit{Contamination.} All Verified issues predate 2024, and Opus recalls most of their fixes; with no internet access, that recall can come only from training. The paired design removes an effect that shifts all efforts equally, but not one that differs by effort; flagged reviews were somewhat fewer at high. Recall was not measured for Sonnet or Haiku. \textit{Model coders.} The memory flags and issue-requirement codes are judgments of Claude Opus 5.5, the model under test, without human validation, so the coders may share the reviewer's blind spots. \textit{Acceptances with little checking.} Some acceptances, mostly at low effort, came with no thinking, at most one tool call or no test run (Figure~\ref{fig:flowchart}), so they may be acceptances by default rather than checked judgments. Language-model judges recognize valid outputs far better than invalid ones \cite{jain2025agreeableness}, and superficial features of code can push a judge toward a ``correct'' judgment \cite{moon2026cover}. Such acceptances raise agreement on correct patches without earning it, so low effort's few false alarms likely overstate how well it checks; we did not read or re-score these reviews. \textit{Cross-model comparison.} Sonnet and Haiku ran three days after Opus with a later version of the experiment software, not interleaved with it (Table~\ref{tab:deviations}, row 11), so drift between the runs is confounded with the model. An effort level need not mean the same amount of work in every model: the defaults differ (high for Sonnet 5.5, medium for Opus 5.5 and Haiku 5.5), and the vendor notes that a level's calibration can change between models \cite{anthropic2026effort}, so the comparisons are between configurations, not between models at equal effort.
+
+\textbf{External validity.} The confirmatory study covers one model, the exploratory studies two more of the same family, and all of them three of five effort levels and one route; the extension adds one setting each of eleven reviewers from six families in a second agent tool. All of them saw one repository in one language, one prompt and public agent patches. Richer reviewer context, such as a code dependency graph or project review rules, may change the effect of effort. Reviews of new private code would not benefit from recall of a known fix, so absolute rates may differ there.
+
+\textbf{Conclusion validity.} With 39 correct patches, false-alarm intervals are wide and the guardrail and ceiling are coarse; both were set for 30 correct patches and kept unchanged, which makes them more lenient as shares. Opus's H2 missed its Holm threshold narrowly (\textit{p} = .0134 against .0125) and Sonnet's H1 passed it narrowly (\textit{p} = .0112 against .0125), so both decisions are fragile. The exploratory subgroups are small (25 and 26 patches) and uncorrected for multiplicity, so they are not tests; only the three Opus tests are confirmatory. The Holm correction within each smaller model controls error only inside that model, not across the six exploratory tests, and the comparison of nine settings in RQ5 is descriptive. Twenty repeats bound the flip rate only to below about 16\%, and only for Opus; the smaller models' run-to-run noise is unmeasured.
+
+\textbf{RQ6 coding.} \textit{Construct.} The named code asks whether a review states the behavior the failing strengthened test checks, so it inherits the limits of those tests (Section~\ref{sec:requires}); a rejection coded as naming something else may still report a real defect, as the decoy check shows. For the patches shown wrong by a proven input, the reference behaviors come from that input or from reading the patch against the official fix, not from a failing test. The sensitivity analysis drops these 16 patches; this moves the named shares of the remaining patches by $-$.01 to +.10 and removes Opus's rise from medium to high. For 20 patches the reference behavior is the finding recorded with the corrected label, verbatim, which names no code region. \textit{Internal.} RQ6 and its codebook were written after all results above were known. Both coders and the adjudicator are Claude 5.5 models, the family under test, and language-model evaluators can favor outputs like their own \cite{panickssery2024selfpref}. The coders were not shown the model or effort; coder A guessed the model correctly no more often than chance (69 of 232, .30, 95\% CI [.24, .36], against .33), and coder B declined to guess every time. The coders of matches and of accepted reviews knew that every item was a wrong patch. The coders read their instructions and wrote their codes with file tools, although the prompts asked for coding without tools, and tool use was audited only for the runs that drafted the reference behaviors. Five coding batches that came back incomplete were rerun whole; one item still lacked one coder's code, and coder disagreements the codebook does not send to adjudication took the lower score, which changed no review-level code (supplement Section I.5). \textit{External.} The coding covers only this study's reviews of one repository. \textit{Conclusion.} Each setting has 10 to 30 rejections, so the intervals are wide, and no difference between settings was tested. \textit{No human validation.} No person checked the reference behaviors, the codes or the adjudications; agreement between two model coders shows consistency, not accuracy.
+
+\textbf{RQ7 extension.} \textit{Agent tool.} The extension's reviewers ran as Cursor subagents, with Cursor's system prompts and tools rather than Claude Code's, so model family and tool are confounded. The setting run in both tools bounds the effect of the tool for one Claude setting only, where 81 of 90 decisions agreed, not for the other families. \textit{Isolation.} Web, MCP and subagent tools were forbidden by instruction, not blocked; the audit found none used up to a review's reply, but it reads the tool calls in each transcript, not their results, and Cursor's automatic notices reached 173 reviews after they had replied. Reviews ran 15 at a time on one machine under x86-64 emulation, and some wrote scratch files to a shared host directory. \textit{Effort and cost.} Each model identifier fixes one effort, and Cursor reports no tokens or cost, so the extension compares settings at their own effort and says nothing about cost per review. \textit{Time and access.} The reviews ran once per patch and setting, on one day three weeks after the main study, through Cursor's model routing, whose model versions cannot be pinned. \textit{Labels.} The stricter reviewers' advantage depends on the corrected labels and on patches whose failing test the issue may not require (Section~\ref{sec:rq7}). \textit{Plan.} RQ7 had no written plan before its data were collected, its intervals are uncorrected for the eleven comparisons, and no person checked its reviews or audit flags.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Across 1,800 reviews of the same 90 Django patches by 20 reviewer settings, effort and the model family both changed how an AI reviewer handled plausible-but-wrong patches, in different ways. Within each Claude 5.5 model, high effort accepted fewer wrong patches than low. For Opus 5.5, in the preregistered study, medium came within the margin of high at lower cost, but the test narrowly missed its corrected threshold, so non-inferiority is not shown, and the saving fell short of what we had preregistered as material. For Sonnet 5.5 and Haiku 5.5, in exploratory studies, medium was much cheaper than high but not shown to be as accurate, so the gains from effort fell off after medium most clearly for Opus. Two decisions depend on the labels: on the original labels, Opus's medium was non-inferior to high and Sonnet's high did not beat low. Among the nine Claude settings, Opus at medium or high agreed best with the labels; Haiku at high cost a small fraction as much and came within a distance the data cannot resolve. Every one of these settings accepted far more wrong patches than it rejected correct ones. In an exploratory extension in a different agent tool, reviewers from other families sat at other points on the same trade-off: the Gemini and GPT reviewers rejected most plausible-but-wrong patches but also about a third of the correct ones, and no reviewer agreed with the labels better than Opus at medium by a resolved margin, while the Claude setting run in both tools kept 81 of its 90 decisions. In this experiment, effort changed how many wrong patches a Claude reviewer rejected, and the model family determined which of the two errors a reviewer tended to make.
+
+Two cautions qualify these results. Exploratory analyses suggest that strict strengthened tests explain part of the false successes in every Claude model and more than half of the stricter families' lead: for 26 of the 51 wrong patches the issue may not require what the failing test checks. And memory of the fix did not help: for Opus, the only model we tested for recall, wrong patches on issues whose fix it fully recalled were accepted more often at every effort, not less, an exploratory association. Exploratory coding of the Claude reviews adds a third view: most rejections named the defect the strengthened test checks and effort added such rejections, but many accepting reviews described the defect and passed the patch anyway.
+
+Future work follows directly. First, people should code whether each issue requires the behavior its failing strengthened test checks, and an independent audit should check the corrected labels, starting with the patches on which every effort disagreed with the label and including agreeing patches. Second, recall should be measured with several runs per issue and for every model. Third, a preregistered study with repeated runs should test whether Haiku 5.5 at high is equivalent to Opus 5.5 at medium, scored by a cost-weighted measure fixed in advance that counts an accepted wrong patch as worse than a rejected correct one. Fourth, richer reviewer conditions, such as review checklists, project rules or a code dependency graph, should be compared with effort; the later studies in this series take up the author's note, reviewer skills and voting. Fifth, the cross-family comparison should be repeated, preregistered, in one agent tool that pins model versions and records cost, with each family at several efforts and a cost-weighted measure; coding its reviews as in RQ6 would show whether the stricter families find more defects or judge the same defects differently. Finally, new private code, where no fix can be recalled, would show how much the absolute rates owe to memory.
+
+\section{Data Availability}\label{sec:data}
+
+The data, analysis code and figures are in the public trustmybot/\allowbreak research-artifacts repository at tag cr-effort-v1.4, at \url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort}; the code is under the MIT License and the data, text and figures under CC BY 4.0. The artifact directory (\url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort/claude/5.5}) holds one row per Opus review (270 main reviews and 20 repeats), every model-call attempt, the spending record, the memory coding, both recall runs, the label checks, the issue-requirement coding, and the original and corrected label of every patch with the rule that decided it (\url{https://github.com/trustmybot/research-artifacts/blob/ground-truth-v1.1/labels.csv}). The commands in \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/README.md} reproduce \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json}, the source of the Opus-only analyses; they need only Node.js 24, and the bootstrap is seeded, so reruns are identical. The reviews of all three models are in \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/data/reviews.csv}, one row per review with no transcript text; the same README gives the commands that reproduce the all-model results (\url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json}), the swap of the three replaced patches (\url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models-swap.json}) and the counts of acceptances with little checking (\url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/shallow-pass.json}). The supplement (\url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/supplement.md}) gives the full procedure (Section A), every analysis and statistical test (Section B), the deviations in full (Section C), the Opus tables (Section D), the spending record (Section E), wall time by machine type (Section F), the Sonnet and Haiku tables and spending (Section G) and the acceptances with little checking (Section H). The exploratory note that compares, patch by patch, the wrong patches rejected by Haiku at high and Opus at medium is \url{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/analysis.md}. Full transcripts contain patch text with no license for redistribution and are kept private; they are available from the authors on request, and the artifact README describes how to rebuild the data from them. The RQ6 coding is in the findings directory (\url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings}), with its codebook, the prompts for the reference behaviors, coders and adjudicator, the analysis code, every aggregate the paper reports (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/outputs/findings.json}{\code{findings.json}}) and Figure~\ref{fig:right-reason}. The 53 reference behaviors of the 51 wrong patches are released with patch code elided (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/data/reference-behaviours.json}{\code{reference-behaviours.json}}). Also released are every reviewer finding with patch code elided (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/data/findings.csv}{\code{findings.csv}}), every code the adjudicator decided, with both coders' codes, the final code and the codebook rule cited (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/data/adjudication-log.csv}{\code{adjudication-log.csv}}), and the key from each blinded item to its review (\href{https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/findings/data/blind-key.json}{\code{blind-key.json}}). The settled per-item codes, the agreement records and the coder runs are kept private, so findings.json cannot yet be recomputed from public data (supplement Section I.11). The data and scripts of the cross-family extension (RQ7), its outputs on the corrected labels, and this paper's source and figures are in the same repository at tag cr-effort-v2.0, at \url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v2.0/papers/cr-effort/cross-family}: one row per review with no review text, one row per review that Cursor messaged again after its reply, and the analysis script that recomputes the extension's rows of Table~\ref{tab:families} from them; its transcripts and review texts contain patch text and are kept private for the same reason.
+
+\begin{acks}
+\textbf{Use of AI.} An AI agent (Claude Opus 5.5, in the researcher role of the Trust My Bot agent framework) wrote the analysis scripts, computed every statistic, drew the figures and drafted this manuscript. Claude Opus 5.5, one of the models under test, also did the memory coding and the issue-requirement coding. For RQ6, Claude Opus 5.5 drafted the reference behaviors and Claude Sonnet 5.5 checked them; Claude Opus 5.5 and Claude Sonnet 5.5 coded the reviews, and Claude Opus 5.5 adjudicated their disagreements; no person checked these codes. For RQ7, an AI agent (Claude Opus 5.5 in Cursor) wrote the extension's scripts, ran its 990 reviews through Cursor subagents, audited the transcripts, computed the statistics, drafted its text and revised the title, abstract, introduction, discussion and conclusion to include it; no person has checked the extension's reviews, audit or text. For the corrected labels, the four authors each checked all 90 patches against the written label rules with AI coding agents and agreed on every label; in the check of the correct patches against the official fix, Claude Opus 5.5 drafted the findings, Claude Sonnet 5.5 checked them and a blind Claude Opus 5.5 decided the one disputed finding; and Claude Opus 5.5 compared every patch with its official fix in a later check. Two reviewers re-ran the labels in a final round. The authors reviewed the analysis, the figures and the text, and take full responsibility for the content of this paper.
+
+\textbf{Competing interests.} Zax Shen develops Trust My Bot, the agent framework whose pre-merge review motivated this study. Hanling Zhang is a member of Trust My Bot. Wenhui Zhang is employed by Roblox, which paid for the extension's Cursor use. Zixu Wang declares no competing interests.
+
+\textbf{Funding.} The study received no grant funding. Zax Shen paid for the main study's experiments, and Roblox, Wenhui Zhang's employer, paid for the extension's Cursor use; each author paid for their own independent review of the results. Model use in the main study was paid at list price, and no research credits were used.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
