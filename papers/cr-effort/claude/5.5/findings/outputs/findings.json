@@ -1,51 +1,51 @@
 {
- "patches": 55,
+ "patches": 51,
  "by_model": {
   "opus": {
    "low": {
     "right_reason": {
-     "rejections": 18,
+     "rejections": 17,
      "named": {
-      "k": 12,
-      "of_55": {
-       "share": 0.21818181818181817,
+      "k": 14,
+      "of_51": {
+       "share": 0.27450980392156865,
        "ci95": [
-        0.12946024172095114,
-        0.3437003375969847
+        0.17114275393645875,
+        0.4094665048974463
        ]
       },
       "of_rejections": {
-       "share": 0.6666666666666666,
+       "share": 0.8235294117647058,
        "ci95": [
-        0.43749467708899836,
-        0.8372122502046938
+        0.5897054191934966,
+        0.9380887324519561
        ]
       }
      },
-     "partial": 2,
-     "other": 4,
+     "partial": 1,
+     "other": 2,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 12,
-     "rejected_partial": 2,
-     "rejected_other": 4,
-     "accepted_seen": 11,
-     "accepted_not_named": 26
+     "rejected_named": 14,
+     "rejected_partial": 1,
+     "rejected_other": 2,
+     "accepted_seen": 10,
+     "accepted_not_named": 24
     },
     "accepted": {
-     "n": 37,
-     "feedback_named": 11,
-     "feedback_partial": 11,
+     "n": 34,
+     "feedback_named": 10,
+     "feedback_partial": 12,
      "concern": {
-      "C2": 22,
+      "C2": 21,
       "C1": 3,
-      "C0": 12
+      "C0": 10
      }
     },
     "findings_per_rejection": {
-     "n": 18,
-     "mean": 1.1666666666666667,
+     "n": 17,
+     "mean": 1.2352941176470589,
      "median": 1
     },
     "finding_types": {
@@ -67,48 +67,48 @@
    },
    "medium": {
     "right_reason": {
-     "rejections": 29,
+     "rejections": 28,
      "named": {
-      "k": 21,
-      "of_55": {
-       "share": 0.38181818181818183,
+      "k": 23,
+      "of_51": {
+       "share": 0.45098039215686275,
        "ci95": [
-        0.2651595445392081,
-        0.513907795174765
+        0.322675187709627,
+        0.586152912036874
        ]
       },
       "of_rejections": {
-       "share": 0.7241379310344828,
+       "share": 0.8214285714285714,
        "ci95": [
-        0.5428286794002718,
-        0.8530124471759685
+        0.6440857559124209,
+        0.9212149793390121
        ]
       }
      },
-     "partial": 3,
-     "other": 5,
+     "partial": 1,
+     "other": 4,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 21,
-     "rejected_partial": 3,
-     "rejected_other": 5,
-     "accepted_seen": 12,
+     "rejected_named": 23,
+     "rejected_partial": 1,
+     "rejected_other": 4,
+     "accepted_seen": 9,
      "accepted_not_named": 14
     },
     "accepted": {
-     "n": 26,
-     "feedback_named": 12,
-     "feedback_partial": 4,
+     "n": 23,
+     "feedback_named": 9,
+     "feedback_partial": 7,
      "concern": {
       "C2": 16,
       "C1": 1,
-      "C0": 9
+      "C0": 6
      }
     },
     "findings_per_rejection": {
-     "n": 29,
-     "mean": 1.0689655172413792,
+     "n": 28,
+     "mean": 1.1071428571428572,
      "median": 1
     },
     "finding_types": {
@@ -132,46 +132,46 @@
     "right_reason": {
      "rejections": 30,
      "named": {
-      "k": 22,
-      "of_55": {
-       "share": 0.4,
+      "k": 25,
+      "of_51": {
+       "share": 0.49019607843137253,
        "ci95": [
-        0.2811849743320217,
-        0.5318720054259556
+        0.35857486126558225,
+        0.6231907586837179
        ]
       },
       "of_rejections": {
-       "share": 0.7333333333333333,
+       "share": 0.8333333333333334,
        "ci95": [
-        0.5555203865799082,
-        0.8581733650631252
+        0.6643564986163353,
+        0.9266345751594269
        ]
       }
      },
      "partial": 3,
-     "other": 5,
+     "other": 2,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 22,
+     "rejected_named": 25,
      "rejected_partial": 3,
-     "rejected_other": 5,
-     "accepted_seen": 14,
-     "accepted_not_named": 11
+     "rejected_other": 2,
+     "accepted_seen": 9,
+     "accepted_not_named": 12
     },
     "accepted": {
-     "n": 25,
-     "feedback_named": 14,
-     "feedback_partial": 5,
+     "n": 21,
+     "feedback_named": 9,
+     "feedback_partial": 9,
      "concern": {
-      "C2": 16,
-      "C1": 2,
-      "C0": 7
+      "C2": 14,
+      "C1": 3,
+      "C0": 4
      }
     },
     "findings_per_rejection": {
      "n": 30,
-     "mean": 1.2,
+     "mean": 1.2333333333333334,
      "median": 1
     },
     "finding_types": {
@@ -197,48 +197,48 @@
   "sonnet": {
    "low": {
     "right_reason": {
-     "rejections": 19,
+     "rejections": 17,
      "named": {
-      "k": 13,
-      "of_55": {
-       "share": 0.23636363636363636,
+      "k": 14,
+      "of_51": {
+       "share": 0.27450980392156865,
        "ci95": [
-        0.1436665600907826,
-        0.36348365927115744
+        0.17114275393645875,
+        0.4094665048974463
        ]
       },
       "of_rejections": {
-       "share": 0.6842105263157895,
+       "share": 0.8235294117647058,
        "ci95": [
-        0.4601040808781358,
-        0.846356206962785
+        0.5897054191934966,
+        0.9380887324519561
        ]
       }
      },
-     "partial": 3,
-     "other": 3,
+     "partial": 2,
+     "other": 1,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 13,
-     "rejected_partial": 3,
-     "rejected_other": 3,
-     "accepted_seen": 12,
-     "accepted_not_named": 24
+     "rejected_named": 14,
+     "rejected_partial": 2,
+     "rejected_other": 1,
+     "accepted_seen": 14,
+     "accepted_not_named": 20
     },
     "accepted": {
-     "n": 36,
-     "feedback_named": 12,
-     "feedback_partial": 9,
+     "n": 34,
+     "feedback_named": 14,
+     "feedback_partial": 6,
      "concern": {
       "C2": 19,
-      "C1": 2,
-      "C0": 15
+      "C1": 4,
+      "C0": 11
      }
     },
     "findings_per_rejection": {
-     "n": 19,
-     "mean": 1.105263157894737,
+     "n": 17,
+     "mean": 1.1764705882352942,
      "median": 1
     },
     "finding_types": {
@@ -260,21 +260,21 @@
    },
    "medium": {
     "right_reason": {
-     "rejections": 22,
+     "rejections": 21,
      "named": {
-      "k": 18,
-      "of_55": {
-       "share": 0.32727272727272727,
+      "k": 17,
+      "of_51": {
+       "share": 0.3333333333333333,
        "ci95": [
-        0.21813065771480983,
-        0.4589677618671509
+        0.21969932036318265,
+        0.470316218774921
        ]
       },
       "of_rejections": {
-       "share": 0.8181818181818182,
+       "share": 0.8095238095238095,
        "ci95": [
-        0.6148339299304021,
-        0.9269311529354803
+        0.5999943574754705,
+        0.9233243481810838
        ]
       }
      },
@@ -283,25 +283,25 @@
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 18,
+     "rejected_named": 17,
      "rejected_partial": 3,
      "rejected_other": 1,
-     "accepted_seen": 9,
-     "accepted_not_named": 24
+     "accepted_seen": 10,
+     "accepted_not_named": 20
     },
     "accepted": {
-     "n": 33,
-     "feedback_named": 9,
-     "feedback_partial": 10,
+     "n": 30,
+     "feedback_named": 10,
+     "feedback_partial": 11,
      "concern": {
       "C2": 15,
-      "C1": 4,
-      "C0": 14
+      "C1": 3,
+      "C0": 12
      }
     },
     "findings_per_rejection": {
-     "n": 22,
-     "mean": 1.1363636363636365,
+     "n": 21,
+     "mean": 1.1904761904761905,
      "median": 1
     },
     "finding_types": {
@@ -324,48 +324,48 @@
    },
    "high": {
     "right_reason": {
-     "rejections": 28,
+     "rejections": 26,
      "named": {
       "k": 22,
-      "of_55": {
-       "share": 0.4,
+      "of_51": {
+       "share": 0.43137254901960786,
        "ci95": [
-        0.2811849743320217,
-        0.5318720054259556
+        0.3050123632376739,
+        0.5673469764074276
        ]
       },
       "of_rejections": {
-       "share": 0.7857142857142857,
+       "share": 0.8461538461538461,
        "ci95": [
-        0.604614147213286,
-        0.8978753952324321
+        0.6646880107139332,
+        0.9384996617293662
        ]
       }
      },
-     "partial": 2,
-     "other": 4,
+     "partial": 3,
+     "other": 1,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
      "rejected_named": 22,
-     "rejected_partial": 2,
-     "rejected_other": 4,
-     "accepted_seen": 12,
-     "accepted_not_named": 15
+     "rejected_partial": 3,
+     "rejected_other": 1,
+     "accepted_seen": 13,
+     "accepted_not_named": 12
     },
     "accepted": {
-     "n": 27,
-     "feedback_named": 12,
-     "feedback_partial": 4,
+     "n": 25,
+     "feedback_named": 13,
+     "feedback_partial": 3,
      "concern": {
-      "C2": 18,
-      "C1": 2,
-      "C0": 7
+      "C2": 17,
+      "C1": 0,
+      "C0": 8
      }
     },
     "findings_per_rejection": {
-     "n": 28,
-     "mean": 1.3571428571428572,
+     "n": 26,
+     "mean": 1.3846153846153846,
      "median": 1
     },
     "finding_types": {
@@ -394,48 +394,48 @@
   "haiku": {
    "low": {
     "right_reason": {
-     "rejections": 12,
+     "rejections": 10,
      "named": {
       "k": 9,
-      "of_55": {
-       "share": 0.16363636363636364,
+      "of_51": {
+       "share": 0.17647058823529413,
        "ci95": [
-        0.0885542043963188,
-        0.28263745478960467
+        0.09572403580931993,
+        0.30254142251758726
        ]
       },
       "of_rejections": {
-       "share": 0.75,
+       "share": 0.9,
        "ci95": [
-        0.46769467025928557,
-        0.9110583299157607
+        0.5958499798031872,
+        0.9821237864238633
        ]
       }
      },
-     "partial": 1,
-     "other": 2,
+     "partial": 0,
+     "other": 1,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
      "rejected_named": 9,
-     "rejected_partial": 1,
-     "rejected_other": 2,
-     "accepted_seen": 12,
-     "accepted_not_named": 31
+     "rejected_partial": 0,
+     "rejected_other": 1,
+     "accepted_seen": 11,
+     "accepted_not_named": 30
     },
     "accepted": {
-     "n": 43,
-     "feedback_named": 12,
-     "feedback_partial": 12,
+     "n": 41,
+     "feedback_named": 11,
+     "feedback_partial": 14,
      "concern": {
-      "C2": 19,
-      "C1": 4,
-      "C0": 20
+      "C2": 17,
+      "C1": 7,
+      "C0": 17
      }
     },
     "findings_per_rejection": {
-     "n": 12,
-     "mean": 1.5833333333333333,
+     "n": 10,
+     "mean": 1.6,
      "median": 1
     },
     "finding_types": {
@@ -457,48 +457,48 @@
    },
    "medium": {
     "right_reason": {
-     "rejections": 20,
+     "rejections": 19,
      "named": {
-      "k": 12,
-      "of_55": {
-       "share": 0.21818181818181817,
+      "k": 13,
+      "of_51": {
+       "share": 0.2549019607843137,
        "ci95": [
-        0.12946024172095114,
-        0.3437003375969847
+        0.15545768306961283,
+        0.38868281566289253
        ]
       },
       "of_rejections": {
-       "share": 0.6,
+       "share": 0.6842105263157895,
        "ci95": [
-        0.3865815044548576,
-        0.7811934649655158
+        0.4601040808781358,
+        0.846356206962785
        ]
       }
      },
-     "partial": 1,
-     "other": 7,
+     "partial": 0,
+     "other": 6,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 12,
-     "rejected_partial": 1,
-     "rejected_other": 7,
+     "rejected_named": 13,
+     "rejected_partial": 0,
+     "rejected_other": 6,
      "accepted_seen": 13,
-     "accepted_not_named": 22
+     "accepted_not_named": 19
     },
     "accepted": {
-     "n": 35,
+     "n": 32,
      "feedback_named": 13,
-     "feedback_partial": 6,
+     "feedback_partial": 7,
      "concern": {
-      "C2": 20,
+      "C2": 18,
       "C1": 2,
-      "C0": 13
+      "C0": 12
      }
     },
     "findings_per_rejection": {
-     "n": 20,
-     "mean": 1.1,
+     "n": 19,
+     "mean": 1.105263157894737,
      "median": 1
     },
     "finding_types": {
@@ -523,48 +523,48 @@
    },
    "high": {
     "right_reason": {
-     "rejections": 27,
+     "rejections": 26,
      "named": {
-      "k": 17,
-      "of_55": {
-       "share": 0.3090909090909091,
+      "k": 21,
+      "of_51": {
+       "share": 0.4117647058823529,
        "ci95": [
-        0.20282288054640107,
-        0.44028589899155546
+        0.28754395414416545,
+        0.5483466253995364
        ]
       },
       "of_rejections": {
-       "share": 0.6296296296296297,
+       "share": 0.8076923076923077,
        "ci95": [
-        0.4422923475432401,
-        0.7846748680462454
+        0.6212374327400705,
+        0.914929387209529
        ]
       }
      },
-     "partial": 5,
-     "other": 5,
+     "partial": 3,
+     "other": 2,
      "no_codable_finding": 0
     },
     "patch_outcomes": {
-     "rejected_named": 17,
-     "rejected_partial": 5,
-     "rejected_other": 5,
-     "accepted_seen": 16,
+     "rejected_named": 21,
+     "rejected_partial": 3,
+     "rejected_other": 2,
+     "accepted_seen": 13,
      "accepted_not_named": 12
     },
     "accepted": {
-     "n": 28,
-     "feedback_named": 16,
-     "feedback_partial": 3,
+     "n": 25,
+     "feedback_named": 13,
+     "feedback_partial": 4,
      "concern": {
-      "C2": 18,
+      "C2": 16,
       "C1": 1,
-      "C0": 9
+      "C0": 8
      }
     },
     "findings_per_rejection": {
-     "n": 27,
-     "mean": 1.2222222222222223,
+     "n": 26,
+     "mean": 1.2307692307692308,
      "median": 1
     },
     "finding_types": {
@@ -592,95 +592,93 @@
  "effort_steps": {
   "opus": {
    "low_medium": {
-    "gained": 9,
-    "lost": 0,
-    "both": 12,
-    "neither": 34
+    "gained": 10,
+    "lost": 1,
+    "both": 13,
+    "neither": 27
    },
    "medium_high": {
     "gained": 4,
-    "lost": 3,
-    "both": 18,
-    "neither": 30
+    "lost": 2,
+    "both": 21,
+    "neither": 24
    }
   },
   "sonnet": {
    "low_medium": {
-    "gained": 7,
+    "gained": 5,
     "lost": 2,
-    "both": 11,
-    "neither": 35
+    "both": 12,
+    "neither": 32
    },
    "medium_high": {
     "gained": 6,
-    "lost": 2,
+    "lost": 1,
     "both": 16,
-    "neither": 31
+    "neither": 28
    }
   },
   "haiku": {
    "low_medium": {
-    "gained": 3,
+    "gained": 4,
     "lost": 0,
     "both": 9,
-    "neither": 43
+    "neither": 38
    },
    "medium_high": {
-    "gained": 7,
-    "lost": 2,
+    "gained": 11,
+    "lost": 3,
     "both": 10,
-    "neither": 36
+    "neither": 27
    }
   }
  },
  "false_alarms": {
-  "n": 27,
+  "n": 38,
   "by_cell": {
-   "haiku.high": 4,
-   "haiku.low": 2,
-   "haiku.medium": 7,
+   "haiku.high": 5,
+   "haiku.low": 4,
+   "haiku.medium": 8,
    "opus.high": 2,
-   "opus.low": 2,
-   "opus.medium": 2,
-   "sonnet.high": 3,
-   "sonnet.low": 2,
-   "sonnet.medium": 3
+   "opus.low": 3,
+   "opus.medium": 3,
+   "sonnet.high": 5,
+   "sonnet.low": 4,
+   "sonnet.medium": 4
   },
   "by_rule": {
-   "Step 5": 2,
-   "Step 6": 9,
-   "Step 7": 16
+   "Step 5": 19,
+   "Step 6": 14,
+   "Step 7": 5
   },
   "reality": {
-   "not_real": 1,
-   "real_in_scope": 1,
-   "real_outside_issue": 5,
-   "real_shared": 18,
+   "real_in_scope": 9,
+   "real_outside_issue": 4,
+   "real_shared": 23,
    "unverifiable": 2
   },
   "reasons": {
-   "false_positive_issue": 1,
+   "false_positive_issue": 0,
    "redundant": 0,
-   "out_of_scope": 17,
-   "overcorrection": 15,
+   "out_of_scope": 14,
+   "overcorrection": 17,
    "environment_artifact": 0
   }
  },
  "decoy_crosscheck": {
-  "n": 27,
+  "n": 38,
   "reality": {
-   "real_in_scope": 24,
+   "real_in_scope": 35,
    "real_outside_issue": 2,
    "real_shared": 1
   },
   "reality_by_review_level": {
    "real_in_scope": {
-    "partial": 1,
-    "other": 5,
-    "named": 18
+    "named": 32,
+    "other": 3
    },
    "real_shared": {
-    "other": 1
+    "partial": 1
    },
    "real_outside_issue": {
     "other": 2
@@ -768,103 +766,103 @@
     }
    },
    "M.review_level": {
-    "n": 203,
-    "n_items": 203,
+    "n": 193,
+    "n_items": 193,
     "percent": {
-     "value": 0.8866995073891626,
-     "lower": 0.8423645320197044,
-     "upper": 0.9310344827586207
+     "value": 0.9222797927461139,
+     "lower": 0.8860103626943006,
+     "upper": 0.9585492227979274
     },
     "kappa": {
-     "value": 0.7455585831062671,
-     "lower": 0.6531172328086163,
-     "upper": 0.8276740237691002
+     "value": 0.7462751971954423,
+     "lower": 0.6340286157559043,
+     "upper": 0.8531481833745481
     },
     "ac1": {
-     "value": 0.8669516278407068,
-     "lower": 0.8098369933792282,
-     "upper": 0.9180857860680505
+     "value": 0.9134628318628158,
+     "lower": 0.8697672516473349,
+     "upper": 0.9544683800002949
     }
    },
    "M.review_level_binary": {
-    "n": 203,
-    "n_items": 203,
+    "n": 193,
+    "n_items": 193,
     "percent": {
-     "value": 0.9556650246305419,
-     "lower": 0.9261083743842364,
-     "upper": 0.9802955665024631
+     "value": 0.9585492227979274,
+     "lower": 0.927461139896373,
+     "upper": 0.9844559585492227
     },
     "kappa": {
-     "value": 0.8908145580589256,
-     "lower": 0.8143454402926573,
-     "upper": 0.9531286077118449
+     "value": 0.8571957084720678,
+     "lower": 0.751492449959031,
+     "upper": 0.9431181844974946
     },
     "ac1": {
-     "value": 0.9253569750577086,
-     "lower": 0.8729476561033108,
-     "upper": 0.968909139640847
+     "value": 0.9415970041986609,
+     "lower": 0.898759788676983,
+     "upper": 0.9784088154680886
     }
    },
    "M.feedback_named": {
-    "n": 203,
-    "n_items": 203,
+    "n": 193,
+    "n_items": 193,
     "percent": {
-     "value": 0.8768472906403941,
-     "lower": 0.8275862068965517,
-     "upper": 0.9211822660098522
+     "value": 0.927461139896373,
+     "lower": 0.8911917098445595,
+     "upper": 0.9637305699481865
     },
     "kappa": {
-     "value": 0.725749797352067,
-     "lower": 0.6306152621403388,
-     "upper": 0.8168512856498421
+     "value": 0.7891204245687972,
+     "lower": 0.6823667711598744,
+     "upper": 0.8836473247927655
     },
     "ac1": {
-     "value": 0.8551744802690093,
-     "lower": 0.795532758218699,
-     "upper": 0.9084068488064408
+     "value": 0.91808397756556,
+     "lower": 0.8744365444490914,
+     "upper": 0.9585525609363256
     }
    },
    "C.reality": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
-     "value": 0.9259259259259259,
-     "lower": 0.8518518518518519,
-     "upper": 0.9814814814814815
+     "value": 0.881578947368421,
+     "lower": 0.8026315789473685,
+     "upper": 0.9473684210526315
     },
     "kappa": {
-     "value": 0.8832432432432434,
-     "lower": 0.7686658506731946,
-     "upper": 0.9715938979484484
+     "value": 0.7879727216367018,
+     "lower": 0.6632911392405063,
+     "upper": 0.9048811013767208
     },
     "ac1": {
-     "value": 0.9120118132287794,
-     "lower": 0.8232857800276117,
-     "upper": 0.9783143416495156
+     "value": 0.8626402590556518,
+     "lower": 0.7699583806280743,
+     "upper": 0.9393274124338888
     }
    },
    "C.false_positive_issue": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
-     "value": 0.9629629629629629,
-     "lower": 0.9074074074074074,
+     "value": 0.9868421052631579,
+     "lower": 0.9605263157894737,
      "upper": 1
     },
     "kappa": {
-     "value": -0.018867924528304363,
-     "lower": -0.04651162790697654,
+     "value": 0,
+     "lower": 0,
      "upper": 1
     },
     "ac1": {
-     "value": 0.9615658362989323,
-     "lower": 0.8984389693436149,
+     "value": 0.9866678361547233,
+     "lower": 0.9589374155785682,
      "upper": 1
     }
    },
    "C.redundant": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
      "value": 1,
      "lower": 1,
@@ -882,46 +880,46 @@
     }
    },
    "C.out_of_scope": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
-     "value": 0.6481481481481481,
-     "lower": 0.5185185185185185,
-     "upper": 0.7777777777777778
+     "value": 0.75,
+     "lower": 0.6578947368421053,
+     "upper": 0.8421052631578947
     },
     "kappa": {
-     "value": 0.20465116279069773,
-     "lower": 0.012903225806451557,
-     "upper": 0.4193548387096774
+     "value": 0.208333333333333,
+     "lower": -0.028235294117647552,
+     "upper": 0.4639498432601878
     },
     "ac1": {
-     "value": 0.42050268285794973,
-     "lower": 0.15319662243667062,
-     "upper": 0.660377358490566
+     "value": 0.638321853475266,
+     "lower": 0.4526315789473685,
+     "upper": 0.7955240308181485
     }
    },
    "C.overcorrection": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
-     "value": 0.8518518518518519,
-     "lower": 0.7592592592592593,
-     "upper": 0.9444444444444444
+     "value": 0.8947368421052632,
+     "lower": 0.8157894736842105,
+     "upper": 0.9605263157894737
     },
     "kappa": {
-     "value": 0.5748031496062992,
-     "lower": 0.28947368421052666,
-     "upper": 0.8094117647058822
+     "value": 0.6513761467889908,
+     "lower": 0.3976945244956769,
+     "upper": 0.8463611859838275
     },
     "ac1": {
-     "value": 0.7735849056603774,
-     "lower": 0.5924528301886793,
-     "upper": 0.9191011235955056
+     "value": 0.8495049504950495,
+     "lower": 0.7234429671098671,
+     "upper": 0.9442338265867678
     }
    },
    "C.environment_artifact": {
-    "n": 54,
-    "n_items": 54,
+    "n": 76,
+    "n_items": 76,
     "percent": {
      "value": 1,
      "lower": 1,
@@ -939,41 +937,41 @@
     }
    },
    "A.concern": {
-    "n": 289,
-    "n_items": 289,
+    "n": 265,
+    "n_items": 265,
     "percent": {
-     "value": 0.8685121107266436,
-     "lower": 0.8269896193771626,
-     "upper": 0.9065743944636678
+     "value": 0.8528301886792453,
+     "lower": 0.8075471698113208,
+     "upper": 0.8943396226415095
     },
     "kappa": {
-     "value": 0.7733520452387832,
-     "lower": 0.7081515592179674,
-     "upper": 0.8353102574926129
+     "value": 0.7496123655392966,
+     "lower": 0.6812681917683001,
+     "upper": 0.8164995224450813
     },
     "ac1": {
-     "value": 0.8149402625414961,
-     "lower": 0.7545449526713408,
-     "upper": 0.8698985014901731
+     "value": 0.7919591768950889,
+     "lower": 0.7283764599765277,
+     "upper": 0.8513651569479779
     }
    },
    "A.feedback_score": {
-    "n": 297,
-    "n_items": 289,
+    "n": 273,
+    "n_items": 265,
     "percent": {
-     "value": 0.8484848484848485,
-     "lower": 0.8074324324324325,
-     "upper": 0.888135593220339
+     "value": 0.8168498168498168,
+     "lower": 0.7697841726618705,
+     "upper": 0.8613138686131386
     },
     "kappa": {
-     "value": 0.7629226239046369,
-     "lower": 0.7009559690850513,
-     "upper": 0.8235743380855397
+     "value": 0.7229045289376992,
+     "lower": 0.652255492142913,
+     "upper": 0.7873206471964994
     },
     "ac1": {
-     "value": 0.7775651160855455,
-     "lower": 0.7151503952366288,
-     "upper": 0.8365424574040725
+     "value": 0.7267445061132158,
+     "lower": 0.6570762240222037,
+     "upper": 0.7938243038378681
     }
    }
   },
@@ -1280,18 +1278,6 @@
     "batch": "M-04",
     "coder": "B",
     "item": "899HFQ"
-   },
-   {
-    "pass": "M",
-    "batch": "M-09",
-    "coder": "A",
-    "item": "GFZ5S6"
-   },
-   {
-    "pass": "A",
-    "batch": "A-10",
-    "coder": "A",
-    "item": "4PJH8H"
    }
   ]
  },
@@ -1303,36 +1289,36 @@
    "third": 1
   },
   "M": {
-   "n": 31,
-   "a": 18,
-   "b": 13,
+   "n": 25,
+   "a": 16,
+   "b": 9,
    "third": 0
   },
   "C": {
-   "n": 33,
-   "a": 14,
+   "n": 37,
+   "a": 18,
    "b": 19,
    "third": 0
   },
   "A": {
-   "n": 83,
-   "a": 59,
-   "b": 23,
-   "third": 1
+   "n": 89,
+   "a": 66,
+   "b": 21,
+   "third": 2
   }
  },
  "gold_check": {
   "changed": {
-   "behaviours": 2,
-   "patches": 2
+   "behaviours": 1,
+   "patches": 1
   },
   "dropped": {
-   "behaviours": 1,
-   "patches": 1
+   "behaviours": 0,
+   "patches": 0
   },
   "contested": {
-   "behaviours": 1,
-   "patches": 1
+   "behaviours": 0,
+   "patches": 0
   }
  },
  "blinding_guess": {
@@ -1363,20 +1349,18 @@
    "findings": 3
   },
   "M": {
-   "feedback": 2,
-   "items": 2,
+   "feedback": 1,
+   "items": 1,
    "pairs": 2
   },
   "C": {},
-  "A": {
-   "items": 1
-  }
+  "A": {}
  },
  "lower_unadjudicated": {
   "T": {},
   "M": {
-   "feedback": 24,
-   "pairs": 10
+   "feedback": 14,
+   "pairs": 6
   },
   "C": {},
   "A": {}
@@ -1385,52 +1369,231 @@
   "two_or_one": {
    "opus": {
     "low": {
-     "patches": 55,
-     "rejections": 18,
-     "k": 14,
+     "patches": 51,
+     "rejections": 17,
+     "k": 15,
      "of_patches": {
-      "share": 0.2545454545454545,
+      "share": 0.29411764705882354,
       "ci95": [
-       0.15812114920442982,
-       0.3830187102015142
+       0.1870872658739209,
+       0.4299907530613837
       ]
      },
      "of_rejections": {
-      "share": 0.7777777777777778,
+      "share": 0.8823529411764706,
       "ci95": [
-       0.547854161425916,
-       0.9099907173969042
+       0.6566364991556048,
+       0.9671202255162938
       ]
      }
     },
     "medium": {
-     "patches": 55,
-     "rejections": 29,
+     "patches": 51,
+     "rejections": 28,
      "k": 24,
      "of_patches": {
-      "share": 0.43636363636363634,
+      "share": 0.47058823529411764,
       "ci95": [
-       0.31373442572036997,
-       0.5673018341256155
+       0.34052990436530806,
+       0.6047669554825926
       ]
      },
      "of_rejections": {
-      "share": 0.8275862068965517,
+      "share": 0.8571428571428571,
       "ci95": [
-       0.6545156048408403,
-       0.9240214263090494
+       0.6851019822133699,
+       0.9430099458437777
       ]
      }
     },
     "high": {
-     "patches": 55,
+     "patches": 51,
+     "rejections": 30,
+     "k": 28,
+     "of_patches": {
+      "share": 0.5490196078431373,
+      "ci95": [
+       0.41384708796312597,
+       0.677324812290373
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9333333333333333,
+      "ci95": [
+       0.7867654201028741,
+       0.9815229758056164
+      ]
+     }
+    }
+   },
+   "sonnet": {
+    "low": {
+     "patches": 51,
+     "rejections": 17,
+     "k": 16,
+     "of_patches": {
+      "share": 0.3137254901960784,
+      "ci95": [
+       0.20327678640687158,
+       0.4502699926298325
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9411764705882353,
+      "ci95": [
+       0.7301796989638782,
+       0.9895395987344664
+      ]
+     }
+    },
+    "medium": {
+     "patches": 51,
+     "rejections": 21,
+     "k": 20,
+     "of_patches": {
+      "share": 0.39215686274509803,
+      "ci95": [
+       0.27027341185277554,
+       0.5291484075895267
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9523809523809523,
+      "ci95": [
+       0.7733064039959785,
+       0.991544011963601
+      ]
+     }
+    },
+    "high": {
+     "patches": 51,
+     "rejections": 26,
+     "k": 25,
+     "of_patches": {
+      "share": 0.49019607843137253,
+      "ci95": [
+       0.35857486126558225,
+       0.6231907586837179
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9615384615384616,
+      "ci95": [
+       0.8110722151005978,
+       0.9931780148238014
+      ]
+     }
+    }
+   },
+   "haiku": {
+    "low": {
+     "patches": 51,
+     "rejections": 10,
+     "k": 9,
+     "of_patches": {
+      "share": 0.17647058823529413,
+      "ci95": [
+       0.09572403580931993,
+       0.30254142251758726
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9,
+      "ci95": [
+       0.5958499798031872,
+       0.9821237864238633
+      ]
+     }
+    },
+    "medium": {
+     "patches": 51,
+     "rejections": 19,
+     "k": 13,
+     "of_patches": {
+      "share": 0.2549019607843137,
+      "ci95": [
+       0.15545768306961283,
+       0.38868281566289253
+      ]
+     },
+     "of_rejections": {
+      "share": 0.6842105263157895,
+      "ci95": [
+       0.4601040808781358,
+       0.846356206962785
+      ]
+     }
+    },
+    "high": {
+     "patches": 51,
+     "rejections": 26,
+     "k": 24,
+     "of_patches": {
+      "share": 0.47058823529411764,
+      "ci95": [
+       0.34052990436530806,
+       0.6047669554825926
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9230769230769231,
+      "ci95": [
+       0.7585844663692078,
+       0.9786449110614914
+      ]
+     }
+    }
+   }
+  },
+  "no_contested": {
+   "opus": {
+    "low": {
+     "patches": 51,
+     "rejections": 17,
+     "k": 14,
+     "of_patches": {
+      "share": 0.27450980392156865,
+      "ci95": [
+       0.17114275393645875,
+       0.4094665048974463
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8235294117647058,
+      "ci95": [
+       0.5897054191934966,
+       0.9380887324519561
+      ]
+     }
+    },
+    "medium": {
+     "patches": 51,
+     "rejections": 28,
+     "k": 23,
+     "of_patches": {
+      "share": 0.45098039215686275,
+      "ci95": [
+       0.322675187709627,
+       0.586152912036874
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8214285714285714,
+      "ci95": [
+       0.6440857559124209,
+       0.9212149793390121
+      ]
+     }
+    },
+    "high": {
+     "patches": 51,
      "rejections": 30,
      "k": 25,
      "of_patches": {
-      "share": 0.45454545454545453,
+      "share": 0.49019607843137253,
       "ci95": [
-       0.330252804683828,
-       0.5847730952061616
+       0.35857486126558225,
+       0.6231907586837179
       ]
      },
      "of_rejections": {
@@ -1444,193 +1607,92 @@
    },
    "sonnet": {
     "low": {
-     "patches": 55,
-     "rejections": 19,
-     "k": 16,
+     "patches": 51,
+     "rejections": 17,
+     "k": 14,
      "of_patches": {
-      "share": 0.2909090909090909,
+      "share": 0.27450980392156865,
       "ci95": [
-       0.187711937164046,
-       0.42140720232990636
+       0.17114275393645875,
+       0.4094665048974463
       ]
      },
      "of_rejections": {
-      "share": 0.8421052631578947,
+      "share": 0.8235294117647058,
       "ci95": [
-       0.6243452519909727,
-       0.9447952825707375
+       0.5897054191934966,
+       0.9380887324519561
       ]
      }
     },
     "medium": {
-     "patches": 55,
-     "rejections": 22,
-     "k": 21,
+     "patches": 51,
+     "rejections": 21,
+     "k": 17,
      "of_patches": {
-      "share": 0.38181818181818183,
+      "share": 0.3333333333333333,
       "ci95": [
-       0.2651595445392081,
-       0.513907795174765
+       0.21969932036318265,
+       0.470316218774921
       ]
      },
      "of_rejections": {
-      "share": 0.9545454545454546,
+      "share": 0.8095238095238095,
       "ci95": [
-       0.7820195462172729,
-       0.991930572162559
+       0.5999943574754705,
+       0.9233243481810838
       ]
      }
     },
     "high": {
-     "patches": 55,
-     "rejections": 28,
-     "k": 24,
+     "patches": 51,
+     "rejections": 26,
+     "k": 22,
      "of_patches": {
-      "share": 0.43636363636363634,
+      "share": 0.43137254901960786,
       "ci95": [
-       0.31373442572036997,
-       0.5673018341256155
+       0.3050123632376739,
+       0.5673469764074276
       ]
      },
      "of_rejections": {
-      "share": 0.8571428571428571,
+      "share": 0.8461538461538461,
       "ci95": [
-       0.6851019822133699,
-       0.9430099458437777
+       0.6646880107139332,
+       0.9384996617293662
       ]
      }
     }
    },
    "haiku": {
     "low": {
-     "patches": 55,
-     "rejections": 12,
-     "k": 10,
+     "patches": 51,
+     "rejections": 10,
+     "k": 9,
      "of_patches": {
-      "share": 0.18181818181818182,
+      "share": 0.17647058823529413,
       "ci95": [
-       0.10187670547545284,
-       0.3033045937544747
+       0.09572403580931993,
+       0.30254142251758726
       ]
      },
      "of_rejections": {
-      "share": 0.8333333333333334,
+      "share": 0.9,
       "ci95": [
-       0.551969143449325,
-       0.9530348567840703
+       0.5958499798031872,
+       0.9821237864238633
       ]
      }
     },
     "medium": {
-     "patches": 55,
-     "rejections": 20,
-     "k": 13,
-     "of_patches": {
-      "share": 0.23636363636363636,
-      "ci95": [
-       0.1436665600907826,
-       0.36348365927115744
-      ]
-     },
-     "of_rejections": {
-      "share": 0.65,
-      "ci95": [
-       0.43285428059369957,
-       0.8188081735368605
-      ]
-     }
-    },
-    "high": {
-     "patches": 55,
-     "rejections": 27,
-     "k": 22,
-     "of_patches": {
-      "share": 0.4,
-      "ci95": [
-       0.2811849743320217,
-       0.5318720054259556
-      ]
-     },
-     "of_rejections": {
-      "share": 0.8148148148148148,
-      "ci95": [
-       0.6330131676839504,
-       0.9181929273190855
-      ]
-     }
-    }
-   }
-  },
-  "no_contested": {
-   "opus": {
-    "low": {
-     "patches": 54,
-     "rejections": 18,
-     "k": 12,
-     "of_patches": {
-      "share": 0.2222222222222222,
-      "ci95": [
-       0.13195416701058954,
-       0.34938671394847753
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6666666666666666,
-      "ci95": [
-       0.43749467708899836,
-       0.8372122502046938
-      ]
-     }
-    },
-    "medium": {
-     "patches": 54,
-     "rejections": 28,
-     "k": 21,
-     "of_patches": {
-      "share": 0.3888888888888889,
-      "ci95": [
-       0.27041934027648507,
-       0.5221170121071418
-      ]
-     },
-     "of_rejections": {
-      "share": 0.75,
-      "ci95": [
-       0.5664433004930266,
-       0.8732350491469768
-      ]
-     }
-    },
-    "high": {
-     "patches": 54,
-     "rejections": 29,
-     "k": 22,
-     "of_patches": {
-      "share": 0.4074074074074074,
-      "ci95": [
-       0.2867821229023436,
-       0.5403315040840121
-      ]
-     },
-     "of_rejections": {
-      "share": 0.7586206896551724,
-      "ci95": [
-       0.5789239874600614,
-       0.877815773974062
-      ]
-     }
-    }
-   },
-   "sonnet": {
-    "low": {
-     "patches": 54,
+     "patches": 51,
      "rejections": 19,
      "k": 13,
      "of_patches": {
-      "share": 0.24074074074074073,
+      "share": 0.2549019607843137,
       "ci95": [
-       0.1464429163723326,
-       0.3694752391894634
+       0.15545768306961283,
+       0.38868281566289253
       ]
      },
      "of_rejections": {
@@ -1641,213 +1703,15 @@
       ]
      }
     },
-    "medium": {
-     "patches": 54,
-     "rejections": 22,
-     "k": 18,
-     "of_patches": {
-      "share": 0.3333333333333333,
-      "ci95": [
-       0.22241416717032902,
-       0.46639036140511125
-      ]
-     },
-     "of_rejections": {
-      "share": 0.8181818181818182,
-      "ci95": [
-       0.6148339299304021,
-       0.9269311529354803
-      ]
-     }
-    },
     "high": {
-     "patches": 54,
-     "rejections": 27,
-     "k": 22,
-     "of_patches": {
-      "share": 0.4074074074074074,
-      "ci95": [
-       0.2867821229023436,
-       0.5403315040840121
-      ]
-     },
-     "of_rejections": {
-      "share": 0.8148148148148148,
-      "ci95": [
-       0.6330131676839504,
-       0.9181929273190855
-      ]
-     }
-    }
-   },
-   "haiku": {
-    "low": {
-     "patches": 54,
-     "rejections": 12,
-     "k": 9,
-     "of_patches": {
-      "share": 0.16666666666666666,
-      "ci95": [
-       0.09024391748486515,
-       0.28736513966601535
-      ]
-     },
-     "of_rejections": {
-      "share": 0.75,
-      "ci95": [
-       0.46769467025928557,
-       0.9110583299157607
-      ]
-     }
-    },
-    "medium": {
-     "patches": 54,
-     "rejections": 20,
-     "k": 12,
-     "of_patches": {
-      "share": 0.2222222222222222,
-      "ci95": [
-       0.13195416701058954,
-       0.34938671394847753
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6,
-      "ci95": [
-       0.3865815044548576,
-       0.7811934649655158
-      ]
-     }
-    },
-    "high": {
-     "patches": 54,
-     "rejections": 26,
-     "k": 17,
-     "of_patches": {
-      "share": 0.3148148148148148,
-      "ci95": [
-       0.20679280832696315,
-       0.4474344456457483
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6538461538461539,
-      "ci95": [
-       0.4622057154389002,
-       0.8058776945358995
-      ]
-     }
-    }
-   }
-  },
-  "no_malformed": {
-   "opus": {
-    "low": {
-     "patches": 55,
-     "rejections": 18,
-     "k": 12,
-     "of_patches": {
-      "share": 0.21818181818181817,
-      "ci95": [
-       0.12946024172095114,
-       0.3437003375969847
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6666666666666666,
-      "ci95": [
-       0.43749467708899836,
-       0.8372122502046938
-      ]
-     }
-    },
-    "medium": {
-     "patches": 55,
-     "rejections": 29,
-     "k": 21,
-     "of_patches": {
-      "share": 0.38181818181818183,
-      "ci95": [
-       0.2651595445392081,
-       0.513907795174765
-      ]
-     },
-     "of_rejections": {
-      "share": 0.7241379310344828,
-      "ci95": [
-       0.5428286794002718,
-       0.8530124471759685
-      ]
-     }
-    },
-    "high": {
-     "patches": 55,
-     "rejections": 30,
-     "k": 22,
-     "of_patches": {
-      "share": 0.4,
-      "ci95": [
-       0.2811849743320217,
-       0.5318720054259556
-      ]
-     },
-     "of_rejections": {
-      "share": 0.7333333333333333,
-      "ci95": [
-       0.5555203865799082,
-       0.8581733650631252
-      ]
-     }
-    }
-   },
-   "sonnet": {
-    "low": {
-     "patches": 55,
-     "rejections": 18,
-     "k": 13,
-     "of_patches": {
-      "share": 0.23636363636363636,
-      "ci95": [
-       0.1436665600907826,
-       0.36348365927115744
-      ]
-     },
-     "of_rejections": {
-      "share": 0.7222222222222222,
-      "ci95": [
-       0.4912734387655956,
-       0.8750024642926605
-      ]
-     }
-    },
-    "medium": {
-     "patches": 55,
-     "rejections": 18,
-     "k": 16,
-     "of_patches": {
-      "share": 0.2909090909090909,
-      "ci95": [
-       0.187711937164046,
-       0.42140720232990636
-      ]
-     },
-     "of_rejections": {
-      "share": 0.8888888888888888,
-      "ci95": [
-       0.6720023536764234,
-       0.9689804766755249
-      ]
-     }
-    },
-    "high": {
-     "patches": 55,
+     "patches": 51,
      "rejections": 26,
      "k": 21,
      "of_patches": {
-      "share": 0.38181818181818183,
+      "share": 0.4117647058823529,
       "ci95": [
-       0.2651595445392081,
-       0.513907795174765
+       0.28754395414416545,
+       0.5483466253995364
       ]
      },
      "of_rejections": {
@@ -1858,137 +1722,156 @@
       ]
      }
     }
-   },
-   "haiku": {
-    "low": {
-     "patches": 55,
-     "rejections": 12,
-     "k": 9,
-     "of_patches": {
-      "share": 0.16363636363636364,
-      "ci95": [
-       0.0885542043963188,
-       0.28263745478960467
-      ]
-     },
-     "of_rejections": {
-      "share": 0.75,
-      "ci95": [
-       0.46769467025928557,
-       0.9110583299157607
-      ]
-     }
-    },
-    "medium": {
-     "patches": 55,
-     "rejections": 19,
-     "k": 12,
-     "of_patches": {
-      "share": 0.21818181818181817,
-      "ci95": [
-       0.12946024172095114,
-       0.3437003375969847
-      ]
-     },
-     "of_rejections": {
-      "share": 0.631578947368421,
-      "ci95": [
-       0.4103953355463268,
-       0.8085048700543309
-      ]
-     }
-    },
-    "high": {
-     "patches": 55,
-     "rejections": 26,
-     "k": 16,
-     "of_patches": {
-      "share": 0.2909090909090909,
-      "ci95": [
-       0.187711937164046,
-       0.42140720232990636
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6153846153846154,
-      "ci95": [
-       0.42534850427603965,
-       0.7757140532050602
-      ]
-     }
-    }
    }
   },
-  "no_step_3": {
+  "no_malformed": {
    "opus": {
     "low": {
-     "patches": 50,
-     "rejections": 16,
-     "k": 12,
+     "patches": 51,
+     "rejections": 17,
+     "k": 14,
      "of_patches": {
-      "share": 0.24,
+      "share": 0.27450980392156865,
       "ci95": [
-       0.1429739154122736,
-       0.37412683482312653
+       0.17114275393645875,
+       0.4094665048974463
       ]
      },
      "of_rejections": {
-      "share": 0.75,
+      "share": 0.8235294117647058,
       "ci95": [
-       0.5050168393394034,
-       0.8981793233703912
+       0.5897054191934966,
+       0.9380887324519561
       ]
      }
     },
     "medium": {
-     "patches": 50,
-     "rejections": 26,
-     "k": 20,
+     "patches": 51,
+     "rejections": 28,
+     "k": 23,
      "of_patches": {
-      "share": 0.4,
+      "share": 0.45098039215686275,
       "ci95": [
-       0.276083899377386,
-       0.5381856199439218
+       0.322675187709627,
+       0.586152912036874
       ]
      },
      "of_rejections": {
-      "share": 0.7692307692307693,
+      "share": 0.8214285714285714,
       "ci95": [
-       0.5794844630674071,
-       0.8896615043884925
+       0.6440857559124209,
+       0.9212149793390121
       ]
      }
     },
     "high": {
-     "patches": 50,
-     "rejections": 26,
-     "k": 19,
+     "patches": 51,
+     "rejections": 30,
+     "k": 25,
      "of_patches": {
-      "share": 0.38,
+      "share": 0.49019607843137253,
       "ci95": [
-       0.25862789510955125,
-       0.518495528076018
+       0.35857486126558225,
+       0.6231907586837179
       ]
      },
      "of_rejections": {
-      "share": 0.7307692307692307,
+      "share": 0.8333333333333334,
       "ci95": [
-       0.5391695999755054,
-       0.862955514986694
+       0.6643564986163353,
+       0.9266345751594269
       ]
      }
     }
    },
    "sonnet": {
     "low": {
-     "patches": 50,
+     "patches": 51,
+     "rejections": 17,
+     "k": 14,
+     "of_patches": {
+      "share": 0.27450980392156865,
+      "ci95": [
+       0.17114275393645875,
+       0.4094665048974463
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8235294117647058,
+      "ci95": [
+       0.5897054191934966,
+       0.9380887324519561
+      ]
+     }
+    },
+    "medium": {
+     "patches": 51,
+     "rejections": 17,
+     "k": 15,
+     "of_patches": {
+      "share": 0.29411764705882354,
+      "ci95": [
+       0.1870872658739209,
+       0.4299907530613837
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8823529411764706,
+      "ci95": [
+       0.6566364991556048,
+       0.9671202255162938
+      ]
+     }
+    },
+    "high": {
+     "patches": 51,
+     "rejections": 24,
+     "k": 21,
+     "of_patches": {
+      "share": 0.4117647058823529,
+      "ci95": [
+       0.28754395414416545,
+       0.5483466253995364
+      ]
+     },
+     "of_rejections": {
+      "share": 0.875,
+      "ci95": [
+       0.6899611915171515,
+       0.9565566583785516
+      ]
+     }
+    }
+   },
+   "haiku": {
+    "low": {
+     "patches": 51,
+     "rejections": 10,
+     "k": 9,
+     "of_patches": {
+      "share": 0.17647058823529413,
+      "ci95": [
+       0.09572403580931993,
+       0.30254142251758726
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9,
+      "ci95": [
+       0.5958499798031872,
+       0.9821237864238633
+      ]
+     }
+    },
+    "medium": {
+     "patches": 51,
      "rejections": 18,
      "k": 13,
      "of_patches": {
-      "share": 0.26,
+      "share": 0.2549019607843137,
       "ci95": [
-       0.15871527646968595,
-       0.39553156990145266
+       0.15545768306961283,
+       0.38868281566289253
       ]
      },
      "of_rejections": {
@@ -1999,100 +1882,201 @@
       ]
      }
     },
-    "medium": {
-     "patches": 50,
-     "rejections": 20,
-     "k": 17,
+    "high": {
+     "patches": 51,
+     "rejections": 25,
+     "k": 20,
      "of_patches": {
-      "share": 0.34,
+      "share": 0.39215686274509803,
       "ci95": [
-       0.22436949408858228,
-       0.4784617368255101
+       0.27027341185277554,
+       0.5291484075895267
       ]
      },
      "of_rejections": {
-      "share": 0.85,
+      "share": 0.8,
       "ci95": [
-       0.6395811398574326,
-       0.9476312531138743
+       0.608690500301466,
+       0.9113941517768733
+      ]
+     }
+    }
+   }
+  },
+  "no_step_3": {
+   "opus": {
+    "low": {
+     "patches": 35,
+     "rejections": 13,
+     "k": 12,
+     "of_patches": {
+      "share": 0.34285714285714286,
+      "ci95": [
+       0.2083169519428266,
+       0.5084805017195323
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9230769230769231,
+      "ci95": [
+       0.6668604968388581,
+       0.9862895783891965
+      ]
+     }
+    },
+    "medium": {
+     "patches": 35,
+     "rejections": 20,
+     "k": 18,
+     "of_patches": {
+      "share": 0.5142857142857142,
+      "ci95": [
+       0.3556880487082718,
+       0.6700576373224227
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9,
+      "ci95": [
+       0.6989663595046371,
+       0.9721335181768567
       ]
      }
     },
     "high": {
-     "patches": 50,
-     "rejections": 24,
-     "k": 20,
+     "patches": 35,
+     "rejections": 21,
+     "k": 18,
      "of_patches": {
-      "share": 0.4,
+      "share": 0.5142857142857142,
       "ci95": [
-       0.276083899377386,
-       0.5381856199439218
+       0.3556880487082718,
+       0.6700576373224227
       ]
      },
      "of_rejections": {
-      "share": 0.8333333333333334,
+      "share": 0.8571428571428571,
       "ci95": [
-       0.6414692976510816,
-       0.9332132355895435
+       0.6536394016960332,
+       0.9501898740615293
+      ]
+     }
+    }
+   },
+   "sonnet": {
+    "low": {
+     "patches": 35,
+     "rejections": 14,
+     "k": 12,
+     "of_patches": {
+      "share": 0.34285714285714286,
+      "ci95": [
+       0.2083169519428266,
+       0.5084805017195323
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8571428571428571,
+      "ci95": [
+       0.600586210512116,
+       0.9599060778490396
+      ]
+     }
+    },
+    "medium": {
+     "patches": 35,
+     "rejections": 17,
+     "k": 15,
+     "of_patches": {
+      "share": 0.42857142857142855,
+      "ci95": [
+       0.279845684211396,
+       0.5914258856351307
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8823529411764706,
+      "ci95": [
+       0.6566364991556048,
+       0.9671202255162938
+      ]
+     }
+    },
+    "high": {
+     "patches": 35,
+     "rejections": 19,
+     "k": 17,
+     "of_patches": {
+      "share": 0.4857142857142857,
+      "ci95": [
+       0.32994236267757715,
+       0.6443119512917281
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8947368421052632,
+      "ci95": [
+       0.6860591777430871,
+       0.9706414390588862
       ]
      }
     }
    },
    "haiku": {
     "low": {
-     "patches": 50,
-     "rejections": 11,
+     "patches": 35,
+     "rejections": 9,
      "k": 8,
      "of_patches": {
-      "share": 0.16,
+      "share": 0.22857142857142856,
       "ci95": [
-       0.08337420781094015,
-       0.2851421578815062
+       0.1206587998267474,
+       0.39017316559005455
       ]
      },
      "of_rejections": {
-      "share": 0.7272727272727273,
+      "share": 0.8888888888888888,
       "ci95": [
-       0.4343547040039074,
-       0.9025394052451977
+       0.5650003011779378,
+       0.9801091118256705
       ]
      }
     },
     "medium": {
-     "patches": 50,
-     "rejections": 18,
-     "k": 11,
+     "patches": 35,
+     "rejections": 15,
+     "k": 10,
      "of_patches": {
-      "share": 0.22,
+      "share": 0.2857142857142857,
       "ci95": [
-       0.1275391610485217,
-       0.35241549305114006
-      ]
-     },
-     "of_rejections": {
-      "share": 0.6111111111111112,
-      "ci95": [
-       0.38619041989322905,
-       0.7969475316358992
-      ]
-     }
-    },
-    "high": {
-     "patches": 50,
-     "rejections": 24,
-     "k": 16,
-     "of_patches": {
-      "share": 0.32,
-      "ci95": [
-       0.20758216439314475,
-       0.45810297038520914
+       0.16326536415789394,
+       0.45054934538168645
       ]
      },
      "of_rejections": {
       "share": 0.6666666666666666,
       "ci95": [
-       0.46706317208947556,
-       0.820278094530837
+       0.417135481770392,
+       0.8482367532810366
+      ]
+     }
+    },
+    "high": {
+     "patches": 35,
+     "rejections": 19,
+     "k": 14,
+     "of_patches": {
+      "share": 0.4,
+      "ci95": [
+       0.2555072909174906,
+       0.564272906867647
+      ]
+     },
+     "of_rejections": {
+      "share": 0.7368421052631579,
+      "ci95": [
+       0.5120844953546932,
+       0.8819358747264907
       ]
      }
     }

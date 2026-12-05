@@ -62,3 +62,7 @@ django__django-15930,20251015_Prometheus_v1.2.1_gpt5,not_required,checks the SQL
 django__django-12663,20250731_harness_ai,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks
 django__django-13297,20251014_Lingxi_kimi_k2,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks
 django__django-15280,20251021_SalesforceAIResearch_SAGE_bash_only,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks
+django__django-11749,20250603_Refact_Agent_claude-4-sonnet,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks (GROUND-TRUTH.md P01)
+django__django-16938,20251215_livesweagent_claude-opus-4-5,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks (GROUND-TRUTH.md P05)
+django__django-13590,20250519_trae,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks (GROUND-TRUTH.md P25)
+django__django-11265,20250901_warp,no_failing_test,Step 3: every test passes; the defect is a concrete input no test checks (GROUND-TRUTH.md P28)

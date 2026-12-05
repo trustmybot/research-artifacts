@@ -6,6 +6,7 @@ import { wilson } from "../../analysis/stats.ts";
 import { ARMS, MODELS } from "../../analysis/svg.ts";
 import { FINDINGS, patchKey } from "./packet-lib.ts";
 import type { Pass } from "./packets.ts";
+import { coverageErrors, labelErrors, mainLabels } from "./scope.ts";
 import type { GoldSummary, SettledRecord, Source } from "./settle.ts";
 
 type Obj = Record<string, unknown>;
@@ -66,10 +67,15 @@ const countSources = (records: SettledRecord[], source: Source) => Object.fromEn
   return [pass, tally(fields, (f) => f === "item" ? "items" : f.replace(/\[.*$/, ""))];
 }));
 
-export interface AnalyzeInput { settled: Settled; agreement: Obj; findingsCsv: Row[] }
+export interface AnalyzeInput { settled: Settled; agreement: Obj; findingsCsv: Row[]; labelsCsv: Row[] }
 
-export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
-  const { records, gold } = settled;
+// Every code must carry the label of labelsCsv, and every cell must code every wrong patch of labelsCsv once.
+export function analyze({ settled, agreement, findingsCsv, labelsCsv }: AnalyzeInput) {
+  const { gold } = settled;
+  const records = settled.records.filter((r) => (r as { status?: string }).status !== "dropped");
+  const labels = mainLabels(labelsCsv);
+  const strict = [...labelErrors(records, labels), ...coverageErrors(records, labels)];
+  if (strict.length) throw new Error(strict.join("\n"));
   const { patches, byCell } = wrongPatches(records);
   const reviews = findingsPerReview(findingsCsv);
   const review = (r: SettledRecord) => {
@@ -78,10 +84,12 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
     return found;
   };
   const ofPass = (pass: Pass) => records.filter((r) => r.pass === pass);
+  const codedOfPass = (pass: Pass) => records.filter((r) => r.pass === pass);
   const inCell = (rs: SettledRecord[], model: string, effort: string) => rs.filter((r) => r.model === model && r.effort === effort);
   const isNamed = (r: SettledRecord) => r.derived!.review_level === "named";
   const contested = new Set(Object.entries(gold).filter(([, g]) => g.contested.length).map(([k]) => k));
-  const step3 = new Set(records.filter((r) => r.rule === STEP_3).map(keyOf));
+  // The Step 3 sensitivity drops the wrong patches whose rule in labelsCsv is Step 3.
+  const step3 = new Set([...labels].filter(([, r]) => r.label === "wrong" && r.rule === STEP_3).map(([k]) => k));
 
   const byModel: Obj = {};
   const sensitivity: Obj = { two_or_one: {}, no_contested: {}, no_malformed: {}, no_step_3: {} };
@@ -140,7 +148,7 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
   const falseAlarms = C.filter((r) => !r.is_decoy);
   const decoys = C.filter((r) => r.is_decoy);
   const reviewKey = (r: SettledRecord) => `${cellOf(r)}|${keyOf(r)}`;
-  const mByReview = new Map(ofPass("M").map((r) => [reviewKey(r), r]));
+  const mByReview = new Map(codedOfPass("M").map((r) => [reviewKey(r), r]));
   const decoyLevel = (r: SettledRecord) => {
     const m = mByReview.get(reviewKey(r));
     if (!m) throw new Error(`decoy ${r.item} has no pass M item`);
@@ -153,7 +161,7 @@ export function analyze({ settled, agreement, findingsCsv }: AnalyzeInput) {
   }
 
   const adjudication = Object.fromEntries((["T", "M", "C", "A"] as Pass[]).map((pass) => {
-    const bases = ofPass(pass).flatMap((r) => Object.values(r.sources)).filter((s) => s === "a" || s === "b" || s === "third");
+    const bases = codedOfPass(pass).flatMap((r) => Object.values(r.sources)).filter((s) => s === "a" || s === "b" || s === "third");
     return [pass, { n: bases.length, a: bases.filter((s) => s === "a").length, b: bases.filter((s) => s === "b").length, third: bases.filter((s) => s === "third").length }];
   }));
 
@@ -192,17 +200,19 @@ if (import.meta.main) {
       settled: { type: "string" },
       agreement: { type: "string" },
       findings: { type: "string", default: join(FINDINGS,"data", "findings.csv") },
+      labels: { type: "string" },
       out: { type: "string", default: DEFAULT_OUT },
     },
   });
-  if (!values.settled || !values.agreement) {
-    console.error("usage: node analyze.ts --settled <settled.json> --agreement <agreement.json> [--findings data/findings.csv] [--out outputs/findings.json]");
+  if (!values.settled || !values.agreement || !values.labels) {
+    console.error("usage: node analyze.ts --settled <settled.json> --agreement <agreement.json> --labels <labels.csv> [--findings data/findings.csv] [--out outputs/findings.json]");
     process.exit(2);
   }
   const result = analyze({
     settled: JSON.parse(readFileSync(values.settled, "utf8")),
     agreement: JSON.parse(readFileSync(values.agreement, "utf8")),
     findingsCsv: readCsv(values.findings!),
+    labelsCsv: readCsv(values.labels),
   });
   mkdirSync(dirname(values.out!), { recursive: true });
   writeFileSync(values.out!, JSON.stringify(result, null, 1) + "\n");

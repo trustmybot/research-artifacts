@@ -53,7 +53,7 @@ describe("cr-context filed hypotheses", () => {
       const { k, n } = missRate[`${cell.model}_tests_spec`];
       assert.deepEqual({ k, n }, cell.miss, cell.model);
     }
-    assert.deepEqual(audit.baseline_cells.filter((cell: Json) => cell.model !== "sonnet").map((cell: Json) => cell.miss.k), [26, 28]);
+    assert.deepEqual(audit.baseline_cells.filter((cell: Json) => cell.model !== "sonnet").map((cell: Json) => cell.miss.k), [23, 25]);
   });
 
   test("corrected: the tests_spec cells read the baseline rows of their model", () => {

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { finalMessage } from "../../findings/analysis/extract.ts";
 
 const { values: args } = parseArgs({
   options: {
@@ -174,7 +175,8 @@ const columns = [
 const lines = [columns.join(",")];
 const texts: Json[] = [];
 for (const r of reviews) {
-  const m = measure(events(join(r.dir, "transcript.jsonl")));
+  const transcript = join(r.dir, "transcript.jsonl");
+  const m = measure(events(transcript));
   const verdict = ["pass", "fail"].includes(r.verdict) ? r.verdict : "malformed";
   const row: Json = {
     ...r,
@@ -184,7 +186,7 @@ for (const r of reviews) {
     false_alarm: r.label === "correct" ? (verdict !== "pass" ? 1 : 0) : "",
   };
   lines.push(columns.map((c) => cell(row[c])).join(","));
-  texts.push({ model: r.model, effort: r.effort, instance_id: r.instance_id, agent_id: r.agent_id, label: r.label, verdict, feedback: r.feedback, findings: r.findings, ...m });
+  texts.push({ model: r.model, effort: r.effort, instance_id: r.instance_id, agent_id: r.agent_id, label: r.label, verdict, feedback: r.feedback, findings: r.findings, final_message: existsSync(transcript) ? finalMessage(readFileSync(transcript, "utf8")) : null, ...m });
 }
 writeFileSync(args.out!, lines.join("\n") + "\n");
 if (args.texts) writeFileSync(args.texts, JSON.stringify(texts, null, 1));

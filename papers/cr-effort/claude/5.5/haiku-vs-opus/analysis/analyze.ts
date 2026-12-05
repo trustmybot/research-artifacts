@@ -257,8 +257,23 @@ const work = ["turns", "tool_calls", "adhoc_runs", "suite_runs", "differential_r
 let manual: unknown = null;
 if (args.codes && args.key) {
   const codes: Record<string, string> = JSON.parse(readFileSync(args.codes, "utf8"));
-  const keyRows: { id: number; model: string; effort: string; instance_id: string; agent_id: string }[] = JSON.parse(readFileSync(args.key, "utf8"));
-  const coded = keyRows.map((r) => ({ cell: `${r.model}-${r.effort}`, patch: `${r.instance_id}|${r.agent_id}`, code: codes[String(r.id)] }));
+  const keyRows: { id: number; model: string; effort: string; instance_id: string; agent_id: string; dropped?: boolean }[] = JSON.parse(readFileSync(args.key, "utf8"));
+  // The coded catches must be exactly the Haiku-high and Opus-medium non-pass reviews of patches wrong under --labels.
+  const cellPatch = (r: { model: string; effort: string; instance_id: string; agent_id: string }) => `${r.model}-${r.effort}|${r.instance_id}|${r.agent_id}`;
+  const catches = new Set(rows.filter((r) => [HH, OM].includes(`${r.model}-${r.effort}`) && r.label === "wrong" && rejects(r)).map(cellPatch));
+  const live = keyRows.filter((r) => !r.dropped);
+  const errors: string[] = [];
+  for (const r of live) {
+    const l = labelByPatch.get(`${r.instance_id}|${r.agent_id}`);
+    if (!l) errors.push(`no main label in ${args.labels} for coded patch ${r.instance_id}|${r.agent_id}`);
+    else if (l.label !== "wrong") errors.push(`blind code ${r.id} is a coded catch on ${r.instance_id}|${r.agent_id}, which ${args.labels} calls ${l.label}`);
+    else if (!catches.has(cellPatch(r))) errors.push(`blind code ${r.id} (${cellPatch(r)}) is not a non-pass review in --reviews`);
+    if (!["S", "R", "C"].includes(codes[String(r.id)])) errors.push(`blind code ${r.id} has no S, R or C code in ${args.codes}`);
+  }
+  const keyed = new Set(live.map(cellPatch));
+  for (const c of [...catches].sort()) if (!keyed.has(c)) errors.push(`catch ${c} is uncoded: it has no blind code in ${args.key}`);
+  if (errors.length) throw new Error(errors.join("\n"));
+  const coded = live.map((r) => ({ cell: `${r.model}-${r.effort}`, patch: `${r.instance_id}|${r.agent_id}`, code: codes[String(r.id)] }));
   const summary: Record<string, unknown> = {};
   for (const c of ["haiku-high", "opus-medium"]) {
     const cs = coded.filter((r) => r.cell === c);
