@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "4e62fc33f81131620c94369801446e973a3a67e7",
+  "sourceCommit": "272465842bfc9216a023a63e1c6447d0596207c5",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -370,6 +370,10 @@
     {
       "path": "harness/test/cr-context-hypotheses.test.ts",
       "sha256": "e2e3c26e47bbdaa116c508b4c64acffcc50d424454c0e69c3875c6e7de556fb3"
+    },
+    {
+      "path": "harness/test/cross-family-findings.test.ts",
+      "sha256": "7009b3219e4f50c5da0fa7596d13bb0c98266b36451f3bbf45dc6467783c172a"
     },
     {
       "path": "harness/test/cross-family.test.ts",
@@ -913,7 +917,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/README.md",
-      "sha256": "cd3e04e0294293d136f9499f4c8fcd80772a6dcc367d6a50dda1252b02114670"
+      "sha256": "48e885a2d66b26f2e4fd34bdb92871596949fec8304c83dbb05e2232c942af7e"
     },
     {
       "path": "papers/cr-effort/cross-family/analysis/analyze.ts",
@@ -936,8 +940,40 @@
       "sha256": "b9794d3f1b1df520653e0e02310bb11d1a98e22d60d44f6fca91d59a3526d1ef"
     },
     {
+      "path": "papers/cr-effort/cross-family/findings/README.md",
+      "sha256": "1b34516d5678effd6763d7cef0e6d1cf55c70bad7e3df6cb92ae7efb6e441b37"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/analysis/analyze.ts",
+      "sha256": "4850420ef37f5fa4d9361ffdef51b544f80c03a5b4bbeff95e9a3561e7f65e65"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/analysis/check-replies.ts",
+      "sha256": "92ed40e088bb8262a25905fc1319648920f39ed423c76366ff13725a8006fd9a"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/analysis/j-prompts.ts",
+      "sha256": "b91df389b604316640765a99e0e2d93311a536eadf43b7314150ef1ff1264e96"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/analysis/packets.ts",
+      "sha256": "7a1744deb6926be247fb7af442c54a8fa74cbc98e96f4d53de9b82d2456402b4"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/data/adjudication-log.csv",
+      "sha256": "6b8a1b5062ff1613d25ca3a7fe0da4442c1975652b65d8ce3705da2e12dce16d"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/data/blind-key.json",
+      "sha256": "e8d05e460155ade8b0d89de98bc2060b9cbe9d6a1ea65ec797a11a4583475550"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/findings/outputs/findings.json",
+      "sha256": "9a710e016dc41330a12a70b8eefca674d6c2bb9e8d271a114d743b62b33d692e"
+    },
+    {
       "path": "papers/cr-effort/cross-family/latex/README.md",
-      "sha256": "68ed68134137e7ae74f65cb7c8fa85460cb8ed498242418734adb69cb92a1f49"
+      "sha256": "2b20b700f45f7834ba4600b71103142c298b16ed28ec4441dfdfe93cc1c84cb3"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/check.ts",
@@ -945,7 +981,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/build.ts",
-      "sha256": "1eb9053c34786fd38d18e62c810d11f3802d0f69d0f5bd8b182129e9b007f7b9"
+      "sha256": "06c11201e04379ca547e7b156f288972cff7aca953d7a65d74bcf51fa791e2c1"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/convert.sh",
@@ -953,11 +989,11 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/facts.ts",
-      "sha256": "ca6fef71660e844506014493d073fea845d7eaedd0032205f22e56a739a7b68e"
+      "sha256": "86895bfbb075a9da753fade3c9f7e8c6e82ab710e2370f5b59ff081062ca6647"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/inputs.ts",
-      "sha256": "503ba25c58175c42e03e47aea9c8f960ee67ff898cf66659df86b389887a0b4b"
+      "sha256": "15df5493bdfe6340322cc8782a520b111149c47b5dbea67be162f919b1931356"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/lib.ts",
@@ -973,15 +1009,27 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig0-reviewer-flowchart.svg",
-      "sha256": "9e730d5d94ab84e2860ed0ab43c44bba12f9a6ae8f700515855fdfcd79ebb8cd"
+      "sha256": "0eb94260be8fd04d029d7ac8e84c0651dd4a243175948a5c4b38fe1b4df10a4f"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig1-error-rates.svg",
-      "sha256": "aba4a2d8d5b637d1ace73c5f0bdd4253ff59036e72efb4ad4610ef6a3ec913e2"
+      "sha256": "91afdbbf4825eadff9d793f393af25dfa55978c25bde17fe051c9459e0e8dccf"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig2-models-cost.svg",
+      "sha256": "6f92f1da129943be07df98c0ef0b1576e9c64dc3d8c30f7fec69b0c30470a054"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig5-models-cost-agreement.svg",
-      "sha256": "5d61def8620be9ba254a9db691704f55ea4406f31676e33627b8f3f70ee6aef0"
+      "sha256": "d7c555dd78e5a29ddde65291018144a67cf50ed52eb0ec9082b2b3000f7cb3ae"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig6-thinking-tokens.svg",
+      "sha256": "a122490660d7a4b13eaba5fdcad692792d10876b34804230aa62581f7b195c58"
+    },
+    {
+      "path": "papers/cr-effort/cross-family/latex/extension-figures/svg/fig7-right-reason.svg",
+      "sha256": "a8fabc369a5ade1f583220a73a284e54fef5b827ee8e8d8c8aceed9a0f45eac0"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/svg2pdf.swift",
@@ -989,19 +1037,19 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/extension-figures/tables.ts",
-      "sha256": "ee5cb2d1a1a3b94832a7b12964f900506f3eaff8619f0b7d90610abbecd39209"
+      "sha256": "82b24f673b554ae40351fccf15ca643bc0a0ff74d6a78b7ccae80cad82703d95"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig0-reviewer-flowchart.pdf",
-      "sha256": "be48fedb0eebbea7f35ebc4bc482d07749eb8f53cd2d8fc151d028eb1b5c794a"
+      "sha256": "9b65007075f278090b324a5ed0769f207b4732d5fa66bc9a86a71d3a698099e4"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig1-error-rates.pdf",
-      "sha256": "5de0630a25dbc0e084fa0a4f177cd736cc1ecadb53f3bdbc8265c2d288e95144"
+      "sha256": "09e2654b706ae5dabefc84f7c3bbe8fa5a879d907b8f2ab2bdc7ff53d9aecc45"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig2-models-cost.pdf",
-      "sha256": "fc95cd84dc37ff7cb541d1fff0751b1e3a8b23e83171f1306847687da43fea05"
+      "sha256": "f517d1d4578a3aa4e4789ebe9e70de757c755189cb9939c479a1be14dd1be73d"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig4-recall-split.pdf",
@@ -1009,15 +1057,15 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig5-models-cost-agreement.pdf",
-      "sha256": "8393069d06afd018077a148919436de283170829a98eab17a58312b1741bdbae"
+      "sha256": "61682bf707f7d2eda3f558cef10327ca8bc3b22d220bc39a3883b40b90de46eb"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig6-thinking-tokens.pdf",
-      "sha256": "5658324984dcbe59d8d979faa77e538ea5363b0195c47ca57ca71a1f412984b5"
+      "sha256": "6604f391d0b14cfd09b73366e5ddd8b18ba1891baa61e51aec6e96f5c0bb9083"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig7-right-reason.pdf",
-      "sha256": "642f7dad185a8931d62f01aa46a36e5de6437a4ae6c1dfb797a86dccb2b9b5cf"
+      "sha256": "91440fe512a265ed7f2e5a96c369d2f101e960ddbbe09f47b07368ac7a1313ab"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/latexmkrc",
@@ -1025,7 +1073,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/main.tex",
-      "sha256": "96cb95fdbd7b752b824dcf20fad155f5610abe3326696146665cb6059672f04f"
+      "sha256": "f4d6cbb4e2959cd35c07d89aeed6c587727fc7386f6fcdbf453f45ce7cca266a"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/references.bib",
@@ -1037,7 +1085,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/paper.pdf",
-      "sha256": "0e79e92d509afa258542150373cc7bdcdf0dd9b8c5022ccb6b7a76ffd6235852"
+      "sha256": "c1cee97e9c6939109f81b860ce79a93819ded8fb454dd06ef207d3cbe574b5db"
     },
     {
       "path": "papers/cr-effort/latex/README.md",
@@ -1085,7 +1133,7 @@
     },
     {
       "path": "papers/cr-effort/latex/main.tex",
-      "sha256": "c041adbb288a20206ac143c33b963e2136eef5d901c9e4717c64566bddbd40d2"
+      "sha256": "ccd625c9830b49e838070d1f0fc85524b6207fdb80f46a9243a8c804c1883916"
     },
     {
       "path": "papers/cr-effort/latex/references.bib",
@@ -1093,11 +1141,11 @@
     },
     {
       "path": "papers/cr-effort/paper.md",
-      "sha256": "29f456466c3cd73e6a2d13f1700b7aa6eebdc9d3323b6acf4de5eda814ebee35"
+      "sha256": "e83a9da3d9116202ecdebd746a096ca1ff64a88072b39e7a4db4ecabaa910d80"
     },
     {
       "path": "papers/cr-effort/supplement.md",
-      "sha256": "65e04b02dcb00c5d5e9e8b0bf4051ddd85b1d5dd6c61828c0adba7a52e8b9388"
+      "sha256": "486db7b36087411e736b8540fa9a6e30da58c2988ae3c06fad93731de7d2c801"
     }
   ]
 }

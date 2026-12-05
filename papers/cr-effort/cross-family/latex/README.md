@@ -1,21 +1,18 @@
 # cr-effort v2: the Paper With the Cross-Family Extension, in LaTeX
 
-LaTeX source of the v2 paper, *More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches*: the cr-effort paper with the cross-family extension (RQ7) added. It uses the ACM `acmart` class, `sigconf` format, with BibTeX and the `ACM-Reference-Format` style (numeric citations, sorted by first author), the layout of ICSE and FSE. The compiled paper is [`../paper.pdf`](../paper.pdf).
+LaTeX source of the v2 paper, *More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches*: the cr-effort study in Claude Code and its cross-family extension in Cursor, reported together under three research questions (RQ1 Effort, RQ2 Model, RQ3 Why). It uses the ACM `acmart` class, `sigconf` format, with BibTeX and the `ACM-Reference-Format` style (numeric citations, sorted by first author), the layout of ICSE and FSE. The compiled paper is [`../paper.pdf`](../paper.pdf).
 
-Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the main paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the main study (full procedure, every test, per-arm tables, spending record) lives in the main paper's [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v1.4`.
+Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the main paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the main study (full procedure, every test, per-arm tables, spending record) lives in the main paper's [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v2.2`, the release whose supplement records the measure names (Table S3, row 20).
 
 ## What This Paper Adds
 
-The main study's text, tables and figures follow the main paper, [`../../latex/main.tex`](../../latex/main.tex) and [`../../paper.md`](../../paper.md), on Ground Truth v1.1. This paper adds:
+The Claude Code results follow the main paper, [`../../latex/main.tex`](../../latex/main.tex) and [`../../paper.md`](../../paper.md), on Ground Truth v1.1, regrouped and shortened: the main paper's RQ1 to RQ3 become RQ1, its RQ5 joins the extension in RQ2, and its RQ4 and RQ6 become RQ3. Tables and figures that the shorter text no longer needs are in the main paper's supplement or the released outputs. This paper adds:
 
-- The cross-family extension (RQ7): its Method subsection, its Results subsection with Table `tab:families`, and its text in the abstract, introduction, discussion, threats, conclusion, data availability and acknowledgments. Its numbers come from [`../outputs/cross-family.json`](../outputs/cross-family.json), scored on Ground Truth v1.1 like the main study (see [Ground Truth v1.1](#ground-truth-v11)).
-- A statement in the abstract, and a citation in the introduction, that the paper extends the main paper's preprint, arXiv:2611.33639 (`shen2026effort`, with the preprint's three authors).
+- The cross-family extension: its reviewers beside Claude Code in Method, its own paragraph in Deviations, its rows in every table and figure that has a measure for it, and its results in RQ2 and RQ3. Its numbers come from [`../outputs/cross-family.json`](../outputs/cross-family.json), scored on Ground Truth v1.1 like the main study (see [Ground Truth v1.1](#ground-truth-v11)).
+- The findings coding of the extension's 561 reviews of the wrong patches, by the main study's frozen codebook, prompts and coder models, in [`../findings/`](../findings/); Table `tab:rq6`, Figure `fig:right-reason` and the RQ3 text report it.
+- A citation in the introduction of the main paper's preprint, arXiv:2611.33639 (`shen2026effort`, with the preprint's three authors), which first reported the Claude Code reviews.
 - Wenhui Zhang as third author (fourth in the main paper), and its own title.
-- A title, abstract, introduction, discussion and conclusion that cover both reasoning effort and the model family, in plainer wording: *decision* for verdict, *invalid decision* for malformed verdict, *agent tool* or *experiment software* for harness, *pre-merge review* for review gate, *reject* for catch, *spending* for spend, and so on. Code names, file names and URLs are unchanged.
-- Figures 1, 3 and 5 with the cross-family extension, drawn by `extension-figures/` (see [Figures](#figures)). The captions of Figures 2, 4, 6 and 7 say why the extension cannot appear in them.
-- Every reviewer setting in Tables 3, 5, 6 and 9 (see [Tables](#tables)). The captions of the spending, hypothesis-test and RQ6 tables say why the extension cannot appear in them.
-
-Everything else, from the label method to the RQ1 to RQ6 results, the robustness checks and the threats, is the main paper's text, reworded only where the plainer wording above applies.
+- Plainer wording: *decision* for verdict, *invalid decision* for malformed verdict, *agent tool* or *experiment software* for harness, *pre-merge review* for review gate, *reject* for catch, *spending* for spend, *miss rate* for false success, *balanced accuracy* for balanced agreement (supplement Table S3, row 20), and so on. Code names, file names and URLs are unchanged.
 
 ## Files
 
@@ -24,8 +21,8 @@ Everything else, from the label method to the RQ1 to RQ6 results, the robustness
 | `main.tex` | The manuscript |
 | `references.bib` | References in BibTeX form: the main paper's, plus Cursor's subagent documentation and the main paper's preprint |
 | `latexmkrc` | latexmk settings: pdfLaTeX and BibTeX |
-| `figures/*.pdf` | Figures 2, 4, 6 and 7, copies of [`../../latex/figures/`](../../latex/figures/); Figures 1, 3 and 5, drawn with the cross-family extension by `extension-figures/` |
-| `extension-figures/` | Draws Figures 1, 3 and 5 with the cross-family extension, prints the rows that add every setting to Tables 3, 5, 6 and 9, and prints the numbers of the RQ7 text |
+| `figures/*.pdf` | The six figures, drawn with the cross-family extension by `extension-figures/`: `fig0-reviewer-flowchart.pdf`, `fig1-error-rates.pdf`, `fig6-thinking-tokens.pdf`, `fig2-models-cost.pdf`, `fig5-models-cost-agreement.pdf` and `fig7-right-reason.pdf`. `fig4-recall-split.pdf` is a copy of the main paper's figure, which this paper does not include |
+| `extension-figures/` | Draws the six figures, prints the rows that add every setting to Tables 3 and 4, and prints the numbers of the Cursor text |
 | `check.ts` | Structural check of the class, citations, graphics, cross-references and internal IDs, the same as the main paper's |
 | `main.pdf` | A local build (see [Build](#build)); ignored by git. The committed build is [`../paper.pdf`](../paper.pdf) |
 
@@ -45,7 +42,7 @@ Without TeX Live, [Tectonic](https://tectonic-typesetting.github.io/) builds it 
 tectonic main.tex
 ```
 
-Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 23 pages, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`; they hold no text.
+Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 15 pages, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`; they hold no text.
 
 ## Preprint and Submission Modes
 
@@ -61,17 +58,18 @@ For a double-blind submission, also remove the repository links and the Trust My
 
 ## Figures
 
-Figures 2, 4, 6 and 7 are the main paper's PDFs, unchanged; see the main paper's [`latex/README.md`](../../latex/README.md) for the scripts that draw them. They span both columns (`figure*` at `\textwidth`) so their 11 px labels stay readable, as do Figures 1, 3 and 5.
+All six figures span both columns (`figure*` at `\textwidth`) so their 11 px labels stay readable. `extension-figures/build.ts` draws them with the cross-family extension added, in the paper's terms, and labels the two parts "Claude Code" and "Cursor subagents" as the tables do:
 
-Figures 1, 3 and 5 (`figures/fig0-reviewer-flowchart.pdf`, `fig1-error-rates.pdf` and `fig5-models-cost-agreement.pdf`) are drawn by `extension-figures/build.ts` with the cross-family extension added, in the paper's terms:
+- Figure 1 (`figures/fig0-reviewer-flowchart.pdf`) puts the counts in a grid under the four steps, with a row for each Claude model at low, medium and high effort and a row for each of the eleven extension settings. Its labels also match the text: "Checked Little or Failed" for "Went Shallow or Failed", "4. Decision Read Strictly" for "4. Strictly Decoded Verdict", "Pass, fail or no decision" for "Pass, fail or no verdict" and "Invalid Decision" for "Malformed Verdict".
+- Figure 2 (`fig1-error-rates.pdf`) lists the eleven extension settings below the nine main-study settings and adds a third panel, the difference in Youden's J from Opus at medium. The panel subtitles take the numbers of wrong and correct patches from the data, and the script stops if two settings differ in them.
+- Figure 3 (`fig6-thinking-tokens.pdf`) redraws the main paper's thinking-token figure with one row per setting: thinking tokens for the nine main-study settings, which Cursor does not report, and turns and tool calls for all twenty, from the two `reviews.csv` files. A bar marks each setting's median.
+- Figure 4 (`fig2-models-cost.pdf`) redraws the main paper's cost figure the same way: cost per review for the nine main-study settings, which Cursor does not report, with the geometric means of `models.json`, and wall time for all twenty, with its median, as Table 1 gives it.
+- Figure 5 (`fig5-models-cost-agreement.pdf`) adds a side panel that places each extension setting by its balanced accuracy alone, because Cursor reports no cost.
+- Figure 6 (`fig7-right-reason.pdf`) adds the eleven extension settings below the nine main-study bars, from the extension's findings coding in [`../findings/outputs/findings.json`](../findings/outputs/findings.json). Its main-study bars equal the main paper's Figure 7; its bars are thinner, so that all twenty fit on one page.
 
-- Figure 1 adds a row for the extension's 990 reviews to each count, and a footer that breaks those counts down by model. Its labels also match the text: "Checked Little or Failed" for "Went Shallow or Failed", "4. Decision Read Strictly" for "4. Strictly Decoded Verdict", "Pass, fail or no decision" for "Pass, fail or no verdict" and "Invalid Decision" for "Malformed Verdict".
-- Figure 3 lists the eleven extension settings below the nine main-study settings and adds a third panel, the difference in Youden's J from Opus at medium. The panel subtitles take the numbers of wrong and correct patches from the data, and the script stops if two settings differ in them.
-- Figure 5 adds a side panel that places each extension setting by its balanced agreement alone, because Cursor reports no cost.
+The main paper's recall-split figure (`figures/fig4-recall-split.pdf`) is not included; no recall test was run for the extension's models.
 
-The other figures cannot include the extension: Cursor reports no thinking tokens (Figure 2) or cost (Figure 4), no recall test was run for its models (Figure 6) and its reviews were not coded for RQ6 (Figure 7).
-
-`extension-figures/inputs.ts` names the six inputs, all released files in this repository: `models.json` and `shallow-pass.json` in `../../claude/5.5/outputs/`, the labels in `../../claude/5.5/data/labels.csv`, the main study's reviews in `../../claude/5.5/haiku-vs-opus/data/reviews.csv`, and the extension's `../outputs/cross-family.json` and `../data/reviews.csv`. A copy of this folder outside the repository, such as an Overleaf project, reads byte-identical copies of them from `extension-figures/data/` instead, under the names in `inputs.ts`. `svg.ts`, `lib.ts` and `stats.ts` are unchanged copies of the main study's `../../claude/5.5/analysis/`. To regenerate, from this folder (needs Node.js 24 and macOS):
+`extension-figures/inputs.ts` names the eight inputs, all released files in this repository: `models.json` and `shallow-pass.json` in `../../claude/5.5/outputs/`, the labels in `../../claude/5.5/data/labels.csv`, the main study's reviews in `../../claude/5.5/haiku-vs-opus/data/reviews.csv`, the two findings codings in `../../claude/5.5/findings/outputs/findings.json` and `../findings/outputs/findings.json`, and the extension's `../outputs/cross-family.json` and `../data/reviews.csv`. A copy of this folder outside the repository, such as an Overleaf project, reads byte-identical copies of them from `extension-figures/data/` instead, under the names in `inputs.ts`. `svg.ts`, `lib.ts` and `stats.ts` are unchanged copies of the main study's `../../claude/5.5/analysis/`. To regenerate, from this folder (needs Node.js 24 and macOS):
 
 ```
 node extension-figures/build.ts
@@ -84,14 +82,15 @@ sh extension-figures/convert.sh
 
 Every reviewer setting appears in the tables whose measures exist for it:
 
-- Table 3 (`tab:results`) adds the eleven extension settings. Cursor reports no cost, tokens or thinking for a subagent, so those cells hold a dash.
-- Table 5 (`tab:robust`) adds a lower part with the checks that apply to the extension: its rates under the original labels and its four invalid decisions counted as acceptances.
-- Table 6 (`tab:requires`) adds the extension settings and spans both columns to fit their names.
-- Table 9 (`tab:families`) lists all nine main-study settings and all eleven extension settings.
+- Table 1 (`tab:results`) lists all 20 settings. Cursor reports no cost for a subagent, so that cell holds a dash.
+- Table 3 (`tab:requires`) adds the extension settings.
+- Table 4 (`tab:rq6`) adds the extension settings, from [`../findings/outputs/findings.json`](../findings/outputs/findings.json).
 
-`node extension-figures/tables.ts` prints those rows from the inputs, scoring invalid decisions with the corrected labels as the extension's analysis does. Before it prints, it checks that the extension's reviews reproduce every count in `cross-family.json`, that the main study's reviews reproduce every rate in `models.json`, and that the recomputed H1 and H2 p values and Holm decisions match `models.json`; it stops on any difference. Every row it prints appears verbatim in `main.tex`. The other tables cannot include the extension: Cursor reports no cost (Table 1), the hypothesis tests compare efforts within one model (Table 4), the plan deviations belong to the main study's plans (Table 2), and the extension's reviews were not coded for RQ6 (Tables 7 and 8).
+Table 2 (`tab:hypotheses`) holds the hypothesis tests, which compare efforts within one Claude model, so it has no extension rows.
 
-`node extension-figures/facts.ts` prints the numbers of the RQ7 text from the same inputs: the counts by family, the comparisons with Opus at medium, the issue-requirement split, the effect of the label correction, the panel of eleven and the setting run in both tools.
+`node extension-figures/tables.ts` prints rows from the inputs, scoring invalid decisions with the corrected labels as the extension's analysis does. Before it prints, it checks that the extension's reviews reproduce every count in `cross-family.json`, that the main study's reviews reproduce every rate in `models.json`, and that the recomputed H1 and H2 p values and Holm decisions match `models.json`; it stops on any difference. Its rows for Tables 3 and 4, including Table 4's nine main-study rows from the main study's `findings.json`, appear verbatim in `main.tex`. Its other rows are those of the v2.1 paper's results, robustness and families tables, which Table 1, the supplement and `cross-family.json` replace here.
+
+`node extension-figures/facts.ts` prints the numbers of the Cursor text from the same inputs: the counts by family, the comparisons with Opus at medium, the issue-requirement split, the effect of the label correction, the panel of eleven, the setting run in both tools, the work per review behind Figures 3 and 4 (medians of thinking, turns, tool calls and wall time by setting), and the findings coding of the extension's reviews: the named shares by family, what the rejections beyond Opus at medium named, the acceptances, the coders' agreement and the adjudication.
 
 ## Ground Truth v1.1
 
@@ -117,4 +116,4 @@ It does not compile the document; the LaTeX build does.
 
 ## Links
 
-The main study's links point to tag `cr-effort-v1.4`, with its folder layout `papers/cr-effort/claude/5.5/`; the label rules and labels point to `ground-truth-v1.1`; and the extension's links point to `papers/cr-effort/cross-family/` at `cr-effort-v2.0`, which resolve once that tag exists.
+Every link to the data points to tag `cr-effort-v2.2`: the main study's with its folder layout `papers/cr-effort/claude/5.5/`, the supplement's at `papers/cr-effort/supplement.md` and the extension's at `papers/cr-effort/cross-family/`; they resolve once that tag exists. The label rules and labels point to `ground-truth-v1.1`.
