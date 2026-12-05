@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "b1abab13fb9f16a530f9a38f5efdbfc67656f0d3",
+  "sourceCommit": "2bc80d51075970abd8902e2b2243aefad1640d40",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -937,7 +937,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/README.md",
-      "sha256": "d002b5ef6a0b0e909de420cb5995e6ff502c8e37bb77d983e853dd5ee47ea45b"
+      "sha256": "68ed68134137e7ae74f65cb7c8fa85460cb8ed498242418734adb69cb92a1f49"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/check.ts",
@@ -1025,11 +1025,11 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/main.tex",
-      "sha256": "e6c92547cc15cfbd251adaa5fc3e89b2d0a7c35fe08d339e9cf8fb2a72a7678d"
+      "sha256": "96cb95fdbd7b752b824dcf20fad155f5610abe3326696146665cb6059672f04f"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/references.bib",
-      "sha256": "33a34fcedd765acb250152b7af2c055cbbb02e1a68ffccefbb78a545eec78442"
+      "sha256": "47e0025f70f9d510e07d0ec773e3e022dfb770e64ef35d87a73089de049b0151"
     },
     {
       "path": "papers/cr-effort/cross-family/outputs/cross-family.json",
@@ -1037,7 +1037,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/paper.pdf",
-      "sha256": "e253c08d88f90a0f00a5b8ee958d635c8296750f8690b1b3989a2f2a38033fd6"
+      "sha256": "0e79e92d509afa258542150373cc7bdcdf0dd9b8c5022ccb6b7a76ffd6235852"
     },
     {
       "path": "papers/cr-effort/latex/README.md",
