@@ -9,6 +9,7 @@ Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, s
 The main study's text, tables and figures follow the main paper, [`../../latex/main.tex`](../../latex/main.tex) and [`../../paper.md`](../../paper.md), on Ground Truth v1.1. This paper adds:
 
 - The cross-family extension (RQ7): its Method subsection, its Results subsection with Table `tab:families`, and its text in the abstract, introduction, discussion, threats, conclusion, data availability and acknowledgments. Its numbers come from [`../outputs/cross-family.json`](../outputs/cross-family.json), scored on Ground Truth v1.1 like the main study (see [Ground Truth v1.1](#ground-truth-v11)).
+- A statement in the abstract, and a citation in the introduction, that the paper extends the main paper's preprint, arXiv:2611.33639 (`shen2026effort`, with the preprint's three authors).
 - Wenhui Zhang as third author (fourth in the main paper), and its own title.
 - A title, abstract, introduction, discussion and conclusion that cover both reasoning effort and the model family, in plainer wording: *decision* for verdict, *invalid decision* for malformed verdict, *agent tool* or *experiment software* for harness, *pre-merge review* for review gate, *reject* for catch, *spending* for spend, and so on. Code names, file names and URLs are unchanged.
 - Figures 1, 3 and 5 with the cross-family extension, drawn by `extension-figures/` (see [Figures](#figures)). The captions of Figures 2, 4, 6 and 7 say why the extension cannot appear in them.
@@ -21,7 +22,7 @@ Everything else, from the label method to the RQ1 to RQ6 results, the robustness
 | File | Purpose |
 |---|---|
 | `main.tex` | The manuscript |
-| `references.bib` | References in BibTeX form: the main paper's, plus Cursor's subagent documentation |
+| `references.bib` | References in BibTeX form: the main paper's, plus Cursor's subagent documentation and the main paper's preprint |
 | `latexmkrc` | latexmk settings: pdfLaTeX and BibTeX |
 | `figures/*.pdf` | Figures 2, 4, 6 and 7, copies of [`../../latex/figures/`](../../latex/figures/); Figures 1, 3 and 5, drawn with the cross-family extension by `extension-figures/` |
 | `extension-figures/` | Draws Figures 1, 3 and 5 with the cross-family extension, prints the rows that add every setting to Tables 3, 5, 6 and 9, and prints the numbers of the RQ7 text |
