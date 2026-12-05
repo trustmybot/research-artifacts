@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "22fa8495748c27ed91ba63a1c1a89b5457a5ea9e",
+  "sourceCommit": "66f7c6818ea5b15919c0d56caa360acf3209e82e",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -601,7 +601,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/README.md",
-      "sha256": "7d973ba12f10484526631ef4b357078ce1f069ef98adff84ef4efd39fb0329a8"
+      "sha256": "c5544064431fdd4b597b45340e12a1a5673d94254b8faf240db2c83f19621aaf"
     },
     {
       "path": "papers/cr-effort/claude/5.5/analysis/analyze.ts",
@@ -741,7 +741,7 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/CHANGELOG.md",
-      "sha256": "45c66d2113f3e2ef56cc60d0744b2195e2bdf88b3fa1ea677b1704b41bf8ae5f"
+      "sha256": "fe0b9321c4e4183eed5da4c08d60330b4474137edfedbeeeae45b5c837be5e00"
     },
     {
       "path": "papers/cr-effort/claude/5.5/findings/README.md",
@@ -857,11 +857,11 @@
     },
     {
       "path": "papers/cr-effort/claude/5.5/haiku-vs-opus/README.md",
-      "sha256": "955988514a161e0d0dcfc3d3b37cc26667e3874e67a7ca025aeb8e2ea03320bb"
+      "sha256": "afc6e47ccf1dd036e5c740679f591d2cee7bd923994d17de13d07331ccde28b1"
     },
     {
       "path": "papers/cr-effort/claude/5.5/haiku-vs-opus/analysis.md",
-      "sha256": "2a5ec41b7681933f4548624db2708b718efcaf05c161f40ab9055575234c37a9"
+      "sha256": "0193897749231d526c7e3d397ce0199b3b9b7bbb4845636a3849e0a3db5d8001"
     },
     {
       "path": "papers/cr-effort/claude/5.5/haiku-vs-opus/analysis/analyze.ts",
