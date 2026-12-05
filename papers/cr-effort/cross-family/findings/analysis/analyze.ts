@@ -1,4 +1,4 @@
-// The findings-coding results for the cross-family extension's reviews of the 51 wrong patches, from the private settled codes and
+// The findings-coding results for the Cursor reviews of the 51 wrong patches, from the private settled codes and
 // agreement, in the shape of cr-effort's outputs/findings.json; writes outputs/findings.json, which holds no review text.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -53,7 +53,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-// Opus 5.5 at medium in the main study, review by review: the reference the extension compares with.
+// Opus 5.5 at medium in Claude Code, review by review: the reference the Cursor reviews are compared with.
 const opusMedium = new Map(readCsv(join(REPO_PAPER, "claude/5.5/haiku-vs-opus/data/reviews.csv")).filter((r) => r.model === "opus" && r.effort === "medium").map((r) => [key(r), r.verdict === "pass"]));
 const maxScore = (entries: unknown) => Math.max(-1, ...((entries as Obj[]) ?? []).map((e) => Number(e.score)));
 

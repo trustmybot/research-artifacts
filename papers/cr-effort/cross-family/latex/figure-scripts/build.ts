@@ -334,7 +334,7 @@ for (const m of EXT_ORDER) {
     );
 }
 
-// Figure 6: the wrong patches of each setting by the coded outcome of its review, as the main study's figures.ts draws it.
+// Figure 6: the wrong patches of each setting by the coded outcome of its review, as ../../../claude/5.5/analysis/figures.ts draws it.
 {
   const mainFindings = json(INPUTS.mainFindings);
   const extFindings = json(INPUTS.crossFamilyFindings);

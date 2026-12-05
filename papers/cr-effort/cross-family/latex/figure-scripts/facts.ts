@@ -1,4 +1,4 @@
-// Prints the numbers the paper's text gives for the cross-family extension, from the same inputs as tables.ts.
+// Prints the numbers the paper's text gives for the Cursor reviews, from the same inputs as tables.ts.
 import { readFileSync } from "node:fs";
 import { INPUTS } from "./inputs.ts";
 import { median, readCsv } from "./lib.ts";
@@ -22,12 +22,12 @@ const say = (s: string) => lines.push(s);
 const wrongN = by["gemini-4-neon-high"].false_success.n, correctN = by["gemini-4-neon-high"].false_alarm.n;
 say(`Labels: ${wrongN} wrong, ${correctN} correct`);
 say(`Gemini miss ${GEMINI.map(fs).join(" and ")} of ${wrongN}; false alarm ${GEMINI.map(fa).join(" and ")} of ${correctN}`);
-say(`Claude at high in the main study: miss ${range(CLAUDE_HIGH.map((r) => r.miss_rate.k))}, false alarm ${range(CLAUDE_HIGH.map((r) => r.false_alarm_rate.k))}`);
+say(`Claude at high in Claude Code: miss ${range(CLAUDE_HIGH.map((r) => r.miss_rate.k))}, false alarm ${range(CLAUDE_HIGH.map((r) => r.false_alarm_rate.k))}`);
 say(`GPT miss ${range(GPT.map(fs))}, false alarm ${range(GPT.map(fa))}`);
 const MID = ["claude-opus-5-5-max", "kimi-k3-high", "muse-wonder-1.0-high"];
 say(`Opus max, Kimi K3, MUSE: miss ${range(MID.map(fs))}, false alarm ${range(MID.map(fa))}; Composer 2.5 miss ${fs("composer-2.5-fast")} (${by["composer-2.5-fast"].false_success.rate})`);
 const bas = Object.entries(by).map(([m, b]: [string, any]) => [m, b.balanced_agreement] as [string, number]).sort((a, b) => b[1] - a[1]);
-say(`Highest balanced accuracy in the extension: ${bas[0][0]} ${bas[0][1]}; lowest: ${bas.at(-1)![0]} ${bas.at(-1)![1]}`);
+say(`Highest balanced accuracy in Cursor: ${bas[0][0]} ${bas[0][1]}; lowest: ${bas.at(-1)![0]} ${bas.at(-1)![1]}`);
 const claudeBest = ["opus", "sonnet", "haiku"].flatMap((m) => ["low", "medium", "high"].map((a) => [`${m} ${a}`, models.by_model[m].rates[a].balanced_accuracy] as [string, number])).sort((a, b) => b[1] - a[1])[0];
 say(`Highest balanced accuracy of a Claude Code setting: ${claudeBest[0]} ${claudeBest[1]}; Opus max ${by["claude-opus-5-5-max"].balanced_agreement}`);
 const excl = Object.entries(by).filter(([, b]: [string, any]) => b.versus_paper_opus_medium.delta_j_ci_mover[1] < 0 || b.versus_paper_opus_medium.delta_j_ci_mover[0] > 0).map(([m]) => m);
@@ -52,7 +52,7 @@ const b = xf.bridge.sonnet_high, o = xf.bridge.opus_max_vs_paper_opus_high;
 const sonnetHighCC = models.by_model.sonnet.rates.high;
 say(`Bridge, Sonnet high: same decision on ${b.same_verdict} of ${b.patches}; on wrong patches rejected ${b.wrong_reject_only_this} in Cursor only and ${b.wrong_reject_only_ref} in Claude Code only (exact two-sided p ${b.wrong_exact_p_two_sided}, recomputed ${mcnemarOneSided(Math.max(b.wrong_reject_only_this, b.wrong_reject_only_ref), Math.min(b.wrong_reject_only_this, b.wrong_reject_only_ref)).exact_p * 2 > 1 ? 1 : (mcnemarOneSided(Math.max(b.wrong_reject_only_this, b.wrong_reject_only_ref), Math.min(b.wrong_reject_only_this, b.wrong_reject_only_ref)).exact_p * 2).toFixed(3)}); miss ${sonnetHighCC.miss_rate.rate} in Claude Code and ${by["claude-sonnet-5-5-high"].false_success.rate} in Cursor (difference ${b.false_success_diff.estimate}, CI ${b.false_success_diff.ci.join(" to ")}); false alarms ${by["claude-sonnet-5-5-high"].false_alarm.k} in Cursor and ${sonnetHighCC.false_alarm_rate.k} in Claude Code`);
 say(`Opus max against Opus high: same decision on ${o.same_verdict} of ${o.patches}; miss ${by["claude-opus-5-5-max"].false_success.rate} against ${models.by_model.opus.rates.high.miss_rate.rate}`);
-// RQ6 coding of the extension's reviews of the wrong patches.
+// RQ6 coding of the Cursor reviews of the wrong patches.
 const rq6 = JSON.parse(readFileSync(INPUTS.crossFamilyFindings, "utf8"));
 const mainRq6 = JSON.parse(readFileSync(INPUTS.mainFindings, "utf8"));
 const FAMILIES: [string, string[]][] = [
@@ -71,10 +71,10 @@ const pool = (settings: string[]) => settings.reduce((t, s) => {
 }, { rejections: 0, named: 0, partial: 0, other: 0, accepted: 0, feedbackNamed: 0, c2: 0, extra: 0, extraNamed: 0, extraPartial: 0, extraOther: 0 });
 const two = (x: number) => x.toFixed(2);
 const all = pool(rq6.settings);
-say(`RQ6, extension: ${all.named} of ${all.rejections} rejections named the tested defect (${two(all.named / all.rejections)}), ${all.partial} in part, ${all.other} something else; ${all.feedbackNamed} of ${all.accepted} acceptances named it in feedback and ${all.c2} named a specific concern but passed`);
+say(`RQ6, Cursor: ${all.named} of ${all.rejections} rejections named the tested defect (${two(all.named / all.rejections)}), ${all.partial} in part, ${all.other} something else; ${all.feedbackNamed} of ${all.accepted} acceptances named it in feedback and ${all.c2} named a specific concern but passed`);
 let mainRejections = 0, mainNamed = 0, mainMaxOf51 = 0;
 for (const effs of Object.values(mainRq6.by_model) as Record<string, any>[]) for (const c of Object.values(effs)) { mainRejections += c.right_reason.rejections; mainNamed += c.right_reason.named.k; mainMaxOf51 = Math.max(mainMaxOf51, c.right_reason.named.of_51.share); }
-say(`RQ6, main study: ${mainNamed} of ${mainRejections} rejections named it (${two(mainNamed / mainRejections)}); highest named share of the 51 patches ${two(mainMaxOf51)}`);
+say(`RQ6, Claude Code: ${mainNamed} of ${mainRejections} rejections named it (${two(mainNamed / mainRejections)}); highest named share of the 51 patches ${two(mainMaxOf51)}`);
 for (const [family, settings] of FAMILIES) {
   const p = pool(settings);
   say(`RQ6, ${family}: named ${p.named} of ${p.rejections} rejections (${two(p.named / p.rejections)}), partial ${p.partial}, other ${p.other}; of the ${p.extra} wrong patches they rejected that Opus medium accepted, ${p.extraNamed} named, ${p.extraPartial} partial, ${p.extraOther} other; acceptances ${p.accepted}, feedback named ${p.feedbackNamed}, specific concern ${p.c2}`);

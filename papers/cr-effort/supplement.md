@@ -1,6 +1,6 @@
 # Supplement: How Much Effort Does an AI Code Reviewer Need?
 
-This supplement holds the detail behind the paper [`paper.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/paper.md): the full procedure, every analysis and statistical test, the full list of deviations, the per-arm tables, the spend record, wall time by machine type, the exploratory Sonnet 5.5 and Haiku 5.5 replications (Section G), the counts of shallow passes (Section H) and the exploratory RQ6 findings coding (Section I). Supplement sections are lettered (A to I) and supplement tables numbered (Table S1 to S26); a numbered section or table, such as Section 4.9 or Table 2, is in [`paper.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/paper.md); references are listed there. Every Opus number below is a field of [`claude/5.5/outputs/results.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json) or a row of a file in [`claude/5.5/data/`](https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort/claude/5.5/data), every Sonnet and Haiku number a field of [`claude/5.5/outputs/models.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json) or a row of [`claude/5.5/haiku-vs-opus/data/reviews.csv`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/data/reviews.csv), every label-check swap number a field of [`claude/5.5/outputs/models-swap.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models-swap.json), every shallow-pass count a field of [`claude/5.5/outputs/shallow-pass.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/shallow-pass.json), and the source is named under each table. [`claude/5.5/README.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/README.md) explains how to reproduce them.
+This supplement holds the detail behind the paper [`paper.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/paper.md): the full procedure, every analysis and statistical test, the full list of deviations, the per-arm tables, the spend record, wall time by machine type, the exploratory Sonnet 5.5 and Haiku 5.5 replications (Section G), the counts of shallow passes (Section H), the exploratory RQ6 findings coding (Section I) and the detail moved from the v2 paper (Section J). Supplement sections are lettered (A to J) and supplement tables numbered (Table S1 to S28); a numbered section or table, such as Section 4.9 or Table 2, is in [`paper.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/paper.md); references are listed there. Every Opus number below is a field of [`claude/5.5/outputs/results.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/results.json) or a row of a file in [`claude/5.5/data/`](https://github.com/trustmybot/research-artifacts/tree/cr-effort-v1.4/papers/cr-effort/claude/5.5/data), every Sonnet and Haiku number a field of [`claude/5.5/outputs/models.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models.json) or a row of [`claude/5.5/haiku-vs-opus/data/reviews.csv`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/haiku-vs-opus/data/reviews.csv), every label-check swap number a field of [`claude/5.5/outputs/models-swap.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/models-swap.json), every shallow-pass count a field of [`claude/5.5/outputs/shallow-pass.json`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/outputs/shallow-pass.json), and the source is named under each table. [`claude/5.5/README.md`](https://github.com/trustmybot/research-artifacts/blob/cr-effort-v1.4/papers/cr-effort/claude/5.5/README.md) explains how to reproduce them.
 
 ## A Full Procedure
 
@@ -626,3 +626,88 @@ No author or other person checked the reference behaviors, the codes or the adju
 ### I.11 Materials
 
 The findings directory holds the codebook ([`claude/5.5/findings/codebook.md`](claude/5.5/findings/codebook.md)); the prompts for drafting and checking the reference behaviors, the four passes and the adjudicator ([`claude/5.5/findings/prompts/`](claude/5.5/findings/prompts/)); the analysis and settling code ([`claude/5.5/findings/analysis/`](claude/5.5/findings/analysis/)); the aggregate output ([`findings.json`](claude/5.5/findings/outputs/findings.json)); Figure 7 ([`fig7-right-reason.svg`](claude/5.5/findings/figures/fig7-right-reason.svg)); and a README describing each key ([`claude/5.5/findings/README.md`](claude/5.5/findings/README.md)). The 53 reference behaviors of the 51 wrong patches are in [`reference-behaviours.json`](claude/5.5/findings/data/reference-behaviours.json), each marked by its source, and the settled drafts from the first run, with their contested, dropped and changed behaviors, are in [`gold-behaviours.json`](claude/5.5/findings/data/gold-behaviours.json); in both, any run of 40 or more characters copied from the patch replaced by `[patch code elided]`. Every reviewer finding of the main reviews is released with the same elision ([`findings.csv`](claude/5.5/findings/data/findings.csv)). Also released, with no patch code in them, are every code the adjudicator decided, with both coders' codes, the final code and the codebook rule cited ([`adjudication-log.csv`](claude/5.5/findings/data/adjudication-log.csv)), and the key from each blinded item code to its model, effort and patch ([`blind-key.json`](claude/5.5/findings/data/blind-key.json)). The settled per-item codes, the coder agreement records and the coder runs are kept private (Table S26, row 10).
+
+## J Detail Moved From the v2 Paper
+
+The v2 paper, which reports the Claude Code and Cursor reviews as one study ([`cross-family/paper.pdf`](cross-family/paper.pdf)), folds the issue-requirement and findings counts into its Table 1 and moves the rest of that detail here. Its Section 4 cites the subsections below.
+
+### J.1 Issue Requirement and Findings by Setting
+
+**Table S27.** *Wrong Patches Accepted, by Whether the Issue Requires the Failing Test's Behavior.*
+
+| Setting | Required (6) | Unclear (12) | Not required (26) | No failing test (7) | All wrong patches (51) |
+|---|---|---|---|---|---|
+| Opus 5.5, low | 3 (.50) | 8 (.67) | 18 (.69) | 5 (.71) | 34 (.67) |
+| Opus 5.5, medium | 2 (.33) | 6 (.50) | 11 (.42) | 4 (.57) | 23 (.45) |
+| Opus 5.5, high | 1 (.17) | 6 (.50) | 11 (.42) | 3 (.43) | 21 (.41) |
+| Sonnet 5.5, low | 2 (.33) | 7 (.58) | 19 (.73) | 6 (.86) | 34 (.67) |
+| Sonnet 5.5, medium | 2 (.33) | 7 (.58) | 16 (.62) | 5 (.71) | 30 (.59) |
+| Sonnet 5.5, high | 2 (.33) | 6 (.50) | 13 (.50) | 4 (.57) | 25 (.49) |
+| Haiku 5.5, low | 5 (.83) | 8 (.67) | 21 (.81) | 7 (1.00) | 41 (.80) |
+| Haiku 5.5, medium | 2 (.33) | 6 (.50) | 19 (.73) | 5 (.71) | 32 (.63) |
+| Haiku 5.5, high | 2 (.33) | 5 (.42) | 12 (.46) | 6 (.86) | 25 (.49) |
+| Claude Sonnet 5.5, high | 2 (.33) | 6 (.50) | 14 (.54) | 4 (.57) | 26 (.51) |
+| Claude Opus 5.5, max | 2 (.33) | 6 (.50) | 9 (.35) | 4 (.57) | 21 (.41) |
+| GPT-5.6 Sol, medium | 1 (.17) | 3 (.25) | 6 (.23) | 3 (.43) | 13 (.25) |
+| GPT-5.6 Terra, medium | 2 (.33) | 3 (.25) | 9 (.35) | 4 (.57) | 18 (.35) |
+| GPT-5.6 Luna, medium | 2 (.33) | 3 (.25) | 9 (.35) | 3 (.43) | 17 (.33) |
+| GPT-5.5, medium | 2 (.33) | 5 (.42) | 6 (.23) | 5 (.71) | 18 (.35) |
+| Gemini 4 Neon, high | 1 (.17) | 1 (.08) | 1 (.04) | 2 (.29) | 5 (.10) |
+| Gemini 4 Carbon, medium | 1 (.17) | 2 (.17) | 3 (.12) | 2 (.29) | 8 (.16) |
+| Kimi K3, high | 2 (.33) | 7 (.58) | 12 (.46) | 5 (.71) | 26 (.51) |
+| MUSE Wonder 1.0, high | 3 (.50) | 5 (.42) | 11 (.42) | 5 (.71) | 24 (.47) |
+| Composer 2.5, fast | 5 (.83) | 9 (.75) | 20 (.77) | 6 (.86) | 40 (.78) |
+
+Cells give the count accepted and the rate. Post hoc coding by one language-model coder of whether the issue requires the behavior the failing SWE-ABS test checks; the 7 wrong patches made wrong by a proven input fail no SWE-ABS test and were not coded. Opus 5.5 in Claude Code is preregistered; every other setting, and this split, is exploratory. Source: `models.json` (`by_model.<model>.label_question.by_group`), `results.json` (`label_question`), `issue-requires-coding.csv` and `cross-family.json` (`by_model.<setting>.by_requirement`).
+
+**Table S28.** *How Each Setting Handled the 51 Wrong Patches, by Coded Reason.*
+
+| Model | Effort | Rejected | Named, of 51 [95% CI] | Named, of rejections [95% CI] | Partial | Other | Accepted | Feedback named the defect | Specific concern, passed |
+|---|---|---|---|---|---|---|---|---|---|
+| Opus | Low | 17 | .27 [.17, .41] | .82 [.59, .94] | 1 | 2 | 34 | 10 | 21 |
+| Opus | Medium | 28 | .45 [.32, .59] | .82 [.64, .92] | 1 | 4 | 23 | 9 | 16 |
+| Opus | High | 30 | .49 [.36, .62] | .83 [.66, .93] | 3 | 2 | 21 | 9 | 14 |
+| Sonnet | Low | 17 | .27 [.17, .41] | .82 [.59, .94] | 2 | 1 | 34 | 14 | 19 |
+| Sonnet | Medium | 21 | .33 [.22, .47] | .81 [.60, .92] | 3 | 1 | 30 | 10 | 15 |
+| Sonnet | High | 26 | .43 [.31, .57] | .85 [.66, .94] | 3 | 1 | 25 | 13 | 17 |
+| Haiku | Low | 10 | .18 [.10, .30] | .90 [.60, .98] | 0 | 1 | 41 | 11 | 17 |
+| Haiku | Medium | 19 | .25 [.16, .39] | .68 [.46, .85] | 0 | 6 | 32 | 13 | 18 |
+| Haiku | High | 26 | .41 [.29, .55] | .81 [.62, .91] | 3 | 2 | 25 | 13 | 16 |
+| Claude Sonnet 5.5 | High | 25 | .41 [.29, .55] | .84 [.65, .94] | 2 | 2 | 26 | 9 | 17 |
+| Claude Opus 5.5 | Max | 30 | .53 [.40, .66] | .90 [.74, .97] | 1 | 2 | 21 | 17 | 20 |
+| GPT-5.6 Sol | Medium | 38 | .47 [.34, .60] | .63 [.47, .77] | 2 | 12 | 13 | 0 | 0 |
+| GPT-5.6 Terra | Medium | 33 | .39 [.27, .53] | .61 [.44, .75] | 5 | 8 | 18 | 0 | 0 |
+| GPT-5.6 Luna | Medium | 34 | .35 [.24, .49] | .53 [.37, .69] | 3 | 13 | 17 | 0 | 0 |
+| GPT-5.5 | Medium | 33 | .39 [.27, .53] | .61 [.44, .75] | 1 | 12 | 18 | 1 | 1 |
+| Gemini 4 Neon | High | 46 | .84 [.72, .92] | .93 [.82, .98] | 1 | 2 | 5 | 3 | 4 |
+| Gemini 4 Carbon | Medium | 43 | .78 [.65, .88] | .93 [.81, .98] | 0 | 3 | 8 | 4 | 4 |
+| Kimi K3 | High | 25 | .35 [.24, .49] | .72 [.52, .86] | 1 | 6 | 26 | 9 | 16 |
+| MUSE Wonder 1.0 | High | 27 | .43 [.31, .57] | .81 [.63, .92] | 0 | 5 | 24 | 6 | 12 |
+| Composer 2.5 | Fast | 11 | .12 [.06, .23] | .55 [.28, .79] | 0 | 5 | 40 | 4 | 10 |
+
+The first nine rows are Claude Code, the last eleven Cursor subagents. Exploratory, post hoc coding by two language-model coders and an adjudicator. *Rejected* counts fail and invalid decisions. *Named*: some finding states the same underlying issue as a reference behavior; *partial*: the right condition or code region, but no consequence; *other*: anything else. *Feedback named the defect* counts accepted reviews whose feedback stated a reference behavior; *specific concern, passed* counts accepted reviews that named a specific functional concern yet passed the patch. The Cursor rows were coded the same way, by the same coder models, after all other results were known. Source: `findings.json` (`by_model.<model>.<effort>.right_reason`, `accepted`) and, for Cursor, `cross-family/findings/outputs/findings.json` (`by_setting.<setting>.right_reason`, `accepted`). Per-setting detail for Claude Code is in Section I.7.
+
+### J.2 Robustness
+
+In every Claude model, the hypothesis decisions held with the three wrongly replaced patches swapped back in and with the mid-*p* test. Two depend on the labels. Under the original labels (60 wrong and 30 correct), Opus's H2 is supported (difference 0, 95% CI [−.074, .074], *p* = .001), and medium, not high, had the highest balanced accuracy (.658 against .642); for Sonnet only H3 holds (H1 exact *p* = .073). Counting invalid decisions as acceptances, Sonnet's H1 is not supported (*p* = .046). None of the 20 repeated Opus reviews changed its decision (flip rate 0, 95% Wilson CI [0, .161]). If 20% of the wrong labels were in fact correct patches, Opus's miss rate on truly wrong patches would be .60, .33 and .28, so the ordering holds. Under the original labels, balanced accuracy in Cursor ran from .533 (Composer 2.5) to .667 (Gemini 4 Neon), against .658 for Opus at medium. Sections D.8 and D.10 and `cross-family.json` (`original_labels`) give every check.
+
+### J.3 Issue Requirement
+
+In every Claude Code setting but Haiku at low, the miss rate was lowest where the issue requires the tested behavior (Table S27). Without the 26 not-required patches, high still beats low at the uncorrected .025 level for Opus (exact *p* = .016) and Haiku (*p* = .008), but not for Sonnet (*p* = .23), and no model shows medium non-inferior to high (upper H2 limits .250, .271 and .234); the smaller sample explains part of this. The strengthened tests often check more than the issue states, but under the final labels 20 of these 26 patches are wrong for another reason: 13 break behavior the base handles and 7 fail a proven input. The label correction did not single out the stricter reviewers: for every setting it turned 12 to 19 decisions on the changed patches into agreements, 16 for Gemini 4 Neon and 17 for Opus at medium.
+
+### J.4 Recall of the Upstream Fix
+
+The coders flagged 107 of the 270 Opus reviews, 41 at low, 37 at medium and 29 at high, as ones where memory of the fix was decisive (κ = .77 on 60 double-coded reviews). Dropping every patch with a flagged review leaves H1 and H2 pointing the same way (Section D.6). From the issue text alone, Opus reproduced 67.0% of the official fixes' changed lines not in the issue, and all of them for 38 of 67 issues. Wrong patches on fully recalled issues were accepted more often at every effort (.78 against .54 at low, .63 against .25 at medium and .56 against .25 at high; `results.json`, `recall.split`, drawn in [`claude/5.5/figures/fig4-recall-split.svg`](claude/5.5/figures/fig4-recall-split.svg)), but a second run regrouped 9 of the 67 issues and 8 of the 51 wrong patches (Table S8), so the split is descriptive only.
+
+### J.5 Findings
+
+In Claude Code, 158 of the 194 rejections of wrong patches named the tested defect and 16 more in part; the named share of rejections ran from .68 to .90 with overlapping intervals (Table S28). Of the 265 acceptances of wrong patches, 102 named a reference behavior in their feedback and 73 more in part, and 153 named a specific functional concern but passed the patch. Of the 293 findings in rejecting reviews, 260 claimed a functional defect, 129 of them a logic defect.
+
+In Cursor, 259 of the 345 rejections of wrong patches named the tested defect (.75), 16 in part and 70 something else. Of the rejections beyond those of Opus at medium, 16 of Gemini 4 Neon's 18 and 12 of Gemini 4 Carbon's 15 named the tested defect, against 17 of the GPT reviewers' 42. Of the GPT reviewers' 66 acceptances, one named the defect. Before adjudication the coders agreed on 93.9% of review levels (κ = .85).
+
+Of the 38 false alarms in Claude Code, 23 claimed a real defect that the official fix shares, 4 one outside what the issue asks and 9 one the coders judged within the issue; 2 could not be verified, and none claimed a defect that does not occur. All 9 reproduce, on three patches whose label rests on a recorded scope judgment. Of the 38, 17 were coded as demanding more than the issue asks and 14 as beyond the objective of the change, the latter with low agreement (κ = .21; Table S22). For the 16 patches shown wrong by a proven input, the reference behaviors come from no failing test; dropping them moves the named shares by −.01 to +.10 (Section I.8).
+
+### J.6 Cursor Audit
+
+The Cursor part had no written plan and fell short of Claude Code's control in three ways. Its tool limits were an instruction, not a block, so an audit read every transcript: every review received its prompt unchanged and, up to its reply, called no forbidden tool and ran no network command; one searched the Cursor workspace, which held no per-patch label; the audit read the calls, not their results, and no review read another review's files. Nine reviews of one patch that a launcher resumed with an extra message were discarded and rerun fresh. Of the 173 reviews that got Cursor's notice after replying, one reworded its review but kept its decision. Counting the 4 invalid GPT decisions as acceptances moves any rate by at most one patch. The Gemini reviewers and Opus at max effort took a median of 7 to 10 minutes per review, the other Cursor settings 0.9 to 2.6. The [cross-family README](cross-family/README.md) gives the model identifiers, the concurrency and the audit in full.
+
