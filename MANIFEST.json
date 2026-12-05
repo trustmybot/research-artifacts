@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "2bc80d51075970abd8902e2b2243aefad1640d40",
+  "sourceCommit": "4e62fc33f81131620c94369801446e973a3a67e7",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -1085,7 +1085,7 @@
     },
     {
       "path": "papers/cr-effort/latex/main.tex",
-      "sha256": "56504caa9ecb6ff86036431608eb1ea1553919e4be2679c960dfd353778cf489"
+      "sha256": "c041adbb288a20206ac143c33b963e2136eef5d901c9e4717c64566bddbd40d2"
     },
     {
       "path": "papers/cr-effort/latex/references.bib",
@@ -1093,7 +1093,7 @@
     },
     {
       "path": "papers/cr-effort/paper.md",
-      "sha256": "364f5eb25b80ad9b65e83f8e572a616265aea1875080b9fdb8db7285c06700c3"
+      "sha256": "29f456466c3cd73e6a2d13f1700b7aa6eebdc9d3323b6acf4de5eda814ebee35"
     },
     {
       "path": "papers/cr-effort/supplement.md",
