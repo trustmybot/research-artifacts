@@ -1,6 +1,6 @@
 # cr-family Analysis Artifact
 
-This directory holds the data and analysis code behind study `cr-family`, a cross-family extension of the cr-effort paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The extension is exploratory throughout, with no written plan before its data were collected and no correction for multiplicity. It also holds the v2 paper, which reports the extension as RQ7 beside the main study: its LaTeX source in `latex/` and the compiled `paper.pdf`.
+This directory holds the data and analysis code behind study `cr-family`, a cross-family extension of the cr-effort paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The extension is exploratory throughout, with no written plan before its data were collected and no correction for multiplicity. It also holds the v2 paper, which reports the extension together with the Claude Code study under three research questions: its LaTeX source in `latex/` and the compiled `paper.pdf`.
 
 The scripts need Node.js 24 or later, which runs TypeScript directly. They have no package dependencies.
 
@@ -14,7 +14,8 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. They have 
 | `data/discarded.csv` | The 9 reviews left out because a launcher resumed them without their prompt, with the reason; each was run again in a new workspace |
 | `data/followups.csv` | One row per scored review (173) that Cursor messaged again after it had replied: the counts of notices, tool calls and the audit flags those turns add |
 | `outputs/cross-family.json` | The output of `analyze.ts` on the committed data |
-| `latex/` | The v2 paper in LaTeX, its figures, and the scripts that draw Figures 1, 3 and 5 and print the extension's table rows; see `latex/README.md` |
+| `findings/` | The findings coding of the 561 Cursor reviews of the wrong patches, which the v2 paper reports under RQ3, by the main study's frozen RQ6 codebook and prompts: scripts, blind key, adjudication log and outputs; see `findings/README.md` |
+| `latex/` | The v2 paper in LaTeX, its figures, and the scripts that draw all six figures and print the Cursor settings' table rows; see `latex/README.md` |
 | `paper.pdf` | The v2 paper, compiled from `latex/` |
 
 ## How the Reviews Were Produced
@@ -70,6 +71,8 @@ The committed `outputs/cross-family.json` is scored on Ground Truth v1.1, the la
 | `panel_all`, `panel_non_claude` | Across all eleven settings, or the nine that are not Claude: wrong patches that any setting rejected and that none did, correct patches that any setting rejected, and the errors of a majority vote |
 | `bridge` | Sonnet 5.5 at high in the extension against Sonnet 5.5 at high in the main study, and Opus 5.5 at max against the main study's Opus 5.5 at high, in the shape of `versus_paper_opus_medium` |
 
+The field names keep the preregistered terms: `false_success` is the v2 paper's miss rate and `balanced_agreement` its balanced accuracy.
+
 | Column of `data/reviews.csv` | Holds |
 |---|---|
 | `id` | The review's workspace ID, 8 random hex digits |
@@ -97,6 +100,10 @@ The `outside_*` columns count the audit's `outside_paths` flags by kind. The fla
 | `tool_calls` | Tool calls the review made in answer |
 | `wrote_final_md` | Whether one of them rewrote the review's `final.md` |
 | `added_forbidden_tools`, `added_dynamic_calls`, `added_outside_paths`, `added_tmp_paths`, `added_network_commands` | The flags the audit adds when it reads the complete transcript instead of the one it read, by kind |
+
+## What the Audit Found
+
+Every review received its prompt unchanged and, up to its reply, called no forbidden tool and ran no network command. 22 reviews read their own tool output, which Cursor saves outside the workspace; one searched the Cursor workspace, the paper's folder, which then held no per-patch label; three tried paths that do not exist; and 52 referred to `/tmp` in commands on the host, where the review prompt allows scratch work, one of them also writing a file there with Cursor's file tool. Some of these were container paths that the audit could not tell apart. Each of the four `/tmp` paths that more than one review used was a container path or was used by reviews of different patches at different times, so no review read another review's files. One GPT-5.5 review left the checkout changed, and four GPT reviews returned no valid verdict. The columns `outside_tool_output`, `outside_pathless_search`, `outside_other`, `outside_tmp` and `host_tmp_paths` of `data/reviews.csv` give these counts by review.
 
 ## Turns After the Reply
 

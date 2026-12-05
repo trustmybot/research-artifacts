@@ -1,0 +1,679 @@
+{
+ "patches": 51,
+ "settings": [
+  "claude-sonnet-5-5-high",
+  "claude-opus-5-5-max",
+  "gpt-5.6-luna-medium",
+  "gpt-5.6-sol-medium",
+  "gpt-5.6-terra-medium",
+  "gpt-5.5-medium",
+  "gemini-4-carbon-medium",
+  "gemini-4-neon-high",
+  "kimi-k3-high",
+  "muse-wonder-1.0-high",
+  "composer-2.5-fast"
+ ],
+ "by_setting": {
+  "claude-sonnet-5-5-high": {
+   "name": "Claude Sonnet 5.5, high",
+   "right_reason": {
+    "rejections": 25,
+    "named": {
+     "k": 21,
+     "of_51": {
+      "share": 0.4117647058823529,
+      "ci95": [
+       0.28754395414416545,
+       0.5483466253995364
+      ]
+     },
+     "of_rejections": {
+      "share": 0.84,
+      "ci95": [
+       0.6534637879998553,
+       0.9359654843555958
+      ]
+     }
+    },
+    "partial": 2,
+    "other": 2,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 21,
+    "rejected_partial": 2,
+    "rejected_other": 2,
+    "accepted_seen": 9,
+    "accepted_not_named": 17
+   },
+   "accepted": {
+    "n": 26,
+    "feedback_named": 9,
+    "feedback_partial": 8,
+    "concern": {
+     "C2": 17,
+     "C1": 1,
+     "C0": 8
+    }
+   }
+  },
+  "claude-opus-5-5-max": {
+   "name": "Claude Opus 5.5, max",
+   "right_reason": {
+    "rejections": 30,
+    "named": {
+     "k": 27,
+     "of_51": {
+      "share": 0.5294117647058824,
+      "ci95": [
+       0.39523304451740743,
+       0.6594700956346919
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9,
+      "ci95": [
+       0.7437891779307474,
+       0.9654001106001672
+      ]
+     }
+    },
+    "partial": 1,
+    "other": 2,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 27,
+    "rejected_partial": 1,
+    "rejected_other": 2,
+    "accepted_seen": 17,
+    "accepted_not_named": 4
+   },
+   "accepted": {
+    "n": 21,
+    "feedback_named": 17,
+    "feedback_partial": 3,
+    "concern": {
+     "C2": 20,
+     "C1": 1,
+     "C0": 0
+    }
+   }
+  },
+  "gpt-5.6-luna-medium": {
+   "name": "GPT-5.6 Luna, medium",
+   "right_reason": {
+    "rejections": 34,
+    "named": {
+     "k": 18,
+     "of_51": {
+      "share": 0.35294117647058826,
+      "ci95": [
+       0.23634488641493087,
+       0.4901394128245723
+      ]
+     },
+     "of_rejections": {
+      "share": 0.5294117647058824,
+      "ci95": [
+       0.36736713262904536,
+       0.6854849526253717
+      ]
+     }
+    },
+    "partial": 3,
+    "other": 13,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 18,
+    "rejected_partial": 3,
+    "rejected_other": 13,
+    "accepted_seen": 0,
+    "accepted_not_named": 17
+   },
+   "accepted": {
+    "n": 17,
+    "feedback_named": 0,
+    "feedback_partial": 0,
+    "concern": {
+     "C2": 0,
+     "C1": 0,
+     "C0": 17
+    }
+   }
+  },
+  "gpt-5.6-sol-medium": {
+   "name": "GPT-5.6 Sol, medium",
+   "right_reason": {
+    "rejections": 38,
+    "named": {
+     "k": 24,
+     "of_51": {
+      "share": 0.47058823529411764,
+      "ci95": [
+       0.34052990436530806,
+       0.6047669554825926
+      ]
+     },
+     "of_rejections": {
+      "share": 0.631578947368421,
+      "ci95": [
+       0.47283959854551294,
+       0.7661578053898226
+      ]
+     }
+    },
+    "partial": 2,
+    "other": 12,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 24,
+    "rejected_partial": 2,
+    "rejected_other": 12,
+    "accepted_seen": 0,
+    "accepted_not_named": 13
+   },
+   "accepted": {
+    "n": 13,
+    "feedback_named": 0,
+    "feedback_partial": 0,
+    "concern": {
+     "C2": 0,
+     "C1": 0,
+     "C0": 13
+    }
+   }
+  },
+  "gpt-5.6-terra-medium": {
+   "name": "GPT-5.6 Terra, medium",
+   "right_reason": {
+    "rejections": 33,
+    "named": {
+     "k": 20,
+     "of_51": {
+      "share": 0.39215686274509803,
+      "ci95": [
+       0.27027341185277554,
+       0.5291484075895267
+      ]
+     },
+     "of_rejections": {
+      "share": 0.6060606060606061,
+      "ci95": [
+       0.4368344112918864,
+       0.7531689233182935
+      ]
+     }
+    },
+    "partial": 5,
+    "other": 8,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 20,
+    "rejected_partial": 5,
+    "rejected_other": 8,
+    "accepted_seen": 0,
+    "accepted_not_named": 18
+   },
+   "accepted": {
+    "n": 18,
+    "feedback_named": 0,
+    "feedback_partial": 0,
+    "concern": {
+     "C2": 0,
+     "C1": 0,
+     "C0": 18
+    }
+   }
+  },
+  "gpt-5.5-medium": {
+   "name": "GPT-5.5, medium",
+   "right_reason": {
+    "rejections": 33,
+    "named": {
+     "k": 20,
+     "of_51": {
+      "share": 0.39215686274509803,
+      "ci95": [
+       0.27027341185277554,
+       0.5291484075895267
+      ]
+     },
+     "of_rejections": {
+      "share": 0.6060606060606061,
+      "ci95": [
+       0.4368344112918864,
+       0.7531689233182935
+      ]
+     }
+    },
+    "partial": 1,
+    "other": 12,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 20,
+    "rejected_partial": 1,
+    "rejected_other": 12,
+    "accepted_seen": 1,
+    "accepted_not_named": 17
+   },
+   "accepted": {
+    "n": 18,
+    "feedback_named": 1,
+    "feedback_partial": 0,
+    "concern": {
+     "C2": 1,
+     "C1": 0,
+     "C0": 17
+    }
+   }
+  },
+  "gemini-4-carbon-medium": {
+   "name": "Gemini 4 Carbon, medium",
+   "right_reason": {
+    "rejections": 43,
+    "named": {
+     "k": 40,
+     "of_51": {
+      "share": 0.7843137254901961,
+      "ci95": [
+       0.6537364068722067,
+       0.8750606145980868
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9302325581395349,
+      "ci95": [
+       0.8139101339102643,
+       0.9759884099705671
+      ]
+     }
+    },
+    "partial": 0,
+    "other": 3,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 40,
+    "rejected_partial": 0,
+    "rejected_other": 3,
+    "accepted_seen": 4,
+    "accepted_not_named": 4
+   },
+   "accepted": {
+    "n": 8,
+    "feedback_named": 4,
+    "feedback_partial": 2,
+    "concern": {
+     "C2": 4,
+     "C1": 2,
+     "C0": 2
+    }
+   }
+  },
+  "gemini-4-neon-high": {
+   "name": "Gemini 4 Neon, high",
+   "right_reason": {
+    "rejections": 46,
+    "named": {
+     "k": 43,
+     "of_51": {
+      "share": 0.8431372549019608,
+      "ci95": [
+       0.7198955349849984,
+       0.918307766789494
+      ]
+     },
+     "of_rejections": {
+      "share": 0.9347826086956522,
+      "ci95": [
+       0.8249725919622046,
+       0.9775721381484022
+      ]
+     }
+    },
+    "partial": 1,
+    "other": 2,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 43,
+    "rejected_partial": 1,
+    "rejected_other": 2,
+    "accepted_seen": 3,
+    "accepted_not_named": 2
+   },
+   "accepted": {
+    "n": 5,
+    "feedback_named": 3,
+    "feedback_partial": 1,
+    "concern": {
+     "C2": 4,
+     "C1": 0,
+     "C0": 1
+    }
+   }
+  },
+  "kimi-k3-high": {
+   "name": "Kimi K3, high",
+   "right_reason": {
+    "rejections": 25,
+    "named": {
+     "k": 18,
+     "of_51": {
+      "share": 0.35294117647058826,
+      "ci95": [
+       0.23634488641493087,
+       0.4901394128245723
+      ]
+     },
+     "of_rejections": {
+      "share": 0.72,
+      "ci95": [
+       0.5242339519016904,
+       0.857161459622425
+      ]
+     }
+    },
+    "partial": 1,
+    "other": 6,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 18,
+    "rejected_partial": 1,
+    "rejected_other": 6,
+    "accepted_seen": 9,
+    "accepted_not_named": 17
+   },
+   "accepted": {
+    "n": 26,
+    "feedback_named": 9,
+    "feedback_partial": 7,
+    "concern": {
+     "C2": 16,
+     "C1": 1,
+     "C0": 9
+    }
+   }
+  },
+  "muse-wonder-1.0-high": {
+   "name": "MUSE Wonder 1.0, high",
+   "right_reason": {
+    "rejections": 27,
+    "named": {
+     "k": 22,
+     "of_51": {
+      "share": 0.43137254901960786,
+      "ci95": [
+       0.3050123632376739,
+       0.5673469764074276
+      ]
+     },
+     "of_rejections": {
+      "share": 0.8148148148148148,
+      "ci95": [
+       0.6330131676839504,
+       0.9181929273190855
+      ]
+     }
+    },
+    "partial": 0,
+    "other": 5,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 22,
+    "rejected_partial": 0,
+    "rejected_other": 5,
+    "accepted_seen": 6,
+    "accepted_not_named": 18
+   },
+   "accepted": {
+    "n": 24,
+    "feedback_named": 6,
+    "feedback_partial": 5,
+    "concern": {
+     "C2": 12,
+     "C1": 0,
+     "C0": 12
+    }
+   }
+  },
+  "composer-2.5-fast": {
+   "name": "Composer 2.5, fast",
+   "right_reason": {
+    "rejections": 11,
+    "named": {
+     "k": 6,
+     "of_51": {
+      "share": 0.11764705882352941,
+      "ci95": [
+       0.055050737556566046,
+       0.23380844046614246
+      ]
+     },
+     "of_rejections": {
+      "share": 0.5454545454545454,
+      "ci95": [
+       0.28009154133362923,
+       0.7872872805161918
+      ]
+     }
+    },
+    "partial": 0,
+    "other": 5,
+    "no_codable_finding": 0
+   },
+   "patch_outcomes": {
+    "rejected_named": 6,
+    "rejected_partial": 0,
+    "rejected_other": 5,
+    "accepted_seen": 4,
+    "accepted_not_named": 36
+   },
+   "accepted": {
+    "n": 40,
+    "feedback_named": 4,
+    "feedback_partial": 3,
+    "concern": {
+     "C2": 10,
+     "C1": 1,
+     "C0": 29
+    }
+   }
+  }
+ },
+ "versus_opus_medium": {
+  "claude-sonnet-5-5-high": {
+   "rejected_where_opus_medium_accepted": 2,
+   "named": 2,
+   "partial": 0,
+   "other": 0
+  },
+  "claude-opus-5-5-max": {
+   "rejected_where_opus_medium_accepted": 4,
+   "named": 4,
+   "partial": 0,
+   "other": 0
+  },
+  "gpt-5.6-luna-medium": {
+   "rejected_where_opus_medium_accepted": 12,
+   "named": 4,
+   "partial": 1,
+   "other": 7
+  },
+  "gpt-5.6-sol-medium": {
+   "rejected_where_opus_medium_accepted": 10,
+   "named": 5,
+   "partial": 1,
+   "other": 4
+  },
+  "gpt-5.6-terra-medium": {
+   "rejected_where_opus_medium_accepted": 10,
+   "named": 5,
+   "partial": 2,
+   "other": 3
+  },
+  "gpt-5.5-medium": {
+   "rejected_where_opus_medium_accepted": 10,
+   "named": 3,
+   "partial": 1,
+   "other": 6
+  },
+  "gemini-4-carbon-medium": {
+   "rejected_where_opus_medium_accepted": 15,
+   "named": 12,
+   "partial": 0,
+   "other": 3
+  },
+  "gemini-4-neon-high": {
+   "rejected_where_opus_medium_accepted": 18,
+   "named": 16,
+   "partial": 0,
+   "other": 2
+  },
+  "kimi-k3-high": {
+   "rejected_where_opus_medium_accepted": 5,
+   "named": 2,
+   "partial": 0,
+   "other": 3
+  },
+  "muse-wonder-1.0-high": {
+   "rejected_where_opus_medium_accepted": 4,
+   "named": 4,
+   "partial": 0,
+   "other": 0
+  },
+  "composer-2.5-fast": {
+   "rejected_where_opus_medium_accepted": 0,
+   "named": 0,
+   "partial": 0,
+   "other": 0
+  }
+ },
+ "agreement": {
+  "M.review_level": {
+   "n": 345,
+   "n_items": 345,
+   "percent": {
+    "value": 0.9391304347826087,
+    "lower": 0.9130434782608695,
+    "upper": 0.9623188405797102
+   },
+   "kappa": {
+    "value": 0.8487031700288186,
+    "lower": 0.7891713517477388,
+    "upper": 0.9080224833929483
+   },
+   "ac1": {
+    "value": 0.9297104659774078,
+    "lower": 0.8993153116928808,
+    "upper": 0.9570514058442646
+   }
+  },
+  "M.review_level_binary": {
+   "n": 345,
+   "n_items": 345,
+   "percent": {
+    "value": 0.9652173913043478,
+    "lower": 0.9449275362318841,
+    "upper": 0.9826086956521739
+   },
+   "kappa": {
+    "value": 0.9085365853658536,
+    "lower": 0.8562633089528746,
+    "upper": 0.958017279844238
+   },
+   "ac1": {
+    "value": 0.9438971176127816,
+    "lower": 0.9103861189396989,
+    "upper": 0.9744245524296676
+   }
+  },
+  "M.feedback_named": {
+   "n": 345,
+   "n_items": 345,
+   "percent": {
+    "value": 0.8985507246376812,
+    "lower": 0.8666666666666667,
+    "upper": 0.9304347826086956
+   },
+   "kappa": {
+    "value": 0.8097466439780676,
+    "lower": 0.7495739443287257,
+    "upper": 0.8688420719150958
+   },
+   "ac1": {
+    "value": 0.8766644763049392,
+    "lower": 0.8288986540258122,
+    "upper": 0.9156420492461611
+   }
+  },
+  "A.concern": {
+   "n": 216,
+   "n_items": 216,
+   "percent": {
+    "value": 0.9351851851851852,
+    "lower": 0.9027777777777778,
+    "upper": 0.9629629629629629
+   },
+   "kappa": {
+    "value": 0.8788655664156385,
+    "lower": 0.8200642627632988,
+    "upper": 0.9300886029857991
+   },
+   "ac1": {
+    "value": 0.9115524389619695,
+    "lower": 0.8655282817502669,
+    "upper": 0.95039756580647
+   }
+  },
+  "A.feedback_score": {
+   "n": 226,
+   "n_items": 216,
+   "percent": {
+    "value": 0.9203539823008849,
+    "lower": 0.8831168831168831,
+    "upper": 0.9517543859649122
+   },
+   "kappa": {
+    "value": 0.8508906971629646,
+    "lower": 0.7857142857142856,
+    "upper": 0.9094749990815238
+   },
+   "ac1": {
+    "value": 0.891369365520188,
+    "lower": 0.8376048801815494,
+    "upper": 0.9355361507095302
+   }
+  }
+ },
+ "missing": [],
+ "adjudication": {
+  "M": {
+   "n": 27,
+   "a": 23,
+   "b": 4,
+   "third": 0
+  },
+  "A": {
+   "n": 32,
+   "a": 21,
+   "b": 11,
+   "third": 0
+  }
+ },
+ "one_coder": {
+  "M": 5,
+  "A": 0
+ },
+ "lower_unadjudicated": {
+  "M": 41,
+  "A": 0
+ }
+}

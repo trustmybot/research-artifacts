@@ -99,4 +99,29 @@ for (const m of EXT_ORDER) {
   const name = m === "claude-sonnet-5-5-high" ? `${b.name} (in both tools)` : b.name;
   out.push(`${name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}] & ${b.by_requirement.not_required.k} & ${b.work.wall_min_median.toFixed(1)} & ${b.no_verdict} \\\\`);
 }
+
+// Table 7 (tab:rq6): the coded reasons, main-study rows from its findings and extension rows from the extension's coding.
+const mainFindings = json(INPUTS.mainFindings);
+const xfFindings = json(INPUTS.crossFamilyFindings);
+const two = (x: number) => (x >= 0.995 ? "1.00" : x.toFixed(2).replace(/^0/, ""));
+const withCi = (s: { share: number; ci95: number[] }) => `${two(s.share)} [${s.ci95.map(two).join(", ")}]`;
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+type Coded = { right_reason: { rejections: number; named: Record<string, { share: number; ci95: number[] }> & { k: number }; partial: number; other: number; no_codable_finding: number }; accepted: { n: number; feedback_named: number; concern: { C2: number } } };
+const rq6Row = (model: string, effort: string, c: Coded) => {
+  const rr = c.right_reason;
+  if (rr.rejections + c.accepted.n !== 51) throw new Error(`${model} ${effort}: ${rr.rejections} rejections and ${c.accepted.n} acceptances do not cover the 51 wrong patches`);
+  return `${model} & ${cap(effort)} & ${rr.rejections} & ${withCi(rr.named.of_51)} & ${withCi(rr.named.of_rejections)} & ${rr.partial} & ${rr.other + rr.no_codable_finding} & ${c.accepted.n} & ${c.accepted.feedback_named} & ${c.accepted.concern.C2} \\\\`;
+};
+out.push("", "% Table 7 (tab:rq6): main-study rows");
+for (const [m] of MODELS) {
+  for (const a of ARMS) out.push(rq6Row(NAMES[m].replace(/^Claude | 5\.5$/g, ""), a, mainFindings.by_model[m][a]));
+  if (m !== MODELS.at(-1)![0]) out.push("\\addlinespace");
+}
+out.push("", "% Table 7 (tab:rq6): extension rows");
+for (const m of EXT_ORDER) {
+  const c = xfFindings.by_setting[m];
+  if (!c) throw new Error(`cross-family findings have no ${m}`);
+  const name = c.name as string;
+  out.push(rq6Row(name.slice(0, name.lastIndexOf(", ")), name.slice(name.lastIndexOf(", ") + 2), c));
+}
 console.log(out.join("\n"));

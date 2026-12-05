@@ -17,4 +17,6 @@ export const INPUTS = {
   mainReviews: pick("claude/5.5/haiku-vs-opus/data/reviews.csv", "main-reviews.csv"),
   crossFamily: pick("cross-family/outputs/cross-family.json", "cross-family.json"),
   crossFamilyReviews: pick("cross-family/data/reviews.csv", "cross-family-reviews.csv"),
+  mainFindings: pick("claude/5.5/findings/outputs/findings.json", "main-findings.json"),
+  crossFamilyFindings: pick("cross-family/findings/outputs/findings.json", "cross-family-findings.json"),
 };
