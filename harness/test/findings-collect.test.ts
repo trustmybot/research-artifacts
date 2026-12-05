@@ -106,6 +106,7 @@ function fixture(edit: (replies: Replies, key: BlindKeyEntry[]) => void = () => 
   roots.push(root);
   const batches: Record<Pass, string[]> = { T: ["T1", "T2"], M: ["M1", "M2", "M3"], C: ["C1"], A: ["A1"] };
   const blindKey = Object.entries(batches).flatMap(([pass, codes]) => codes.map((c) => key(c, pass as Pass)));
+  blindKey.find((e) => e.code === "C1")!.label = "correct";
   for (const [pass, codes] of Object.entries(batches)) {
     mkdirSync(join(root, "batches", pass), { recursive: true });
     mkdirSync(join(root, "replies", pass), { recursive: true });
@@ -196,6 +197,43 @@ describe("collect on fixtures", () => {
   });
 });
 
+describe("a recode over prior and fresh directories", () => {
+  // The prior run's A-01 batch and replies stay where they were; the fresh A-02 lives in its own directories.
+  function split() {
+    const f = fixture((_, k) => { k.push({ ...key("A2", "A"), status: "fresh" }, { ...key("A9", "A"), status: "dropped" }); });
+    const fresh = join(f.root, "fresh");
+    mkdirSync(join(fresh, "batches", "A"), { recursive: true });
+    mkdirSync(join(fresh, "replies", "A"), { recursive: true });
+    writeFileSync(join(fresh, "batches", "A", "A-02.json"), JSON.stringify({ pass: "A", batch: 2, items: [{ code: "A2", slots: {} }] }));
+    for (const c of ["A", "B"]) writeFileSync(join(fresh, "replies", "A", `A-02.${c}.md`), reply([aItem("A2", "C1", 0)]));
+    return { f, fresh };
+  }
+
+  test("reads both, skips dropped entries and strips the status field", () => {
+    const { f, fresh } = split();
+    // A dropped entry stays in a prior batch; collect leaves it out of the records.
+    writeFileSync(join(f.batches, "A", "A-01.json"), JSON.stringify({ pass: "A", batch: 1, items: [{ code: "A1", slots: {} }, { code: "A9", slots: {} }] }));
+    const { errors, records } = collectCodes({ replies: [f.replies, join(fresh, "replies")], batches: [f.batches, join(fresh, "batches")], blindKey: f.blindKey });
+    assert.deepEqual(errors, []);
+    assert.deepEqual(records.filter((r) => r.pass === "A").map((r) => [r.item, r.batch]), [["A1", "A-01"], ["A2", "A-02"]]);
+    assert.ok(records.every((r) => !("status" in r)));
+  });
+
+  test("refuses a batch name found in two directories", () => {
+    const { f, fresh } = split();
+    writeFileSync(join(fresh, "batches", "A", "A-01.json"), JSON.stringify({ pass: "A", batch: 1, items: [{ code: "A1", slots: {} }] }));
+    const { errors } = collectCodes({ replies: [f.replies, join(fresh, "replies")], batches: [f.batches, join(fresh, "batches")], blindKey: f.blindKey });
+    assert.ok(errors.some((e) => /A-01/.test(e) && /two|both|more than one/.test(e)), errors.join("\n"));
+  });
+
+  test("a fresh entry in no batch is an error, a dropped one is not", () => {
+    const { f } = split();
+    const { errors } = collectCodes({ replies: f.replies, batches: f.batches, blindKey: f.blindKey });
+    assert.ok(errors.some((e) => /item A2 is in no batch/.test(e)), errors.join("\n"));
+    assert.ok(!errors.some((e) => /A9/.test(e)), errors.join("\n"));
+  });
+});
+
 describe("fatal validation", () => {
   const fails = (edit: Parameters<typeof fixture>[0], pattern: RegExp) => {
     const { errors } = collect(fixture(edit));
@@ -214,7 +252,9 @@ describe("collect.ts CLI", () => {
   const run = (f: ReturnType<typeof fixture>, out: string) => {
     const keyPath = join(f.root, "blind-key.json");
     writeFileSync(keyPath, JSON.stringify(f.blindKey));
-    return spawnSync(process.execPath, [COLLECT, "--replies", f.replies, "--batches", f.batches, "--out", out, "--blind-key", keyPath, "--resamples", "50"], { encoding: "utf8", timeout: 60_000 });
+    const labels = join(f.root, "labels.csv");
+    writeFileSync(labels, ["set,instance_id,agent_id,label,rule", ...f.blindKey.map((e) => `main,${e.instance_id},${e.agent_id},${e.label},${e.rule}`)].join("\n") + "\n");
+    return spawnSync(process.execPath, [COLLECT, "--replies", f.replies, "--batches", f.batches, "--labels", labels, "--out", out, "--blind-key", keyPath, "--resamples", "50"], { encoding: "utf8", timeout: 60_000 });
   };
 
   test("writes the three files outside the repo", () => {

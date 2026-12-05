@@ -7,6 +7,7 @@ import { alignFindings, CODERS, disagreements, lastToonBlock, reviewLevel, type 
 import { insideCheckout } from "./extract.ts";
 import { FINDINGS, patchKey } from "./packet-lib.ts";
 import type { Pass } from "./packets.ts";
+import { labelErrors, readMainLabels } from "./scope.ts";
 
 type Value = string | number | boolean | null;
 type Obj = Record<string, unknown>;
@@ -73,12 +74,19 @@ export function parseVerdict(reply: string, order: JOrder): Verdict {
 
 export interface LoadedVerdicts { verdicts: Map<string, Verdict>; orders: Map<string, JOrder>; errors: Map<string, string> }
 
-export function loadVerdicts(jDir: string): LoadedVerdicts {
-  const prompts = join(jDir, "prompts");
+// Several J directories, as the prior run's and the recode's, load into one set; a disagreement may sit in only one.
+export function loadVerdicts(jDirs: string | string[]): LoadedVerdicts {
   const out: LoadedVerdicts = { verdicts: new Map(), orders: new Map(), errors: new Map() };
+  for (const jDir of Array.isArray(jDirs) ? jDirs : [jDirs]) loadVerdictDir(jDir, out);
+  return out;
+}
+
+function loadVerdictDir(jDir: string, out: LoadedVerdicts) {
+  const prompts = join(jDir, "prompts");
   for (const file of readdirSync(prompts).filter((f) => f.endsWith(".order.json")).sort()) {
     const order = JSON.parse(readFileSync(join(prompts, file), "utf8")) as JOrder;
     const key = verdictKey(order.pass, order.item, order.field);
+    if (out.orders.has(key)) throw new Error(`${jDir}: ${order.pass} ${order.item} ${order.field} has an order file in another J directory too`);
     out.orders.set(key, order);
     const reply = join(jDir, file.replace(/\.order\.json$/, ".J.md"));
     if (!existsSync(reply)) { out.errors.set(key, `reply ${reply} is missing`); continue; }
@@ -88,7 +96,6 @@ export function loadVerdicts(jDir: string): LoadedVerdicts {
       out.errors.set(key, `reply ${reply}: ${(error as Error).message}`);
     }
   }
-  return out;
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -173,7 +180,8 @@ function oneCoderFinal(pass: Pass, item: Obj): Obj {
 
 export interface SettleResult { errors: string[]; records: SettledRecord[]; log: LogRow[] }
 
-export function settle(records: CodeRecord[], loaded: LoadedVerdicts): SettleResult {
+export function settle(all: CodeRecord[], loaded: LoadedVerdicts): SettleResult {
+  const records = all.filter((r) => (r as { status?: string }).status !== "dropped");
   const errors: string[] = [];
   const log: LogRow[] = [];
   const required = new Set<string>();
@@ -248,14 +256,15 @@ if (import.meta.main) {
   const { values } = parseArgs({
     options: {
       codes: { type: "string" },
-      j: { type: "string" },
+      j: { type: "string", multiple: true },
       gold: { type: "string" },
+      labels: { type: "string" },
       out: { type: "string" },
       log: { type: "string", default: join(FINDINGS,"data", "adjudication-log.csv") },
     },
   });
-  if (!values.codes || !values.j || !values.gold || !values.out) {
-    console.error("usage: node settle.ts --codes <codes.json> --j <j-coders dir> --gold <gold-settled.json> --out <dir outside the repo> [--log data/adjudication-log.csv]");
+  if (!values.codes || !values.j || !values.gold || !values.labels || !values.out) {
+    console.error("usage: node settle.ts --codes <codes.json> --j <j-coders dir> [--j <j-coders dir>] --gold <reference-behaviours.json> --labels <labels.csv> --out <dir outside the repo> [--log data/adjudication-log.csv]");
     process.exit(2);
   }
   const checkout = insideCheckout(values.out);
@@ -266,7 +275,7 @@ if (import.meta.main) {
   const records = JSON.parse(readFileSync(values.codes, "utf8")) as CodeRecord[];
   const gold = goldSummary(JSON.parse(readFileSync(values.gold, "utf8")));
   const result = settle(records, loadVerdicts(values.j));
-  const errors = [...result.errors, ...goldErrors(result.records, gold)];
+  const errors = [...result.errors, ...goldErrors(result.records, gold), ...labelErrors(result.records, readMainLabels(values.labels))];
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);

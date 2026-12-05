@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 import { buildGoldPackets, failingTestUnion, type AbsRow } from "../../papers/cr-effort/claude/5.5/findings/analysis/gold-packets.ts";
 import { fillSlots, FINDINGS, mulberry32, promptBlock } from "../../papers/cr-effort/claude/5.5/findings/analysis/packet-lib.ts";
 import {
-  blindKey, buildBatches, renderBatch, type PacketSources, type ReviewRecord,
+  blindKey, buildBatches, buildRecode, planRecode, renderBatch, reviewKey, type BlindKeyEntry, type PacketSources, type ReviewRecord,
 } from "../../papers/cr-effort/claude/5.5/findings/analysis/packets.ts";
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -204,6 +204,95 @@ describe("coder batches", () => {
   });
 });
 
+describe("recode on new labels and reference behaviours", () => {
+  const priorKey = (): BlindKeyEntry[] => blindKey(buildBatches(records(), SOURCES, EXPECTED).batches);
+  const wrongPatches = (rs: ReviewRecord[]) => [...new Set(rs.filter((r) => r.label === "wrong").map((r) => `${r.instance_id}.${r.agent_id}`))];
+  const reference = (rs: ReviewRecord[], source: (patch: string) => "gold" | "ground-truth" = () => "gold") =>
+    Object.fromEntries(wrongPatches(rs).map((p) => [p, { source: source(p), behaviours: [{ id: "G1", statement: `Behaviour of ${p}`, code_region: null }], contested: [], dropped: [], changed: [] }]));
+  // django__django-1 (opus low, a false alarm) becomes wrong; django__django-2 (opus low, caught) becomes correct.
+  const relabelled = () => records().map((r) =>
+    r.instance_id === "django__django-1" ? { ...r, label: "wrong", rule: "Step 1" } : r.instance_id === "django__django-2" ? { ...r, label: "correct", rule: "Step 7" } : r);
+
+  test("unchanged labels and gold keep every code and plan no batch", () => {
+    const prior = priorKey();
+    const plan = planRecode(records(), prior, reference(records()));
+    assert.deepEqual(plan.errors, []);
+    assert.deepEqual(plan.batches, []);
+    assert.deepEqual(plan.key.map((e) => [e.code, e.status]), prior.map((e) => [e.code, "kept"]));
+  });
+
+  test("a pass M or A code is reused only on a gold patch; T and C codes ignore the reference", () => {
+    const rs = records();
+    const prior = priorKey();
+    const plan = planRecode(rs, prior, reference(rs, () => "ground-truth"));
+    assert.deepEqual(plan.errors, []);
+    for (const e of plan.key.filter((x) => x.status !== "fresh")) assert.equal(e.status, e.pass === "M" || e.pass === "A" ? "dropped" : "kept", `${e.pass} ${e.code}`);
+    assert.deepEqual([plan.counts.M, plan.counts.A], [{ kept: 0, fresh: 18, total: 18 }, { kept: 0, fresh: 9, total: 9 }]);
+    assert.deepEqual(plan.batches.map((b) => `${b.pass}-${b.batch}:${b.items.length}`), ["M-3:15", "M-4:3", "A-2:9"]);
+    const codes = plan.key.map((e) => e.code);
+    assert.equal(new Set(codes).size, codes.length);
+  });
+
+  test("relabelled patches drop their old codes, add fresh ones and top the decoys up from the cell's rejections", () => {
+    const rs = relabelled();
+    const prior = priorKey();
+    const plan = planRecode(rs, prior, reference(rs));
+    assert.deepEqual(plan.errors, []);
+    const byStatus = (s: string) => plan.key.filter((e) => e.status === s).map((e) => `${e.pass} ${e.instance_id}${e.is_decoy ? " decoy" : ""}`).sort();
+    // The old false alarm on django__django-1 and the old M code on django__django-2 drop, with the new labels.
+    assert.ok(byStatus("dropped").includes("C django__django-1") && byStatus("dropped").includes("M django__django-2"), byStatus("dropped").join("\n"));
+    assert.ok(byStatus("fresh").includes("M django__django-1") && byStatus("fresh").includes("C django__django-2"), byStatus("fresh").join("\n"));
+    const dropped1 = plan.key.find((e) => e.status === "dropped" && e.instance_id === "django__django-1")!;
+    assert.deepEqual([dropped1.label, dropped1.rule], ["wrong", "Step 1"]);
+    const c = plan.key.filter((e) => e.pass === "C" && e.status !== "dropped");
+    const cells = (decoy: boolean) => c.filter((e) => e.is_decoy === decoy).map((e) => `${e.model}-${e.effort}`).sort();
+    assert.deepEqual(cells(true), cells(false));
+    assert.ok(c.every((e) => (e.is_decoy ? e.label === "wrong" : e.label === "correct")));
+    const counts = plan.counts;
+    assert.equal(counts.T.total, 27);
+    assert.equal(counts.M.total + counts.falseAlarms.total, 27);
+    assert.equal(counts.falseAlarms.total, counts.decoys.total);
+    const prior2 = new Set(prior.map((e) => e.code));
+    assert.ok(plan.key.filter((e) => e.status === "fresh").every((e) => !prior2.has(e.code)));
+  });
+
+  test("the plan is deterministic, and a rerun on the merged key plans the same batches", () => {
+    const rs = relabelled();
+    const ref = reference(rs, (p) => (p === "django__django-6.agent" ? "ground-truth" : "gold"));
+    const once = planRecode(rs, priorKey(), ref);
+    assert.equal(JSON.stringify(planRecode(rs, priorKey(), ref)), JSON.stringify(once));
+    const again = planRecode(rs, once.key, ref);
+    assert.deepEqual(again.errors, []);
+    assert.equal(JSON.stringify(again.key), JSON.stringify(once.key));
+    assert.equal(JSON.stringify(again.batches.map((b) => b.items.map((i) => i.code))), JSON.stringify(once.batches.map((b) => b.items.map((i) => i.code))));
+  });
+
+  test("refuses a wrong patch with no reference behaviours and a prior code whose review is gone", () => {
+    const rs = records();
+    const ref = reference(rs);
+    delete ref["django__django-2.agent"];
+    const prior = [...priorKey(), { ...priorKey()[0], code: "ZZZZZZ", instance_id: "django__django-999" }];
+    const { errors } = planRecode(rs, prior, ref);
+    assert.ok(errors.includes("wrong patch django__django-2.agent has no reference behaviours"), errors.join("\n"));
+    assert.ok(errors.some((e) => /ZZZZZZ names review .*django__django-999/.test(e)), errors.join("\n"));
+  });
+
+  test("fresh M and A items carry their reference behaviours and render", () => {
+    const rs = relabelled();
+    const ref = reference(rs, () => "ground-truth");
+    const { errors, batches } = buildRecode(rs, SOURCES, priorKey(), ref);
+    assert.deepEqual(errors, []);
+    for (const b of batches.filter((x) => x.pass === "M" || x.pass === "A")) {
+      for (const i of b.items) assert.equal(i.slots.gold_behaviours, `G1: Behaviour of ${i.review.instance_id}.agent`);
+      const prompt = renderBatch(b, CODEBOOK);
+      assert.ok(prompt);
+      assert.doesNotMatch(prompt!, /\{\{\w+\}\}/);
+      for (const i of b.items) assert.ok(!prompt!.includes(i.review.review_id));
+    }
+    assert.ok(batches.every((b) => b.items.every((i) => !reviewKey(i.review).includes("undefined"))));
+  });
+});
+
 describe("SC4: pass C stays label-blind", () => {
   test("the codebook no longer says decoys are expected to be real_in_scope", () => {
     assert.ok(!CODEBOOK.includes("Expected for decoys"));
@@ -223,12 +312,14 @@ describe("SC4: pass C stays label-blind", () => {
 });
 
 describe("committed blind key", () => {
-  test("holds one entry per T, M, C and A item, with no review text", () => {
+  test("holds the v1.1 recode: kept, fresh and dropped entries per pass, with no review text", () => {
     const key = JSON.parse(readFileSync(BLIND_KEY, "utf8")) as Record<string, unknown>[];
-    assert.equal(key.length, 232 + 205 + 54 + 290);
-    const count = (pass: string) => key.filter((e) => e.pass === pass).length;
-    assert.deepEqual([count("T"), count("M"), count("C"), count("A")], [232, 205, 54, 290]);
-    assert.equal(key.filter((e) => e.is_decoy === true).length, 27);
-    for (const e of key) assert.deepEqual(Object.keys(e), ["code", "pass", "model", "effort", "instance_id", "agent_id", "label", "rule", "is_decoy"]);
+    assert.equal(key.length, 990);
+    const count = (pass: string, status: string) => key.filter((e) => e.pass === pass && e.status === status).length;
+    assert.deepEqual(["T", "M", "C", "A"].map((p) => [count(p, "kept"), count(p, "fresh"), count(p, "dropped")]), [[232, 0, 0], [124, 70, 81], [47, 29, 7], [155, 110, 135]]);
+    const live = key.filter((e) => e.status !== "dropped");
+    assert.deepEqual(["T", "M", "C", "A"].map((p) => live.filter((e) => e.pass === p).length), [232, 194, 76, 265]);
+    assert.equal(live.filter((e) => e.is_decoy === true).length, 38);
+    for (const e of key) assert.deepEqual(Object.keys(e), ["code", "pass", "model", "effort", "instance_id", "agent_id", "label", "rule", "is_decoy", "status"]);
   });
 });

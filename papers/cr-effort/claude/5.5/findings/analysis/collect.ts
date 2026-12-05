@@ -6,6 +6,7 @@ import { mulberry32, wilson } from "../../analysis/stats.ts";
 import { insideCheckout } from "./extract.ts";
 import { FINDINGS } from "./packet-lib.ts";
 import { PASSES, type BlindKeyEntry, type Pass } from "./packets.ts";
+import { labelErrors, readMainLabels } from "./scope.ts";
 
 export const CODERS = ["A", "B"] as const;
 export type Coder = (typeof CODERS)[number];
@@ -139,23 +140,31 @@ export function reviewLevel(item: Obj): MReviewLevel {
   return { review_level, binary: top >= 2 ? 1 : 0, sensitivity: top >= 1 ? 1 : 0, feedback_named: feedbackNamed };
 }
 
+// replies and batches may each be several directories, as the prior run's and the recode's.
 export interface CollectInput {
-  replies: string;
-  batches: string;
+  replies: string | string[];
+  batches: string | string[];
   blindKey: BlindKeyEntry[];
 }
+
+const dirs = (d: string | string[]) => (Array.isArray(d) ? d : [d]);
 
 export function collectCodes({ replies, batches, blindKey }: CollectInput): { errors: string[]; records: CodeRecord[] } {
   const errors: string[] = [];
   const records: CodeRecord[] = [];
   const key = new Map(blindKey.map((e) => [e.code, e]));
   const batched = new Set<string>();
+  const seenBatches = new Map<string, string>();
   for (const pass of PASSES) {
-    const dir = join(batches, pass);
-    const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : [];
-    for (const file of files) {
+    const files = dirs(batches).flatMap((root) => {
+      const dir = join(root, pass);
+      return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((file) => ({ dir, file })) : [];
+    });
+    for (const { dir, file } of files) {
       const batch = JSON.parse(readFileSync(join(dir, file), "utf8")) as { batch: number; pass: Pass; items: { code: string }[] };
       const name = file.replace(/\.json$/, "");
+      if (seenBatches.has(name)) { errors.push(`batch ${name} is in both ${seenBatches.get(name)} and ${dir}`); continue; }
+      seenBatches.set(name, dir);
       if (batch.pass !== pass) errors.push(`batch ${name}: pass ${batch.pass} in the ${pass} directory`);
       const codes = batch.items.map((i) => i.code);
       for (const code of codes) {
@@ -167,7 +176,7 @@ export function collectCodes({ replies, batches, blindKey }: CollectInput): { er
       const parsed = {} as Record<Coder, Map<string, Obj> | null>;
       for (const coder of CODERS) {
         const where = `batch ${name} coder ${coder}`;
-        const path = join(replies, pass, `${name}.${coder}.md`);
+        const path = dirs(replies).map((root) => join(root, pass, `${name}.${coder}.md`)).find(existsSync) ?? join(dirs(replies)[0], pass, `${name}.${coder}.md`);
         if (!existsSync(path)) { errors.push(`${where}: reply ${path} is missing`); parsed[coder] = null; continue; }
         const items = parseReply(path, pass, where, errors);
         if (!items) { parsed[coder] = null; continue; }
@@ -178,8 +187,8 @@ export function collectCodes({ replies, batches, blindKey }: CollectInput): { er
       if (!parsed.A || !parsed.B) continue;
       for (const code of codes) {
         const entry = key.get(code);
-        if (!entry) continue;
-        const { pass: _pass, code: _code, ...fields } = entry;
+        if (!entry || entry.status === "dropped") continue;
+        const { pass: _pass, code: _code, status: _status, ...fields } = entry;
         const A = parsed.A.get(code) ?? null, B = parsed.B.get(code) ?? null;
         const record: CodeRecord = { pass, item: code, batch: name, ...fields, A, B };
         if (pass === "M") record.derived = { A: A && reviewLevel(A), B: B && reviewLevel(B) };
@@ -187,7 +196,7 @@ export function collectCodes({ replies, batches, blindKey }: CollectInput): { er
       }
     }
   }
-  for (const e of blindKey) if (!batched.has(e.code)) errors.push(`blind-key.json: pass ${e.pass} item ${e.code} is in no batch`);
+  for (const e of blindKey) if (e.status !== "dropped" && !batched.has(e.code)) errors.push(`blind-key.json: pass ${e.pass} item ${e.code} is in no batch`);
   return { errors, records };
 }
 
@@ -381,8 +390,9 @@ const writeJson = (path: string, data: unknown) => writeFileSync(path, JSON.stri
 if (import.meta.main) {
   const { values } = parseArgs({
     options: {
-      replies: { type: "string" },
-      batches: { type: "string" },
+      replies: { type: "string", multiple: true },
+      batches: { type: "string", multiple: true },
+      labels: { type: "string" },
       out: { type: "string" },
       resamples: { type: "string", default: String(DEFAULT_RESAMPLES) },
       seed: { type: "string", default: String(DEFAULT_SEED) },
@@ -391,8 +401,8 @@ if (import.meta.main) {
   });
   const resamples = Number(values.resamples);
   const seed = Number(values.seed);
-  if (!values.replies || !values.batches || !values.out || !Number.isInteger(resamples) || resamples < 1 || !Number.isInteger(seed)) {
-    console.error("usage: node collect.ts --replies <dir> --batches <dir> --out <dir outside the repo> [--resamples 2000] [--seed 20261118]");
+  if (!values.replies || !values.batches || !values.out || !values.labels || !Number.isInteger(resamples) || resamples < 1 || !Number.isInteger(seed)) {
+    console.error("usage: node collect.ts --replies <dir> [--replies <dir>] --batches <dir> [--batches <dir>] --labels <labels.csv> --out <dir outside the repo> [--resamples 2000] [--seed 20261118]");
     process.exit(2);
   }
   const checkout = insideCheckout(values.out);
@@ -402,6 +412,7 @@ if (import.meta.main) {
   }
   const blindKey = JSON.parse(readFileSync(values["blind-key"]!, "utf8")) as BlindKeyEntry[];
   const { errors, records } = collectCodes({ replies: values.replies, batches: values.batches, blindKey });
+  errors.push(...labelErrors(records, readMainLabels(values.labels)));
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);

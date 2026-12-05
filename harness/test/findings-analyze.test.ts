@@ -127,14 +127,20 @@ describe("settle", () => {
     writeFileSync(codes, JSON.stringify(records));
     const gold = join(dir, "gold.json");
     writeFileSync(gold, JSON.stringify({ "django__django-1.agent": { behaviours: [{ id: "G1" }, { id: "G2" }], contested: [], dropped: [], changed: [] } }));
+    const labels = join(dir, "labels.csv");
+    writeFileSync(labels, "set,instance_id,agent_id,label,rule\nmain,django__django-1,agent,wrong,Step 1\n");
     const run = (j: string, out: string, log: string) =>
-      spawnSync(process.execPath, [SETTLE, "--codes", codes, "--j", j, "--gold", gold, "--out", out, "--log", log], { encoding: "utf8", timeout: 60_000 });
+      spawnSync(process.execPath, [SETTLE, "--codes", codes, "--j", j, "--gold", gold, "--labels", labels, "--out", out, "--log", log], { encoding: "utf8", timeout: 60_000 });
     const failed = run(jDir([entries[0]]), join(dir, "bad"), join(dir, "bad.csv"));
     assert.notEqual(failed.status, 0);
     assert.ok(!existsSync(join(dir, "bad", "settled.json")));
     const ok = run(jDir(entries), join(dir, "good"), join(dir, "log.csv"));
     assert.equal(ok.status, 0, ok.stderr);
     assert.ok(existsSync(join(dir, "good", "settled.json")));
+    writeFileSync(labels, "set,instance_id,agent_id,label,rule\nmain,django__django-1,agent,correct,Step 7\n");
+    const mislabelled = run(jDir(entries), join(dir, "mislabelled"), join(dir, "mislabelled.csv"));
+    assert.notEqual(mislabelled.status, 0);
+    assert.match(mislabelled.stderr, /label wrong differs from labels\.csv correct/);
     const log = readFileSync(join(dir, "log.csv"), "utf8").split("\r\n");
     assert.equal(log[0], "pass,item,field,code_a,code_b,final,basis,rule_cited");
     assert.equal(log[1], `M,M1,"${pairField}",2,0,0,b,"Section 7, score table"`);
@@ -159,10 +165,15 @@ describe("analyze", () => {
     }
     return { records, csv };
   }
+  const labelRow = (instance_id: string, label: string, set = "main", rule = "Step 1") => ({ set, instance_id, agent_id: "agent", label, rule });
+  const allWrong = ["p1", "p2", "p3"].map((p) => labelRow(p, "wrong", "main", p === "p3" ? "Step 3" : "Step 1"));
+  type Cell = { patch_outcomes: Record<string, number>; right_reason: { rejections: number } };
+  type Variant = { patches: number; rejections: number; k: number };
+  const noStep3Of = (f: ReturnType<typeof analyze>) => (f.sensitivity as Record<string, Record<string, Record<string, Variant>>>).no_step_3.opus.high;
 
   test("patch outcomes sum to the patch count in every cell", () => {
     const { records, csv } = fixtureCells();
-    const f = analyze({ settled: { gold: {}, records }, agreement: {}, findingsCsv: csv });
+    const f = analyze({ settled: { gold: {}, records }, agreement: {}, findingsCsv: csv, labelsCsv: allWrong });
     assert.equal(f.patches, 3);
     for (const [model] of MODELS) for (const effort of ARMS) {
       const cell = (f.by_model as Record<string, Record<string, { patch_outcomes: Record<string, number>; right_reason: { named: { k: number } } }>>)[model][effort];
@@ -182,6 +193,48 @@ describe("analyze", () => {
   test("refuses a cell that misses a wrong patch", () => {
     const { records, csv } = fixtureCells();
     const short = records.filter((r) => !(r.model === "haiku" && r.effort === "high" && r.instance_id === "p2"));
-    assert.throws(() => analyze({ settled: { gold: {}, records: short }, agreement: {}, findingsCsv: csv }), /haiku\.high has no pass M or A item for p2\|agent/);
+    assert.throws(() => analyze({ settled: { gold: {}, records: short }, agreement: {}, findingsCsv: csv, labelsCsv: allWrong }), /haiku\.high has no pass M or A item for p2\|agent/);
+  });
+
+  test("refuses a code whose patch is correct under --labels, and a wrong patch no cell codes", () => {
+    const { records, csv } = fixtureCells();
+    const labelsCsv = [labelRow("p1", "correct"), labelRow("p2", "wrong"), labelRow("p3", "wrong", "main", "Step 3"), labelRow("p9", "wrong")];
+    assert.throws(() => analyze({ settled: { gold: {}, records }, agreement: {}, findingsCsv: csv, labelsCsv }), (e: Error) =>
+      /M opusloww?p1M .*label wrong differs from labels\.csv correct/.test(e.message)
+      && /a pass M item on a correct patch/.test(e.message)
+      && /opus\.low has no pass M or A item for p9\|agent/.test(e.message));
+  });
+
+  test("refuses a code with no main row, or with a rule other than the one in --labels", () => {
+    const { records, csv } = fixtureCells();
+    assert.throws(() => analyze({ settled: { gold: {}, records }, agreement: {}, findingsCsv: csv, labelsCsv: allWrong.slice(1) }), /\(p1 agent\): no main row in labels\.csv/);
+    const renamed = records.map((r) => (r.instance_id === "p3" ? { ...r, rule: "L7" } : r));
+    assert.throws(() => analyze({ settled: { gold: {}, records: renamed }, agreement: {}, findingsCsv: csv, labelsCsv: allWrong }), /rule L7 differs from labels\.csv Step 3/);
+  });
+
+  test("no_step_3 drops the wrong patches whose rule is Step 3, and a correct Step 3 patch changes nothing", () => {
+    const { records, csv } = fixtureCells();
+    const f = analyze({ settled: { gold: {}, records }, agreement: {}, findingsCsv: csv, labelsCsv: [...allWrong, labelRow("p6", "correct", "main", "Step 3")] });
+    const { patches, rejections, k } = noStep3Of(f);
+    assert.deepEqual({ patches, rejections, k }, { patches: 2, rejections: 1, k: 1 });
+  });
+
+  const withFalseAlarms = (records: SettledRecord[]) => [...records, ...(["p4", "p5"] as const).map((p) => ({ ...settledRecord("C", "opus", "low", p, { reality: "real" }), label: "correct", rule: p === "p4" ? "Step 7" : "Step 5" }))];
+
+  test("false alarms group by their rule, which must be the rule in --labels", () => {
+    const { records, csv } = fixtureCells();
+    const labelsCsv = [...allWrong, labelRow("p4", "correct", "main", "Step 7"), labelRow("p5", "correct", "main", "Step 5")];
+    const f = analyze({ settled: { gold: {}, records: withFalseAlarms(records) }, agreement: {}, findingsCsv: csv, labelsCsv });
+    assert.deepEqual((f.false_alarms as { by_rule: Record<string, number> }).by_rule, { "Step 5": 1, "Step 7": 1 });
+    assert.ok(!("uncoded_wrong" in f) && !("dropped_now_correct" in f));
+    const asWrong = [...allWrong, labelRow("p4", "correct", "main", "Step 7"), labelRow("p5", "wrong", "main", "Step 5")];
+    assert.throws(() => analyze({ settled: { gold: {}, records: withFalseAlarms(records) }, agreement: {}, findingsCsv: csv, labelsCsv: asWrong }), /a pass C false alarm item on a wrong patch/);
+  });
+
+  test("skips dropped entries", () => {
+    const { records, csv } = fixtureCells();
+    const dropped = { ...settledRecord("M", "opus", "low", "p9", { pairs: [] }, "named"), status: "dropped" } as SettledRecord;
+    const f = analyze({ settled: { gold: {}, records: [...records, dropped] }, agreement: {}, findingsCsv: csv, labelsCsv: allWrong });
+    assert.equal(f.patches, 3);
   });
 });

@@ -151,7 +151,8 @@
   "model": "haiku",
   "effort": "high",
   "instance_id": "django__django-14999",
-  "agent_id": "20250710_bloop"
+  "agent_id": "20250710_bloop",
+  "dropped": true
  },
  {
   "id": 23,
@@ -207,7 +208,8 @@
   "model": "opus",
   "effort": "medium",
   "instance_id": "django__django-15128",
-  "agent_id": "20250928_trae_doubao_seed_code"
+  "agent_id": "20250928_trae_doubao_seed_code",
+  "dropped": true
  },
  {
   "id": 31,
@@ -242,7 +244,8 @@
   "model": "opus",
   "effort": "medium",
   "instance_id": "django__django-15278",
-  "agent_id": "20250929_Prometheus_v1.2_gpt5"
+  "agent_id": "20250929_Prometheus_v1.2_gpt5",
+  "dropped": true
  },
  {
   "id": 36,
@@ -362,5 +365,40 @@
   "effort": "medium",
   "instance_id": "django__django-14122",
   "agent_id": "20250519_trae"
+ },
+ {
+  "id": 53,
+  "model": "haiku",
+  "effort": "high",
+  "instance_id": "django__django-11333",
+  "agent_id": "20250522_tools_claude-4-sonnet"
+ },
+ {
+  "id": 54,
+  "model": "opus",
+  "effort": "medium",
+  "instance_id": "django__django-11749",
+  "agent_id": "20250603_Refact_Agent_claude-4-sonnet"
+ },
+ {
+  "id": 55,
+  "model": "haiku",
+  "effort": "high",
+  "instance_id": "django__django-12663",
+  "agent_id": "20250731_harness_ai"
+ },
+ {
+  "id": 56,
+  "model": "opus",
+  "effort": "medium",
+  "instance_id": "django__django-12663",
+  "agent_id": "20250731_harness_ai"
+ },
+ {
+  "id": 57,
+  "model": "opus",
+  "effort": "medium",
+  "instance_id": "django__django-15280",
+  "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only"
  }
 ]
