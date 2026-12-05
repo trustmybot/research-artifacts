@@ -1,6 +1,6 @@
 # cr-family Analysis Artifact
 
-This directory holds the data and analysis code behind study `cr-family`, a cross-family extension of the cr-effort paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The extension is exploratory throughout, with no written plan before its data were collected and no correction for multiplicity.
+This directory holds the data and analysis code behind study `cr-family`, a cross-family extension of the cr-effort paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The extension is exploratory throughout, with no written plan before its data were collected and no correction for multiplicity. It also holds the v2 paper, which reports the extension as RQ7 beside the main study: its LaTeX source in `latex/` and the compiled `paper.pdf`.
 
 The scripts need Node.js 24 or later, which runs TypeScript directly. They have no package dependencies.
 
@@ -14,6 +14,8 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. They have 
 | `data/discarded.csv` | The 9 reviews left out because a launcher resumed them without their prompt, with the reason; each was run again in a new workspace |
 | `data/followups.csv` | One row per scored review (173) that Cursor messaged again after it had replied: the counts of notices, tool calls and the audit flags those turns add |
 | `outputs/cross-family.json` | The output of `analyze.ts` on the committed data |
+| `latex/` | The v2 paper in LaTeX, its figures, and the scripts that draw Figures 1, 3 and 5 and print the extension's table rows; see `latex/README.md` |
+| `paper.pdf` | The v2 paper, compiled from `latex/` |
 
 ## How the Reviews Were Produced
 
@@ -50,6 +52,8 @@ node analysis/analyze.ts --reviews data/reviews.csv --discarded data/discarded.c
 ```
 
 A review accepts a patch only with the verdict `pass`; a missing or malformed verdict counts as no acceptance, as in the main study. `analyze.ts` scores each review on the corrected `label` in `../claude/5.5/data/labels.csv` and stops if a patch has no `main` row there, if its `original_label` differs from `label_stratum`, the SWE-ABS label the patch was drawn with, or if a row of `followups.csv` is not a review in `reviews.csv`. The main-study reviews come from `../claude/5.5/haiku-vs-opus/data/reviews.csv`.
+
+The committed `outputs/cross-family.json` is scored on Ground Truth v1.1, the labels of `../claude/5.5/data/labels.csv`, under which the 90 main patches are 51 wrong and 39 correct; trustmybot/research-artifacts released them at tag `cr-effort-v1.4`. The first release of these outputs, at tag `cr-effort-v1.3`, was scored on the earlier labels (55 wrong, 35 correct). The reviews themselves did not change: `data/reviews.csv` is the same file as at commit `ce34ef2` of wenhuizhang/research-artifacts, so only the scoring moved.
 
 | Field | Holds |
 |---|---|

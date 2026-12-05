@@ -6,6 +6,7 @@
 - Supplement: [`supplement.md`](supplement.md)
 - Artifact: [`claude/5.5/README.md`](claude/5.5/README.md)
 - Sub-analyses: [`claude/5.5/haiku-vs-opus/analysis.md`](claude/5.5/haiku-vs-opus/analysis.md) with its [artifact](claude/5.5/haiku-vs-opus/README.md); the findings coding (RQ6), [`claude/5.5/findings/README.md`](claude/5.5/findings/README.md); the cross-family extension, [`cross-family/README.md`](cross-family/README.md)
+- The v2 paper, which adds the cross-family extension as RQ7: LaTeX in [`cross-family/latex/`](cross-family/latex/), compiled as [`cross-family/paper.pdf`](cross-family/paper.pdf); its releases are the `cr-effort-v2.<N>` tags
 
 ## Layout
 
