@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "736dfea12f6ee53da089ae31726d8577f6cebfd7",
+  "sourceCommit": "22fa8495748c27ed91ba63a1c1a89b5457a5ea9e",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -985,7 +985,7 @@
     },
     {
       "path": "papers/cr-effort/latex/main.tex",
-      "sha256": "4318fad360cb708f101f9e0f86b71f46d2a85b75fd0db0b62648b708d45e2a3b"
+      "sha256": "56504caa9ecb6ff86036431608eb1ea1553919e4be2679c960dfd353778cf489"
     },
     {
       "path": "papers/cr-effort/latex/references.bib",
@@ -993,11 +993,11 @@
     },
     {
       "path": "papers/cr-effort/paper.md",
-      "sha256": "97b0afc49c4ec0f3fde3f5e7bba33d2b555b4d5cabaf696b0a3424d1ccf4ec02"
+      "sha256": "364f5eb25b80ad9b65e83f8e572a616265aea1875080b9fdb8db7285c06700c3"
     },
     {
       "path": "papers/cr-effort/supplement.md",
-      "sha256": "51e5a9fbfbc3155046d6bd1d6728bd0fe9792411f1721f0c8bf1c80d1beaca60"
+      "sha256": "65e04b02dcb00c5d5e9e8b0bf4051ddd85b1d5dd6c61828c0adba7a52e8b9388"
     }
   ]
 }
