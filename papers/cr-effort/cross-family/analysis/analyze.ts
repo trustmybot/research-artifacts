@@ -166,7 +166,7 @@ export function analyze({ reviews, discarded, followups, labelsPath, requires, m
 
   const setting = (name: string) => {
     const cell = main.get(name);
-    if (!cell) throw new Error(`the main-study reviews have no ${name} rows`);
+    if (!cell) throw new Error(`the Claude Code reviews have no ${name} rows`);
     return cell;
   };
   const models = Object.keys(MODELS);

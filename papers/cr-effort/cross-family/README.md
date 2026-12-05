@@ -1,6 +1,6 @@
-# cr-family Analysis Artifact
+# cr-family: the Cursor Reviews of the cr-effort v2 Paper
 
-This directory holds the data and analysis code behind study `cr-family`, a cross-family extension of the cr-effort paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The extension is exploratory throughout, with no written plan before its data were collected and no correction for multiplicity. It also holds the v2 paper, which reports the extension together with the Claude Code study under three research questions: its LaTeX source in `latex/` and the compiled `paper.pdf`.
+This directory holds the data and analysis code behind study `cr-family`, the Cursor part of the cr-effort v2 paper: eleven reviewer settings from six model families each reviewed the 90 main patches once, as Cursor subagents on the host, 990 scored reviews. The Claude Code part's data are in [`../claude/5.5/`](../claude/5.5/). The Cursor reviews are exploratory throughout, with no written plan before their data were collected and no correction for multiplicity. This directory also holds the v2 paper, which reports both parts under three research questions: its LaTeX source in `latex/` and the compiled `paper.pdf`.
 
 The scripts need Node.js 24 or later, which runs TypeScript directly. They have no package dependencies.
 
@@ -14,13 +14,13 @@ The scripts need Node.js 24 or later, which runs TypeScript directly. They have 
 | `data/discarded.csv` | The 9 reviews left out because a launcher resumed them without their prompt, with the reason; each was run again in a new workspace |
 | `data/followups.csv` | One row per scored review (173) that Cursor messaged again after it had replied: the counts of notices, tool calls and the audit flags those turns add |
 | `outputs/cross-family.json` | The output of `analyze.ts` on the committed data |
-| `findings/` | The findings coding of the 561 Cursor reviews of the wrong patches, which the v2 paper reports under RQ3, by the main study's frozen RQ6 codebook and prompts: scripts, blind key, adjudication log and outputs; see `findings/README.md` |
+| `findings/` | The findings coding of the 561 Cursor reviews of the wrong patches, which the v2 paper reports under RQ3, by the Claude Code reviews' frozen findings codebook and prompts: scripts, blind key, adjudication log and outputs; see `findings/README.md` |
 | `latex/` | The v2 paper in LaTeX, its figures, and the scripts that draw all six figures and print the Cursor settings' table rows; see `latex/README.md` |
 | `paper.pdf` | The v2 paper, compiled from `latex/` |
 
 ## How the Reviews Were Produced
 
-The reviews ran on 2026-11-24, from 08:24 to 13:44 UTC, as local subagents of the Cursor desktop app on one macOS host; the app's version was not recorded. Each Cursor model slug fixes one effort, so the extension compares settings, not models at equal effort:
+The reviews ran on 2026-11-24, from 08:24 to 13:44 UTC, as local subagents of the Cursor desktop app on one macOS host; the app's version was not recorded. Each Cursor model slug fixes one effort, so the Cursor reviews compare settings, not models at equal effort:
 
 | Slug | Model | Effort |
 |---|---|---|
@@ -36,15 +36,15 @@ The reviews ran on 2026-11-24, from 08:24 to 13:44 UTC, as local subagents of th
 | `muse-wonder-1.0-high` | MUSE Wonder 1.0 | high |
 | `composer-2.5-fast` | Composer 2.5 | fast |
 
-Claude Sonnet 5.5 at high effort, which the main study also ran in Claude Code, is the bridge between the two harnesses.
+Claude Sonnet 5.5 at high effort, which also ran in Claude Code, is the bridge between the two agent tools.
 
-The harness was this repository at commit `7e05985`, with the extension's own scripts beside it. For each review, a script built a workspace on the host: the candidate commit on its base, prepared by the main study's preflight checks; the main study's brief and review prompt with host paths; and a logged wrapper, `bin/tb`, that runs Python and tests in an offline container from the pinned SWE-bench image, under x86-64 emulation. Each review was one fresh subagent given one prompt, which pointed it to the brief, kept it to its workspace and forbade web search, web fetch, browsers, MCP tools and subagents. These limits were instructions, not enforced, so an audit read every transcript afterwards. The verdict in the review's `final.md` was scored with the harness's parser, a missing or malformed verdict counting as no acceptance.
+The harness was this repository at commit `7e05985`, with the Cursor reviews' own scripts beside it. For each review, a script built a workspace on the host: the candidate commit on its base, prepared by the Claude Code reviews' preflight checks; their brief and review prompt with host paths; and a logged wrapper, `bin/tb`, that runs Python and tests in an offline container from the pinned SWE-bench image, under x86-64 emulation. Each review was one fresh subagent given one prompt, which pointed it to the brief, kept it to its workspace and forbade web search, web fetch, browsers, MCP tools and subagents. These limits were instructions, not enforced, so an audit read every transcript afterwards. The verdict in the review's `final.md` was scored with the harness's parser, a missing or malformed verdict counting as no acceptance.
 
 The first 88 reviews ran 44 at a time, from one launcher subagent per patch (`composer-2.5-fast`). The rest came from a queue: a manager script prepared one patch at a time, and worker subagents (`claude-sonnet-5-5-high`) each claimed one review at a time and launched it as a nested subagent, at most 15 running after the queue's first two minutes, because Cursor runs at most 32 local subagents. This route uses the desktop app's subagents, which start from an agent session rather than a shell, not the Cursor CLI that `harness/providers/cursor.ts` runs in a container. The scripts that ran it are kept with the raw records, since no other study uses them.
 
 Cursor reports no tokens or cost for a subagent, so the tables have no cost field.
 
-## Reproduce the Extension's Numbers From the Committed Data
+## Reproduce the Cursor Numbers From the Committed Data
 
 Run from this directory:
 
@@ -52,7 +52,7 @@ Run from this directory:
 node analysis/analyze.ts --reviews data/reviews.csv --discarded data/discarded.csv --followups data/followups.csv --labels ../claude/5.5/data/labels.csv --requires ../claude/5.5/data/issue-requires-coding.csv --main-reviews ../claude/5.5/haiku-vs-opus/data/reviews.csv --out outputs/cross-family.json
 ```
 
-A review accepts a patch only with the verdict `pass`; a missing or malformed verdict counts as no acceptance, as in the main study. `analyze.ts` scores each review on the corrected `label` in `../claude/5.5/data/labels.csv` and stops if a patch has no `main` row there, if its `original_label` differs from `label_stratum`, the SWE-ABS label the patch was drawn with, or if a row of `followups.csv` is not a review in `reviews.csv`. The main-study reviews come from `../claude/5.5/haiku-vs-opus/data/reviews.csv`.
+A review accepts a patch only with the verdict `pass`; a missing or malformed verdict counts as no acceptance, as in Claude Code. `analyze.ts` scores each review on the corrected `label` in `../claude/5.5/data/labels.csv` and stops if a patch has no `main` row there, if its `original_label` differs from `label_stratum`, the SWE-ABS label the patch was drawn with, or if a row of `followups.csv` is not a review in `reviews.csv`. The Claude Code reviews come from `../claude/5.5/haiku-vs-opus/data/reviews.csv`.
 
 The committed `outputs/cross-family.json` is scored on Ground Truth v1.1, the labels of `../claude/5.5/data/labels.csv`, under which the 90 main patches are 51 wrong and 39 correct; trustmybot/research-artifacts released them at tag `cr-effort-v1.4`. The first release of these outputs, at tag `cr-effort-v1.3`, was scored on the earlier labels (55 wrong, 35 correct). The reviews themselves did not change: `data/reviews.csv` is the same file as at commit `ce34ef2` of wenhuizhang/research-artifacts, so only the scoring moved.
 
@@ -61,15 +61,15 @@ The committed `outputs/cross-family.json` is scored on Ground Truth v1.1, the la
 | `coverage` | Reviews, discarded reviews, patches reviewed twice by one setting, and audited reviews |
 | `audit` | Reviews with each kind of audit flag, reviews that changed the checkout, and reviews with no verdict |
 | `followups` | Reviews that Cursor messaged after their reply, the notices they got, those that made tool calls in answer, the IDs of those that rewrote `final.md`, the reviews to which those turns add each kind of audit flag, and the reviews per setting |
-| `paper_reference` | The rates of Opus 5.5 at medium and high, Sonnet 5.5 at high and Haiku 5.5 at high in the main study |
+| `paper_reference` | The rates of Opus 5.5 at medium and high, Sonnet 5.5 at high and Haiku 5.5 at high in Claude Code |
 | `by_model` | For each setting: `name`; `reviews`, `wrong`, `correct` and `no_verdict`; `false_success` and `false_alarm`, each with its count, denominator, rate and 95% Wilson interval; `balanced_agreement` and `youden_j`; `by_requirement`; `original_labels`; `versus_paper_opus_medium`; and `work` |
 | `by_requirement` | Accepted wrong patches in each group of the issue-requirement code in `issue-requires-coding.csv` |
 | `original_labels` | False success, false alarm and balanced accuracy on the SWE-ABS labels |
-| `versus_paper_opus_medium` | The setting paired with Opus 5.5 at medium in the main study on the patches both reviewed: the counts of wrong patches each side rejected, the two-sided exact McNemar p on them, the false-success difference with its Newcombe interval, the false alarms only one side raised, and the difference in Youden's J (`delta_j`) with a MOVER interval built from the two Newcombe intervals |
+| `versus_paper_opus_medium` | The setting paired with Opus 5.5 at medium in Claude Code on the patches both reviewed: the counts of wrong patches each side rejected, the two-sided exact McNemar p on them, the false-success difference with its Newcombe interval, the false alarms only one side raised, and the difference in Youden's J (`delta_j`) with a MOVER interval built from the two Newcombe intervals |
 | `work` | The median minutes from launch to the last write of `final.md`, which include the subagent's start-up; the median `tb` test runs and tool calls; the audited reviews; the IDs of reviews with an audit flag; and the reviews with a host `/tmp` path or a changed checkout |
-| `paper_reference_by_requirement` | `by_requirement` for the four main-study settings |
+| `paper_reference_by_requirement` | `by_requirement` for the four Claude Code settings |
 | `panel_all`, `panel_non_claude` | Across all eleven settings, or the nine that are not Claude: wrong patches that any setting rejected and that none did, correct patches that any setting rejected, and the errors of a majority vote |
-| `bridge` | Sonnet 5.5 at high in the extension against Sonnet 5.5 at high in the main study, and Opus 5.5 at max against the main study's Opus 5.5 at high, in the shape of `versus_paper_opus_medium` |
+| `bridge` | Sonnet 5.5 at high in Cursor against Sonnet 5.5 at high in Claude Code, and Opus 5.5 at max in Cursor against Opus 5.5 at high in Claude Code, in the shape of `versus_paper_opus_medium` |
 
 The field names keep the preregistered terms: `false_success` is the v2 paper's miss rate and `balanced_agreement` its balanced accuracy.
 

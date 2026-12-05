@@ -22,7 +22,7 @@ const three = (x: number) => (x < 0 ? "$-$" : "") + Math.abs(x).toFixed(3).repla
 const NA = "---";
 const keyOf = (r: Record<string, string>) => `${r.instance_id}|${r.agent_id}`;
 
-// The paper's labels (Ground Truth v1.1), read as the extension's analysis reads them.
+// The paper's labels (Ground Truth v1.1), read as ../../analysis/analyze.ts reads them.
 const patchLabels = readLabels(INPUTS.labels, reviews.map((r) => ({ ...r, label: r.label_stratum.replace(/^swe_abs_/, "") })));
 const LABELS = new Map([...patchLabels].map(([k, l]) => [k, l.label]));
 const accepts = (verdict: string, invalidAccepts: boolean) => verdict === "pass" || (invalidAccepts && verdict !== "fail");
@@ -60,13 +60,13 @@ for (const [m] of MODELS) {
 
 const out: string[] = [];
 
-out.push("% Table 3 (tab:results): extension rows");
+out.push("% Table 3 (tab:results): Cursor rows");
 for (const m of EXT_ORDER) {
   const b = xf.by_model[m], w = b.work;
   out.push(`${b.name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${NA} & ${NA} & ${w.wall_min_median.toFixed(2)} & ${NA} & ${NA} & ${NA} & ${w.tool_calls_median} & ${w.container_test_runs_median} & ${b.no_verdict} \\\\`);
 }
 
-out.push("", "% Table 5 (tab:robust): extension rows");
+out.push("", "% Table 5 (tab:robust): Cursor rows");
 for (const m of EXT_ORDER) {
   const b = xf.by_model[m], o = b.original_labels, cell = extCell(m);
   const invalid = [...cell.values()].filter((v) => v !== "pass" && v !== "fail").length;
@@ -76,14 +76,14 @@ for (const m of EXT_ORDER) {
   out.push(`${b.name} & ${count(o.false_success.k, o.false_success.n)} & ${o.false_alarm.k} & ${three(o.balanced_accuracy)} & ${asAccept} \\\\`);
 }
 
-out.push("", "% Table 6 (tab:requires): extension rows");
+out.push("", "% Table 6 (tab:requires): Cursor rows");
 for (const m of EXT_ORDER) {
   const b = xf.by_model[m], g = b.by_requirement;
   const cells = ["required", "unclear", "not_required", "no_failing_test"].map((k) => count(g[k].k, g[k].n));
   out.push(`${b.name} & ${cells.join(" & ")} & ${count(b.false_success.k, b.false_success.n)} \\\\`);
 }
 
-out.push("", "% Table 9 (tab:families): main-study rows");
+out.push("", "% Table 9 (tab:families): Claude Code rows");
 for (const [m] of MODELS) {
   for (const a of ARMS) {
     const r = models.by_model[m].rates[a], g = models.by_model[m].label_question.by_group.not_required[a].miss_rate;
@@ -93,14 +93,14 @@ for (const [m] of MODELS) {
     out.push(`${NAMES[m]}, ${a} & ${count(r.miss_rate.k, r.miss_rate.n)} & ${count(r.false_alarm_rate.k, r.false_alarm_rate.n)} & ${three(r.balanced_accuracy)} & ${dj} & ${g.k} & & ${invalid} \\\\`);
   }
 }
-out.push("", "% Table 9 (tab:families): extension rows");
+out.push("", "% Table 9 (tab:families): Cursor rows");
 for (const m of EXT_ORDER) {
   const b = xf.by_model[m], v = b.versus_paper_opus_medium;
   const name = m === "claude-sonnet-5-5-high" ? `${b.name} (in both tools)` : b.name;
   out.push(`${name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}] & ${b.by_requirement.not_required.k} & ${b.work.wall_min_median.toFixed(1)} & ${b.no_verdict} \\\\`);
 }
 
-// Table 7 (tab:rq6): the coded reasons, main-study rows from its findings and extension rows from the extension's coding.
+// Table 7 (tab:rq6): the coded reasons, Claude Code rows from its findings and Cursor rows from the Cursor coding.
 const mainFindings = json(INPUTS.mainFindings);
 const xfFindings = json(INPUTS.crossFamilyFindings);
 const two = (x: number) => (x >= 0.995 ? "1.00" : x.toFixed(2).replace(/^0/, ""));
@@ -112,12 +112,12 @@ const rq6Row = (model: string, effort: string, c: Coded) => {
   if (rr.rejections + c.accepted.n !== 51) throw new Error(`${model} ${effort}: ${rr.rejections} rejections and ${c.accepted.n} acceptances do not cover the 51 wrong patches`);
   return `${model} & ${cap(effort)} & ${rr.rejections} & ${withCi(rr.named.of_51)} & ${withCi(rr.named.of_rejections)} & ${rr.partial} & ${rr.other + rr.no_codable_finding} & ${c.accepted.n} & ${c.accepted.feedback_named} & ${c.accepted.concern.C2} \\\\`;
 };
-out.push("", "% Table 7 (tab:rq6): main-study rows");
+out.push("", "% Table 7 (tab:rq6): Claude Code rows");
 for (const [m] of MODELS) {
   for (const a of ARMS) out.push(rq6Row(NAMES[m].replace(/^Claude | 5\.5$/g, ""), a, mainFindings.by_model[m][a]));
   if (m !== MODELS.at(-1)![0]) out.push("\\addlinespace");
 }
-out.push("", "% Table 7 (tab:rq6): extension rows");
+out.push("", "% Table 7 (tab:rq6): Cursor rows");
 for (const m of EXT_ORDER) {
   const c = xfFindings.by_setting[m];
   if (!c) throw new Error(`cross-family findings have no ${m}`);

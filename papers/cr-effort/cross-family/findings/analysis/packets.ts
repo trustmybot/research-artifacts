@@ -1,4 +1,4 @@
-// Builds the private pass M and A coder batches for the cross-family extension's reviews of the wrong patches, with the
+// Builds the private pass M and A coder batches for the Cursor reviews of the wrong patches, with the
 // frozen cr-effort RQ6 codebook, prompts and reference behaviours, and writes the blind key, which holds no review text.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
