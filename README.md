@@ -4,7 +4,7 @@ This repository holds the data, analysis code, figures and supplements for Trust
 
 | Paper | Folder | Release |
 |---|---|---|
-| How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches | [`papers/cr-effort`](papers/cr-effort) | `cr-effort-v1.3` |
+| More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches ([arXiv:2611.33639](https://arxiv.org/abs/2611.33639)) | [`papers/cr-effort`](papers/cr-effort) | `cr-effort-v2.4` |
 
 ## Layout
 
