@@ -2,7 +2,7 @@
 
 LaTeX source of the v2 paper, *More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches*: one study of AI code reviewers run in two agent tools, Claude Code and Cursor, under three research questions (RQ1 Effort, RQ2 Model, RQ3 Why). It uses the ACM `acmart` class, `sigconf` format, with BibTeX and the `ACM-Reference-Format` style (numeric citations, sorted by first author), the layout of ICSE and FSE. The compiled paper is [`../paper.pdf`](../paper.pdf).
 
-Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the v1 paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the Claude Code reviews (full procedure, every test, per-arm tables, spending record) lives in [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v2.3`, the release whose supplement adds Section J: the full issue-requirement and findings tables (Tables S27 and S28) and the robustness, recall, findings and audit detail that the paper's results cite.
+Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the v1 paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the Claude Code reviews (full procedure, every test, per-arm tables, spending record) lives in [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v2.4`. Since `cr-effort-v2.3` the supplement has Section J: the full issue-requirement and findings tables (Tables S27 and S28) and the robustness, recall, findings and audit detail that the paper's results cite.
 
 ## How It Relates to the v1 Paper
 
@@ -22,7 +22,7 @@ The Claude Code results follow the v1 paper, [`../../latex/main.tex`](../../late
 | `references.bib` | References in BibTeX form: the v1 paper's, plus Cursor's subagent documentation and the v1 paper's preprint |
 | `latexmkrc` | latexmk settings: pdfLaTeX and BibTeX |
 | `figures/*.pdf` | The six figures, drawn by `figure-scripts/`: `fig0-reviewer-flowchart.pdf`, `fig1-error-rates.pdf`, `fig6-thinking-tokens.pdf`, `fig2-models-cost.pdf`, `fig5-models-cost-agreement.pdf` and `fig7-right-reason.pdf`. `fig4-recall-split.pdf` is a copy of the v1 paper's figure, which this paper does not include |
-| `figure-scripts/` | Draws the six figures, prints the rows of supplement Tables S27 and S28 and of Table 1's last three columns, and prints the numbers of the Cursor text |
+| `figure-scripts/` | Draws the six figures, prints the rows of Table 1 and of supplement Tables S27 and S28, and prints the numbers of the Cursor text |
 | `check.ts` | Structural check of the class, citations, graphics, cross-references and internal IDs, the same as the v1 paper's |
 | `main.pdf` | A local build (see [Build](#build)); ignored by git. The committed build is [`../paper.pdf`](../paper.pdf) |
 
@@ -42,7 +42,7 @@ Without TeX Live, [Tectonic](https://tectonic-typesetting.github.io/) builds it 
 tectonic main.tex
 ```
 
-Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 12 pages, 10 of text and 2 of acknowledgments and references, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`; they hold no text.
+Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 12 pages, 10 of text and 2 of acknowledgments and references, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`, which hold no text, and one page 1.2 pt too tall.
 
 ## Preprint and Submission Modes
 
@@ -82,11 +82,11 @@ sh figure-scripts/convert.sh
 
 Every reviewer setting appears in the tables whose measures exist for it:
 
-- Table 1 (`tab:results`) lists all 20 settings. Cursor reports no cost for a subagent, so that cell holds a dash. Its last three columns, the wrong patches missed among the 26 not required by the issue, the wrong patches rejected with the tested defect named, and the acceptances that raised a specific concern yet passed, are the key columns of the v2.2 paper's Tables 3 and 4, whose full form is now supplement Tables S27 and S28.
+- Table 1 (`tab:results`) lists all 20 settings. Cursor reports no cost for a subagent, so that cell holds a dash. Its last three columns, the wrong patches missed among the 26 not required by the issue, the wrong patches rejected with the tested defect named, and the acceptances that raised a specific concern yet passed, are the key columns of what were Tables 3 and 4, now in full as supplement Tables S27 and S28.
 
 Table 2 (`tab:hypotheses`) holds the hypothesis tests, which compare efforts within one Claude model, so it has no Cursor rows.
 
-`node figure-scripts/tables.ts` prints rows from the inputs, scoring invalid decisions with the corrected labels as `../analysis/analyze.ts` does. Before it prints, it checks that the Cursor reviews reproduce every count in `cross-family.json`, that the Claude Code reviews reproduce every rate in `models.json`, and that the recomputed H1 and H2 p values and Holm decisions match `models.json`; it stops on any difference. Its rows for the issue-requirement and findings tables, including the nine Claude Code findings rows from `../../claude/5.5/findings/outputs/findings.json`, appear verbatim in supplement Tables S27 and S28, and their key columns in Table 1. Its other rows are those of the v2.1 paper's results, robustness and families tables, which Table 1, the supplement and `cross-family.json` replace here.
+`node figure-scripts/tables.ts` prints the rows of Table 1 and of supplement Tables S27 and S28 for every setting, from the inputs, scoring invalid decisions with the corrected labels as `../analysis/analyze.ts` does. Before it prints, it checks that the Cursor reviews reproduce every count in `cross-family.json`, that the Claude Code reviews reproduce every rate in `models.json`, and that the recomputed H1 and H2 p values and Holm decisions match `models.json`; it stops on any difference. Every row it prints appears verbatim in `main.tex` or `../../supplement.md`; the findings columns come from `../findings/outputs/findings.json` and, for Claude Code, `../../claude/5.5/findings/outputs/findings.json`.
 
 `node figure-scripts/facts.ts` prints the numbers of the Cursor text from the same inputs: the counts by family, the comparisons with Opus at medium, the issue-requirement split, the effect of the label correction, the panel of eleven, the setting run in both tools, the work per review behind Figures 3 and 4 (medians of thinking, turns, tool calls and wall time by setting), and the findings coding of the Cursor reviews: the named shares by family, what the rejections beyond Opus at medium named, the acceptances, the coders' agreement and the adjudication.
 
@@ -114,4 +114,4 @@ It does not compile the document; the LaTeX build does.
 
 ## Links
 
-Every link to the data points to tag `cr-effort-v2.3`: the data's at `papers/cr-effort/` and the supplement's at `papers/cr-effort/supplement.md`; they resolve once that tag exists. The label rules and labels point to `ground-truth-v1.1`.
+Every link to the data points to tag `cr-effort-v2.4`: the data's at `papers/cr-effort/` and the supplement's at `papers/cr-effort/supplement.md`; they resolve once that tag exists. The label rules and labels point to `ground-truth-v1.1`.
