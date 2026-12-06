@@ -2,7 +2,7 @@
 
 LaTeX source of the v2 paper, *More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches*: one study of AI code reviewers run in two agent tools, Claude Code and Cursor, under three research questions (RQ1 Effort, RQ2 Model, RQ3 Why). It uses the ACM `acmart` class, `sigconf` format, with BibTeX and the `ACM-Reference-Format` style (numeric citations, sorted by first author), the layout of ICSE and FSE. The compiled paper is [`../paper.pdf`](../paper.pdf).
 
-Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the v1 paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the Claude Code reviews (full procedure, every test, per-arm tables, spending record) lives in [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v2.4`, the release whose supplement adds Section J: the full issue-requirement and findings tables (Tables S27 and S28) and the robustness, recall, findings and audit detail that the paper's results cite.
+Its releases are the `cr-effort-v2.<N>` tags of trustmybot/research-artifacts, starting at `cr-effort-v2.0`; the v1 paper's releases are the `cr-effort-v1.<N>` tags. Third-pass detail on the Claude Code reviews (full procedure, every test, per-arm tables, spending record) lives in [`supplement.md`](../../supplement.md), which this paper links at `cr-effort-v2.4`. Since `cr-effort-v2.3` the supplement has Section J: the full issue-requirement and findings tables (Tables S27 and S28) and the robustness, recall, findings and audit detail that the paper's results cite.
 
 ## How It Relates to the v1 Paper
 
@@ -42,7 +42,7 @@ Without TeX Live, [Tectonic](https://tectonic-typesetting.github.io/) builds it 
 tectonic main.tex
 ```
 
-Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 12 pages, 10 of text and 2 of acknowledgments and references, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`; they hold no text.
+Tectonic typesets with XeTeX, so line breaks can differ slightly from a pdfLaTeX build. [`../paper.pdf`](../paper.pdf) came from Tectonic 0.17.0: 12 pages, 10 of text and 2 of acknowledgments and references, no undefined reference or citation, and no overfull line in the text. The log reports two overfull boxes, of 4.6 pt and 4.2 pt, at `\end{document}`, which hold no text, and one page 1.2 pt too tall.
 
 ## Preprint and Submission Modes
 

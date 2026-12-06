@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "f88e52e47b267ebe492938aee32490cbc48e12b0",
+  "sourceCommit": "43f5e26892251c208c05cad4d65755ec934807c1",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -971,7 +971,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/README.md",
-      "sha256": "359909a272e0a9445e1bf216ad9085fb91d15c942a7076e4f046cade905283ac"
+      "sha256": "fb4615fee58539de02736ab02497d4f5fdd8c6b631376ca6e90cd72754d0e810"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/check.ts",
