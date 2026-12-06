@@ -1,4 +1,4 @@
-// Prints the LaTeX rows that add every reviewer setting to Tables 3, 5, 6 and 9 of the paper, in the paper's terms.
+// Prints the rows of Table 1 and of supplement Tables S27 and S28 for every reviewer setting, in the paper's terms.
 import { readFileSync } from "node:fs";
 import { INPUTS } from "./inputs.ts";
 import { readCsv, readLabels } from "./lib.ts";
@@ -58,70 +58,63 @@ for (const [m] of MODELS) {
   for (const k of ["H1", "H2", "H3"] as const) if (decided[k].reject !== models.by_model[m].holm[k].reject) throw new Error(`${m}: recomputed Holm decision for ${k} differs`);
 }
 
-const out: string[] = [];
-
-out.push("% Table 3 (tab:results): Cursor rows");
-for (const m of EXT_ORDER) {
-  const b = xf.by_model[m], w = b.work;
-  out.push(`${b.name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${NA} & ${NA} & ${w.wall_min_median.toFixed(2)} & ${NA} & ${NA} & ${NA} & ${w.tool_calls_median} & ${w.container_test_runs_median} & ${b.no_verdict} \\\\`);
-}
-
-out.push("", "% Table 5 (tab:robust): Cursor rows");
-for (const m of EXT_ORDER) {
-  const b = xf.by_model[m], o = b.original_labels, cell = extCell(m);
-  const invalid = [...cell.values()].filter((v) => v !== "pass" && v !== "fail").length;
-  if (invalid !== b.no_verdict) throw new Error(`${m}: ${invalid} invalid reviews, cross-family.json says ${b.no_verdict}`);
-  const v = score(cell, true);
-  const asAccept = invalid === 0 ? "None" : `${count(v.fs, v.wrong)} / ${v.fa}`;
-  out.push(`${b.name} & ${count(o.false_success.k, o.false_success.n)} & ${o.false_alarm.k} & ${three(o.balanced_accuracy)} & ${asAccept} \\\\`);
-}
-
-out.push("", "% Table 6 (tab:requires): Cursor rows");
-for (const m of EXT_ORDER) {
-  const b = xf.by_model[m], g = b.by_requirement;
-  const cells = ["required", "unclear", "not_required", "no_failing_test"].map((k) => count(g[k].k, g[k].n));
-  out.push(`${b.name} & ${cells.join(" & ")} & ${count(b.false_success.k, b.false_success.n)} \\\\`);
-}
-
-out.push("", "% Table 9 (tab:families): Claude Code rows");
-for (const [m] of MODELS) {
-  for (const a of ARMS) {
-    const r = models.by_model[m].rates[a], g = models.by_model[m].label_question.by_group.not_required[a].miss_rate;
-    const v = m === "opus" && a === "medium" ? null : models.versus_opus_medium[`${m}_${a}`];
-    const dj = v ? `${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}]` : "reference";
-    const invalid = Object.values(models.by_model[m].malformed[a] as Record<string, number>).reduce((s, x) => s + x, 0);
-    out.push(`${NAMES[m]}, ${a} & ${count(r.miss_rate.k, r.miss_rate.n)} & ${count(r.false_alarm_rate.k, r.false_alarm_rate.n)} & ${three(r.balanced_accuracy)} & ${dj} & ${g.k} & & ${invalid} \\\\`);
-  }
-}
-out.push("", "% Table 9 (tab:families): Cursor rows");
-for (const m of EXT_ORDER) {
-  const b = xf.by_model[m], v = b.versus_paper_opus_medium;
-  const name = m === "claude-sonnet-5-5-high" ? `${b.name} (in both tools)` : b.name;
-  out.push(`${name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}] & ${b.by_requirement.not_required.k} & ${b.work.wall_min_median.toFixed(1)} & ${b.no_verdict} \\\\`);
-}
-
-// Table 7 (tab:rq6): the coded reasons, Claude Code rows from its findings and Cursor rows from the Cursor coding.
+// The coded reasons: Claude Code rows from its findings coding and Cursor rows from the Cursor coding.
 const mainFindings = json(INPUTS.mainFindings);
 const xfFindings = json(INPUTS.crossFamilyFindings);
 const two = (x: number) => (x >= 0.995 ? "1.00" : x.toFixed(2).replace(/^0/, ""));
 const withCi = (s: { share: number; ci95: number[] }) => `${two(s.share)} [${s.ci95.map(two).join(", ")}]`;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 type Coded = { right_reason: { rejections: number; named: Record<string, { share: number; ci95: number[] }> & { k: number }; partial: number; other: number; no_codable_finding: number }; accepted: { n: number; feedback_named: number; concern: { C2: number } } };
-const rq6Row = (model: string, effort: string, c: Coded) => {
-  const rr = c.right_reason;
-  if (rr.rejections + c.accepted.n !== 51) throw new Error(`${model} ${effort}: ${rr.rejections} rejections and ${c.accepted.n} acceptances do not cover the 51 wrong patches`);
-  return `${model} & ${cap(effort)} & ${rr.rejections} & ${withCi(rr.named.of_51)} & ${withCi(rr.named.of_rejections)} & ${rr.partial} & ${rr.other + rr.no_codable_finding} & ${c.accepted.n} & ${c.accepted.feedback_named} & ${c.accepted.concern.C2} \\\\`;
+const coded = (where: string, c: Coded | undefined): Coded => {
+  if (!c) throw new Error(`no findings coding for ${where}`);
+  if (c.right_reason.rejections + c.accepted.n !== 51) throw new Error(`${where}: rejections and acceptances do not cover the 51 wrong patches`);
+  return c;
 };
-out.push("", "% Table 7 (tab:rq6): Claude Code rows");
+const mainCoded = (m: string, a: string) => coded(`${m} ${a}`, mainFindings.by_model[m]?.[a]);
+const xfCoded = (m: string) => coded(m, xfFindings.by_setting[m]);
+const named = (c: Coded) => count(c.right_reason.named.k, 51);
+const GROUPS = ["required", "unclear", "not_required", "no_failing_test"] as const;
+
+const out: string[] = [];
+
+out.push("% Table 1 (tab:results): every setting");
 for (const [m] of MODELS) {
-  for (const a of ARMS) out.push(rq6Row(NAMES[m].replace(/^Claude | 5\.5$/g, ""), a, mainFindings.by_model[m][a]));
-  if (m !== MODELS.at(-1)![0]) out.push("\\addlinespace");
+  for (const a of ARMS) {
+    const r = models.by_model[m].rates[a], c = mainCoded(m, a);
+    const v = m === "opus" && a === "medium" ? null : models.versus_opus_medium[`${m}_${a}`];
+    const dj = v ? `${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}]` : "reference";
+    const invalid = Object.values(models.by_model[m].malformed[a] as Record<string, number>).reduce((s, x) => s + x, 0);
+    const notRequired = models.by_model[m].label_question.by_group.not_required[a].miss_rate.k;
+    out.push(`${cap(a)} & ${count(r.miss_rate.k, r.miss_rate.n)} & ${count(r.false_alarm_rate.k, r.false_alarm_rate.n)} & ${three(r.balanced_accuracy)} & ${dj} & ${models.by_model[m].cost[a].mean.toFixed(4)} & ${invalid} & ${notRequired} & ${named(c)} & ${c.accepted.concern.C2} \\\\`);
+  }
 }
-out.push("", "% Table 7 (tab:rq6): Cursor rows");
 for (const m of EXT_ORDER) {
-  const c = xfFindings.by_setting[m];
-  if (!c) throw new Error(`cross-family findings have no ${m}`);
-  const name = c.name as string;
-  out.push(rq6Row(name.slice(0, name.lastIndexOf(", ")), name.slice(name.lastIndexOf(", ") + 2), c));
+  const b = xf.by_model[m], v = b.versus_paper_opus_medium, c = xfCoded(m);
+  const invalid = [...extCell(m).values()].filter((x) => x !== "pass" && x !== "fail").length;
+  if (invalid !== b.no_verdict) throw new Error(`${m}: ${invalid} invalid reviews, cross-family.json says ${b.no_verdict}`);
+  out.push(`${b.name} & ${count(b.false_success.k, b.false_success.n)} & ${count(b.false_alarm.k, b.false_alarm.n)} & ${three(b.balanced_agreement)} & ${three(v.delta_j)} [${v.delta_j_ci_mover.map(three).join(", ")}] & ${NA} & ${invalid} & ${b.by_requirement.not_required.k} & ${named(c)} & ${c.accepted.concern.C2} \\\\`);
+}
+
+out.push("", "<!-- Supplement Table S27: every setting -->");
+for (const [m, name] of MODELS) {
+  for (const a of ARMS) {
+    const g = models.by_model[m].label_question.by_group, r = models.by_model[m].rates[a];
+    out.push(`| ${name}, ${a} | ${GROUPS.map((k) => count(g[k][a].miss_rate.k, g[k][a].miss_rate.n)).join(" | ")} | ${count(r.miss_rate.k, r.miss_rate.n)} |`);
+  }
+}
+for (const m of EXT_ORDER) {
+  const b = xf.by_model[m], g = b.by_requirement;
+  out.push(`| ${b.name} | ${GROUPS.map((k) => count(g[k].k, g[k].n)).join(" | ")} | ${count(b.false_success.k, b.false_success.n)} |`);
+}
+
+out.push("", "<!-- Supplement Table S28: every setting -->");
+const s28 = (model: string, effort: string, c: Coded) => {
+  const rr = c.right_reason;
+  return `| ${model} | ${cap(effort)} | ${rr.rejections} | ${withCi(rr.named.of_51)} | ${withCi(rr.named.of_rejections)} | ${rr.partial} | ${rr.other + rr.no_codable_finding} | ${c.accepted.n} | ${c.accepted.feedback_named} | ${c.accepted.concern.C2} |`;
+};
+for (const [m] of MODELS) for (const a of ARMS) out.push(s28(NAMES[m].replace(/^Claude | 5\.5$/g, ""), a, mainCoded(m, a)));
+for (const m of EXT_ORDER) {
+  const c = xfCoded(m), name = xfFindings.by_setting[m].name as string;
+  out.push(s28(name.slice(0, name.lastIndexOf(", ")), name.slice(name.lastIndexOf(", ") + 2), c));
 }
 console.log(out.join("\n"));

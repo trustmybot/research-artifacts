@@ -3,7 +3,7 @@
   "osf": [
     "https://osf.io/r8q2m"
   ],
-  "sourceCommit": "a6989198786b5fbc03e5be6d49b7f46fff16f190",
+  "sourceCommit": "f88e52e47b267ebe492938aee32490cbc48e12b0",
   "files": [
     {
       "path": "GROUND-TRUTH.md",
@@ -971,7 +971,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/README.md",
-      "sha256": "853c1f9716bb08a782ad103741d6a7b717dadc4a45240b35eeefddc607d46df0"
+      "sha256": "359909a272e0a9445e1bf216ad9085fb91d15c942a7076e4f046cade905283ac"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/check.ts",
@@ -1035,7 +1035,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figure-scripts/tables.ts",
-      "sha256": "ab4e40b4d3e235d76cbf1a0fc11f54fdd67a6337dc115dd4715edebe385cae27"
+      "sha256": "7624f81a46264bba1ba989605f1ad00bb509360d4733afd777712a2537adfde8"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/figures/fig0-reviewer-flowchart.pdf",
@@ -1071,7 +1071,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/latex/main.tex",
-      "sha256": "0d3a284cfee4d1ffecc217f9931c9093e616d2e61cb5042769812439b95027cd"
+      "sha256": "4161d3a029620c36719c9dcf6ab7a960480ca1aaab39a58629edf3fedc4f4600"
     },
     {
       "path": "papers/cr-effort/cross-family/latex/references.bib",
@@ -1083,7 +1083,7 @@
     },
     {
       "path": "papers/cr-effort/cross-family/paper.pdf",
-      "sha256": "25b03cafd01c4e66266e960a1149c44fd1a7e51b8c2da10616575c739b3f22de"
+      "sha256": "47adfdf402e711c7f39a410f272b92a290d30b668ce14ed1401f3ebd54102fd4"
     },
     {
       "path": "papers/cr-effort/latex/README.md",
@@ -1143,7 +1143,7 @@
     },
     {
       "path": "papers/cr-effort/supplement.md",
-      "sha256": "1394ae537220184e07eadbb251fc6ddfada6866de562c76c46ae9115af4a0114"
+      "sha256": "de420247761be2395130d4e0c309aec84cc2e4f608495aa8be37b5bd5ecbc48e"
     }
   ]
 }
