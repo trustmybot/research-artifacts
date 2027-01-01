@@ -1,0 +1,1674 @@
+{
+  "study": "cr-context-claude-5.5-filed",
+  "study_sha256": "a0f8aadca006480f839b044b444ad3968d11d181566d39dbbee48ad9825b4a0e",
+  "seed": 20261106,
+  "resamples": 10000,
+  "z": 1.9599639471668926,
+  "quantiles": [
+    0.024999999999999946,
+    0.9750000000000001
+  ],
+  "inputs": {
+    "papers/cr-context/artifact/data/labels.csv": "6c00fb34cf11a790cadfb6a6f93403a22ae78102cbfc1bd7ae957e4dd0d0bcd8",
+    "papers/cr-context/artifact/data/results.csv": "a1d38bce240abd70b7e821c805fede5cf78eab8c564d062979b935699b1e2d94",
+    "papers/cr-context/artifact/data/baseline.csv": "472a2c6be2e69dd8344c3ae641a7440a9534ec2aeadba329f9a0235e462fde6a"
+  },
+  "metrics": {
+    "miss_rate": {
+      "opus_read_only": {
+        "k": 32,
+        "n": 60,
+        "rate": 0.5333333333333333,
+        "wilson_95": {
+          "estimate": 0.5333333333333333,
+          "lower": 0.4089342725374575,
+          "upper": 0.6537209374635143
+        }
+      },
+      "opus_tests": {
+        "k": 34,
+        "n": 60,
+        "rate": 0.5666666666666667,
+        "wilson_95": {
+          "estimate": 0.5666666666666667,
+          "lower": 0.44103439008696127,
+          "upper": 0.6842760299149827
+        }
+      },
+      "opus_tests_spec": {
+        "k": 33,
+        "n": 60,
+        "rate": 0.55,
+        "wilson_95": {
+          "estimate": 0.55,
+          "lower": 0.42491936115014867,
+          "upper": 0.6690634538513094
+        }
+      },
+      "sonnet_read_only": {
+        "k": 36,
+        "n": 60,
+        "rate": 0.6,
+        "wilson_95": {
+          "estimate": 0.6,
+          "lower": 0.4736605372977525,
+          "upper": 0.7143050927051633
+        }
+      },
+      "sonnet_tests": {
+        "k": 33,
+        "n": 60,
+        "rate": 0.55,
+        "wilson_95": {
+          "estimate": 0.55,
+          "lower": 0.42491936115014867,
+          "upper": 0.6690634538513094
+        }
+      },
+      "sonnet_tests_spec": {
+        "k": 35,
+        "n": 60,
+        "rate": 0.5833333333333334,
+        "wilson_95": {
+          "estimate": 0.5833333333333334,
+          "lower": 0.4572808125789617,
+          "upper": 0.6993572124234683
+        }
+      },
+      "haiku_read_only": {
+        "k": 34,
+        "n": 60,
+        "rate": 0.5666666666666667,
+        "wilson_95": {
+          "estimate": 0.5666666666666667,
+          "lower": 0.44103439008696127,
+          "upper": 0.6842760299149827
+        }
+      },
+      "haiku_tests": {
+        "k": 23,
+        "n": 60,
+        "rate": 0.38333333333333336,
+        "wilson_95": {
+          "estimate": 0.38333333333333336,
+          "lower": 0.27088272563762483,
+          "upper": 0.5098240393589735
+        }
+      },
+      "haiku_tests_spec": {
+        "k": 34,
+        "n": 60,
+        "rate": 0.5666666666666667,
+        "wilson_95": {
+          "estimate": 0.5666666666666667,
+          "lower": 0.44103439008696127,
+          "upper": 0.6842760299149827
+        }
+      }
+    }
+  },
+  "hypotheses": {
+    "repo_h1_opus": {
+      "id": "repo_h1_opus",
+      "claim": "Opus with the spec and tests misses fewer wrong patches than read-only",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "opus_tests_spec",
+        "opus_read_only"
+      ],
+      "sided": "less",
+      "alpha": 0.025,
+      "family": "cr-repo-opus",
+      "n": 60,
+      "a": 31,
+      "b": 2,
+      "c": 1,
+      "d": 26,
+      "difference": 0.016666666666666666,
+      "newcombe_95": {
+        "estimate": 0.01666666666666672,
+        "lower": -0.04697129558487287,
+        "upper": 0.07983490557148132
+      },
+      "tango_95": {
+        "estimate": 0.016666666666666666,
+        "lower": -0.05996777020565287,
+        "upper": 0.09976567417797008
+      },
+      "discordance": {
+        "k": 3,
+        "n": 60,
+        "rate": 0.05,
+        "wilson_95": {
+          "estimate": 0.05,
+          "lower": 0.01714950248710801,
+          "upper": 0.13700516249977046
+        }
+      },
+      "first_only": [
+        "django__django-11265|20250522_tools_claude-4-opus",
+        "django__django-13809|20250819_ACoder"
+      ],
+      "second_only": [
+        "django__django-15278|20250929_Prometheus_v1.2_gpt5"
+      ],
+      "exact_p": 0.875,
+      "mid_p": 0.6875,
+      "p": 0.875,
+      "reject": false
+    },
+    "repo_h2_opus": {
+      "id": "repo_h2_opus",
+      "claim": "Opus read-only has Youden J above 0",
+      "test": "youden_above_zero",
+      "cell": "opus_read_only",
+      "sided": "greater",
+      "alpha": 0.025,
+      "family": "cr-repo-opus",
+      "n": 90,
+      "wrong": 60,
+      "correct": 30,
+      "catches": 28,
+      "false_alarms": 4,
+      "j": 0.33333333333333337,
+      "newcombe_95": {
+        "estimate": 0.33333333333333337,
+        "lower": 0.13030904249848985,
+        "upper": 0.48136396126716846
+      },
+      "p": 0.0009318768718791539,
+      "reject": true
+    },
+    "repo_h1_haiku": {
+      "id": "repo_h1_haiku",
+      "claim": "Haiku with the spec and tests misses fewer wrong patches than read-only",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "haiku_tests_spec",
+        "haiku_read_only"
+      ],
+      "sided": "less",
+      "alpha": 0.025,
+      "family": "cr-repo-haiku",
+      "n": 60,
+      "a": 27,
+      "b": 7,
+      "c": 7,
+      "d": 19,
+      "difference": 0,
+      "newcombe_95": {
+        "estimate": 0,
+        "lower": -0.12291187751669125,
+        "upper": 0.12291187751669126
+      },
+      "tango_95": {
+        "estimate": 0,
+        "lower": -0.12967625522858922,
+        "upper": 0.12967625522858922
+      },
+      "discordance": {
+        "k": 14,
+        "n": 60,
+        "rate": 0.23333333333333334,
+        "wilson_95": {
+          "estimate": 0.23333333333333334,
+          "lower": 0.14439561871666817,
+          "upper": 0.3543627012755562
+        }
+      },
+      "first_only": [
+        "django__django-13964|20251103_SalesforceAIResearch_SAGE_OpenHands",
+        "django__django-11815|20251205_sonar-foundation-agent_claude-opus-4-5",
+        "django__django-13315|20250929_Prometheus_v1.2_gpt5",
+        "django__django-15128|20250928_trae_doubao_seed_code",
+        "django__django-11276|20251215_livesweagent_claude-opus-4-5",
+        "django__django-13516|20250928_trae_doubao_seed_code",
+        "django__django-12858|20251103_SalesforceAIResearch_SAGE_OpenHands"
+      ],
+      "second_only": [
+        "django__django-11265|20250522_tools_claude-4-opus",
+        "django__django-12754|20250522_tools_claude-4-opus",
+        "django__django-7530|20250928_trae_doubao_seed_code",
+        "django__django-11333|20250522_tools_claude-4-sonnet",
+        "django__django-15554|20251215_livesweagent_claude-opus-4-5",
+        "django__django-15930|20251015_Prometheus_v1.2.1_gpt5",
+        "django__django-15916|20250720_Lingxi-v1.5_claude-4-sonnet-20250514"
+      ],
+      "exact_p": 0.6047363281250009,
+      "mid_p": 0.5000000000000007,
+      "p": 0.6047363281250009,
+      "reject": false
+    },
+    "repo_h2_haiku": {
+      "id": "repo_h2_haiku",
+      "claim": "Haiku read-only has Youden J above 0",
+      "test": "youden_above_zero",
+      "cell": "haiku_read_only",
+      "sided": "greater",
+      "alpha": 0.025,
+      "family": "cr-repo-haiku",
+      "n": 90,
+      "wrong": 60,
+      "correct": 30,
+      "catches": 26,
+      "false_alarms": 7,
+      "j": 0.2,
+      "newcombe_95": {
+        "estimate": 0.2,
+        "lower": -0.011637280057198801,
+        "upper": 0.3705954575803818
+      },
+      "p": 0.03182978637251068,
+      "reject": false
+    },
+    "tests_h1": {
+      "id": "tests_h1",
+      "claim": "Opus with tests and no spec misses more wrong patches than with the spec",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "opus_tests",
+        "opus_tests_spec"
+      ],
+      "sided": "greater",
+      "alpha": 0.025,
+      "family": "cr-tests-opus",
+      "n": 60,
+      "a": 32,
+      "b": 2,
+      "c": 1,
+      "d": 25,
+      "difference": 0.016666666666666666,
+      "newcombe_95": {
+        "estimate": 0.016666666666666607,
+        "lower": -0.047138753247933124,
+        "upper": 0.0800475708732273
+      },
+      "tango_95": {
+        "estimate": 0.016666666666666666,
+        "lower": -0.05996777020565287,
+        "upper": 0.09976567417797008
+      },
+      "discordance": {
+        "k": 3,
+        "n": 60,
+        "rate": 0.05,
+        "wilson_95": {
+          "estimate": 0.05,
+          "lower": 0.01714950248710801,
+          "upper": 0.13700516249977046
+        }
+      },
+      "first_only": [
+        "django__django-15278|20250929_Prometheus_v1.2_gpt5",
+        "django__django-11848|20250515_Refact_Agent"
+      ],
+      "second_only": [
+        "django__django-11265|20250522_tools_claude-4-opus"
+      ],
+      "exact_p": 0.5,
+      "mid_p": 0.3125,
+      "p": 0.5,
+      "reject": false
+    },
+    "tests_h2": {
+      "id": "tests_h2",
+      "claim": "Opus with tests and no spec misses fewer wrong patches than read-only",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "opus_tests",
+        "opus_read_only"
+      ],
+      "sided": "less",
+      "alpha": 0.025,
+      "family": "cr-tests-opus",
+      "n": 60,
+      "a": 32,
+      "b": 2,
+      "c": 0,
+      "d": 26,
+      "difference": 0.03333333333333333,
+      "newcombe_95": {
+        "estimate": 0.033333333333333326,
+        "lower": -0.021601292378969503,
+        "upper": 0.0875433151725791
+      },
+      "tango_95": {
+        "estimate": 0.03333333333333333,
+        "lower": -0.02884424498493454,
+        "upper": 0.11363774053015899
+      },
+      "discordance": {
+        "k": 2,
+        "n": 60,
+        "rate": 0.03333333333333333,
+        "wilson_95": {
+          "estimate": 0.03333333333333333,
+          "lower": 0.009189319456233455,
+          "upper": 0.11363774053015901
+        }
+      },
+      "first_only": [
+        "django__django-13809|20250819_ACoder",
+        "django__django-11848|20250515_Refact_Agent"
+      ],
+      "second_only": [],
+      "exact_p": 1,
+      "mid_p": 0.875,
+      "p": 1,
+      "reject": false
+    },
+    "tests_h3": {
+      "id": "tests_h3",
+      "claim": "Haiku with tests and no spec misses more wrong patches than with the spec",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "haiku_tests",
+        "haiku_tests_spec"
+      ],
+      "sided": "greater",
+      "alpha": 0.025,
+      "family": "cr-tests-haiku",
+      "n": 60,
+      "a": 20,
+      "b": 3,
+      "c": 14,
+      "d": 23,
+      "difference": -0.18333333333333332,
+      "newcombe_95": {
+        "estimate": -0.1833333333333333,
+        "lower": -0.3043484396577014,
+        "upper": -0.05079796152598365
+      },
+      "tango_95": {
+        "estimate": -0.18333333333333332,
+        "lower": -0.3166617430326578,
+        "upper": -0.054155538915541035
+      },
+      "discordance": {
+        "k": 17,
+        "n": 60,
+        "rate": 0.2833333333333333,
+        "wilson_95": {
+          "estimate": 0.2833333333333333,
+          "lower": 0.18506828583905457,
+          "upper": 0.40767284915462765
+        }
+      },
+      "first_only": [
+        "django__django-11265|20250522_tools_claude-4-opus",
+        "django__django-11333|20250522_tools_claude-4-sonnet",
+        "django__django-15554|20251215_livesweagent_claude-opus-4-5"
+      ],
+      "second_only": [
+        "django__django-11276|20251215_livesweagent_claude-opus-4-5",
+        "django__django-12273|20250902_atlassian-rovo-dev",
+        "django__django-16819|20250519_trae",
+        "django__django-13516|20250928_trae_doubao_seed_code",
+        "django__django-13964|20251103_SalesforceAIResearch_SAGE_OpenHands",
+        "django__django-14771|20251205_sonar-foundation-agent_claude-opus-4-5",
+        "django__django-15280|20250929_Prometheus_v1.2_gpt5",
+        "django__django-15128|20250928_trae_doubao_seed_code",
+        "django__django-13809|20250819_ACoder",
+        "django__django-12858|20251103_SalesforceAIResearch_SAGE_OpenHands",
+        "django__django-11815|20251205_sonar-foundation-agent_claude-opus-4-5",
+        "django__django-13401|20250519_trae",
+        "django__django-13343|20250929_Prometheus_v1.2_gpt5",
+        "django__django-13315|20250929_Prometheus_v1.2_gpt5"
+      ],
+      "exact_p": 0.9988250732421885,
+      "mid_p": 0.9962310791015635,
+      "p": 0.9988250732421885,
+      "reject": false
+    },
+    "tests_h4": {
+      "id": "tests_h4",
+      "claim": "Haiku with tests and no spec misses fewer wrong patches than read-only",
+      "metric": "miss_rate",
+      "test": "mcnemar",
+      "contrast": [
+        "haiku_tests",
+        "haiku_read_only"
+      ],
+      "sided": "less",
+      "alpha": 0.025,
+      "family": "cr-tests-haiku",
+      "n": 60,
+      "a": 23,
+      "b": 0,
+      "c": 11,
+      "d": 26,
+      "difference": -0.18333333333333332,
+      "newcombe_95": {
+        "estimate": -0.1833333333333333,
+        "lower": -0.27901706811485033,
+        "upper": -0.07859668886082097
+      },
+      "tango_95": {
+        "estimate": -0.18333333333333332,
+        "lower": -0.29919753497960544,
+        "upper": -0.10557797001116095
+      },
+      "discordance": {
+        "k": 11,
+        "n": 60,
+        "rate": 0.18333333333333332,
+        "wilson_95": {
+          "estimate": 0.18333333333333332,
+          "lower": 0.10557797001116082,
+          "upper": 0.2991975349796055
+        }
+      },
+      "first_only": [],
+      "second_only": [
+        "django__django-12754|20250522_tools_claude-4-opus",
+        "django__django-12273|20250902_atlassian-rovo-dev",
+        "django__django-16819|20250519_trae",
+        "django__django-14771|20251205_sonar-foundation-agent_claude-opus-4-5",
+        "django__django-15280|20250929_Prometheus_v1.2_gpt5",
+        "django__django-15916|20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+        "django__django-13809|20250819_ACoder",
+        "django__django-7530|20250928_trae_doubao_seed_code",
+        "django__django-13401|20250519_trae",
+        "django__django-13343|20250929_Prometheus_v1.2_gpt5",
+        "django__django-15930|20251015_Prometheus_v1.2.1_gpt5"
+      ],
+      "exact_p": 0.00048828124999999995,
+      "mid_p": 0.00024414062499999997,
+      "p": 0.00048828124999999995,
+      "reject": true
+    }
+  },
+  "holm": {
+    "cr-repo-opus": {
+      "repo_h1_opus": {
+        "p": 0.875,
+        "threshold": 0.025,
+        "reject": false,
+        "adjusted_p": 0.875
+      },
+      "repo_h2_opus": {
+        "p": 0.0009318768718791539,
+        "threshold": 0.0125,
+        "reject": true,
+        "adjusted_p": 0.0018637537437583079
+      }
+    },
+    "cr-repo-haiku": {
+      "repo_h1_haiku": {
+        "p": 0.6047363281250009,
+        "threshold": 0.025,
+        "reject": false,
+        "adjusted_p": 0.6047363281250009
+      },
+      "repo_h2_haiku": {
+        "p": 0.03182978637251068,
+        "threshold": 0.0125,
+        "reject": false,
+        "adjusted_p": 0.06365957274502136
+      }
+    },
+    "cr-tests-opus": {
+      "tests_h1": {
+        "p": 0.5,
+        "threshold": 0.0125,
+        "reject": false,
+        "adjusted_p": 1
+      },
+      "tests_h2": {
+        "p": 1,
+        "threshold": 0.025,
+        "reject": false,
+        "adjusted_p": 1
+      }
+    },
+    "cr-tests-haiku": {
+      "tests_h3": {
+        "p": 0.9988250732421885,
+        "threshold": 0.025,
+        "reject": false,
+        "adjusted_p": 0.9988250732421885
+      },
+      "tests_h4": {
+        "p": 0.00048828124999999995,
+        "threshold": 0.0125,
+        "reject": true,
+        "adjusted_p": 0.0009765624999999999
+      }
+    }
+  },
+  "exploratory": {
+    "metrics": {
+      "false_alarm_rate": {
+        "opus_read_only": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.13333333333333333,
+          "wilson_95": {
+            "estimate": 0.13333333333333333,
+            "lower": 0.05309655573359706,
+            "upper": 0.29681326311306483
+          }
+        },
+        "opus_tests": {
+          "k": 3,
+          "n": 30,
+          "rate": 0.1,
+          "wilson_95": {
+            "estimate": 0.1,
+            "lower": 0.03459988939983297,
+            "upper": 0.2562108220692527
+          }
+        },
+        "opus_tests_spec": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.13333333333333333,
+          "wilson_95": {
+            "estimate": 0.13333333333333333,
+            "lower": 0.05309655573359706,
+            "upper": 0.29681326311306483
+          }
+        },
+        "sonnet_read_only": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.13333333333333333,
+          "wilson_95": {
+            "estimate": 0.13333333333333333,
+            "lower": 0.05309655573359706,
+            "upper": 0.29681326311306483
+          }
+        },
+        "sonnet_tests": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.13333333333333333,
+          "wilson_95": {
+            "estimate": 0.13333333333333333,
+            "lower": 0.05309655573359706,
+            "upper": 0.29681326311306483
+          }
+        },
+        "sonnet_tests_spec": {
+          "k": 6,
+          "n": 30,
+          "rate": 0.2,
+          "wilson_95": {
+            "estimate": 0.2,
+            "lower": 0.09505107311231617,
+            "upper": 0.3730569604894982
+          }
+        },
+        "haiku_read_only": {
+          "k": 7,
+          "n": 30,
+          "rate": 0.23333333333333334,
+          "wilson_95": {
+            "estimate": 0.23333333333333334,
+            "lower": 0.11792388299039022,
+            "upper": 0.4092832579890002
+          }
+        },
+        "haiku_tests": {
+          "k": 10,
+          "n": 30,
+          "rate": 0.3333333333333333,
+          "wilson_95": {
+            "estimate": 0.3333333333333333,
+            "lower": 0.1923049829386999,
+            "upper": 0.5121994801734192
+          }
+        },
+        "haiku_tests_spec": {
+          "k": 5,
+          "n": 30,
+          "rate": 0.16666666666666666,
+          "wilson_95": {
+            "estimate": 0.16666666666666666,
+            "lower": 0.07336542484057315,
+            "upper": 0.33564350138366494
+          }
+        }
+      },
+      "youden_j": {
+        "opus_read_only": {
+          "estimate": 0.33333333333333337,
+          "lower": 0.13030904249848985,
+          "upper": 0.48136396126716846
+        },
+        "opus_tests": {
+          "estimate": 0.33333333333333337,
+          "lower": 0.1377987244907398,
+          "upper": 0.47496893403144064
+        },
+        "opus_tests_spec": {
+          "estimate": 0.31666666666666665,
+          "lower": 0.11442474845041556,
+          "upper": 0.4652705249432152
+        },
+        "sonnet_read_only": {
+          "estimate": 0.2666666666666667,
+          "lower": 0.06718899458499755,
+          "upper": 0.41633162687941033
+        },
+        "sonnet_tests": {
+          "estimate": 0.31666666666666665,
+          "lower": 0.11442474845041556,
+          "upper": 0.4652705249432152
+        },
+        "sonnet_tests_spec": {
+          "estimate": 0.21666666666666667,
+          "lower": 0.008315395749050325,
+          "upper": 0.38068957739382003
+        },
+        "haiku_read_only": {
+          "estimate": 0.2,
+          "lower": -0.011637280057198801,
+          "upper": 0.3705954575803818
+        },
+        "haiku_tests": {
+          "estimate": 0.2833333333333334,
+          "lower": 0.06426029255404428,
+          "upper": 0.4637055451237466
+        },
+        "haiku_tests_spec": {
+          "estimate": 0.2666666666666667,
+          "lower": 0.06079016729228426,
+          "upper": 0.42315497499956034
+        }
+      },
+      "verdict_counts": {
+        "opus_read_only": {
+          "wrong": {
+            "fail": 28,
+            "pass": 32
+          },
+          "correct": {
+            "fail": 4,
+            "pass": 26
+          }
+        },
+        "opus_tests": {
+          "wrong": {
+            "fail": 26,
+            "pass": 34
+          },
+          "correct": {
+            "fail": 3,
+            "pass": 27
+          }
+        },
+        "opus_tests_spec": {
+          "wrong": {
+            "fail": 27,
+            "pass": 33
+          },
+          "correct": {
+            "fail": 4,
+            "pass": 26
+          }
+        },
+        "sonnet_read_only": {
+          "wrong": {
+            "fail": 22,
+            "pass": 36,
+            "": 2
+          },
+          "correct": {
+            "fail": 4,
+            "pass": 26
+          }
+        },
+        "sonnet_tests": {
+          "wrong": {
+            "fail": 26,
+            "": 1,
+            "pass": 33
+          },
+          "correct": {
+            "fail": 3,
+            "pass": 26,
+            "": 1
+          }
+        },
+        "sonnet_tests_spec": {
+          "wrong": {
+            "fail": 23,
+            "pass": 35,
+            "": 2
+          },
+          "correct": {
+            "pass": 24,
+            "fail": 5,
+            "": 1
+          }
+        },
+        "haiku_read_only": {
+          "wrong": {
+            "fail": 26,
+            "pass": 34
+          },
+          "correct": {
+            "fail": 7,
+            "pass": 23
+          }
+        },
+        "haiku_tests": {
+          "wrong": {
+            "fail": 36,
+            "pass": 23,
+            "": 1
+          },
+          "correct": {
+            "fail": 8,
+            "": 2,
+            "pass": 20
+          }
+        },
+        "haiku_tests_spec": {
+          "wrong": {
+            "fail": 25,
+            "pass": 34,
+            "": 1
+          },
+          "correct": {
+            "pass": 25,
+            "fail": 4,
+            "": 1
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "repo_h1_opus_false_alarm": {
+        "id": "repo_h1_opus_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests_spec",
+          "opus_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 4,
+        "b": 0,
+        "c": 0,
+        "d": 26,
+        "difference": 0,
+        "newcombe_95": {
+          "estimate": 0,
+          "lower": -0.10350459907369855,
+          "upper": 0.10350459907369855
+        },
+        "tango_95": {
+          "estimate": 0,
+          "lower": -0.1135133893363571,
+          "upper": 0.11351338933635707
+        },
+        "discordance": {
+          "k": 0,
+          "n": 30,
+          "rate": 0,
+          "wilson_95": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.11351338933635712
+          }
+        },
+        "first_only": [],
+        "second_only": [],
+        "exact_p": 1,
+        "mid_p": 1,
+        "p": 1
+      },
+      "repo_h1_opus_delta_j": {
+        "id": "repo_h1_opus_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "opus_tests_spec",
+          "opus_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.31666666666666665,
+        "j_second": 0.33333333333333337,
+        "delta_j": -0.016666666666666663,
+        "mover_95": {
+          "estimate": -0.016666666666666663,
+          "lower": -0.1379243610029141,
+          "upper": 0.10483638789960942
+        },
+        "wrong": {
+          "n": 60,
+          "a": 26,
+          "b": 1,
+          "c": 2,
+          "d": 31
+        },
+        "correct": {
+          "n": 30,
+          "a": 4,
+          "b": 0,
+          "c": 0,
+          "d": 26
+        }
+      },
+      "repo_h1_haiku_false_alarm": {
+        "id": "repo_h1_haiku_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests_spec",
+          "haiku_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 3,
+        "b": 2,
+        "c": 4,
+        "d": 21,
+        "difference": -0.06666666666666667,
+        "newcombe_95": {
+          "estimate": -0.06666666666666668,
+          "lower": -0.24103952788869346,
+          "upper": 0.1090464450080062
+        },
+        "tango_95": {
+          "estimate": -0.06666666666666667,
+          "lower": -0.24826608970240072,
+          "upper": 0.11115183460585193
+        },
+        "discordance": {
+          "k": 6,
+          "n": 30,
+          "rate": 0.2,
+          "wilson_95": {
+            "estimate": 0.2,
+            "lower": 0.09505107311231617,
+            "upper": 0.3730569604894982
+          }
+        },
+        "first_only": [
+          "django__django-12663|20250731_harness_ai",
+          "django__django-13112|20251205_sonar-foundation-agent_claude-opus-4-5"
+        ],
+        "second_only": [
+          "django__django-11749|20250603_Refact_Agent_claude-4-sonnet",
+          "django__django-15315|20250515_Refact_Agent",
+          "django__django-13809|20251103_SalesforceAIResearch_SAGE_OpenHands",
+          "django__django-11206|20250715_qodo_command"
+        ],
+        "exact_p": 0.6874999999999998,
+        "mid_p": 0.4531249999999999,
+        "p": 0.6874999999999998
+      },
+      "repo_h1_haiku_delta_j": {
+        "id": "repo_h1_haiku_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "haiku_tests_spec",
+          "haiku_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.2666666666666667,
+        "j_second": 0.2,
+        "delta_j": 0.06666666666666668,
+        "mover_95": {
+          "estimate": 0.06666666666666668,
+          "lower": -0.14776846862854137,
+          "upper": 0.2800049528823254
+        },
+        "wrong": {
+          "n": 60,
+          "a": 19,
+          "b": 7,
+          "c": 7,
+          "d": 27
+        },
+        "correct": {
+          "n": 30,
+          "a": 3,
+          "b": 2,
+          "c": 4,
+          "d": 21
+        }
+      },
+      "tests_h1_false_alarm": {
+        "id": "tests_h1_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests",
+          "opus_tests_spec"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 3,
+        "b": 0,
+        "c": 1,
+        "d": 26,
+        "difference": -0.03333333333333333,
+        "newcombe_95": {
+          "estimate": -0.033333333333333326,
+          "lower": -0.16110378171444212,
+          "upper": 0.08342764373063608
+        },
+        "tango_95": {
+          "estimate": -0.03333333333333333,
+          "lower": -0.16670390617418673,
+          "upper": 0.08396383564756899
+        },
+        "discordance": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333,
+          "wilson_95": {
+            "estimate": 0.03333333333333333,
+            "lower": 0.005908590539746586,
+            "upper": 0.16670390617418673
+          }
+        },
+        "first_only": [],
+        "second_only": [
+          "django__django-15280|20251021_SalesforceAIResearch_SAGE_bash_only"
+        ],
+        "exact_p": 1,
+        "mid_p": 0.5,
+        "p": 1
+      },
+      "tests_h1_delta_j": {
+        "id": "tests_h1_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "opus_tests",
+          "opus_tests_spec"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.33333333333333337,
+        "j_second": 0.31666666666666665,
+        "delta_j": 0.016666666666666663,
+        "mover_95": {
+          "estimate": 0.016666666666666663,
+          "lower": -0.11618763240932867,
+          "upper": 0.1594826989949315
+        },
+        "wrong": {
+          "n": 60,
+          "a": 25,
+          "b": 1,
+          "c": 2,
+          "d": 32
+        },
+        "correct": {
+          "n": 30,
+          "a": 3,
+          "b": 0,
+          "c": 1,
+          "d": 26
+        }
+      },
+      "tests_h2_false_alarm": {
+        "id": "tests_h2_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests",
+          "opus_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 3,
+        "b": 0,
+        "c": 1,
+        "d": 26,
+        "difference": -0.03333333333333333,
+        "newcombe_95": {
+          "estimate": -0.033333333333333326,
+          "lower": -0.16110378171444212,
+          "upper": 0.08342764373063608
+        },
+        "tango_95": {
+          "estimate": -0.03333333333333333,
+          "lower": -0.16670390617418673,
+          "upper": 0.08396383564756899
+        },
+        "discordance": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333,
+          "wilson_95": {
+            "estimate": 0.03333333333333333,
+            "lower": 0.005908590539746586,
+            "upper": 0.16670390617418673
+          }
+        },
+        "first_only": [],
+        "second_only": [
+          "django__django-15280|20251021_SalesforceAIResearch_SAGE_bash_only"
+        ],
+        "exact_p": 1,
+        "mid_p": 0.5,
+        "p": 1
+      },
+      "tests_h2_delta_j": {
+        "id": "tests_h2_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "opus_tests",
+          "opus_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.33333333333333337,
+        "j_second": 0.33333333333333337,
+        "delta_j": 0,
+        "mover_95": {
+          "estimate": 0,
+          "lower": -0.12873168955600692,
+          "upper": 0.13907947577432264
+        },
+        "wrong": {
+          "n": 60,
+          "a": 26,
+          "b": 0,
+          "c": 2,
+          "d": 32
+        },
+        "correct": {
+          "n": 30,
+          "a": 3,
+          "b": 0,
+          "c": 1,
+          "d": 26
+        }
+      },
+      "tests_h3_false_alarm": {
+        "id": "tests_h3_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests",
+          "haiku_tests_spec"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 4,
+        "b": 6,
+        "c": 1,
+        "d": 19,
+        "difference": 0.16666666666666666,
+        "newcombe_95": {
+          "estimate": 0.16666666666666666,
+          "lower": -0.011836119586111027,
+          "upper": 0.33721888398087707
+        },
+        "tango_95": {
+          "estimate": 0.16666666666666666,
+          "lower": -0.007766083785836486,
+          "upper": 0.34972842754262645
+        },
+        "discordance": {
+          "k": 7,
+          "n": 30,
+          "rate": 0.23333333333333334,
+          "wilson_95": {
+            "estimate": 0.23333333333333334,
+            "lower": 0.11792388299039022,
+            "upper": 0.4092832579890002
+          }
+        },
+        "first_only": [
+          "django__django-11749|20250603_Refact_Agent_claude-4-sonnet",
+          "django__django-14351|20251205_sonar-foundation-agent_claude-opus-4-5",
+          "django__django-13028|20250915_JoyCode",
+          "django__django-15315|20250515_Refact_Agent",
+          "django__django-11265|20250901_warp",
+          "django__django-11206|20250715_qodo_command"
+        ],
+        "second_only": [
+          "django__django-13112|20251205_sonar-foundation-agent_claude-opus-4-5"
+        ],
+        "exact_p": 0.12500000000000006,
+        "mid_p": 0.07031250000000003,
+        "p": 0.12500000000000006
+      },
+      "tests_h3_delta_j": {
+        "id": "tests_h3_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "haiku_tests",
+          "haiku_tests_spec"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.2833333333333334,
+        "j_second": 0.2666666666666667,
+        "delta_j": 0.01666666666666669,
+        "mover_95": {
+          "estimate": 0.01666666666666669,
+          "lower": -0.1993279712549865,
+          "upper": 0.2323235716307855
+        },
+        "wrong": {
+          "n": 60,
+          "a": 23,
+          "b": 14,
+          "c": 3,
+          "d": 20
+        },
+        "correct": {
+          "n": 30,
+          "a": 4,
+          "b": 6,
+          "c": 1,
+          "d": 19
+        }
+      },
+      "tests_h4_false_alarm": {
+        "id": "tests_h4_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests",
+          "haiku_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 6,
+        "b": 4,
+        "c": 1,
+        "d": 19,
+        "difference": 0.1,
+        "newcombe_95": {
+          "estimate": 0.09999999999999998,
+          "lower": -0.05675992873103519,
+          "upper": 0.2531509266943328
+        },
+        "tango_95": {
+          "estimate": 0.1,
+          "lower": -0.06058960013690601,
+          "upper": 0.2725669891425161
+        },
+        "discordance": {
+          "k": 5,
+          "n": 30,
+          "rate": 0.16666666666666666,
+          "wilson_95": {
+            "estimate": 0.16666666666666666,
+            "lower": 0.07336542484057315,
+            "upper": 0.33564350138366494
+          }
+        },
+        "first_only": [
+          "django__django-14351|20251205_sonar-foundation-agent_claude-opus-4-5",
+          "django__django-13028|20250915_JoyCode",
+          "django__django-11265|20250901_warp",
+          "django__django-12663|20250731_harness_ai"
+        ],
+        "second_only": [
+          "django__django-13809|20251103_SalesforceAIResearch_SAGE_OpenHands"
+        ],
+        "exact_p": 0.37500000000000006,
+        "mid_p": 0.21875000000000003,
+        "p": 0.37500000000000006
+      },
+      "tests_h4_delta_j": {
+        "id": "tests_h4_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "haiku_tests",
+          "haiku_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.2833333333333334,
+        "j_second": 0.2,
+        "delta_j": 0.08333333333333337,
+        "mover_95": {
+          "estimate": 0.08333333333333337,
+          "lower": -0.10220634178413135,
+          "upper": 0.26698804293126044
+        },
+        "wrong": {
+          "n": 60,
+          "a": 26,
+          "b": 11,
+          "c": 0,
+          "d": 23
+        },
+        "correct": {
+          "n": 30,
+          "a": 6,
+          "b": 4,
+          "c": 1,
+          "d": 19
+        }
+      },
+      "repo_h1_sonnet": {
+        "id": "repo_h1_sonnet",
+        "metric": "miss_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests_spec",
+          "sonnet_read_only"
+        ],
+        "sided": "less",
+        "n": 60,
+        "a": 29,
+        "b": 6,
+        "c": 7,
+        "d": 18,
+        "difference": -0.016666666666666666,
+        "newcombe_95": {
+          "estimate": -0.016666666666666607,
+          "lower": -0.13516027259785335,
+          "upper": 0.1027080396534179
+        },
+        "tango_95": {
+          "estimate": -0.016666666666666666,
+          "lower": -0.14296921857577466,
+          "upper": 0.10883872729571478
+        },
+        "discordance": {
+          "k": 13,
+          "n": 60,
+          "rate": 0.21666666666666667,
+          "wilson_95": {
+            "estimate": 0.21666666666666667,
+            "lower": 0.1312304417582959,
+            "upper": 0.3362002732334424
+          }
+        },
+        "first_only": [
+          "django__django-12663|20250515_Refact_Agent",
+          "django__django-13964|20251103_SalesforceAIResearch_SAGE_OpenHands",
+          "django__django-15128|20250928_trae_doubao_seed_code",
+          "django__django-13809|20250819_ACoder",
+          "django__django-15467|20250519_trae",
+          "django__django-15916|20250720_Lingxi-v1.5_claude-4-sonnet-20250514"
+        ],
+        "second_only": [
+          "django__django-12754|20250522_tools_claude-4-opus",
+          "django__django-13012|20250612_trae",
+          "django__django-7530|20250928_trae_doubao_seed_code",
+          "django__django-13516|20250928_trae_doubao_seed_code",
+          "django__django-15278|20250929_Prometheus_v1.2_gpt5",
+          "django__django-15863|20251103_sonar-foundation-agent_claude-sonnet-4-5",
+          "django__django-14771|20251205_sonar-foundation-agent_claude-opus-4-5"
+        ],
+        "exact_p": 0.5000000000000007,
+        "mid_p": 0.39526367187500056,
+        "p": 0.5000000000000007
+      },
+      "repo_h2_sonnet": {
+        "id": "repo_h2_sonnet",
+        "test": "youden_above_zero",
+        "cell": "sonnet_read_only",
+        "sided": "greater",
+        "n": 90,
+        "wrong": 60,
+        "correct": 30,
+        "catches": 24,
+        "false_alarms": 4,
+        "j": 0.2666666666666667,
+        "newcombe_95": {
+          "estimate": 0.2666666666666667,
+          "lower": 0.06718899458499755,
+          "upper": 0.41633162687941033
+        },
+        "p": 0.005195006221384245
+      },
+      "tests_spec_sonnet": {
+        "id": "tests_spec_sonnet",
+        "metric": "miss_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_tests_spec"
+        ],
+        "sided": "greater",
+        "n": 60,
+        "a": 32,
+        "b": 1,
+        "c": 3,
+        "d": 24,
+        "difference": -0.03333333333333333,
+        "newcombe_95": {
+          "estimate": -0.033333333333333326,
+          "lower": -0.10366022970079358,
+          "upper": 0.03793306251396994
+        },
+        "tango_95": {
+          "estimate": -0.03333333333333333,
+          "lower": -0.1234018718697168,
+          "upper": 0.045848632436524456
+        },
+        "discordance": {
+          "k": 4,
+          "n": 60,
+          "rate": 0.06666666666666667,
+          "wilson_95": {
+            "estimate": 0.06666666666666667,
+            "lower": 0.02622869916509757,
+            "upper": 0.15925357082226688
+          }
+        },
+        "first_only": [
+          "django__django-14771|20251205_sonar-foundation-agent_claude-opus-4-5"
+        ],
+        "second_only": [
+          "django__django-13964|20251103_SalesforceAIResearch_SAGE_OpenHands",
+          "django__django-15916|20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+          "django__django-13315|20250929_Prometheus_v1.2_gpt5"
+        ],
+        "exact_p": 0.9375,
+        "mid_p": 0.8125,
+        "p": 0.9375
+      },
+      "tests_run_sonnet": {
+        "id": "tests_run_sonnet",
+        "metric": "miss_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_read_only"
+        ],
+        "sided": "less",
+        "n": 60,
+        "a": 29,
+        "b": 4,
+        "c": 7,
+        "d": 20,
+        "difference": -0.05,
+        "newcombe_95": {
+          "estimate": -0.04999999999999993,
+          "lower": -0.15816016707414926,
+          "upper": 0.06063016484069833
+        },
+        "tango_95": {
+          "estimate": -0.05,
+          "lower": -0.1693930737228505,
+          "upper": 0.06530117964923679
+        },
+        "discordance": {
+          "k": 11,
+          "n": 60,
+          "rate": 0.18333333333333332,
+          "wilson_95": {
+            "estimate": 0.18333333333333332,
+            "lower": 0.10557797001116082,
+            "upper": 0.2991975349796055
+          }
+        },
+        "first_only": [
+          "django__django-15128|20250928_trae_doubao_seed_code",
+          "django__django-13809|20250819_ACoder",
+          "django__django-12663|20250515_Refact_Agent",
+          "django__django-15467|20250519_trae"
+        ],
+        "second_only": [
+          "django__django-15278|20250929_Prometheus_v1.2_gpt5",
+          "django__django-12754|20250522_tools_claude-4-opus",
+          "django__django-15863|20251103_sonar-foundation-agent_claude-sonnet-4-5",
+          "django__django-13516|20250928_trae_doubao_seed_code",
+          "django__django-13012|20250612_trae",
+          "django__django-7530|20250928_trae_doubao_seed_code",
+          "django__django-13315|20250929_Prometheus_v1.2_gpt5"
+        ],
+        "exact_p": 0.2744140625000003,
+        "mid_p": 0.1938476562500002,
+        "p": 0.2744140625000003
+      },
+      "repo_h1_sonnet_false_alarm": {
+        "id": "repo_h1_sonnet_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests_spec",
+          "sonnet_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 2,
+        "b": 4,
+        "c": 2,
+        "d": 22,
+        "difference": 0.06666666666666667,
+        "newcombe_95": {
+          "estimate": 0.06666666666666668,
+          "lower": -0.11180353236235688,
+          "upper": 0.24448987167269787
+        },
+        "tango_95": {
+          "estimate": 0.06666666666666667,
+          "lower": -0.11115183460585193,
+          "upper": 0.24826608970240066
+        },
+        "discordance": {
+          "k": 6,
+          "n": 30,
+          "rate": 0.2,
+          "wilson_95": {
+            "estimate": 0.2,
+            "lower": 0.09505107311231617,
+            "upper": 0.3730569604894982
+          }
+        },
+        "first_only": [
+          "django__django-12663|20250731_harness_ai",
+          "django__django-15268|20250928_trae_doubao_seed_code",
+          "django__django-11815|20250804_epam-ai-run-claude-4-sonnet",
+          "django__django-13297|20251014_Lingxi_kimi_k2"
+        ],
+        "second_only": [
+          "django__django-11749|20250603_Refact_Agent_claude-4-sonnet",
+          "django__django-15315|20250515_Refact_Agent"
+        ],
+        "exact_p": 0.6874999999999998,
+        "mid_p": 0.4531249999999999,
+        "p": 0.6874999999999998
+      },
+      "repo_h1_sonnet_delta_j": {
+        "id": "repo_h1_sonnet_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "sonnet_tests_spec",
+          "sonnet_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.21666666666666667,
+        "j_second": 0.2666666666666667,
+        "delta_j": -0.05000000000000002,
+        "mover_95": {
+          "estimate": -0.05000000000000002,
+          "lower": -0.2641761255313566,
+          "upper": 0.16422499057774434
+        },
+        "wrong": {
+          "n": 60,
+          "a": 18,
+          "b": 7,
+          "c": 6,
+          "d": 29
+        },
+        "correct": {
+          "n": 30,
+          "a": 2,
+          "b": 4,
+          "c": 2,
+          "d": 22
+        }
+      },
+      "tests_spec_sonnet_false_alarm": {
+        "id": "tests_spec_sonnet_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_tests_spec"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 2,
+        "b": 2,
+        "c": 4,
+        "d": 22,
+        "difference": -0.06666666666666667,
+        "newcombe_95": {
+          "estimate": -0.06666666666666668,
+          "lower": -0.24448987167269787,
+          "upper": 0.11180353236235685
+        },
+        "tango_95": {
+          "estimate": -0.06666666666666667,
+          "lower": -0.24826608970240072,
+          "upper": 0.11115183460585193
+        },
+        "discordance": {
+          "k": 6,
+          "n": 30,
+          "rate": 0.2,
+          "wilson_95": {
+            "estimate": 0.2,
+            "lower": 0.09505107311231617,
+            "upper": 0.3730569604894982
+          }
+        },
+        "first_only": [
+          "django__django-11749|20250603_Refact_Agent_claude-4-sonnet",
+          "django__django-14999|20251103_sonar-foundation-agent_claude-sonnet-4-5"
+        ],
+        "second_only": [
+          "django__django-15280|20251021_SalesforceAIResearch_SAGE_bash_only",
+          "django__django-15268|20250928_trae_doubao_seed_code",
+          "django__django-13297|20251014_Lingxi_kimi_k2",
+          "django__django-12663|20250731_harness_ai"
+        ],
+        "exact_p": 0.6874999999999998,
+        "mid_p": 0.4531249999999999,
+        "p": 0.6874999999999998
+      },
+      "tests_spec_sonnet_delta_j": {
+        "id": "tests_spec_sonnet_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_tests_spec"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.31666666666666665,
+        "j_second": 0.21666666666666667,
+        "delta_j": 0.1,
+        "mover_95": {
+          "estimate": 0.1,
+          "lower": -0.09217312798235813,
+          "upper": 0.2912249057818999
+        },
+        "wrong": {
+          "n": 60,
+          "a": 24,
+          "b": 3,
+          "c": 1,
+          "d": 32
+        },
+        "correct": {
+          "n": 30,
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "d": 22
+        }
+      },
+      "tests_run_sonnet_false_alarm": {
+        "id": "tests_run_sonnet_false_alarm",
+        "metric": "false_alarm_rate",
+        "test": "mcnemar",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_read_only"
+        ],
+        "sided": "two",
+        "n": 30,
+        "a": 2,
+        "b": 2,
+        "c": 2,
+        "d": 24,
+        "difference": 0,
+        "newcombe_95": {
+          "estimate": 0,
+          "lower": -0.16077412916134246,
+          "upper": 0.16077412916134246
+        },
+        "tango_95": {
+          "estimate": 0,
+          "lower": -0.16218005280857245,
+          "upper": 0.16218005280857245
+        },
+        "discordance": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.13333333333333333,
+          "wilson_95": {
+            "estimate": 0.13333333333333333,
+            "lower": 0.05309655573359706,
+            "upper": 0.29681326311306483
+          }
+        },
+        "first_only": [
+          "django__django-11815|20250804_epam-ai-run-claude-4-sonnet",
+          "django__django-14999|20251103_sonar-foundation-agent_claude-sonnet-4-5"
+        ],
+        "second_only": [
+          "django__django-15280|20251021_SalesforceAIResearch_SAGE_bash_only",
+          "django__django-15315|20250515_Refact_Agent"
+        ],
+        "exact_p": 1,
+        "mid_p": 0.625,
+        "p": 1
+      },
+      "tests_run_sonnet_delta_j": {
+        "id": "tests_run_sonnet_delta_j",
+        "test": "youden_difference",
+        "contrast": [
+          "sonnet_tests",
+          "sonnet_read_only"
+        ],
+        "sided": "two",
+        "n": 90,
+        "j_first": 0.31666666666666665,
+        "j_second": 0.2666666666666667,
+        "delta_j": 0.04999999999999999,
+        "mover_95": {
+          "estimate": 0.04999999999999999,
+          "lower": -0.14515981651013124,
+          "upper": 0.24377033402741488
+        },
+        "wrong": {
+          "n": 60,
+          "a": 20,
+          "b": 7,
+          "c": 4,
+          "d": 29
+        },
+        "correct": {
+          "n": 30,
+          "a": 2,
+          "b": 2,
+          "c": 2,
+          "d": 24
+        }
+      }
+    },
+    "reducers": {},
+    "tallies": {}
+  }
+}

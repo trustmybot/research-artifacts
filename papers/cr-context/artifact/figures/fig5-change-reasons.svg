@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="344" viewBox="0 0 440 344" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Why Verdicts Changed From Read-Only to Tests and Task Spec</title>
+<desc id="d">Diverging stacked bars per model and label. Opus 5.5 wrong: better {"shell":0,"spec":0,"judgment":0,"no_verdict":0}, worse {"shell":0,"spec":1,"judgment":1,"no_verdict":0}; Opus 5.5 correct: better {"shell":0,"spec":0,"judgment":0,"no_verdict":0}, worse {"shell":0,"spec":0,"judgment":1,"no_verdict":0}; Sonnet 5.5 wrong: better {"shell":2,"spec":4,"judgment":0,"no_verdict":1}, worse {"shell":3,"spec":3,"judgment":0,"no_verdict":0}; Sonnet 5.5 correct: better {"shell":0,"spec":2,"judgment":0,"no_verdict":0}, worse {"shell":3,"spec":0,"judgment":0,"no_verdict":1}; Haiku 5.5 wrong: better {"shell":5,"spec":2,"judgment":0,"no_verdict":1}, worse {"shell":0,"spec":4,"judgment":0,"no_verdict":0}; Haiku 5.5 correct: better {"shell":0,"spec":6,"judgment":1,"no_verdict":0}, worse {"shell":0,"spec":0,"judgment":0,"no_verdict":1}.</desc>
+<rect width="440" height="344" fill="#fcfcfb"/>
+<text x="12.0" y="22.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Why Verdicts Changed From Read-Only to Tests and Task Spec</text>
+<text x="12.0" y="40.0" font-size="11" fill="#52514e" text-anchor="start">Patches whose verdict changed, by what drove the change.</text>
+<text x="237.5" y="64.0" font-size="11" fill="#52514e" text-anchor="end">← worse</text>
+<text x="249.5" y="64.0" font-size="11" fill="#52514e" text-anchor="start">better →</text>
+<line x1="117.1" y1="72.0" x2="117.1" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="117.1" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">6</text>
+<line x1="159.2" y1="72.0" x2="159.2" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="159.2" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">4</text>
+<line x1="201.3" y1="72.0" x2="201.3" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="201.3" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">2</text>
+<line x1="243.5" y1="72.0" x2="243.5" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="243.5" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">0</text>
+<line x1="285.6" y1="72.0" x2="285.6" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="285.6" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">2</text>
+<line x1="327.7" y1="72.0" x2="327.7" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="327.7" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">4</text>
+<line x1="369.9" y1="72.0" x2="369.9" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="369.9" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">6</text>
+<line x1="412.0" y1="72.0" x2="412.0" y2="262.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<text x="412.0" y="276.0" font-size="10" fill="#52514e" text-anchor="middle">8</text>
+<text x="254.0" y="292.0" font-size="11" fill="#52514e" text-anchor="middle">Patches</text>
+<text x="12.0" y="89.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Opus 5.5</text>
+<text x="88.0" y="107.0" font-size="11" fill="#52514e" text-anchor="end">Wrong</text>
+<rect x="223.4" y="96.0" width="19.1" height="15" rx="2" fill="#eb6834"/>
+<rect x="202.3" y="96.0" width="19.1" height="15" rx="2" fill="#a3a29e"/>
+<text x="197.3" y="107.0" font-size="10" fill="#52514e" text-anchor="end">2</text>
+<text x="88.0" y="127.0" font-size="11" fill="#52514e" text-anchor="end">Correct</text>
+<rect x="223.4" y="116.0" width="19.1" height="15" rx="2" fill="#a3a29e"/>
+<text x="218.4" y="127.0" font-size="10" fill="#52514e" text-anchor="end">1</text>
+<text x="12.0" y="153.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Sonnet 5.5</text>
+<text x="88.0" y="171.0" font-size="11" fill="#52514e" text-anchor="end">Wrong</text>
+<rect x="244.5" y="160.0" width="40.1" height="15" rx="2" fill="#2a78d6"/>
+<rect x="286.6" y="160.0" width="82.3" height="15" rx="2" fill="#eb6834"/>
+<rect x="370.9" y="160.0" width="19.1" height="15" rx="2" fill="#e4e3df"/>
+<text x="394.9" y="171.0" font-size="10" fill="#52514e" text-anchor="start">7</text>
+<rect x="181.3" y="160.0" width="61.2" height="15" rx="2" fill="#2a78d6"/>
+<rect x="118.1" y="160.0" width="61.2" height="15" rx="2" fill="#eb6834"/>
+<text x="113.1" y="171.0" font-size="10" fill="#52514e" text-anchor="end">6</text>
+<text x="88.0" y="191.0" font-size="11" fill="#52514e" text-anchor="end">Correct</text>
+<rect x="244.5" y="180.0" width="40.1" height="15" rx="2" fill="#eb6834"/>
+<text x="289.6" y="191.0" font-size="10" fill="#52514e" text-anchor="start">2</text>
+<rect x="181.3" y="180.0" width="61.2" height="15" rx="2" fill="#2a78d6"/>
+<rect x="160.2" y="180.0" width="19.1" height="15" rx="2" fill="#e4e3df"/>
+<text x="155.2" y="191.0" font-size="10" fill="#52514e" text-anchor="end">4</text>
+<text x="12.0" y="217.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600">Haiku 5.5</text>
+<text x="88.0" y="235.0" font-size="11" fill="#52514e" text-anchor="end">Wrong</text>
+<rect x="244.5" y="224.0" width="103.3" height="15" rx="2" fill="#2a78d6"/>
+<rect x="349.8" y="224.0" width="40.1" height="15" rx="2" fill="#eb6834"/>
+<rect x="391.9" y="224.0" width="19.1" height="15" rx="2" fill="#e4e3df"/>
+<text x="416.0" y="235.0" font-size="10" fill="#52514e" text-anchor="start">8</text>
+<rect x="160.2" y="224.0" width="82.3" height="15" rx="2" fill="#eb6834"/>
+<text x="155.2" y="235.0" font-size="10" fill="#52514e" text-anchor="end">4</text>
+<text x="88.0" y="255.0" font-size="11" fill="#52514e" text-anchor="end">Correct</text>
+<rect x="244.5" y="244.0" width="124.4" height="15" rx="2" fill="#eb6834"/>
+<rect x="370.9" y="244.0" width="19.1" height="15" rx="2" fill="#a3a29e"/>
+<text x="394.9" y="255.0" font-size="10" fill="#52514e" text-anchor="start">7</text>
+<rect x="223.4" y="244.0" width="19.1" height="15" rx="2" fill="#e4e3df"/>
+<text x="218.4" y="255.0" font-size="10" fill="#52514e" text-anchor="end">1</text>
+<line x1="243.5" y1="72.0" x2="243.5" y2="262.0" stroke="#52514e" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="12" y="305" width="10" height="10" rx="2" fill="#2a78d6"/>
+<text x="26.0" y="314.0" font-size="10" fill="#0b0b0b" text-anchor="start">Shell run</text>
+<rect x="172" y="305" width="10" height="10" rx="2" fill="#eb6834"/>
+<text x="186.0" y="314.0" font-size="10" fill="#0b0b0b" text-anchor="start">Task spec</text>
+<rect x="12" y="321" width="10" height="10" rx="2" fill="#a3a29e"/>
+<text x="26.0" y="330.0" font-size="10" fill="#0b0b0b" text-anchor="start">Judgment call or other</text>
+<rect x="172" y="321" width="10" height="10" rx="2" fill="#e4e3df"/>
+<text x="186.0" y="330.0" font-size="10" fill="#0b0b0b" text-anchor="start">No usable verdict</text>
+</svg>

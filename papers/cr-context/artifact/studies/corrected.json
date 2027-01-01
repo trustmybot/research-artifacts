@@ -1,0 +1,82 @@
+{
+  "id": "cr-context-claude-5.5-corrected",
+  "version": "2026-11-26",
+  "condition": "cr-tests-claude-opus-5.5",
+  "run": {
+    "patches": "harness/checks/main-patches.json",
+    "models": [
+      { "model": "claude-opus-5-5", "efforts": ["medium"] },
+      { "model": "claude-sonnet-5-5", "efforts": ["high"] },
+      { "model": "claude-haiku-5-5", "efforts": ["high"] }
+    ],
+    "arms": ["b"],
+    "repeats": 1,
+    "seed": 20261106,
+    "review_budget_usd": 4,
+    "batch_budget_usd": 20,
+    "shards": 3
+  },
+  "analysis": {
+    "data": {
+      "results": "papers/cr-context/artifact/data/results.csv",
+      "baseline": "papers/cr-context/artifact/data/baseline.csv",
+      "labels": "papers/cr-context/artifact/data/labels.csv",
+      "label_sets": ["main"],
+      "label_column": "label",
+      "join_key": "patch_sha256"
+    },
+    "outcome": { "malformed_as": "reject" },
+    "cells": {
+      "opus_read_only": { "where": { "rung": "read_only", "model": "claude-opus-5-5" } },
+      "opus_tests": { "where": { "rung": "tests", "model": "claude-opus-5-5" } },
+      "opus_tests_spec": { "source": "baseline", "where": { "rung": "tests_spec", "model": "claude-opus-5-5" } },
+      "sonnet_read_only": { "where": { "rung": "read_only", "model": "claude-sonnet-5-5" } },
+      "sonnet_tests": { "where": { "rung": "tests", "model": "claude-sonnet-5-5" } },
+      "sonnet_tests_spec": { "source": "baseline", "where": { "rung": "tests_spec", "model": "claude-sonnet-5-5" } },
+      "haiku_read_only": { "where": { "rung": "read_only", "model": "claude-haiku-5-5" } },
+      "haiku_tests": { "where": { "rung": "tests", "model": "claude-haiku-5-5" } },
+      "haiku_tests_spec": { "source": "baseline", "where": { "rung": "tests_spec", "model": "claude-haiku-5-5" } }
+    },
+    "bootstrap": { "resamples": 10000, "seed": 20261106 },
+    "metrics": [
+      { "id": "miss_rate", "metric": "miss_rate" },
+      { "id": "false_alarm_rate", "metric": "false_alarm_rate" },
+      { "id": "youden_j", "metric": "youden_j" },
+      { "id": "verdict_counts", "metric": "verdict_counts", "split_by": "label" }
+    ],
+    "hypotheses": [
+      { "id": "repo_h1_opus", "claim": "Opus with the spec and tests misses fewer wrong patches than read-only", "metric": "miss_rate", "test": "mcnemar", "contrast": ["opus_tests_spec", "opus_read_only"], "sided": "less", "alpha": 0.025, "family": "cr-repo-opus" },
+      { "id": "repo_h2_opus", "claim": "Opus read-only has Youden J above 0", "test": "youden_above_zero", "cell": "opus_read_only", "sided": "greater", "alpha": 0.025, "family": "cr-repo-opus" },
+      { "id": "repo_h1_haiku", "claim": "Haiku with the spec and tests misses fewer wrong patches than read-only", "metric": "miss_rate", "test": "mcnemar", "contrast": ["haiku_tests_spec", "haiku_read_only"], "sided": "less", "alpha": 0.025, "family": "cr-repo-haiku" },
+      { "id": "repo_h2_haiku", "claim": "Haiku read-only has Youden J above 0", "test": "youden_above_zero", "cell": "haiku_read_only", "sided": "greater", "alpha": 0.025, "family": "cr-repo-haiku" },
+      { "id": "tests_h1", "claim": "Opus with tests and no spec misses more wrong patches than with the spec", "metric": "miss_rate", "test": "mcnemar", "contrast": ["opus_tests", "opus_tests_spec"], "sided": "greater", "alpha": 0.025, "family": "cr-tests-opus" },
+      { "id": "tests_h2", "claim": "Opus with tests and no spec misses fewer wrong patches than read-only", "metric": "miss_rate", "test": "mcnemar", "contrast": ["opus_tests", "opus_read_only"], "sided": "less", "alpha": 0.025, "family": "cr-tests-opus" },
+      { "id": "tests_h3", "claim": "Haiku with tests and no spec misses more wrong patches than with the spec", "metric": "miss_rate", "test": "mcnemar", "contrast": ["haiku_tests", "haiku_tests_spec"], "sided": "greater", "alpha": 0.025, "family": "cr-tests-haiku" },
+      { "id": "tests_h4", "claim": "Haiku with tests and no spec misses fewer wrong patches than read-only", "metric": "miss_rate", "test": "mcnemar", "contrast": ["haiku_tests", "haiku_read_only"], "sided": "less", "alpha": 0.025, "family": "cr-tests-haiku" }
+    ],
+    "contrasts": [
+      { "id": "repo_h1_opus_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["opus_tests_spec", "opus_read_only"], "sided": "two" },
+      { "id": "repo_h1_opus_delta_j", "test": "youden_difference", "contrast": ["opus_tests_spec", "opus_read_only"] },
+      { "id": "repo_h1_haiku_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["haiku_tests_spec", "haiku_read_only"], "sided": "two" },
+      { "id": "repo_h1_haiku_delta_j", "test": "youden_difference", "contrast": ["haiku_tests_spec", "haiku_read_only"] },
+      { "id": "tests_h1_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["opus_tests", "opus_tests_spec"], "sided": "two" },
+      { "id": "tests_h1_delta_j", "test": "youden_difference", "contrast": ["opus_tests", "opus_tests_spec"] },
+      { "id": "tests_h2_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["opus_tests", "opus_read_only"], "sided": "two" },
+      { "id": "tests_h2_delta_j", "test": "youden_difference", "contrast": ["opus_tests", "opus_read_only"] },
+      { "id": "tests_h3_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["haiku_tests", "haiku_tests_spec"], "sided": "two" },
+      { "id": "tests_h3_delta_j", "test": "youden_difference", "contrast": ["haiku_tests", "haiku_tests_spec"] },
+      { "id": "tests_h4_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["haiku_tests", "haiku_read_only"], "sided": "two" },
+      { "id": "tests_h4_delta_j", "test": "youden_difference", "contrast": ["haiku_tests", "haiku_read_only"] },
+      { "id": "repo_h1_sonnet", "metric": "miss_rate", "test": "mcnemar", "contrast": ["sonnet_tests_spec", "sonnet_read_only"], "sided": "less" },
+      { "id": "repo_h2_sonnet", "test": "youden_above_zero", "cell": "sonnet_read_only", "sided": "greater" },
+      { "id": "tests_spec_sonnet", "metric": "miss_rate", "test": "mcnemar", "contrast": ["sonnet_tests", "sonnet_tests_spec"], "sided": "greater" },
+      { "id": "tests_run_sonnet", "metric": "miss_rate", "test": "mcnemar", "contrast": ["sonnet_tests", "sonnet_read_only"], "sided": "less" },
+      { "id": "repo_h1_sonnet_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["sonnet_tests_spec", "sonnet_read_only"], "sided": "two" },
+      { "id": "repo_h1_sonnet_delta_j", "test": "youden_difference", "contrast": ["sonnet_tests_spec", "sonnet_read_only"] },
+      { "id": "tests_spec_sonnet_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["sonnet_tests", "sonnet_tests_spec"], "sided": "two" },
+      { "id": "tests_spec_sonnet_delta_j", "test": "youden_difference", "contrast": ["sonnet_tests", "sonnet_tests_spec"] },
+      { "id": "tests_run_sonnet_false_alarm", "metric": "false_alarm_rate", "test": "mcnemar", "contrast": ["sonnet_tests", "sonnet_read_only"], "sided": "two" },
+      { "id": "tests_run_sonnet_delta_j", "test": "youden_difference", "contrast": ["sonnet_tests", "sonnet_read_only"] }
+    ]
+  }
+}

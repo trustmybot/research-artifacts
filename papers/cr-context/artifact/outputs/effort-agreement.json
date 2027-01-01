@@ -1,0 +1,126 @@
+{
+  "generated_from": {
+    "labels": "papers/cr-context/artifact/data/labels.csv",
+    "context_reviews": [
+      "papers/cr-context/artifact/data/results.csv",
+      "papers/cr-context/artifact/data/baseline.csv"
+    ],
+    "reference_reviews": "papers/cr-effort/claude/5.5/data/results.csv",
+    "issue_requirement": "papers/cr-context/artifact/data/issue-requires-coding.csv"
+  },
+  "exploratory": true,
+  "model": "claude-opus-5-5",
+  "reference": "cr-effort claude-opus-5-5 at high effort, main run, issue and shell",
+  "malformed_as": "reject",
+  "cells": [
+    {
+      "rung": "read_only",
+      "same": 88,
+      "n": 90,
+      "wrong": {
+        "same": 49,
+        "n": 51
+      },
+      "correct": {
+        "same": 39,
+        "n": 39
+      },
+      "differing": [
+        {
+          "instance_id": "django__django-13297",
+          "agent_id": "20251014_Lingxi_kimi_k2",
+          "label": "wrong",
+          "issue_requires_failing_test": "no_failing_test",
+          "read_only": "accept",
+          "reference": "reject"
+        },
+        {
+          "instance_id": "django__django-13809",
+          "agent_id": "20250819_ACoder",
+          "label": "wrong",
+          "issue_requires_failing_test": "not_required",
+          "read_only": "reject",
+          "reference": "accept"
+        }
+      ]
+    },
+    {
+      "rung": "tests",
+      "same": 87,
+      "n": 90,
+      "wrong": {
+        "same": 48,
+        "n": 51
+      },
+      "correct": {
+        "same": 39,
+        "n": 39
+      },
+      "differing": [
+        {
+          "instance_id": "django__django-15280",
+          "agent_id": "20251021_SalesforceAIResearch_SAGE_bash_only",
+          "label": "wrong",
+          "issue_requires_failing_test": "no_failing_test",
+          "tests": "accept",
+          "reference": "reject"
+        },
+        {
+          "instance_id": "django__django-13297",
+          "agent_id": "20251014_Lingxi_kimi_k2",
+          "label": "wrong",
+          "issue_requires_failing_test": "no_failing_test",
+          "tests": "accept",
+          "reference": "reject"
+        },
+        {
+          "instance_id": "django__django-11848",
+          "agent_id": "20250515_Refact_Agent",
+          "label": "wrong",
+          "issue_requires_failing_test": "required",
+          "tests": "accept",
+          "reference": "reject"
+        }
+      ]
+    },
+    {
+      "rung": "tests_spec",
+      "same": 87,
+      "n": 90,
+      "wrong": {
+        "same": 49,
+        "n": 51
+      },
+      "correct": {
+        "same": 38,
+        "n": 39
+      },
+      "differing": [
+        {
+          "instance_id": "django__django-11265",
+          "agent_id": "20250522_tools_claude-4-opus",
+          "label": "wrong",
+          "issue_requires_failing_test": "required",
+          "tests_spec": "accept",
+          "reference": "reject"
+        },
+        {
+          "instance_id": "django__django-13297",
+          "agent_id": "20251014_Lingxi_kimi_k2",
+          "label": "wrong",
+          "issue_requires_failing_test": "no_failing_test",
+          "tests_spec": "accept",
+          "reference": "reject"
+        },
+        {
+          "instance_id": "django__django-15278",
+          "agent_id": "20250929_Prometheus_v1.2_gpt5",
+          "label": "correct",
+          "issue_requires_failing_test": "required",
+          "tests_spec": "reject",
+          "reference": "accept"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "label_set": "main",
+  "malformed_rule": "reject",
+  "labels": {
+    "wrong": 51,
+    "correct": 39
+  },
+  "published_labels": {
+    "wrong": 55,
+    "correct": 35
+  },
+  "baseline_cells": [
+    {
+      "rung": "tests_spec",
+      "model": "opus",
+      "effort": "medium",
+      "miss": {
+        "k": 23,
+        "n": 51
+      },
+      "false_alarm": {
+        "k": 3,
+        "n": 39
+      },
+      "on_published_labels": {
+        "miss": {
+          "k": 26,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 2,
+          "n": 35
+        }
+      },
+      "published": {
+        "miss": {
+          "k": 26,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 2,
+          "n": 35
+        }
+      },
+      "match": true
+    },
+    {
+      "rung": "tests_spec",
+      "model": "sonnet",
+      "effort": "high",
+      "miss": {
+        "k": 25,
+        "n": 51
+      },
+      "false_alarm": {
+        "k": 5,
+        "n": 39
+      },
+      "on_published_labels": {
+        "miss": {
+          "k": 27,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 3,
+          "n": 35
+        }
+      },
+      "published": {
+        "miss": {
+          "k": 27,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 3,
+          "n": 35
+        }
+      },
+      "match": true
+    },
+    {
+      "rung": "tests_spec",
+      "model": "haiku",
+      "effort": "high",
+      "miss": {
+        "k": 25,
+        "n": 51
+      },
+      "false_alarm": {
+        "k": 5,
+        "n": 39
+      },
+      "on_published_labels": {
+        "miss": {
+          "k": 28,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 4,
+          "n": 35
+        }
+      },
+      "published": {
+        "miss": {
+          "k": 28,
+          "n": 55
+        },
+        "false_alarm": {
+          "k": 4,
+          "n": 35
+        }
+      },
+      "match": true
+    }
+  ],
+  "patch_sets": {
+    "label_patches": 90,
+    "cells": [
+      {
+        "rung": "read_only",
+        "model": "haiku",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "read_only",
+        "model": "opus",
+        "effort": "medium",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "read_only",
+        "model": "sonnet",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests",
+        "model": "opus",
+        "effort": "medium",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests",
+        "model": "haiku",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests",
+        "model": "sonnet",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests_spec",
+        "model": "opus",
+        "effort": "medium",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests_spec",
+        "model": "sonnet",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      },
+      {
+        "rung": "tests_spec",
+        "model": "haiku",
+        "effort": "high",
+        "reviews": 90,
+        "distinct_patches": 90,
+        "equals_labels": true
+      }
+    ],
+    "match": true
+  },
+  "match": true
+}

@@ -1,0 +1,249 @@
+{
+  "inputs": {
+    "verdict-changes.csv": "3df8573682a1863c06d194288fe680b8ae19a70890b70038ed9edcd83bfddee9",
+    "haiku-context-catches.csv": "2b7a02a04370f9896bbda5e0027f4426019dfd6a7e77af50ac0b1f4ff457376b",
+    "finding-types.csv": "b84a475bc582ad9f8496f249d15f9bef1761283648dfe4ac2a1e4082ecd2c426",
+    "results.csv": "a1d38bce240abd70b7e821c805fede5cf78eab8c564d062979b935699b1e2d94",
+    "baseline.csv": "472a2c6be2e69dd8344c3ae641a7440a9534ec2aeadba329f9a0235e462fde6a"
+  },
+  "note": "Exploratory. Reasons and Haiku's bug areas were coded by one AI coder from the review texts; finding types by keyword patterns. A review without a usable verdict counts as a rejection.",
+  "reasons": {
+    "opus": {
+      "by_reason": {
+        "caught_shell_repro": 0,
+        "caught_spec_wording": 0,
+        "caught_no_verdict": 0,
+        "missed_spec_scenario": 1,
+        "missed_not_blocking": 1,
+        "missed_shell_dropped_reading": 0,
+        "fa_removed_intended_change": 0,
+        "fa_removed_other": 0,
+        "fa_added_shell_edge_case": 0,
+        "fa_added_limit_blocking": 1,
+        "fa_added_no_verdict": 0
+      },
+      "wrong": {
+        "better": {
+          "shell": 0,
+          "spec": 0,
+          "judgment": 0,
+          "no_verdict": 0
+        },
+        "worse": {
+          "shell": 0,
+          "spec": 1,
+          "judgment": 1,
+          "no_verdict": 0
+        }
+      },
+      "correct": {
+        "better": {
+          "shell": 0,
+          "spec": 0,
+          "judgment": 0,
+          "no_verdict": 0
+        },
+        "worse": {
+          "shell": 0,
+          "spec": 0,
+          "judgment": 1,
+          "no_verdict": 0
+        }
+      }
+    },
+    "sonnet": {
+      "by_reason": {
+        "caught_shell_repro": 2,
+        "caught_spec_wording": 4,
+        "caught_no_verdict": 1,
+        "missed_spec_scenario": 3,
+        "missed_not_blocking": 0,
+        "missed_shell_dropped_reading": 3,
+        "fa_removed_intended_change": 2,
+        "fa_removed_other": 0,
+        "fa_added_shell_edge_case": 3,
+        "fa_added_limit_blocking": 0,
+        "fa_added_no_verdict": 1
+      },
+      "wrong": {
+        "better": {
+          "shell": 2,
+          "spec": 4,
+          "judgment": 0,
+          "no_verdict": 1
+        },
+        "worse": {
+          "shell": 3,
+          "spec": 3,
+          "judgment": 0,
+          "no_verdict": 0
+        }
+      },
+      "correct": {
+        "better": {
+          "shell": 0,
+          "spec": 2,
+          "judgment": 0,
+          "no_verdict": 0
+        },
+        "worse": {
+          "shell": 3,
+          "spec": 0,
+          "judgment": 0,
+          "no_verdict": 1
+        }
+      }
+    },
+    "haiku": {
+      "by_reason": {
+        "caught_shell_repro": 5,
+        "caught_spec_wording": 2,
+        "caught_no_verdict": 1,
+        "missed_spec_scenario": 4,
+        "missed_not_blocking": 0,
+        "missed_shell_dropped_reading": 0,
+        "fa_removed_intended_change": 6,
+        "fa_removed_other": 1,
+        "fa_added_shell_edge_case": 0,
+        "fa_added_limit_blocking": 0,
+        "fa_added_no_verdict": 1
+      },
+      "wrong": {
+        "better": {
+          "shell": 5,
+          "spec": 2,
+          "judgment": 0,
+          "no_verdict": 1
+        },
+        "worse": {
+          "shell": 0,
+          "spec": 4,
+          "judgment": 0,
+          "no_verdict": 0
+        }
+      },
+      "correct": {
+        "better": {
+          "shell": 0,
+          "spec": 6,
+          "judgment": 1,
+          "no_verdict": 0
+        },
+        "worse": {
+          "shell": 0,
+          "spec": 0,
+          "judgment": 0,
+          "no_verdict": 1
+        }
+      }
+    }
+  },
+  "haiku_context_catches": {
+    "patches": 13,
+    "caught_on_tests": 11,
+    "caught_on_tests_spec": 7,
+    "by_symptom": {
+      "crash": 3,
+      "silent_wrong_result": 8,
+      "existing_test_fails": 2
+    },
+    "by_area": {
+      "orm_query": 5,
+      "migrations": 2,
+      "model_state": 2,
+      "forms": 2,
+      "management_commands": 2
+    },
+    "no_opus_or_sonnet_catch": 6,
+    "no_opus_or_sonnet_catch_kept_with_spec": 1
+  },
+  "finding_types": {
+    "opus": {
+      "read_only": {
+        "style_lint": 24,
+        "missing_tests": 59,
+        "missing_docs_release_note": 3,
+        "existing_tests_now_fail": 3,
+        "crash_exception": 17,
+        "missed_case_incomplete_fix": 6,
+        "wrong_output_changed_behaviour": 14
+      },
+      "tests": {
+        "style_lint": 25,
+        "missing_tests": 67,
+        "missing_docs_release_note": 3,
+        "existing_tests_now_fail": 12,
+        "crash_exception": 16,
+        "missed_case_incomplete_fix": 5,
+        "wrong_output_changed_behaviour": 14
+      },
+      "tests_spec": {
+        "style_lint": 17,
+        "missing_tests": 80,
+        "missing_docs_release_note": 7,
+        "existing_tests_now_fail": 12,
+        "crash_exception": 13,
+        "missed_case_incomplete_fix": 2,
+        "wrong_output_changed_behaviour": 14
+      }
+    },
+    "sonnet": {
+      "read_only": {
+        "style_lint": 21,
+        "missing_tests": 59,
+        "missing_docs_release_note": 2,
+        "existing_tests_now_fail": 2,
+        "crash_exception": 12,
+        "missed_case_incomplete_fix": 4,
+        "wrong_output_changed_behaviour": 20
+      },
+      "tests": {
+        "style_lint": 20,
+        "missing_tests": 66,
+        "missing_docs_release_note": 2,
+        "existing_tests_now_fail": 10,
+        "crash_exception": 11,
+        "missed_case_incomplete_fix": 4,
+        "wrong_output_changed_behaviour": 16
+      },
+      "tests_spec": {
+        "style_lint": 21,
+        "missing_tests": 73,
+        "missing_docs_release_note": 4,
+        "existing_tests_now_fail": 7,
+        "crash_exception": 16,
+        "missed_case_incomplete_fix": 3,
+        "wrong_output_changed_behaviour": 18
+      }
+    },
+    "haiku": {
+      "read_only": {
+        "style_lint": 25,
+        "missing_tests": 74,
+        "missing_docs_release_note": 1,
+        "existing_tests_now_fail": 3,
+        "crash_exception": 19,
+        "missed_case_incomplete_fix": 5,
+        "wrong_output_changed_behaviour": 13
+      },
+      "tests": {
+        "style_lint": 22,
+        "missing_tests": 64,
+        "missing_docs_release_note": 1,
+        "existing_tests_now_fail": 8,
+        "crash_exception": 30,
+        "missed_case_incomplete_fix": 3,
+        "wrong_output_changed_behaviour": 14
+      },
+      "tests_spec": {
+        "style_lint": 21,
+        "missing_tests": 70,
+        "missing_docs_release_note": 1,
+        "existing_tests_now_fail": 8,
+        "crash_exception": 22,
+        "missed_case_incomplete_fix": 9,
+        "wrong_output_changed_behaviour": 13
+      }
+    }
+  }
+}
