@@ -1,0 +1,257 @@
+{
+  "paper": "cr-context",
+  "osf": [
+    "https://osf.io/d45ae",
+    "https://osf.io/8pkeb"
+  ],
+  "sourceCommit": "d3572160a7a97458cd1eef741ceec4f3dcac7c35",
+  "files": [
+    {
+      "path": "harness/conditions/arms.json",
+      "sha256": "28df5f72086883fa525001df496ae3e08d7fd09bb35f0a75d5c8394967b381d7",
+      "source": "code-review/public-export/cr-context/harness/conditions/arms.json"
+    },
+    {
+      "path": "harness/conditions/repo/review-prompt.md",
+      "sha256": "50f3e1f5ce5793d37477f767614c95e949fa23be3a8f4683e06e395dedacb5be"
+    },
+    {
+      "path": "harness/conditions/tests/review-prompt.md",
+      "sha256": "557d33221ffdbb4043dbb096ce301ee8ab74929f126e5f039f7a050e956fa9b8"
+    },
+    {
+      "path": "harness/test/cr-context-explore.test.ts",
+      "sha256": "a723835f914458d04647e8dc93866759b2159239ed5245a674888f48280de4ca"
+    },
+    {
+      "path": "harness/test/cr-context-hypotheses.test.ts",
+      "sha256": "e2e3c26e47bbdaa116c508b4c64acffcc50d424454c0e69c3875c6e7de556fb3"
+    },
+    {
+      "path": "harness/test/cr-context-paper.test.ts",
+      "sha256": "7b147b945f6cd2bb7e83b095e6c127a1bb37ad09470b0906cd668da54db2f216"
+    },
+    {
+      "path": "papers/cr-context/README.md",
+      "sha256": "25beaa19970e73c4b9cea0eebe289bc1618d9ad2abbacae1b04a05efbf346b50",
+      "source": "code-review/public-export/cr-context/README.md"
+    },
+    {
+      "path": "papers/cr-context/artifact/README.md",
+      "sha256": "958a61ea6ebca7439313de28d1ebc61588769a498f1bcc936c912bd2264f9a94",
+      "source": "code-review/public-export/cr-context/artifact/README.md"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/audit-baseline.ts",
+      "sha256": "b8abef0717b154d9cc4c7a90aae7df2a6bc70ad44d687561a0dfe33e9af4e73e"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/build-results.ts",
+      "sha256": "269e0373912a40152f5a7661d8b8afede36f71db2bc3f477ada18dec01c0cbf2"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/effort-agreement.ts",
+      "sha256": "f137f0472d717f0d47e5cf4f1ee516219879022f9ac99af9df509841a2600ec6"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/explore.ts",
+      "sha256": "aa16186416f6898d5a7ac576470fde31cf403f3263f8d63aaa408aaef99d1ed6"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/figures.ts",
+      "sha256": "6ec5a37abc251ef989deddb39c73ea3d580b0f1eb8da7a07550aa186a7af273c"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/new-runs.ts",
+      "sha256": "4a2f60fd4b9877931d21c6d1f234c8c784da3b0863af18990612ce83cd1b43a6"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/paper-results.ts",
+      "sha256": "349d626dd1141ecd0022156954f0ae092da986e8b396532dde2861d3bddbc367"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/svg.ts",
+      "sha256": "06964d83cf67d595c0278add63c36eea412de50e4131252527eacc0b62fb89e0"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/tables.ts",
+      "sha256": "27ac66166f751ea5a7dcc9ddb464a2b6eeb8f7f1b653decbd93f8c3d216994aa"
+    },
+    {
+      "path": "papers/cr-context/artifact/analysis/verdict-changes.ts",
+      "sha256": "eaed09f3e2787bffad98f30bd0196e51eb531a6779182ea6dac7bf452449e740"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/baseline.csv",
+      "sha256": "472a2c6be2e69dd8344c3ae641a7440a9534ec2aeadba329f9a0235e462fde6a"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/batches.csv",
+      "sha256": "af39b73279096b922716011e2a0027b85140f39c91fef77d72aa5a015dfc98fa"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/finding-types.csv",
+      "sha256": "b84a475bc582ad9f8496f249d15f9bef1761283648dfe4ac2a1e4082ecd2c426"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/findings-vs-verdict.csv",
+      "sha256": "2103377cd56e364f7d5e05f76ca7a8eb8757e358e127f9b18fee8a83e44f38f5"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/haiku-context-catches.csv",
+      "sha256": "2b7a02a04370f9896bbda5e0027f4426019dfd6a7e77af50ac0b1f4ff457376b"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/issue-requires-coding.csv",
+      "sha256": "e272be30c8cb64c738637a03805b998b6563187476ecd12ed765a33c0b263b5d"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/labels.csv",
+      "sha256": "6c00fb34cf11a790cadfb6a6f93403a22ae78102cbfc1bd7ae957e4dd0d0bcd8"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/new-runs.csv",
+      "sha256": "18171c7f6d6e8907b6902c3c9f476d9e50f6e1457640a25db8b2dcd303627b76"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/results.csv",
+      "sha256": "a1d38bce240abd70b7e821c805fede5cf78eab8c564d062979b935699b1e2d94"
+    },
+    {
+      "path": "papers/cr-context/artifact/data/verdict-changes.csv",
+      "sha256": "3df8573682a1863c06d194288fe680b8ae19a70890b70038ed9edcd83bfddee9"
+    },
+    {
+      "path": "papers/cr-context/artifact/figures/fig1-ladder.svg",
+      "sha256": "5aaac5c92004a3f142611368fcc2f8955c20ad582d5bb7020bab90d9ea751909"
+    },
+    {
+      "path": "papers/cr-context/artifact/figures/fig2-cost-agreement.svg",
+      "sha256": "100ac8b3bef59fb09c29adaa9130d19c5acc95cc3d8375ee67f54b11362d4343"
+    },
+    {
+      "path": "papers/cr-context/artifact/figures/fig3-transitions.svg",
+      "sha256": "c7eb7208c0e621084626453fd73ab5d349a009a06c78e6f2164cdb869971efa1"
+    },
+    {
+      "path": "papers/cr-context/artifact/figures/fig4-flip-rate.svg",
+      "sha256": "6b622cdc7d9b16cd0f73bbcf8ac13cdc4fa2e0e6ec0dd01284a558c09d86edf1"
+    },
+    {
+      "path": "papers/cr-context/artifact/figures/fig5-change-reasons.svg",
+      "sha256": "c765d527d672d62347f43cd5be630e90ce34a65f9bb158458a0423c3ab9922f9"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/baseline-audit.json",
+      "sha256": "a32404cdc2b52dd99b10905f7b9dee8f704a3a0d3af8230681312e7749bb7561"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/effort-agreement.json",
+      "sha256": "1f230998b2d38172684c49da7ea7ea05ba5887ab18fd2be33766dc14c726603d"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/explore.json",
+      "sha256": "4dff497af25619c5dd2cdad8e9034cc813f5a2d032993bb718ef0dd32e8275a7"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/hypotheses/corrected/results.json",
+      "sha256": "57e34751471a9390ede0f5eff8d17200fd3329d737909714d5fe6c397ab64505"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/hypotheses/filed/results.json",
+      "sha256": "ba73c42f3b3cb1dfa79d009e40d7ac8a67e75916a805739f692819daafa3e9e5"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/hypotheses/malformed-accept/results.json",
+      "sha256": "ef804ae78db587c25bfd82c8c5c0b7c0670c78e4e255436de52d95f85d1354be"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/new-runs.json",
+      "sha256": "4bee2dd9c4f58872a42f1620efc648e0c9fd9a972daa64514d62f91d036fa053"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/results.json",
+      "sha256": "0ab366bc1b193d21062d8530c6b5697618fdefe01edd42492cb64256c3d92107"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s1-cells.md",
+      "sha256": "778440bd68234b767df527730fbb09bbdf131054675ab22531d18c15f414189d"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s2-hypotheses.md",
+      "sha256": "10acb710d351cffec3e494c3e297185b30d62cf4665bcd14e5c03bb42545d5d0"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s3-deviations.md",
+      "sha256": "45090832cb402cede3a6fc9cb0bc839d6341e787ac18c84893a8117cd9b47829"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s4-not-done.md",
+      "sha256": "8e3c447301fc112711cfa846c6ac0db1c96d87fe6541c3615c787de59fccb2b4"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s5-cost-behaviour.md",
+      "sha256": "d509f9e1b909eeb7f4f669ba043e1c599ac9ae01e107696d88f5c260121b0308"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/supplement/s6-new-runs.md",
+      "sha256": "7bf120df94f529abea7f585fd584e57e87579d4ef2e52f2a7ef138ab81bceea6"
+    },
+    {
+      "path": "papers/cr-context/artifact/outputs/verdict-changes.json",
+      "sha256": "8672c51e335cf95b8ec7e820e01e2fd65f155956c0430e65f5a5bef50c67b6e5"
+    },
+    {
+      "path": "papers/cr-context/artifact/studies/corrected.json",
+      "sha256": "2c9bc38896470524fc8b1cbbf1092c6fe1ade5df56949c61225c0d073b7a36b8"
+    },
+    {
+      "path": "papers/cr-context/artifact/studies/filed.json",
+      "sha256": "a0f8aadca006480f839b044b444ad3968d11d181566d39dbbee48ad9825b4a0e"
+    },
+    {
+      "path": "papers/cr-context/artifact/studies/malformed-accept.json",
+      "sha256": "457c8e6192f8ccbe2919ebe273e05c5d2703e8d0df0145dbbbd27537398dd41b"
+    },
+    {
+      "path": "papers/cr-context/latex/README.md",
+      "sha256": "e0f2c4d6d6aff790f3db57d9164cb9f67f823c3f2e1f17c9afb5a8c6e8dff52b"
+    },
+    {
+      "path": "papers/cr-context/latex/check.ts",
+      "sha256": "cb3edb70e407662d94bb6f32e529653e78cb0aa18a7cd47882ddbf1e5fa7b206"
+    },
+    {
+      "path": "papers/cr-context/latex/figures/fig1-ladder.pdf",
+      "sha256": "f6c60f3ee8efb4e11c2288e6d3eb416339fbd933b622715ba0884c7fee27ce05"
+    },
+    {
+      "path": "papers/cr-context/latex/figures/fig2-cost-agreement.pdf",
+      "sha256": "2b6ed68cf167ae2479bf200d77472982a0602f0dc8b55097aadda73ed33ffa30"
+    },
+    {
+      "path": "papers/cr-context/latex/figures/fig3-transitions.pdf",
+      "sha256": "40ae3fd35876338c11c388b1c3f079ee709508d5a258c6e94b6131d873bc8cef"
+    },
+    {
+      "path": "papers/cr-context/latex/figures/fig5-change-reasons.pdf",
+      "sha256": "5d676ad015623f2fcbd294291497cfc442c7ea6852bdaeb10906be27f0c09e26"
+    },
+    {
+      "path": "papers/cr-context/latex/latexmkrc",
+      "sha256": "15d421ee013f051426ca91002c8dee9bbd73f9c688482d9a84e97a54df46acd2"
+    },
+    {
+      "path": "papers/cr-context/latex/main.tex",
+      "sha256": "d17306832629c07c71f95ed769757f5f58651f9efa1573df159ca1d779ac352c"
+    },
+    {
+      "path": "papers/cr-context/latex/references.bib",
+      "sha256": "0ad9fbe1815f15a1a76bfb9a630e04b2486025e21e9ee17d39a6900e04c23b28"
+    },
+    {
+      "path": "papers/cr-context/paper.md",
+      "sha256": "62916cfd5531aaa2ac84806bb4aeff71b00448c94c73c45e1e4125539fefc3d2"
+    }
+  ]
+}

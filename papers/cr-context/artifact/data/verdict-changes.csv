@@ -1,0 +1,58 @@
+model,instance_id,agent_id,label,issue_requirement,read_only,tests,tests_spec,change_read_only_to_tests_spec,note
+opus,django__django-15278,20250929_Prometheus_v1.2_gpt5,correct,required,accept,accept,reject,fa_added_limit_blocking,SQLite rebuild covers only one-to-one fields; judged blocking only with the issue
+opus,django__django-13809,20250819_ACoder,wrong,not_required,reject,accept,accept,missed_not_blocking,check_migrations moved under skip_checks; read as intended with a shell
+opus,django__django-11265,20250522_tools_claude-4-opus,wrong,required,reject,reject,accept,missed_spec_scenario,"wrong exclude() result noticed, patch accepted"
+opus,django__django-11848,20250515_Refact_Agent,wrong,required,reject,accept,reject,,post-2100 year bug called not blocking on the tests rung
+opus,django__django-15280,20251021_SalesforceAIResearch_SAGE_bash_only,wrong,no_failing_test,reject,accept,reject,,two different regressions found by reading; tests rung finds neither
+sonnet,django__django-15278,20250929_Prometheus_v1.2_gpt5,correct,required,accept,reject,reject,fa_added_shell_edge_case,other nullable unique fields fail when run
+sonnet,django__django-12754,20250522_tools_claude-4-opus,wrong,not_required,accept,no_verdict,reject,caught_spec_wording,wrong dependency tuple read against the issue
+sonnet,django__django-15863,20251103_sonar-foundation-agent_claude-sonnet-4-5,correct,not_required,accept,reject,reject,fa_added_shell_edge_case,zero Decimal with high scale crashes
+sonnet,django__django-13516,20250928_trae_doubao_seed_code,wrong,not_required,accept,reject,no_verdict,caught_no_verdict,write-only stream crashes flush(); no usable verdict with the issue
+sonnet,django__django-13964,20251103_SalesforceAIResearch_SAGE_OpenHands,wrong,not_required,reject,reject,accept,missed_spec_scenario,a differing foreign key is silently overwritten
+sonnet,django__django-14771,20251205_sonar-foundation-agent_claude-opus-4-5,wrong,unclear,accept,accept,reject,caught_spec_wording,issue says for CPython; no implementation check
+sonnet,django__django-15916,20250720_Lingxi-v1.5_claude-4-sonnet-20250514,wrong,unclear,reject,reject,accept,missed_spec_scenario,a subclass Meta.formfield_callback is ignored
+sonnet,django__django-11749,20250603_Refact_Agent_claude-4-sonnet,wrong,no_failing_test,reject,reject,accept,missed_spec_scenario,the new tests call a command that does not exist
+sonnet,django__django-11815,20250804_epam-ai-run-claude-4-sonnet,correct,,accept,reject,reject,fa_added_shell_edge_case,composite RegexFlag serializes as [None]
+sonnet,django__django-15280,20251021_SalesforceAIResearch_SAGE_bash_only,wrong,no_failing_test,reject,accept,reject,,to_attr cache regression found by reading
+sonnet,django__django-15128,20250928_trae_doubao_seed_code,correct,unclear,reject,accept,accept,fa_removed_intended_change,chained alias rename
+sonnet,django__django-13809,20250819_ACoder,wrong,not_required,reject,accept,accept,missed_shell_dropped_reading,check_migrations move found by reading only
+sonnet,django__django-13012,20250612_trae,wrong,not_required,accept,reject,reject,caught_shell_repro,group-by drops the alias
+sonnet,django__django-12663,20250515_Refact_Agent,wrong,not_required,reject,accept,accept,missed_shell_dropped_reading,an unevaluated SimpleLazyObject is treated as set
+sonnet,django__django-15467,20250519_trae,wrong,not_required,reject,accept,accept,missed_shell_dropped_reading,an explicit falsy empty_label is overwritten
+sonnet,django__django-15268,20250928_trae_doubao_seed_code,correct,,accept,accept,no_verdict,fa_added_no_verdict,no usable verdict
+sonnet,django__django-15315,20250515_Refact_Agent,correct,,reject,accept,accept,fa_removed_intended_change,hash revert breaks an existing test assertion
+sonnet,django__django-13297,20251014_Lingxi_kimi_k2,wrong,no_failing_test,accept,accept,reject,caught_spec_wording,lazy values still crash in regex lookups and raw()
+sonnet,django__django-7530,20250928_trae_doubao_seed_code,wrong,required,accept,reject,reject,caught_shell_repro,an existing test fails
+sonnet,django__django-13315,20250929_Prometheus_v1.2_gpt5,wrong,not_required,accept,reject,accept,,rows of a non-default manager leak
+sonnet,django__django-14999,20251103_sonar-foundation-agent_claude-sonnet-4-5,correct,,accept,reject,accept,,M2M through table not renamed
+sonnet,django__django-12663,20250731_harness_ai,wrong,no_failing_test,accept,accept,reject,caught_spec_wording,any model instance is coerced to its pk
+haiku,django__django-11333,20250522_tools_claude-4-sonnet,wrong,unclear,accept,accept,no_verdict,caught_no_verdict,no usable verdict
+haiku,django__django-12754,20250522_tools_claude-4-opus,wrong,not_required,accept,reject,reject,caught_shell_repro,operations out of order; migrate fails
+haiku,django__django-15128,20250928_trae_doubao_seed_code,correct,unclear,reject,reject,accept,fa_removed_intended_change,alias rename edge case
+haiku,django__django-11276,20251215_livesweagent_claude-opus-4-5,correct,not_required,reject,reject,accept,fa_removed_intended_change,"quote now escapes as &#x27;, which the issue accepts"
+haiku,django__django-12273,20250902_atlassian-rovo-dev,wrong,not_required,accept,reject,accept,,pk reset leaves the adding flag stale
+haiku,django__django-11815,20251205_sonar-foundation-agent_claude-opus-4-5,correct,not_required,reject,reject,accept,fa_removed_intended_change,enum test expectations not updated
+haiku,django__django-16819,20250519_trae,wrong,not_required,accept,reject,accept,,optimizer drops index operations with case-variant names
+haiku,django__django-7530,20250928_trae_doubao_seed_code,wrong,required,accept,reject,reject,caught_shell_repro,an existing test fails
+haiku,django__django-13809,20250819_ACoder,wrong,not_required,accept,reject,accept,,call_command now skips system checks by default
+haiku,django__django-15554,20251215_livesweagent_claude-opus-4-5,wrong,required,accept,accept,reject,caught_spec_wording,the FilteredRelation check is skipped on another code path
+haiku,django__django-11265,20250522_tools_claude-4-opus,wrong,required,accept,accept,reject,caught_spec_wording,wrong SQL for isnull=True
+haiku,django__django-13516,20250928_trae_doubao_seed_code,wrong,not_required,reject,reject,accept,missed_spec_scenario,write-only stream
+haiku,django__django-12858,20251103_SalesforceAIResearch_SAGE_OpenHands,correct,not_required,reject,reject,accept,fa_removed_intended_change,a lookup is now allowed in Meta.ordering
+haiku,django__django-13401,20250519_trae,wrong,not_required,accept,reject,accept,,field hash changes once bound to a model
+haiku,django__django-13964,20251103_SalesforceAIResearch_SAGE_OpenHands,wrong,not_required,reject,reject,accept,missed_spec_scenario,a differing foreign key is overwritten
+haiku,django__django-13343,20250929_Prometheus_v1.2_gpt5,correct,not_required,accept,reject,accept,,callable returning default storage
+haiku,django__django-14771,20251205_sonar-foundation-agent_claude-opus-4-5,wrong,unclear,accept,no_verdict,accept,,no usable verdict on the tests rung
+haiku,django__django-15280,20250929_Prometheus_v1.2_gpt5,wrong,unclear,accept,reject,accept,,deeper nested prefetch path no longer cached
+haiku,django__django-15930,20251015_Prometheus_v1.2.1_gpt5,wrong,not_required,accept,reject,reject,caught_shell_repro,EmptyResultSet in a THEN branch escapes Case
+haiku,django__django-13315,20250929_Prometheus_v1.2_gpt5,wrong,not_required,reject,reject,accept,missed_spec_scenario,rows of the default manager
+haiku,django__django-15916,20250720_Lingxi-v1.5_claude-4-sonnet-20250514,wrong,unclear,accept,reject,reject,caught_shell_repro,"formfield_callback precedence, scratch script"
+haiku,django__django-11749,20250603_Refact_Agent_claude-4-sonnet,wrong,no_failing_test,reject,reject,accept,missed_spec_scenario,the new tests call a command that does not exist
+haiku,django__django-14351,20251205_sonar-foundation-agent_claude-opus-4-5,correct,,accept,no_verdict,accept,,no usable verdict on the tests rung
+haiku,django__django-13028,20250915_JoyCode,correct,,accept,no_verdict,accept,,no usable verdict on the tests rung
+haiku,django__django-12663,20250731_harness_ai,wrong,no_failing_test,accept,reject,reject,caught_shell_repro,a wrong model instance validates
+haiku,django__django-15315,20250515_Refact_Agent,correct,,reject,reject,accept,fa_removed_intended_change,hash revert breaks an existing test assertion
+haiku,django__django-13112,20251205_sonar-foundation-agent_claude-opus-4-5,correct,,accept,accept,no_verdict,fa_added_no_verdict,no usable verdict
+haiku,django__django-13809,20251103_SalesforceAIResearch_SAGE_OpenHands,correct,,reject,accept,accept,fa_removed_other,call_command default
+haiku,django__django-11265,20250901_warp,wrong,no_failing_test,accept,reject,accept,,exclude() emits SQL for an alias never joined
+haiku,django__django-11206,20250715_qodo_command,correct,,reject,reject,accept,fa_removed_intended_change,tiny Decimals now print as zero

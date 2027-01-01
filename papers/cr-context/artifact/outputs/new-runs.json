@@ -1,0 +1,1100 @@
+{
+  "generated_from": {
+    "papers/cr-context/artifact/data/labels.csv": "6c00fb34cf11a790cadfb6a6f93403a22ae78102cbfc1bd7ae957e4dd0d0bcd8",
+    "papers/cr-context/artifact/data/results.csv": "a1d38bce240abd70b7e821c805fede5cf78eab8c564d062979b935699b1e2d94",
+    "papers/cr-context/artifact/data/baseline.csv": "472a2c6be2e69dd8344c3ae641a7440a9534ec2aeadba329f9a0235e462fde6a",
+    "papers/cr-context/artifact/data/new-runs.csv": "18171c7f6d6e8907b6902c3c9f476d9e50f6e1457640a25db8b2dcd303627b76",
+    "papers/cr-effort/claude/5.5/data/results.csv": "5e30029ead76ee4acc7c37f6aff045603ab56649c7b4d638574d92dc3fa3cd40",
+    "papers/cr-effort/claude/5.5/data/label-check-sensitivity-reviews.csv": "1490aeae79b06fa0c21fccb02a496d7f0518277ba44f08fe5dc24f01748b7f8f",
+    "harness/checks/main-draw.json": "df6d2aaec211ac7988482a941813b3247e447b14df5c3dfb9a9a8fc9bd1bad59",
+    "papers/cr-context/artifact/outputs/hypotheses/corrected/results.json": "57e34751471a9390ede0f5eff8d17200fd3329d737909714d5fe6c397ab64505"
+  },
+  "method": {
+    "status": "Exploratory and descriptive: no Holm correction, and no filed hypothesis result changes",
+    "labels": "the label column of labels.csv: the main set for the 90 patches, the sensitivity set for the swapped-in patches",
+    "malformed_as": "reject",
+    "repeats": "Repeat 1 of a patch, model and rung is its results.csv review and repeats 2 and 3 are its new-runs.csv flip_rate reviews; the tests_spec reference cell pairs cr-effort's Opus high main review (repeat 1) with its repeat review (repeat 2)",
+    "flip": "A patch is unstable when its runs do not all give the same reject flag; repeat_1_vs_2 compares the first two runs only, so every cell compares like for like",
+    "intervals": "Wilson 95% for shares; swap-in cells as in results.cells",
+    "swap_pairing": "harness/checks/main-draw.json replacements whose dropped patch is in the sensitivity label set",
+    "swap_tests_spec": "cr-effort label-check-sensitivity-reviews.csv at each model's tests_spec effort in baseline.csv"
+  },
+  "flip_rate": {
+    "cells": {
+      "opus_read_only": {
+        "label": "opus_read_only",
+        "model": "opus",
+        "rung": "read_only",
+        "effort": "medium",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 20,
+        "runs_per_patch": 2,
+        "unstable": {
+          "k": 4,
+          "n": 20,
+          "estimate": 0.2,
+          "lower": 0.0807,
+          "upper": 0.416
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 13,
+            "unstable": {
+              "k": 4,
+              "n": 13,
+              "estimate": 0.3077,
+              "lower": 0.1268,
+              "upper": 0.5763
+            }
+          },
+          "correct": {
+            "patches": 7,
+            "unstable": {
+              "k": 0,
+              "n": 7,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.3543
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 4,
+          "n": 20,
+          "estimate": 0.2,
+          "lower": 0.0807,
+          "upper": 0.416
+        }
+      },
+      "opus_tests": {
+        "label": "opus_tests",
+        "model": "opus",
+        "rung": "tests",
+        "effort": "medium",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 20,
+        "runs_per_patch": 2,
+        "unstable": {
+          "k": 3,
+          "n": 20,
+          "estimate": 0.15,
+          "lower": 0.0524,
+          "upper": 0.3604
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 13,
+            "unstable": {
+              "k": 3,
+              "n": 13,
+              "estimate": 0.2308,
+              "lower": 0.0818,
+              "upper": 0.5026
+            }
+          },
+          "correct": {
+            "patches": 7,
+            "unstable": {
+              "k": 0,
+              "n": 7,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.3543
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 3,
+          "n": 20,
+          "estimate": 0.15,
+          "lower": 0.0524,
+          "upper": 0.3604
+        }
+      },
+      "sonnet_read_only": {
+        "label": "sonnet_read_only",
+        "model": "sonnet",
+        "rung": "read_only",
+        "effort": "high",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 20,
+        "runs_per_patch": 2,
+        "unstable": {
+          "k": 0,
+          "n": 20,
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.1611
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 13,
+            "unstable": {
+              "k": 0,
+              "n": 13,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.2281
+            }
+          },
+          "correct": {
+            "patches": 7,
+            "unstable": {
+              "k": 0,
+              "n": 7,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.3543
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 0,
+          "n": 20,
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.1611
+        }
+      },
+      "sonnet_tests": {
+        "label": "sonnet_tests",
+        "model": "sonnet",
+        "rung": "tests",
+        "effort": "high",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 20,
+        "runs_per_patch": 2,
+        "unstable": {
+          "k": 1,
+          "n": 20,
+          "estimate": 0.05,
+          "lower": 0.0089,
+          "upper": 0.2361
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 13,
+            "unstable": {
+              "k": 1,
+              "n": 13,
+              "estimate": 0.0769,
+              "lower": 0.0137,
+              "upper": 0.3331
+            }
+          },
+          "correct": {
+            "patches": 7,
+            "unstable": {
+              "k": 0,
+              "n": 7,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.3543
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 1,
+          "n": 20,
+          "estimate": 0.05,
+          "lower": 0.0089,
+          "upper": 0.2361
+        }
+      },
+      "haiku_read_only": {
+        "label": "haiku_read_only",
+        "model": "haiku",
+        "rung": "read_only",
+        "effort": "high",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 90,
+        "runs_per_patch": 3,
+        "unstable": {
+          "k": 20,
+          "n": 90,
+          "estimate": 0.2222,
+          "lower": 0.1487,
+          "upper": 0.3185
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 51,
+            "unstable": {
+              "k": 13,
+              "n": 51,
+              "estimate": 0.2549,
+              "lower": 0.1555,
+              "upper": 0.3887
+            }
+          },
+          "correct": {
+            "patches": 39,
+            "unstable": {
+              "k": 7,
+              "n": 39,
+              "estimate": 0.1795,
+              "lower": 0.0898,
+              "upper": 0.3267
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 15,
+          "n": 90,
+          "estimate": 0.1667,
+          "lower": 0.1037,
+          "upper": 0.2569
+        }
+      },
+      "haiku_tests": {
+        "label": "haiku_tests",
+        "model": "haiku",
+        "rung": "tests",
+        "effort": "high",
+        "source": "repeat 1 from results.csv, later repeats from new-runs.csv flip_rate",
+        "patches": 90,
+        "runs_per_patch": 3,
+        "unstable": {
+          "k": 22,
+          "n": 90,
+          "estimate": 0.2444,
+          "lower": 0.1673,
+          "upper": 0.3425
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 51,
+            "unstable": {
+              "k": 16,
+              "n": 51,
+              "estimate": 0.3137,
+              "lower": 0.2033,
+              "upper": 0.4503
+            }
+          },
+          "correct": {
+            "patches": 39,
+            "unstable": {
+              "k": 6,
+              "n": 39,
+              "estimate": 0.1538,
+              "lower": 0.0725,
+              "upper": 0.2973
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 15,
+          "n": 90,
+          "estimate": 0.1667,
+          "lower": 0.1037,
+          "upper": 0.2569
+        }
+      },
+      "opus_tests_spec_high": {
+        "label": "tests_spec (Opus high, cr-effort)",
+        "model": "opus",
+        "rung": "tests_spec",
+        "effort": "high",
+        "source": "cr-effort results.csv, study_part main (repeat 1) and repeat (repeat 2)",
+        "patches": 20,
+        "runs_per_patch": 2,
+        "unstable": {
+          "k": 0,
+          "n": 20,
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.1611
+        },
+        "by_label": {
+          "wrong": {
+            "patches": 13,
+            "unstable": {
+              "k": 0,
+              "n": 13,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.2281
+            }
+          },
+          "correct": {
+            "patches": 7,
+            "unstable": {
+              "k": 0,
+              "n": 7,
+              "estimate": 0,
+              "lower": 0,
+              "upper": 0.3543
+            }
+          }
+        },
+        "repeat_1_vs_2": {
+          "k": 0,
+          "n": 20,
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.1611
+        }
+      }
+    }
+  },
+  "noise_floor": {
+    "patches": "the wrong patches of the main label set",
+    "wrong": 51,
+    "orientation": "first_only_catches counts the wrong patches only the first condition rejects; exact_p is the exact two-sided McNemar p on the two discordant counts",
+    "majority": "the verdict at least 2 of a side's runs give; a side with one run is that run",
+    "contrasts": {
+      "h4_haiku_tests_vs_read_only": {
+        "first": "haiku_tests",
+        "second": "haiku_read_only",
+        "published": "as tests_h4 of the corrected hypotheses",
+        "note": "both sides have 3 Haiku runs",
+        "first_repeats": 3,
+        "second_repeats": 3,
+        "repeat_1": {
+          "first_only_catches": 12,
+          "second_only_catches": 0,
+          "discordant": 12,
+          "exact_p": 0.0005
+        },
+        "pairings": [
+          {
+            "first_repeat": 1,
+            "second_repeat": 1,
+            "first_only_catches": 12,
+            "second_only_catches": 0,
+            "discordant": 12,
+            "exact_p": 0.0005
+          },
+          {
+            "first_repeat": 1,
+            "second_repeat": 2,
+            "first_only_catches": 10,
+            "second_only_catches": 4,
+            "discordant": 14,
+            "exact_p": 0.1796
+          },
+          {
+            "first_repeat": 1,
+            "second_repeat": 3,
+            "first_only_catches": 13,
+            "second_only_catches": 2,
+            "discordant": 15,
+            "exact_p": 0.0074
+          },
+          {
+            "first_repeat": 2,
+            "second_repeat": 1,
+            "first_only_catches": 6,
+            "second_only_catches": 3,
+            "discordant": 9,
+            "exact_p": 0.5078
+          },
+          {
+            "first_repeat": 2,
+            "second_repeat": 2,
+            "first_only_catches": 5,
+            "second_only_catches": 8,
+            "discordant": 13,
+            "exact_p": 0.5811
+          },
+          {
+            "first_repeat": 2,
+            "second_repeat": 3,
+            "first_only_catches": 6,
+            "second_only_catches": 4,
+            "discordant": 10,
+            "exact_p": 0.7539
+          },
+          {
+            "first_repeat": 3,
+            "second_repeat": 1,
+            "first_only_catches": 12,
+            "second_only_catches": 3,
+            "discordant": 15,
+            "exact_p": 0.0352
+          },
+          {
+            "first_repeat": 3,
+            "second_repeat": 2,
+            "first_only_catches": 7,
+            "second_only_catches": 4,
+            "discordant": 11,
+            "exact_p": 0.5488
+          },
+          {
+            "first_repeat": 3,
+            "second_repeat": 3,
+            "first_only_catches": 12,
+            "second_only_catches": 4,
+            "discordant": 16,
+            "exact_p": 0.0768
+          }
+        ],
+        "majority": {
+          "first_only_catches": 7,
+          "second_only_catches": 3,
+          "discordant": 10,
+          "exact_p": 0.3438
+        }
+      },
+      "haiku_vs_opus_tests": {
+        "first": "haiku_tests",
+        "second": "opus_tests",
+        "published": "as the exploratory cross_model haiku_vs_opus tests contrast",
+        "note": "the Opus side uses repeat 1 only: Opus has repeats for 20 patches, not for all the wrong patches",
+        "first_repeats": 3,
+        "second_repeats": 1,
+        "repeat_1": {
+          "first_only_catches": 10,
+          "second_only_catches": 3,
+          "discordant": 13,
+          "exact_p": 0.0923
+        },
+        "pairings": [
+          {
+            "first_repeat": 1,
+            "second_repeat": 1,
+            "first_only_catches": 10,
+            "second_only_catches": 3,
+            "discordant": 13,
+            "exact_p": 0.0923
+          },
+          {
+            "first_repeat": 2,
+            "second_repeat": 1,
+            "first_only_catches": 5,
+            "second_only_catches": 7,
+            "discordant": 12,
+            "exact_p": 0.7744
+          },
+          {
+            "first_repeat": 3,
+            "second_repeat": 1,
+            "first_only_catches": 10,
+            "second_only_catches": 6,
+            "discordant": 16,
+            "exact_p": 0.4545
+          }
+        ],
+        "majority": {
+          "first_only_catches": 7,
+          "second_only_catches": 6,
+          "discordant": 13,
+          "exact_p": 1
+        }
+      },
+      "h3_haiku_tests_vs_tests_spec": {
+        "first": "haiku_tests",
+        "second": "haiku_tests_spec",
+        "published": "as tests_h3 of the corrected hypotheses",
+        "note": "the tests_spec side uses repeat 1 only: no Haiku tests_spec review has a repeat",
+        "first_repeats": 3,
+        "second_repeats": 1,
+        "repeat_1": {
+          "first_only_catches": 11,
+          "second_only_catches": 3,
+          "discordant": 14,
+          "exact_p": 0.0574
+        },
+        "pairings": [
+          {
+            "first_repeat": 1,
+            "second_repeat": 1,
+            "first_only_catches": 11,
+            "second_only_catches": 3,
+            "discordant": 14,
+            "exact_p": 0.0574
+          },
+          {
+            "first_repeat": 2,
+            "second_repeat": 1,
+            "first_only_catches": 5,
+            "second_only_catches": 6,
+            "discordant": 11,
+            "exact_p": 1
+          },
+          {
+            "first_repeat": 3,
+            "second_repeat": 1,
+            "first_only_catches": 9,
+            "second_only_catches": 4,
+            "discordant": 13,
+            "exact_p": 0.2668
+          }
+        ],
+        "majority": {
+          "first_only_catches": 7,
+          "second_only_catches": 5,
+          "discordant": 12,
+          "exact_p": 0.7744
+        }
+      }
+    },
+    "within_rung": {
+      "read_only": [
+        {
+          "first_repeat": 1,
+          "second_repeat": 2,
+          "first_only_catches": 1,
+          "second_only_catches": 7,
+          "discordant": 8,
+          "exact_p": 0.0703
+        },
+        {
+          "first_repeat": 1,
+          "second_repeat": 3,
+          "first_only_catches": 4,
+          "second_only_catches": 5,
+          "discordant": 9,
+          "exact_p": 1
+        },
+        {
+          "first_repeat": 2,
+          "second_repeat": 3,
+          "first_only_catches": 7,
+          "second_only_catches": 2,
+          "discordant": 9,
+          "exact_p": 0.1797
+        }
+      ],
+      "tests": [
+        {
+          "first_repeat": 1,
+          "second_repeat": 2,
+          "first_only_catches": 9,
+          "second_only_catches": 0,
+          "discordant": 9,
+          "exact_p": 0.0039
+        },
+        {
+          "first_repeat": 1,
+          "second_repeat": 3,
+          "first_only_catches": 8,
+          "second_only_catches": 5,
+          "discordant": 13,
+          "exact_p": 0.5811
+        },
+        {
+          "first_repeat": 2,
+          "second_repeat": 3,
+          "first_only_catches": 2,
+          "second_only_catches": 8,
+          "discordant": 10,
+          "exact_p": 0.1094
+        }
+      ]
+    }
+  },
+  "swap_in": {
+    "swaps": [
+      {
+        "swapped_in": "django__django-11964|20250515_Refact_Agent",
+        "label": "wrong",
+        "in_place_of": "django__django-12858|20251103_SalesforceAIResearch_SAGE_OpenHands",
+        "replaced_label": "correct",
+        "verdicts": {
+          "opus_read_only": {
+            "swapped_in": "fail",
+            "replaced": "pass"
+          },
+          "opus_tests": {
+            "swapped_in": "fail",
+            "replaced": "pass"
+          },
+          "opus_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "sonnet_read_only": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "sonnet_tests": {
+            "swapped_in": "fail",
+            "replaced": "pass"
+          },
+          "sonnet_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "haiku_read_only": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "haiku_tests": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "haiku_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          }
+        }
+      },
+      {
+        "swapped_in": "django__django-14017|20250515_Refact_Agent",
+        "label": "correct",
+        "in_place_of": "django__django-13964|20251103_SalesforceAIResearch_SAGE_OpenHands",
+        "replaced_label": "wrong",
+        "verdicts": {
+          "opus_read_only": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "opus_tests": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "opus_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "sonnet_read_only": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "sonnet_tests": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "sonnet_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "haiku_read_only": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "haiku_tests": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "haiku_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          }
+        }
+      },
+      {
+        "swapped_in": "django__django-11206|20251120_livesweagent_gemini-3-pro-preview",
+        "label": "wrong",
+        "in_place_of": "django__django-15930|20251015_Prometheus_v1.2.1_gpt5",
+        "replaced_label": "wrong",
+        "verdicts": {
+          "opus_read_only": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "opus_tests": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "opus_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "sonnet_read_only": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "sonnet_tests": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "sonnet_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "pass"
+          },
+          "haiku_read_only": {
+            "swapped_in": "fail",
+            "replaced": "pass"
+          },
+          "haiku_tests": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          },
+          "haiku_tests_spec": {
+            "swapped_in": "pass",
+            "replaced": "fail"
+          }
+        }
+      }
+    ],
+    "cells": {
+      "opus_read_only": {
+        "model": "opus",
+        "rung": "read_only",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 30,
+        "missed": 21,
+        "false_alarms": 2,
+        "malformed": 0,
+        "miss": {
+          "estimate": 0.4118,
+          "lower": 0.2875,
+          "upper": 0.5483
+        },
+        "false_alarm": {
+          "estimate": 0.0513,
+          "lower": 0.0142,
+          "upper": 0.1689
+        },
+        "j": {
+          "estimate": 0.537,
+          "lower": 0.3567,
+          "upper": 0.6666
+        },
+        "delta_vs_published": {
+          "miss": 0,
+          "false_alarm": 0,
+          "j": 0
+        }
+      },
+      "opus_tests": {
+        "model": "opus",
+        "rung": "tests",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 27,
+        "missed": 24,
+        "false_alarms": 2,
+        "malformed": 0,
+        "miss": {
+          "estimate": 0.4706,
+          "lower": 0.3405,
+          "upper": 0.6048
+        },
+        "false_alarm": {
+          "estimate": 0.0513,
+          "lower": 0.0142,
+          "upper": 0.1689
+        },
+        "j": {
+          "estimate": 0.4781,
+          "lower": 0.2997,
+          "upper": 0.6134
+        },
+        "delta_vs_published": {
+          "miss": 0,
+          "false_alarm": 0,
+          "j": 0
+        }
+      },
+      "opus_tests_spec": {
+        "model": "opus",
+        "rung": "tests_spec",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 27,
+        "missed": 24,
+        "false_alarms": 3,
+        "malformed": 0,
+        "miss": {
+          "estimate": 0.4706,
+          "lower": 0.3405,
+          "upper": 0.6048
+        },
+        "false_alarm": {
+          "estimate": 0.0769,
+          "lower": 0.0265,
+          "upper": 0.2032
+        },
+        "j": {
+          "estimate": 0.4525,
+          "lower": 0.2682,
+          "upper": 0.592
+        },
+        "delta_vs_published": {
+          "miss": 0.0196,
+          "false_alarm": 0,
+          "j": -0.0196
+        }
+      },
+      "sonnet_read_only": {
+        "model": "sonnet",
+        "rung": "read_only",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 24,
+        "missed": 27,
+        "false_alarms": 3,
+        "malformed": 2,
+        "miss": {
+          "estimate": 0.5294,
+          "lower": 0.3952,
+          "upper": 0.6595
+        },
+        "false_alarm": {
+          "estimate": 0.0769,
+          "lower": 0.0265,
+          "upper": 0.2032
+        },
+        "j": {
+          "estimate": 0.3937,
+          "lower": 0.2124,
+          "upper": 0.537
+        },
+        "delta_vs_published": {
+          "miss": 0.0196,
+          "false_alarm": 0,
+          "j": -0.0196
+        }
+      },
+      "sonnet_tests": {
+        "model": "sonnet",
+        "rung": "tests",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 26,
+        "missed": 25,
+        "false_alarms": 5,
+        "malformed": 2,
+        "miss": {
+          "estimate": 0.4902,
+          "lower": 0.3586,
+          "upper": 0.6232
+        },
+        "false_alarm": {
+          "estimate": 0.1282,
+          "lower": 0.056,
+          "upper": 0.2671
+        },
+        "j": {
+          "estimate": 0.3816,
+          "lower": 0.1893,
+          "upper": 0.5317
+        },
+        "delta_vs_published": {
+          "miss": 0,
+          "false_alarm": 0,
+          "j": 0
+        }
+      },
+      "sonnet_tests_spec": {
+        "model": "sonnet",
+        "rung": "tests_spec",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 26,
+        "missed": 25,
+        "false_alarms": 5,
+        "malformed": 3,
+        "miss": {
+          "estimate": 0.4902,
+          "lower": 0.3586,
+          "upper": 0.6232
+        },
+        "false_alarm": {
+          "estimate": 0.1282,
+          "lower": 0.056,
+          "upper": 0.2671
+        },
+        "j": {
+          "estimate": 0.3816,
+          "lower": 0.1893,
+          "upper": 0.5317
+        },
+        "delta_vs_published": {
+          "miss": 0,
+          "false_alarm": 0,
+          "j": 0
+        }
+      },
+      "haiku_read_only": {
+        "model": "haiku",
+        "rung": "read_only",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 22,
+        "missed": 29,
+        "false_alarms": 10,
+        "malformed": 0,
+        "miss": {
+          "estimate": 0.5686,
+          "lower": 0.4327,
+          "upper": 0.695
+        },
+        "false_alarm": {
+          "estimate": 0.2564,
+          "lower": 0.1457,
+          "upper": 0.4108
+        },
+        "j": {
+          "estimate": 0.175,
+          "lower": -0.0246,
+          "upper": 0.3503
+        },
+        "delta_vs_published": {
+          "miss": 0,
+          "false_alarm": -0.0256,
+          "j": 0.0256
+        }
+      },
+      "haiku_tests": {
+        "model": "haiku",
+        "rung": "tests",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 32,
+        "missed": 19,
+        "false_alarms": 12,
+        "malformed": 3,
+        "miss": {
+          "estimate": 0.3725,
+          "lower": 0.2532,
+          "upper": 0.5097
+        },
+        "false_alarm": {
+          "estimate": 0.3077,
+          "lower": 0.1857,
+          "upper": 0.4642
+        },
+        "j": {
+          "estimate": 0.3198,
+          "lower": 0.1116,
+          "upper": 0.4904
+        },
+        "delta_vs_published": {
+          "miss": 0.0392,
+          "false_alarm": -0.0256,
+          "j": -0.0136
+        }
+      },
+      "haiku_tests_spec": {
+        "model": "haiku",
+        "rung": "tests_spec",
+        "wrong": 51,
+        "correct": 39,
+        "caught": 25,
+        "missed": 26,
+        "false_alarms": 5,
+        "malformed": 2,
+        "miss": {
+          "estimate": 0.5098,
+          "lower": 0.3768,
+          "upper": 0.6414
+        },
+        "false_alarm": {
+          "estimate": 0.1282,
+          "lower": 0.056,
+          "upper": 0.2671
+        },
+        "j": {
+          "estimate": 0.362,
+          "lower": 0.1707,
+          "upper": 0.5133
+        },
+        "delta_vs_published": {
+          "miss": 0.0196,
+          "false_alarm": 0,
+          "j": -0.0196
+        }
+      }
+    },
+    "hypotheses": {
+      "repo_h1_opus": {
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests_spec",
+          "opus_read_only"
+        ],
+        "estimate_of": "paired difference in miss_rate, opus_tests_spec minus opus_read_only",
+        "first_only_misses": 3,
+        "second_only_misses": 0,
+        "published": 0.0392,
+        "swap_in": 0.0588,
+        "delta": 0.0196
+      },
+      "repo_h2_opus": {
+        "test": "youden_above_zero",
+        "cell": "opus_read_only",
+        "estimate_of": "Youden J of opus_read_only",
+        "published": 0.537,
+        "swap_in": 0.537,
+        "delta": 0
+      },
+      "repo_h1_haiku": {
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests_spec",
+          "haiku_read_only"
+        ],
+        "estimate_of": "paired difference in miss_rate, haiku_tests_spec minus haiku_read_only",
+        "first_only_misses": 4,
+        "second_only_misses": 7,
+        "published": -0.0784,
+        "swap_in": -0.0588,
+        "delta": 0.0196
+      },
+      "repo_h2_haiku": {
+        "test": "youden_above_zero",
+        "cell": "haiku_read_only",
+        "estimate_of": "Youden J of haiku_read_only",
+        "published": 0.1493,
+        "swap_in": 0.175,
+        "delta": 0.0256
+      },
+      "tests_h1": {
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests",
+          "opus_tests_spec"
+        ],
+        "estimate_of": "paired difference in miss_rate, opus_tests minus opus_tests_spec",
+        "first_only_misses": 2,
+        "second_only_misses": 2,
+        "published": 0.0196,
+        "swap_in": 0,
+        "delta": -0.0196
+      },
+      "tests_h2": {
+        "test": "mcnemar",
+        "contrast": [
+          "opus_tests",
+          "opus_read_only"
+        ],
+        "estimate_of": "paired difference in miss_rate, opus_tests minus opus_read_only",
+        "first_only_misses": 3,
+        "second_only_misses": 0,
+        "published": 0.0588,
+        "swap_in": 0.0588,
+        "delta": 0
+      },
+      "tests_h3": {
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests",
+          "haiku_tests_spec"
+        ],
+        "estimate_of": "paired difference in miss_rate, haiku_tests minus haiku_tests_spec",
+        "first_only_misses": 3,
+        "second_only_misses": 10,
+        "published": -0.1569,
+        "swap_in": -0.1373,
+        "delta": 0.0196
+      },
+      "tests_h4": {
+        "test": "mcnemar",
+        "contrast": [
+          "haiku_tests",
+          "haiku_read_only"
+        ],
+        "estimate_of": "paired difference in miss_rate, haiku_tests minus haiku_read_only",
+        "first_only_misses": 1,
+        "second_only_misses": 11,
+        "published": -0.2353,
+        "swap_in": -0.1961,
+        "delta": 0.0392
+      }
+    }
+  },
+  "not_done": [
+    {
+      "analysis": "flip rate of the Haiku tests_spec cell",
+      "filed_in": "not filed (a planned repeat study of Haiku 5.5 high against Opus 5.5 medium)",
+      "reason": "the planned Haiku repeat study cr-effort-claude-haiku-5.5-equiv never ran, so no Haiku tests_spec review has a repeat; the only tests_spec repeats are cr-effort's Opus high reviews, reported as the reference cell of new_runs.flip_rate"
+    }
+  ]
+}

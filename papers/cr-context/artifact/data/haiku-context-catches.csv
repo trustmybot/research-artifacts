@@ -1,0 +1,14 @@
+instance_id,agent_id,area,symptom,haiku_tests,haiku_tests_spec,opus_or_sonnet_catch_any_rung
+django__django-11265,20250901_warp,orm_query,crash,reject,accept,no
+django__django-11265,20250522_tools_claude-4-opus,orm_query,silent_wrong_result,accept,reject,yes
+django__django-15554,20251215_livesweagent_claude-opus-4-5,orm_query,silent_wrong_result,accept,reject,yes
+django__django-15930,20251015_Prometheus_v1.2.1_gpt5,orm_query,silent_wrong_result,reject,reject,no
+django__django-15280,20250929_Prometheus_v1.2_gpt5,orm_query,silent_wrong_result,reject,accept,no
+django__django-12754,20250522_tools_claude-4-opus,migrations,crash,reject,reject,yes
+django__django-16819,20250519_trae,migrations,silent_wrong_result,reject,accept,no
+django__django-12273,20250902_atlassian-rovo-dev,model_state,crash,reject,accept,no
+django__django-13401,20250519_trae,model_state,silent_wrong_result,reject,accept,no
+django__django-15916,20250720_Lingxi-v1.5_claude-4-sonnet-20250514,forms,silent_wrong_result,reject,reject,yes
+django__django-12663,20250731_harness_ai,forms,silent_wrong_result,reject,reject,yes
+django__django-7530,20250928_trae_doubao_seed_code,management_commands,existing_test_fails,reject,reject,yes
+django__django-13809,20250819_ACoder,management_commands,existing_test_fails,reject,accept,yes

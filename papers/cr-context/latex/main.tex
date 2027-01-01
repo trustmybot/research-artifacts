@@ -1,0 +1,526 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+
+% Let long repository URLs break after any character, as xurl does.
+\AtBeginDocument{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{3}
+
+\title[Does an AI Code Reviewer Need the Issue or a Shell?]{Does an AI Code Reviewer Need the Issue or a Shell? Context Versus Effort on Plausible-but-Wrong Patches}
+
+\author{Zax Shen}
+\orcid{0009-0004-8681-3359}
+\email{zax@trustmy.bot}
+\affiliation{%
+  \institution{Trust My Bot}
+  \city{Los Angeles}
+  \state{California}
+  \country{USA}}
+
+\author{Hanling Zhang}
+\authornote{Hanling Zhang, Wenhui Zhang and Zixu Wang contributed equally.}
+\orcid{0009-0003-2681-6614}
+\email{harris@trustmy.bot}
+\affiliation{%
+  \institution{Trust My Bot}
+  \city{Hong Kong}
+  \country{Hong Kong}}
+
+\author{Wenhui Zhang}
+\authornotemark[\value{footnote}]
+\orcid{0000-0002-3768-1917}
+\email{wenhuizhang@roblox.com}
+\affiliation{%
+  \institution{Roblox}
+  \city{San Mateo}
+  \state{California}
+  \country{USA}}
+
+\author{Zixu Wang}
+\authornotemark[\value{footnote}]
+\orcid{0009-0005-1001-8145}
+\email{wangzixu0810@gmail.com}
+\affiliation{%
+  \institution{Independent Researcher}
+  \city{Orlando}
+  \state{Florida}
+  \country{USA}}
+
+\renewcommand{\shortauthors}{Shen, Zhang, Zhang and Wang}
+
+\begin{document}
+
+\begin{abstract}
+AI code reviewers often judge a change without its task or running it. A companion study showed that effort and model family change how many plausible-but-wrong patches a reviewer accepts. We asked whether context does too. Claude Opus 5.5 at medium effort and Sonnet 5.5 and Haiku 5.5 at high effort reviewed 90 Django patches from SWE-bench Verified, 51 wrong and 39 correct by labels from strengthened SWE-ABS tests, on three rungs: reading the diff and the repository only; also running and writing tests; and also reading the issue, the companion study's setup. The Opus and Haiku parts were preregistered. Reading only, Opus agreed with the labels well above chance (Youden's \textit{J} .537, 95\% CI {[}.357, .667{]}), and neither a shell nor the issue changed how many wrong patches it caught; its read-only verdicts matched Opus at high effort with the issue and a shell on 88 of 90 patches, at 68\% of the cost. For Haiku, a shell without the issue caught 12 wrong patches that reading missed and lost none (Holm-adjusted \textit{p} = .0005), but raised false alarms, and Haiku's repeat runs vary as much as that gain. Adding the issue removed most of Haiku's false alarms, mostly intended behavior changes it had read as regressions, and some of its catches. Context moved errors less than effort did, and every setting accepted at least a third of the wrong patches. A strong model can review from the code alone; the issue mainly restrains a small model's false alarms.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10011007.10011074.10011099.10011693</concept_id>
+<concept_desc>Software and its engineering~Empirical software validation</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10011007.10011074.10011099.10011102</concept_id>
+<concept_desc>Software and its engineering~Software testing and debugging</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Empirical software validation}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{code review, large language models, LLM-as-a-judge, reviewer context, test execution, patch correctness, SWE-bench}
+
+\maketitle
+
+\section{Introduction}
+
+Coding agents write code faster than people can review it \cite{farosai2025paradox,he2026cursor,li2025teammates}, so teams add a second model that reviews each change before it merges. Such a review is worth its cost only if it rejects broken patches without rejecting good ones. A team that adds one makes three choices: the model, how much effort it spends, and what it sees.
+
+Our companion study took the first two choices \cite{shen2026effort}. On 90 agent-written Django patches that pass the SWE-bench Verified tests, 51 of them wrong by stronger tests, more effort helped every Claude 5.5 model only up to a point, and model families differed more in which error they made than in how many. Every reviewer there read the issue the patch solves and could run tests. This paper takes the third choice on the same patches, labels, prompt and harness, so its results join the companion study's.
+
+Context is the choice that tools make most differently. Most commercial reviewers we checked read the pull request without running it: Claude Code Review works ``without building or running your code'' \cite{anthropic2026codereview}, Codex leaves mechanical checks to continuous integration \cite{openai2026codex}, Cursor describes a review of the diff \cite{cursor2026review}, and GitHub Copilot code review gathers repository context and runs static analyzers but leaves tests to a separate agent \cite{github2025linter,github2026agentic,github2026validation}. CodeRabbit and Greptile offer execution in a sandbox as a separate feature \cite{coderabbit2026verify,greptile2026review}. Each piece of context costs something: the task statement must travel with the change, and a shell needs a sandbox with the project built inside it. An agent's patch has no pull request description, so in our setting the issue is the only statement of the task.
+
+We varied context on a \textit{context ladder} of three rungs: the second adds a shell, the third the issue (Table~\ref{tab:1}). The \textit{read-only reviewer} reads the diff and the repository but has no issue and no shell, close to the commercial default. The \textit{tests reviewer} can also run commands, run the existing tests and write its own; no reviewer sees the tests that score it. The \textit{tests-and-task-spec reviewer} also has the issue, which we call the task spec; it is the companion study's reviewer. Each model ran at one effort taken from the companion study, and reviewed the same 90 patches on every rung, so every comparison is paired by patch. We asked:
+
+\begin{itemize}
+
+\item
+  \textbf{RQ1 (Context).} Does a shell, or the issue, make a reviewer accept fewer wrong patches without rejecting more correct ones?
+\item
+  \textbf{RQ2 (Versus effort and model).} How large is the effect of context next to the effects of effort and model on the same patches?
+\item
+  \textbf{RQ3 (Why).} Where did the changes fall, and are they larger than the reviewer's run-to-run noise?
+\end{itemize}
+
+RQ1 carries hypotheses preregistered for Opus and Haiku in two studies, one per new rung (Section~\ref{sec:design}); Sonnet and RQ2 and RQ3 are exploratory. As in the companion study, every rate measures agreement with labels derived from the official fix, not ground truth.
+
+The paper makes four contributions:
+
+\begin{enumerate}
+
+\item
+  Two preregistered paired studies, 540 new reviews on two rungs, joined with the companion study's 270 reviews into a three-rung ladder for three models on the same 90 patches, plus 458 repeat and swap-in reviews, with public data and analysis code.
+\item
+  Evidence, confirmatory for Opus, that a strong reviewer reading only the diff and the repository agrees with the labels well above chance, and that neither a shell nor the issue added catches for it (Section~\ref{sec:rq1}).
+\item
+  Evidence, confirmatory for Haiku, that running tests without the issue catches more wrong patches than reading alone, qualified by more false alarms and by run-to-run noise as large as the gain, and a coding of why each verdict changed, which shows the issue removing false alarms on intended behavior changes (Sections~\ref{sec:rq1} and~\ref{sec:rq3}).
+\item
+  A joint comparison with the companion study's 9 effort settings showing that context moved each model's errors less than effort did, and that read-only Opus at medium effort decided almost exactly as Opus at high effort with full context (Section~\ref{sec:rq2}).
+\end{enumerate}
+
+\section{Background and Related Work}
+
+\subsection{Language Models as Judges of Code}
+
+Using a language model to grade model output is routine, with known position, verbosity and self-enhancement biases \cite{zheng2023judging}. For code, reasoning judges beat non-reasoning ones \cite{jiang2026codejudgebench}, repeated runs of a judge disagree and prompt wording can sway it \cite{zhao2026bias}, judges recognize valid outputs far better than invalid ones \cite{jain2025agreeableness}, and surface features of code can push a judge toward ``correct'' \cite{moon2026cover}. Verifiers that run code and verifiers that only read it work best combined \cite{jain2025r2egym}, and a human in the loop can make a rubric-based patch judge reliable \cite{shi2026hitl}. The companion study varied effort within three Claude models and compared six model families on the same patches, always with the issue and a shell \cite{shen2026effort}. We fix effort per model and vary what the reviewer sees: reading against running, and running with or without the task.
+
+\subsection{Context for Automated Code Review}
+
+Developers expect review to find defects, but understanding the change is the main challenge reviewers report \cite{bacchelli2013expectations}. Early automated reviewers learned from diffs and comments alone \cite{li2022pretraining,tufano2021automating}; recent benchmarks add context. ContextCRBench finds that textual context such as the issue helps more than code context alone \cite{hu2025context}; AACR-Bench finds that the level and retrieval of repository context matter, differently by model \cite{zhang2026aacr}; CodeFuse-CR-Bench names the problem ``context poverty'' \cite{guo2025crbench}; and SWR-Bench finds that aggregating several reviews improves detection \cite{zeng2025swrbench}. In practice, an industrial LLM review tool had most comments resolved but slowed pull requests \cite{cihan2024practice}, and developers act on only some of an agent's comments \cite{lin2026coderabbit}. These studies score comments against human comments or seeded defects. We score accept-or-reject decisions on patches labeled by stronger tests, vary only what one reviewer gets, and include the shell as a rung.
+
+\subsection{Weak Tests and Benchmark Labels}\label{sec:labelsbg}
+
+On SWE-bench, patch validation lets through patches that fail the developers' own tests \cite{wang2026solved}, and tests can encode one fix's details rather than the issue's requirement \cite{ahmed2026overfitting}. SWE-ABS strengthens the Verified tests from the official fix \cite{yu2026sweabs}; a patch that passes the Verified tests but fails the SWE-ABS ones is \textit{plausible but wrong}. Because the stronger tests derive from the official fix, a failing test may check behavior the issue never asks for. The companion study coded this for every wrong patch and found that over half of each Claude model's gain from effort lay on patches whose failing test the issue may not require \cite{shen2026effort}. That makes the issue two-sided here: it may help a reviewer find what a patch misses, or tell it that the tested behavior is out of scope. We split the results by the same coding (Section~\ref{sec:rq3}).
+
+\section{Method}
+
+\subsection{Design and Preregistration}\label{sec:design}
+
+Each of three models reviewed each of the same 90 patches once on each rung, so each patch is its own control. Each model ran at one effort \cite{anthropic2026effort} taken from the companion study \cite{shen2026effort}: medium for Opus, where medium had decided almost as high did, and high for Sonnet and Haiku, where medium had fallen short. The tests-and-task-spec rung is the companion study's reviews at those efforts, reused unchanged; only the read-only and tests rungs were run for this paper. Patches, labels, container, verdict format and review prompt are the companion study's unless stated below.
+
+The two new rungs were preregistered on the Open Science Framework (OSF) on November 8, 2026, before their first main-run review: the read-only study (\url{https://osf.io/d45ae/}) and the tests study (\url{https://osf.io/8pkeb/}). Each filing attaches the plan, the patch list and the prompt, none of which changed afterwards. Each study filed one-sided hypotheses for Opus and for Haiku, each model its own family under the Holm correction \cite{holm1979sequential} at one-sided $\alpha$ = .025:
+
+\begin{itemize}
+
+\item
+  \textbf{Read-only H1:} the tests-and-task-spec reviewer accepts fewer wrong patches than the read-only reviewer. This contrast bundles the task spec, the shell and finding the diff with git rather than receiving it in the prompt.
+\item
+  \textbf{Read-only H2:} the read-only reviewer agrees with the labels above chance, Youden's \textit{J} \textgreater{} 0 \cite{youden1950index}.
+\item
+  \textbf{Tests H1} (Opus) and \textbf{H3} (Haiku): without the task spec, the tests reviewer accepts more wrong patches than the tests-and-task-spec reviewer.
+\item
+  \textbf{Tests H2} (Opus) and \textbf{H4} (Haiku): the tests reviewer accepts fewer wrong patches than the read-only reviewer.
+\end{itemize}
+
+The tests study splits the read-only bundle into a shell step and a task-spec step. Filed updates, made before any Sonnet review ran, added Sonnet at high effort as a descriptive cell and disclosed the corrected labels.
+
+\subsection{Patches and Labels}\label{sec:patches}
+
+The patches and labels are the companion study's \cite{shen2026effort}: 90 agent-written patches for 68 Django issues from SWE-bench Verified \cite{chowdhury2024verified,jimenez2024swebench}, drawn from public agent submissions \cite{swebench2026experiments} and first labeled by the Verified and SWE-ABS tests \cite{openagenteval2026sweabs,yu2026sweabs}. The draw filed 60 wrong and 30 correct patches. After the companion study's data were in, all 90 labels were rechecked against written rules, and every author checked every patch; 16 wrong patches became correct and 7 correct patches became wrong. These corrected labels, 51 wrong and 39 correct, are released as tag \texttt{ground-truth-v1.1} of trustmybot/research-artifacts (commit 8853880; \url{https://github.com/trustmybot/research-artifacts/blob/ground-truth-v1.1/GROUND-TRUTH.md}). They are the companion study's primary labels and ours; the filed labels are a sensitivity variant. The companion study's issue-requirement coding records whether the issue requires the behavior the failing test checks: of the 51 wrong patches, required 6, unclear 12 and not required 26; the other 7 fail no SWE-ABS test, because a proven input shows them wrong.
+
+\subsection{The Reviewer on Each Rung}\label{sec:rungs}
+
+All rungs used Claude Code 2.1.311 in non-interactive mode in a clean configuration, with model \texttt{claude-opus-5-5} at medium effort or \texttt{claude-sonnet-5-5} or \texttt{claude-haiku-5-5} at high. Each review ran in a fresh per-instance SWE-bench container pinned by image digest, with the Django repository at the issue's base commit and the patch as one anonymized commit on top, and its only network route an allowlist proxy to the model API. It returned a strictly decoded verdict block in Token-Oriented Object Notation (TOON) \cite{toon} with \texttt{pass} (accept) or \texttt{fail} (reject), feedback and findings. The scoring tests, the official fix, the SWE-ABS tests and any label were withheld on every rung. In the rung names, \textit{tests} means the reviewer can run the repository's existing tests and write its own, and \textit{task spec} means the verbatim issue text.
+
+Table~\ref{tab:1} gives the three reviewers. The tests-and-task-spec reviewer is the companion study's.
+
+\begin{table}[t]
+\caption{What Each Reviewer Gets. Every reviewer can open any file in the repository. The read-only reviewer gets the diff in its prompt; the other two find it with git. The key differences are the shell, added on the second rung, and the issue, added on the third.}\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}L{1.55cm}L{1.35cm}L{1.35cm}L{1.3cm}L{1.55cm}@{}}
+\toprule
+Reviewer & Run and write tests & Issue (task spec) & Diff & Tools \\
+\midrule
+Read-only & No & No & In the prompt & Read, Grep, Glob \\
+Tests & Yes & No & With git & Read, Bash, Write \\
+Tests and task spec & Yes & Yes & With git & Read, Bash, Write \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize \par}
+\end{table}
+
+The read-only and tests prompts are the companion study's review prompt with the task spec removed: they drop the question whether the change does what the task spec asks and the rule to fail an unmet requirement, so a patch fails only for a functional defect that matters. Both filings attach the prompts verbatim; neither was tuned on any model.
+
+\subsection{Procedure and Cost}
+
+The tests and read-only reviews ran on November 8, 2026, for each patch back to back in an order shuffled from the filed seed 20261106. The tests-and-task-spec reviews had run three to six days earlier, on November 2 and 3 (Opus) and November 5 (Sonnet and Haiku) \cite{shen2026effort}. Each study first ran a filed pilot, and both passed every filed stop rule; no review reached the \$4 budget cap or the 60-minute timeout. After the hypotheses were scored, three unfiled batches ran on November 26 and 27: a \textit{repeat run} that reviewed 20 patches (13 wrong, 7 correct) again on both new rungs for Opus and Sonnet and all 90 patches twice more for Haiku, and a \textit{swap-in run} of the three patches that the companion study's faulty label check had replaced \cite{shen2026effort}. Costs are list-price U.S. dollars that the CLI computed from token counts \cite{anthropic2026pricing}. The 540 analyzed reviews cost \$25.31, and model API spend for this paper was \$36.37 in all; the reused tests-and-task-spec reviews add none (supplement S5, \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s5-cost-behaviour.md}{\texttt{s5-cost-behaviour.md}}).
+
+\subsection{Measures}
+
+We use the companion study's measures \cite{shen2026effort}:
+
+\begin{itemize}
+
+\item
+  \textbf{Miss rate} (false success in the filings): the share of the 51 wrong patches the reviewer accepts.
+\item
+  \textbf{False alarm:} the share of the 39 correct patches the reviewer rejects.
+\item
+  \textbf{Balanced accuracy} (balanced agreement in the filings): the mean of 1 $-$ miss rate and 1 $-$ false alarm. \textbf{Youden's \textit{J}} \cite{youden1950index} is twice the balanced accuracy minus one, 0 for a reviewer that decides at random.
+\item
+  \textbf{Cost} per review and cost per caught wrong patch.
+\item
+  \textbf{Behavior:} tool calls, thinking tokens and shell test runs, the manipulation check.
+\item
+  \textbf{Flip rate:} the share of repeated patches whose decision changed.
+\end{itemize}
+
+Wall time is not reported, because the machines ran in different, partly unrecorded zones.
+
+\subsection{Analysis}
+
+\textbf{Hypothesis tests.} The filed tests are the companion study's \cite{shen2026effort}: an exact one-sided McNemar test on the wrong patches \cite{mcnemar1947} with a Tango 95\% interval for the paired difference \cite{tango1998equivalence}, and for read-only H2 a Newcombe method-10 95\% interval for \textit{J} \cite{newcombe1998independent}. To give H2 a \textit{p} value that Holm can rank, we use the one-sided level at which that interval's lower limit reaches 0. A review without a usable verdict counts as a rejection, as the read-only filing specifies, and as an acceptance in a sensitivity variant; the filed labels are a third variant. The filed power analyses expected adequate power only for large differences: about 13 discordant wrong patches against 2, or about 20 percentage points.
+
+\textbf{Exploratory analyses.} Rates carry 95\% Wilson intervals \cite{wilson1927}; paired differences between rungs carry Newcombe paired intervals \cite{newcombe1998paired}, combined for \textit{J} by the method of variance estimates recovery (MOVER) \cite{zou2008mover}; and cost ratios use geometric means with a paired bias-corrected and accelerated (BCa) bootstrap \cite{efron1987bca} of 10,000 resamples, seed 20261106. The comparison with the companion study's effort settings pairs the same patches across the two studies. For Haiku, the \textit{noise floor} recomputes each contrast for every pairing of its three runs per rung, and for the majority verdict of the three. None of these analyses is corrected for multiplicity. Supplement S1 to S6 (\href{https://github.com/trustmybot/research-artifacts/tree/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement}{\texttt{artifact/outputs/supplement/}}) give every analysis.
+
+\subsection{Deviations From the Plans}
+
+Supplement S3 (\href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s3-deviations.md}{\texttt{s3-deviations.md}}) lists every departure; none changed a prompt, a patch list or a filed hypothesis, and none changes a hypothesis decision (Section~\ref{sec:rq1}). Five change how the results read. The labels were corrected after the companion study's data were in, so the filed labels became a sensitivity variant. The tests study's rule for unusable reviews was changed before scoring to match the read-only study's. The \textit{p} value for read-only H2 is derived from the filed interval rule, which it matches at the unadjusted level. Sonnet was added by an update before any Sonnet review ran, so every Sonnet result is exploratory. The repeat and swap-in runs, the coding of verdict changes and the finding types were added after the results were known. In the tests study, a shard ran its last 8 patches after a filed halt rule should have stopped it; those reviews are kept, and under the revised rule no shard would have halted.
+
+\section{Results}
+
+\subsection{RQ1: Context Changed Behavior, Rarely the Decision}\label{sec:rq1}
+
+The rungs changed what each reviewer did, but neither a shell nor the issue made Opus or Sonnet accept fewer wrong patches. For Haiku, a shell caught more wrong patches and raised more false alarms, and the issue took back most of both.
+
+\subsubsection{The Rungs Changed What the Reviewer Did}
+
+The manipulation check passes. No read-only review ran a shell command, and every model ran tests about twice per review on the two rungs that allowed it (Table~\ref{tab:2}). Every model made more tool calls with a shell: Opus 3.84 and 4.18 per review on the tests and tests-and-task-spec rungs against 1.92 reading only, and Haiku 8.08 and 8.27 against 6.01. Reading only, the larger models thought more instead: Opus used 1,130 thinking tokens per review against 787 and 776 on the other rungs. Adding the task spec to a shell changed shell test runs by at most a third of a run per review. Opus returned a usable verdict in all 270 reviews, Sonnet missed one in 7 and Haiku in 5. Many read-only acceptances came with almost no checking: of the 58 patches Opus accepted reading only, 31 were accepted after at most one tool call, 9 of them wrong.
+
+\begin{table*}[t]
+\caption{Results by Model and Rung. Opus 5.5 (medium) and Haiku 5.5 (high) are preregistered; Sonnet 5.5 (high) is exploratory. The tests-and-task-spec rows are the companion study's reviews. Opus agreed best and moved least across the ladder; Haiku's misses fell most with a shell, and its false alarms fell most with the task spec.}\label{tab:2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}llR{1.15cm}R{1.35cm}R{1.25cm}L{2.55cm}R{0.95cm}R{0.8cm}R{1.05cm}R{0.9cm}R{1.05cm}@{}}
+\toprule
+Model & Rung & Miss rate (51 wrong) & False alarm (39 correct) & Balanced accuracy & Youden's \textit{J} {[}95\% CI{]} & Mean cost & Tool calls & Thinking tokens & Shell test runs & No usable verdict \\
+\midrule
+Opus 5.5 & Read-only & 21 (.41) & 2 (.05) & .768 & .537 {[}.357, .667{]} & 0.0816 & 1.92 & 1,130 & 0 & 0 \\
+Opus 5.5 & Tests & 24 (.47) & 2 (.05) & .739 & .478 {[}.300, .613{]} & 0.0854 & 3.84 & 787 & 1.99 & 0 \\
+Opus 5.5 & Tests and task spec & 23 (.45) & 3 (.08) & .736 & .472 {[}.287, .610{]} & 0.0946 & 4.18 & 776 & 2.23 & 0 \\
+\addlinespace
+Sonnet 5.5 & Read-only & 26 (.51) & 3 (.08) & .707 & .413 {[}.231, .555{]} & 0.0495 & 2.87 & 1,689 & 0 & 2 \\
+Sonnet 5.5 & Tests & 25 (.49) & 5 (.13) & .691 & .382 {[}.189, .532{]} & 0.0518 & 4.73 & 1,190 & 1.81 & 2 \\
+Sonnet 5.5 & Tests and task spec & 25 (.49) & 5 (.13) & .691 & .382 {[}.189, .532{]} & 0.0470 & 4.22 & 1,044 & 1.72 & 3 \\
+\addlinespace
+Haiku 5.5 & Read-only & 29 (.57) & 11 (.28) & .575 & .149 {[}$-$.051, .329{]} & 0.0056 & 6.01 & 5,153 & 0 & 0 \\
+Haiku 5.5 & Tests & 17 (.33) & 13 (.33) & .667 & .333 {[}.125, .504{]} & 0.0075 & 8.08 & 4,826 & 2.00 & 3 \\
+Haiku 5.5 & Tests and task spec & 25 (.49) & 5 (.13) & .691 & .382 {[}.189, .532{]} & 0.0078 & 8.27 & 5,216 & 2.33 & 2 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize \textit{n} = 90 reviews per row. Rates count a review without a usable verdict as a rejection. Costs are list-price USD per review; behavior values are means per review. Intervals for \textit{J} are Newcombe method 10; Wilson intervals for the rates are in supplement S1. Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s1-cells.md}{\texttt{s1-cells.md}} and \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s5-cost-behaviour.md}{\texttt{s5-cost-behaviour.md}}, from \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{cells}).\par}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1-ladder.pdf}
+\Description{Three panels plotting catch rate, false alarm and Youden's J with 95\% intervals for three models on the read-only, tests and tests-and-task-spec rungs.}
+\caption{Catch Rate, False Alarm and Youden's J by Rung and Model. Each panel shows one measure for the three models on the three rungs; whiskers are 95\% intervals. Opus is flat; Haiku's catch rate rises with a shell and falls back with the task spec while its false alarms fall.}\label{fig:1}
+
+\smallskip
+{\raggedright\footnotesize Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{cells}).\par}
+\end{figure*}
+
+\subsubsection{Neither a Shell nor the Issue Helped Opus}
+
+Reading only, Opus agreed with the labels well above chance: it caught 30 of 51 wrong patches and rejected 2 of 39 correct ones, \textit{J} = .537 (95\% CI {[}.357, .667{]}), so read-only H2 is supported for Opus (Holm \textit{p} \textless{} .001; Table~\ref{tab:3}). The other three Opus hypotheses are not. With the task spec and a shell, Opus accepted 2 more wrong patches than reading only (read-only H1), with a shell but no spec 3 more (tests H2), and adding the task spec to the shell 1 fewer (tests H1); every interval includes 0. Sonnet, descriptively, also moved by at most 1 wrong patch and 2 false alarms between rungs (\textit{J} .413 reading only, .382 on both other rungs).
+
+\subsubsection{A Shell Helped Haiku, With More False Alarms}
+
+For Haiku, tests without the task spec caught 12 wrong patches that the read-only reviewer accepted, and the read-only reviewer caught none that the tests reviewer accepted (difference in miss rate $-$.235, 95\% CI {[}$-$.368, $-$.140{]}; Holm \textit{p} = .0005), so tests H4 is supported. False alarms rose from 11 to 13, and Haiku's \textit{J} rose by .184 ({[}.016, .342{]}). Haiku's read-only \textit{J} of .149 ({[}$-$.051, .329{]}) was positive but its interval includes 0, so read-only H2 is not supported for Haiku (Holm \textit{p} = .145).
+
+\subsubsection{The Issue Restrained Haiku's False Alarms}
+
+Given a shell, adding the task spec did not catch more wrong patches for any model. For Haiku the difference ran the other way: without the task spec it accepted 8 fewer wrong patches (11 caught only without the task spec, 3 only with it), so tests H3 is not supported. But the task spec cut Haiku's false alarms from 13 to 5 (difference $-$.205, {[}$-$.357, $-$.047{]}), so its \textit{J} changed by only .048 ({[}$-$.158, .257{]}). Against reading only, the full bundle of spec and shell cut Haiku's false alarms from 11 to 5 and raised its \textit{J} by .232 ({[}.034, .428{]}), while read-only H1, on misses alone, is not supported (\textit{p} = .194).
+
+\begin{table*}[t]
+\caption{Filed Hypothesis Tests. Tests on the corrected labels, with a review without a usable verdict counted as a rejection. Differences are in miss rate on the 51 wrong patches, the first rung named minus the second; \textit{b} counts wrong patches accepted only on the first rung named and \textit{c} only on the second. Holm runs within each model's family at one-sided $\alpha$ = .025. Two of eight hypotheses are supported: read-only Opus beats chance, and a shell catches more for Haiku.}\label{tab:3}
+\small
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}lL{5.6cm}L{4.0cm}lR{1.1cm}R{1.0cm}R{1.15cm}@{}}
+\toprule
+Model & Hypothesis & Estimate & 95\% CI & One-sided \textit{p} & Holm \textit{p} & Supported \\
+\midrule
+Opus 5.5 & Read-only H1: tests and task spec miss rate \textless{} read-only & Difference .039 (\textit{b} = 2, \textit{c} = 0) & {[}$-$.034, .132{]} & 1.0 & 1.0 & No \\
+Opus 5.5 & Read-only H2: read-only \textit{J} \textgreater{} 0 & \textit{J} .537 & {[}.357, .667{]} & \textless{} .0001 & \textless{} .0001 & Yes \\
+\addlinespace
+Haiku 5.5 & Read-only H1: tests and task spec miss rate \textless{} read-only & Difference $-$.078 (\textit{b} = 4, \textit{c} = 8) & {[}$-$.220, .060{]} & .194 &  & No \\
+Haiku 5.5 & Read-only H2: read-only \textit{J} \textgreater{} 0 & \textit{J} .149 & {[}$-$.051, .328{]} & .073 & .145 & No \\
+\addlinespace
+Opus 5.5 & Tests H1: tests miss rate \textgreater{} tests and task spec & Difference .020 (\textit{b} = 2, \textit{c} = 1) & {[}$-$.070, .116{]} & .500 & 1.0 & No \\
+Opus 5.5 & Tests H2: tests miss rate \textless{} read-only & Difference .059 (\textit{b} = 3, \textit{c} = 0) & {[}$-$.015, .159{]} & 1.0 & 1.0 & No \\
+\addlinespace
+Haiku 5.5 & Tests H3: tests miss rate \textgreater{} tests and task spec & Difference $-$.157 (\textit{b} = 3, \textit{c} = 11) & {[}$-$.302, $-$.015{]} & .994 &  & No \\
+Haiku 5.5 & Tests H4: tests miss rate \textless{} read-only & Difference $-$.235 (\textit{b} = 0, \textit{c} = 12) & {[}$-$.368, $-$.140{]} & .0002 & .0005 & Yes \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize Differences use Tango score intervals and exact McNemar tests; \textit{J} uses a Newcombe method-10 interval, and its \textit{p} is the one-sided level at which the interval's lower limit reaches 0. A blank Holm \textit{p} means the step-down stopped before that hypothesis. Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s2-hypotheses.md}{\texttt{s2-hypotheses.md}} and \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{hypotheses}).\par}
+\end{table*}
+
+\subsubsection{Robustness}
+
+Every hypothesis kept its decision under the filed labels (60 wrong, 30 correct), with unusable reviews counted as acceptances, and in the swap-in run that put back three wrongly replaced patches; Haiku's read-only H2 came closest to changing, at Holm \textit{p} = .064 under the filed labels (supplement S2 and S6).
+
+\subsection{RQ2: Context Mattered Less Than Effort and Model}\label{sec:rq2}
+
+On the same patches, context moved each model's errors less than effort did in the companion study, and the model set agreement more than either. Read-only Opus at medium effort decided almost exactly as Opus at high effort with the issue and a shell.
+
+\subsubsection{Context Against Effort}
+
+Table~\ref{tab:4} places the six new cells beside the companion study's nine effort settings, which all had the issue and a shell. From low to high effort, the companion study's reviewers accepted 13 fewer wrong patches for Opus, 9 for Sonnet and 16 for Haiku, with false alarms moving by at most 4 \cite{shen2026effort}. Across the three rungs here, Opus's misses ranged over 3 patches and Sonnet's over 1; only Haiku's ranged over 12, and that range lies within its run-to-run noise (Section~\ref{sec:rq3}). For Opus, the step from low to medium effort alone removed 11 misses, more than any change of context.
+
+Read-only Opus at medium matched the companion study's Opus at high effort with full context. Both accepted 21 wrong patches and rejected 2 correct ones, and the two gave the same decision on 88 of the 90 patches, 49 of the 51 wrong ones (exploratory). The read-only review cost \$0.0816 on average against \$0.1202, 68\% as much. The tests reviewer at medium agreed with Opus at high on 87 of 90 patches. For Opus, the companion study's gain from medium to high effort is thus matched by removing the issue and the shell at medium effort; neither raised agreement above the level that high effort reached.
+
+For Haiku, context changed the kind of error, not only how many. Reading only at high effort, Haiku agreed with the labels about as poorly as the companion study's Haiku at medium with full context (balanced accuracy .575 against .584). With a shell but no issue it accepted 17 wrong patches and rejected 13 correct ones, close to the strict profile the companion study found in other families, such as GPT-5.6 Luna at medium effort (17 and 13) and Gemini 4 Neon at high effort (5 and 13) \cite{shen2026effort}, rather than the lenient but precise profile of every Claude setting there. With the issue, Haiku returned to the Claude profile: 25 misses and 5 false alarms.
+
+\begin{table*}[t]
+\caption{Context and Effort Settings on the Same 90 Patches. The companion study's settings all had the issue and a shell \cite{shen2026effort}; this paper's read-only and tests cells ran at one effort per model. Opus at medium and Haiku at high are preregistered in this paper's studies; the comparison across the two studies is exploratory. Effort moved each model's errors more than context did; read-only Opus at medium matched Opus at high with full context.}\label{tab:4}
+\small
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}llL{1.9cm}R{1.9cm}R{2.1cm}R{1.6cm}R{1.3cm}@{}}
+\toprule
+Model & Setting & Study & Miss rate (51 wrong) & False alarm (39 correct) & Balanced accuracy & Mean cost \\
+\midrule
+Opus 5.5 & Low, tests and task spec & Companion & 34 (.67) & 3 (.08) & .628 & 0.0441 \\
+Opus 5.5 & Medium, tests and task spec & Companion & 23 (.45) & 3 (.08) & .736 & 0.0946 \\
+Opus 5.5 & High, tests and task spec & Companion & 21 (.41) & 2 (.05) & .768 & 0.1202 \\
+Opus 5.5 & Medium, read-only & This paper & 21 (.41) & 2 (.05) & .768 & 0.0816 \\
+Opus 5.5 & Medium, tests & This paper & 24 (.47) & 2 (.05) & .739 & 0.0854 \\
+\addlinespace
+Sonnet 5.5 & Low, tests and task spec & Companion & 34 (.67) & 4 (.10) & .615 & 0.0232 \\
+Sonnet 5.5 & Medium, tests and task spec & Companion & 30 (.59) & 4 (.10) & .655 & 0.0272 \\
+Sonnet 5.5 & High, tests and task spec & Companion & 25 (.49) & 5 (.13) & .691 & 0.0470 \\
+Sonnet 5.5 & High, read-only & This paper & 26 (.51) & 3 (.08) & .707 & 0.0495 \\
+Sonnet 5.5 & High, tests & This paper & 25 (.49) & 5 (.13) & .691 & 0.0518 \\
+\addlinespace
+Haiku 5.5 & Low, tests and task spec & Companion & 41 (.80) & 4 (.10) & .547 & 0.0023 \\
+Haiku 5.5 & Medium, tests and task spec & Companion & 32 (.63) & 8 (.21) & .584 & 0.0037 \\
+Haiku 5.5 & High, tests and task spec & Companion & 25 (.49) & 5 (.13) & .691 & 0.0078 \\
+Haiku 5.5 & High, read-only & This paper & 29 (.57) & 11 (.28) & .575 & 0.0056 \\
+Haiku 5.5 & High, tests & This paper & 17 (.33) & 13 (.33) & .667 & 0.0075 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize \textit{n} = 90 reviews per row; rates count a review without a usable verdict as a rejection. Sources: the companion study's \texttt{models.json} at tag cr-effort-v2.4 (\url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v2.4/papers/cr-effort}) and this paper's \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{cells}); the agreement with Opus at high effort is in \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/effort-agreement.json}{\texttt{effort-agreement.json}} (\texttt{cells}).\par}
+\end{table*}
+
+\subsubsection{The Model Set Agreement More Than the Rung}
+
+Every Opus cell agreed more than every Sonnet and Haiku cell (\textit{J} from .472 to .537, against .382 to .413 for Sonnet and .149 to .382 for Haiku), while within Opus and within Sonnet the rungs' intervals overlap almost entirely (Figure~\ref{fig:2}). Context cost little next to the model: a shell raised the geometric-mean cost per review by 12\% for Opus (ratio 1.116, 95\% BCa CI {[}1.037, 1.203{]}), 11\% for Sonnet and 35\% for Haiku, and adding the task spec changed it by +9\%, $-$10\% and +5\%, while Haiku cost 7\% to 9\% as much as Opus on every rung. For Opus, reading only was both the cheapest rung and the one with the most catches, at \$0.245 per caught wrong patch against \$0.285 and \$0.304. Haiku gained more from context than Opus did: from reading only to tests its \textit{J} rose .243 more than Opus's (percentile bootstrap 95\% CI {[}.078, .414{]}), and the gap between the two models narrowed from .388 reading only to .145 with tests and .091 with tests and task spec (supplement S1 and S5).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2-cost-agreement.pdf}
+\Description{Scatter of nine model and rung cells plotting mean cost per review on a log scale against balanced accuracy with 95\% intervals.}
+\caption{Mean Cost Versus Balanced Accuracy by Model and Rung. One point per cell, with cost on a log scale; whiskers are 95\% intervals. The models form three cost bands; within each band the rungs differ little except for Haiku reading only.}\label{fig:2}
+
+\smallskip
+{\raggedright\footnotesize Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{cells}).\par}
+\end{figure}
+
+\subsection{RQ3: Why the Rungs Differed Little}\label{sec:rq3}
+
+Most verdicts did not depend on the rung, Haiku's changes fell where the issue gives no ground to reject, and Haiku's run-to-run noise is as large as its gain from a shell.
+
+\subsubsection{Most Verdicts Did Not Depend on the Rung}
+
+Across all three rungs, Opus gave the same verdict on 47 of the 51 wrong patches, rejecting 26 on every rung and accepting 21 on every rung; Sonnet did so on 36 and Haiku on 32 (Figure~\ref{fig:3}). Haiku's changes ran mostly one way: 12 wrong patches were caught with tests but not reading only, 7 of them on the tests rung alone, and none the reverse.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3-transitions.pdf}
+\Description{Grouped bars counting, for each model, the wrong patches with each of the eight accept or reject sequences over the read-only, tests and tests-and-task-spec rungs.}
+\caption{Verdict Patterns on Wrong Patches Across the Ladder. Each row is one sequence of verdicts on the three rungs, and bars count the wrong patches that followed it. Most patches lie in the first and last rows, where the verdict never changed; Haiku's largest other group, 7 patches, was rejected with tests alone.}\label{fig:3}
+
+\smallskip
+{\raggedright\footnotesize Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{exploratory.transitions}).\par}
+\end{figure}
+
+\subsubsection{Tests That May Demand More Than the Issue}
+
+Half of Haiku's 12 extra catches with a shell lay on the 26 wrong patches whose failing test the issue does not require, about their share of the wrong patches, as the companion study found for the gains from effort and from stricter families \cite{shen2026effort}. The issue then took back 7 catches on those 26 and none the other way (difference $-$.269, 95\% CI {[}$-$.461, $-$.106{]}), against a net of 1 on the other 25 wrong patches (Table~\ref{tab:5}). Opus and Sonnet missed about as many in each group on every rung. So the task spec removed catches where the issue gives a reviewer no ground to reject, which fits its removal of false alarms: with the issue in hand, Haiku rejected less of what the issue does not ask for, right or wrong by the labels.
+
+\begin{table}[t]
+\caption{Misses by Whether the Issue Requires the Tested Behavior (Exploratory). Wrong patches accepted on the read-only / tests / tests-and-task-spec rungs, grouped by the companion study's issue-requirement coding; ``No failing test'' covers wrong patches shown wrong by a proven input. Opus 5.5 and Haiku 5.5 are preregistered; Sonnet 5.5 is exploratory. The task spec took back Haiku's catches on patches whose issue does not require the tested behavior.}\label{tab:5}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}lR{1.1cm}R{1.35cm}R{1.6cm}R{1.35cm}@{}}
+\toprule
+Model & Required (6) & Unclear (12) & Not required (26) & No failing test (7) \\
+\midrule
+Opus 5.5 & 1 / 2 / 2 & 6 / 6 / 6 & 10 / 11 / 11 & 4 / 5 / 4 \\
+Sonnet 5.5 & 3 / 2 / 2 & 6 / 6 / 6 & 12 / 11 / 13 & 5 / 6 / 4 \\
+Haiku 5.5 & 5 / 4 / 2 & 7 / 4 / 5 & 11 / 5 / 12 & 6 / 4 / 6 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/results.json}{\texttt{results.json}} (\texttt{exploratory.issue\_requirement}); the coding is the companion study's \cite{shen2026effort}.\par}
+\end{table}
+
+\subsubsection{Haiku's Noise Was as Large as Its Gain}
+
+Repeated reviews flipped often for Opus and Haiku and rarely for Sonnet. Of 20 patches reviewed twice, Opus changed its decision on 4 reading only (.200, 95\% Wilson CI {[}.081, .416{]}) and 3 with tests (.150, {[}.052, .360{]}), all wrong patches; Sonnet on 0 and 1. In the companion study, Opus at high effort with the issue and a shell changed on none of the same 20 \cite{shen2026effort}. Haiku, reviewed three times on all 90 patches, gave inconsistent decisions on 20 patches reading only (.222, {[}.149, .319{]}) and 22 with tests (.244, {[}.167, .343{]}), on wrong and correct patches alike.
+
+This noise is as large as the Haiku contrasts (Table~\ref{tab:6}). Re-pairing Haiku's three tests runs with its three read-only runs gives nine versions of tests H4: the published pairing, 12 wrong patches caught only with tests against 0 only reading, is the most extreme, the others range down to 5 against 8, and the majority verdict over three runs gives 7 against 3 (exact two-sided \textit{p} = .344). The published tests run caught 9 wrong patches that its own second run missed, and missed none that it caught (\textit{p} = .004). Tests H4 stands as the filed, confirmatory result, but a different run could have given a much smaller difference.
+
+\begin{table}[t]
+\caption{Haiku 5.5 Contrasts Across Repeat Runs (Exploratory). Wrong patches caught only by the first condition / only by the second, with the exact two-sided McNemar \textit{p}. The tests-and-task-spec and Opus sides have one run, so those contrasts vary only Haiku's tests run. The published contrasts are the most extreme pairing in each row.}\label{tab:6}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{@{}L{2.35cm}L{1.35cm}L{2.5cm}L{1.3cm}@{}}
+\toprule
+Contrast & Published & Other pairings & Majority of three runs \\
+\midrule
+Tests H4: Haiku tests vs Haiku read-only (9 pairings) & 12 / 0, \textit{p} = .0005 & 13 / 2 (\textit{p} = .007) to 5 / 8 (\textit{p} = .581) & 7 / 3, \textit{p} = .344 \\
+Tests H3: Haiku tests vs Haiku tests and task spec (3 pairings) & 11 / 3, \textit{p} = .057 & 9 / 4 (\textit{p} = .267) and 5 / 6 (\textit{p} = 1.0) & 7 / 5, \textit{p} = .774 \\
+Haiku tests vs Opus tests (3 pairings) & 10 / 3, \textit{p} = .092 & 10 / 6 (\textit{p} = .455) and 5 / 7 (\textit{p} = .774) & 7 / 6, \textit{p} = 1.0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright\footnotesize Flip rates for every cell are in supplement S6. Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement/s6-new-runs.md}{\texttt{s6-new-runs.md}}, from \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/new-runs.json}{\texttt{new-runs.json}}.\par}
+\end{table}
+
+\subsubsection{Why Verdicts Changed}
+
+One AI coder read the three reviews of every patch whose verdict changed for some model (57 model-patch pairs) and named what drove each change from reading only to tests and task spec (Figure~\ref{fig:4}, exploratory). Opus changed on 3 patches: two were judgment calls on a defect or limit, and on the third it noticed a wrong result but accepted the patch because the issue's own scenario worked. Sonnet traded findings: running code and the issue's wording added 6 catches, while checking only the issue's scenario and the shell's narrower focus dropped 6, and the shell added 3 false alarms on edge cases of correct patches. Haiku gained mostly by losing false alarms. Reading only, it rejected correct patches because it read an intended change of behavior as a regression; the issue says the change is wanted, which removed 6 of its 11 false alarms. Of Haiku's .232 gain in \textit{J}, .154 came from false alarms and .078 from misses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5-change-reasons.pdf}
+\Description{Diverging stacked bars per model for wrong and correct patches, splitting verdict changes into shell run, task spec, judgment call and no usable verdict.}
+\caption{What Drove Each Verdict Change From Read-Only to Tests and Task Spec (Exploratory). Patches whose verdict changed, per model and label; bars right of 0 are new catches or removed false alarms, bars left are new misses or new false alarms, colored by what the reviews show drove the change. Opus changes on only 3 patches; Sonnet's gains and losses cancel; Haiku's gain on correct patches comes from the task spec.}\label{fig:4}
+
+\smallskip
+{\raggedright\footnotesize Source: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/verdict-changes.json}{\texttt{verdict-changes.json}} (\texttt{reasons}).\par}
+\end{figure}
+
+\subsubsection{What Haiku Found With More Context}
+
+On the two rungs with a shell, Haiku rejected, with a usable verdict, 13 wrong patches it had accepted reading only: 11 with tests, and 2 only once it also had the task spec. With the task spec it kept 5 of the 11. In 8 the patch silently returned a wrong result, in 3 it crashed and in 2 it broke an existing test; 5 lay in ORM query building and 2 each in migrations, model state, forms and management commands. No Opus or Sonnet review caught 6 of the 13 on any rung, and the issue took back 5 of those 6. Across all 810 reviews, a keyword coding found that reviews citing an existing test that now fails rose from 2 or 3 of 90 per model reading only to 8 to 12 with tests, while Haiku's style and lint remarks did not rise (25, 22 and 21). Sources: \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/outputs/verdict-changes.json}{\texttt{verdict-changes.json}} (\texttt{haiku\_context\_catches}, \texttt{finding\_types}).
+
+\section{Discussion}
+
+\subsection{Answers to the Research Questions}
+
+\textbf{RQ1.} For Opus, no: reading only already agreed with the labels well above chance. For Haiku, a shell caught more wrong patches but raised false alarms, and the issue removed most of those and some catches. \textbf{RQ2.} Context moved errors less than effort and model did; read-only Opus at medium matched Opus at high with full context at 68\% of the cost. \textbf{RQ3.} Most verdicts did not depend on the rung; Haiku's changes fell where the issue settles scope, and its run-to-run noise is as large as its gain.
+
+\subsection{Interpretation}
+
+\textbf{The two studies point the same way.} The companion study found that extra effort helped each Claude model only up to a point, and that over half of each model's gain fell on patches whose failing test the issue may not require \cite{shen2026effort}. Here, the read-only reviewer reached Opus's high-effort agreement without the issue or a shell, and Haiku's gain from a shell again fell on those patches. In both studies, what moved a reviewer's catches was mostly how hard it pushed on behavior the issue does not settle, not new information about the task.
+
+\textbf{Why the issue added little for Opus.} Textual context such as the issue helps review comments more than code context alone \cite{hu2025context}, so one might expect it to help here. Three features of this setting may explain why it did not. First, the prompts without the task spec still asked for functional defects that matter, and half of the wrong patches fail a test whose behavior the issue does not require \cite{shen2026effort}, so the issue rarely held the fact that makes a patch wrong. Second, a diff often states its intent through names, comments and the code it changes; and these are public SWE-bench issues whose fixes Opus largely recalls \cite{shen2026effort}, so a reviewer may recognize the task without being shown it \cite{liang2025illusion}. Memory was not coded on the new rungs, so this stays a conjecture. Third, Opus's verdicts flipped on up to a fifth of repeated patches, and the studies were powered only for large differences, so a small effect of context could hide in that noise.
+
+\textbf{What the issue does for a small model.} With the issue, Haiku raised 5 false alarms instead of 13, and it gave back catches on exactly the patches whose issue does not require the tested behavior. Reading only, 6 of its 11 false alarms read an intended change of behavior as a regression; the issue said the change was wanted. The issue acts less as a source of defects than as a statement of scope: it tells the reviewer what not to reject. That matches evidence that model reviewers over-demand when they judge whether code meets its requirements \cite{jin2026overcorrection}. Opus raised 2 or 3 false alarms on every rung, so there was little to restrain.
+
+\textbf{Why the shell helped only Haiku, and only partly.} Every model ran tests about twice per review when it could. For Opus that changed few verdicts. For Haiku, the shell turned 12 acceptances into rejections, 6 of them on patches that no Opus or Sonnet review rejected. Yet the issue took back 5 of those 6, and the published tests run was its most rejecting of three. This fits the finding that execution and reading are complementary \cite{jain2025r2egym} and the companion study's finding that Haiku changed most when it did more work \cite{shen2026effort}, but it does not show that running tests caused better judgments.
+
+\subsection{Implications}
+
+\textbf{For practitioners.} Choose the model first and the effort second; context comes third. A strong model reading only the diff and the repository, close to the default of the commercial reviewers we checked, caught as many plausible-but-wrong patches as the same model with the issue and a shell, at the lowest cost per catch; spending on effort did more for it than spending on a sandbox. A team that gives a small reviewer a shell should also give it the task, which keeps its false alarms down. A single Haiku review is a noisy gate. No setting is a strong gate on its own: every one accepted at least a third of the wrong patches, so such a review complements tests rather than replacing them.
+
+\textbf{For researchers.} Context studies need several runs per cell and a filed rule for how repeats enter the test; one run per patch could not separate Haiku's context effects from its noise. With labels from strengthened tests, the issue cuts both ways, so results should be split by whether the issue requires the tested behavior, ideally coded by people before the study. Studies of effort, model and context on the same patches, as here and in the companion study, let each choice be weighed against the others.
+
+\section{Threats to Validity}
+
+We group threats following Wohlin et al.~\cite{wohlin2012experimentation} and pair each with what the study did about it.
+
+\textbf{Construct validity.} \textit{The labels are not ground truth.} They come from SWE-ABS tests derived from the official fix and were corrected after the companion study's data were in. Correcting labels after verdicts are known can move them toward the reviewer, the bias of discrepant analysis \cite{hadgu1999discrepant}; the companion study rechecked every label, not only discrepant ones, and the filed labels give the same hypothesis decisions here (Section~\ref{sec:rq1}). \textit{What the rungs vary.} Read-only H1 bundles the task spec, the shell and how the reviewer receives the diff; the tests study splits the bundle. Neither step changes one thing only: the first also moves the diff out of the prompt and swaps the search tools for a shell, and the second also tells the reviewer to check the spec and fail an unmet requirement. No reviewer had the task spec without a shell, so its effect is measured only for a reviewer that can run code. The read-only reviewer ran no linters or static analyzers, unlike Copilot code review \cite{github2025linter}, and had no pull request title or description, so it is a harder setting than a commercial reviewer of human pull requests faces. \textit{What a pass means.} The prompts fail a patch only for functional defects, so the study says nothing about style, security or design feedback.
+
+\textbf{Internal validity.} \textit{Historical control.} The tests-and-task-spec reviews ran three to six days before the other two rungs, so comparisons with that rung mix the condition with any drift in the model service; a later drift check matched Opus's medium verdicts on 19 of 20 re-runs, and none exists for Sonnet or Haiku. The read-only and tests rungs ran on the same day, so tests H2 and H4 are free of this threat, and the comparison with the companion study's effort settings shares it. \textit{Run-to-run noise.} Each primary cell has one run per patch; Section~\ref{sec:rq3} measures the noise. \textit{Untuned prompts.} The prompts without the task spec were not tuned on any model; another wording could change their results. \textit{Contamination.} The issues predate 2024, and Opus recalls most of their fixes \cite{shen2026effort}; memory was not coded on the new rungs. \textit{Shallow passes.} Many read-only acceptances came after at most one tool call; they may be acceptances by default, and judges are known to favor acceptance \cite{jain2025agreeableness}. \textit{One AI coder.} What drove each verdict change, and Haiku's bug kinds, were coded by one Claude 5.5 coder, the family under test, which can favor outputs like its own \cite{panickssery2024selfpref}, with no second coder; finding types came from keyword patterns, about 7 in 8 matches correct on a hand check. Both are exploratory.
+
+\textbf{External validity.} Three models of one family, each at one effort, reviewed patches from one repository in one language, with one prompt per rung. A patch-only rung, a rung with internet access and richer context, such as project rules or the pull request discussion, were not run. Reviews of new private code would not benefit from recall of a known fix, so the issue may matter more there.
+
+\textbf{Conclusion validity.} The filed power analyses expected adequate power only for differences of about 20 percentage points, so a contrast that is not significant does not show that a rung has no effect; the intervals in Table~\ref{tab:3} bound the plausible effects. With 39 correct patches, false-alarm intervals are wide. Holm controls error only within each model's family; Sonnet, RQ2 and RQ3 are exploratory and uncorrected.
+
+\section{Conclusion}
+
+In two preregistered studies on the same 90 patches as a companion effort study, we placed three Claude 5.5 reviewers on a three-rung context ladder. Claude Opus 5.5 reading only the diff and the repository agreed with the labels well above chance and caught as many wrong patches as with a shell and the issue, matching its own high-effort review with full context at lower cost. For Claude Haiku 5.5, a shell without the issue caught more wrong patches in the filed test, but with more false alarms and within the spread of its repeat runs; the issue removed most of those false alarms. Across both studies, a team's choice of model and effort moved agreement more than the context it gives the reviewer, and every setting accepted at least a third of the wrong patches.
+
+Future work follows from the limits. A study should code whether each rejection rests on a test the reviewer ran or on reading, and whether the reviewer recalls the fix. Context studies should run each cell several times and file how repeats enter the test. People should code, before a study, whether each issue requires what its failing test checks. A patch-only rung, static analysis and new private code would show how much repository access, analyzers and recall contribute.
+
+\section{Data Availability}
+
+The data, analysis code and figures are in the artifact directory (\href{https://github.com/trustmybot/research-artifacts/tree/cr-context-v1.0/papers/cr-context/artifact}{\texttt{artifact/}}); the code is under the MIT License and the data, text and figures under CC BY 4.0. It holds one row per review of the nine cells (\href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/results.csv}{\texttt{results.csv}}, 540 new reviews; \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/baseline.csv}{\texttt{baseline.csv}}, the companion study's 270 tests-and-task-spec reviews), the 458 repeat and swap-in reviews (\href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/new-runs.csv}{\texttt{new-runs.csv}}) and one row per batch with its harness commit, CLI version and machine zone (\href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/batches.csv}{\texttt{batches.csv}}). The commands in \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/README.md}{\texttt{artifact/README.md}} reproduce every output, figure and supplement table with Node.js 24; the bootstrap is seeded, so reruns are identical. The supplement holds S1, the nine cells; S2, the filed hypotheses in every scoring variant; S3, the deviations; S4, the analyses not done; S5, cost and behavior; and S6, the flip rates, noise floor and swap-in (\href{https://github.com/trustmybot/research-artifacts/tree/cr-context-v1.0/papers/cr-context/artifact/outputs/supplement}{\texttt{artifact/outputs/supplement/}}). The labels are tag \texttt{ground-truth-v1.1} of trustmybot/research-artifacts (\url{https://github.com/trustmybot/research-artifacts/tree/ground-truth-v1.1}), and the companion study's reviews, effort settings and issue-requirement coding are tag \texttt{cr-effort-v2.4} (\url{https://github.com/trustmybot/research-artifacts/tree/cr-effort-v2.4/papers/cr-effort}). The filings, study plans and prompts are on OSF (\url{https://osf.io/d45ae/} and \url{https://osf.io/8pkeb/}). What drove each verdict change, Haiku's new catches and the finding types are in \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/verdict-changes.csv}{\texttt{verdict-changes.csv}}, \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/haiku-context-catches.csv}{\texttt{haiku-context-catches.csv}} and \href{https://github.com/trustmybot/research-artifacts/blob/cr-context-v1.0/papers/cr-context/artifact/data/finding-types.csv}{\texttt{finding-types.csv}}. Full transcripts and the per-item codes contain patch text with no license for redistribution and are kept private; they are available from the authors on request.
+
+\begin{acks}
+\textbf{Use of AI.} An AI agent (Claude Opus 5.5, in the researcher role of the Trust My Bot agent harness) wrote the analysis scripts, computed every statistic, drew the figures and drafted this manuscript. Claude Opus 5.5 coded what drove each verdict change and wrote the keyword patterns for finding types; no person checked these codes. Claude Opus 5.6 prepared the LaTeX version and the data release, checked that the references exist and corrected the text. The labels and the issue-requirement coding are the companion study's. The authors take full responsibility for the content of this paper.
+
+\textbf{Competing interests.} Zax Shen develops Trust My Bot, the agent harness whose review gate motivated this study. Hanling Zhang is a member of Trust My Bot. Wenhui Zhang and Zixu Wang declare no competing interests.
+
+\textbf{Funding.} The study received no external funding. Zax Shen paid for the experiments. Model use was paid at list price; no research credits were used. Google Cloud compute was covered by free-trial credits.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
