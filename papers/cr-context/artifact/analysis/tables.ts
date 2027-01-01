@@ -8,7 +8,7 @@ const ARTIFACT = join(import.meta.dirname, "..");
 type Json = Record<string, any>;
 type Interval = { estimate: number; lower: number; upper: number };
 
-const cell = (s: unknown) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
+const cell = (s: unknown) => String(s).replace(/[\\|]/g, "\\$&").replace(/\n/g, " ");
 const table = (header: string[], rows: unknown[][]) =>
   [`| ${header.join(" | ")} |`, `|${header.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
 const doc = (title: string, intro: string, body: string) => `# ${title}\n\n${intro}\n\n${body}\n`;

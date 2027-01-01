@@ -4,7 +4,7 @@
     "https://osf.io/d45ae",
     "https://osf.io/8pkeb"
   ],
-  "sourceCommit": "d3572160a7a97458cd1eef741ceec4f3dcac7c35",
+  "sourceCommit": "1fd166adbbfd503fe7abb8546baff0f46a358bd2",
   "files": [
     {
       "path": "harness/conditions/arms.json",
@@ -75,7 +75,7 @@
     },
     {
       "path": "papers/cr-context/artifact/analysis/tables.ts",
-      "sha256": "27ac66166f751ea5a7dcc9ddb464a2b6eeb8f7f1b653decbd93f8c3d216994aa"
+      "sha256": "7bf7abb5bc141ea92a9b30f62da959ce0fa78dc15906f9811ceff4200aeaefbc"
     },
     {
       "path": "papers/cr-context/artifact/analysis/verdict-changes.ts",
