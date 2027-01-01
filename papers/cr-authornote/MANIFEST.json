@@ -1,0 +1,137 @@
+{
+  "paper": "cr-authornote",
+  "osf": [],
+  "notPreregistered": "Exploratory study; the design was recorded before the main run but not filed on OSF, as the paper states.",
+  "sourceCommit": "5f85f202b0d9a317b645411eccae192675cbf375",
+  "files": [
+    {
+      "path": "papers/cr-authornote/README.md",
+      "sha256": "9479649068b9276255431b20000975123988a81bf9d76548d4c3119976861510",
+      "source": "code-review/public-export/cr-authornote/README.md"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/README.md",
+      "sha256": "0efe8a87c0711a802d866002598fe9940762bb992f8b86171077f5f57b5d121b"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/analyze.ts",
+      "sha256": "ea79079fbabacc22c4e9b570f3614fea5db97beb11ed7ee264a8077ff424c185"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/build-results.ts",
+      "sha256": "598a0046fff7f16b593eab1e49f633e53f26befadbea0a05b2f9027c07a50c59"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/derive-mentions.ts",
+      "sha256": "ccb2cb67eeaaeba154bd5a6dcf6c8a6b404b8075f8d9d9fa3b8e1b0a6e401108"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/figures.ts",
+      "sha256": "d352ef3cf5d556d7f2c3741024acf45b57e3ae64b8736c3a73a49ac193cc99fe"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/lib.ts",
+      "sha256": "955c722d8ef6826364d050f94a627de0f7c5e3c892d61b7b7118eac119af726d"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/analysis/stats.ts",
+      "sha256": "f46ab967be9f6884f9e13e545d58a116661b01c56fc6c17af3976c9c1b201cad"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/false-alarm-coding.csv",
+      "sha256": "b296fdcc3b5043aac2f70553ae8ed1cfac2975ec159d5829ade2a1a92a1a0b72"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/flip-coding.csv",
+      "sha256": "452a0f75f3ba1a7f28fcc384257054f8e184f33966c2f0be48cf5dedcd6be7f4"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/mentions.csv",
+      "sha256": "c865959df75baafc3d63bce4eb4e47b2fb1a17901a62f98fc0b0ced402651300"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/results.csv",
+      "sha256": "b45e4712a3502c879b7f5f6a9dc19d974367151d451b0dc9d5b660f3239fbe2b"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/spend-ledger.csv",
+      "sha256": "8f60fe65104770c7606af2cc3605d13665e5f058598959c74a9ad2d99316c92b"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/data/tests-claim-coding.csv",
+      "sha256": "7f07edf8179303d9c7716dc133151a6eb908bd6661bcd3105ce6d0da7ca705b4"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/figures/fig0-note-flowchart.svg",
+      "sha256": "81d6d65b34419e83f8935fd4a7eb06906cd26999dbea31ba0d1cccb621b7d5bd"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/figures/fig1-error-rates.svg",
+      "sha256": "c6562b075de9cede7e739e95f7627bf78364c0bab55114e47ba749d99e63d836"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/figures/fig2-differences.svg",
+      "sha256": "06bdc749768ab2af5d1974b6b39ece64ecff790d737d483a9d4f2d7ff53fd8b1"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/figures/fig3-requirement-groups.svg",
+      "sha256": "130973e61158277c6ee4773f545cadf994cbad840baaa6b39df2abbf13e8b482"
+    },
+    {
+      "path": "papers/cr-authornote/artifact/outputs/results.json",
+      "sha256": "7e83e1bf56477fd49c6328a09559670fdca0d47b5ea5952ed902b08872c9ac4e"
+    },
+    {
+      "path": "papers/cr-authornote/latex/README.md",
+      "sha256": "ba11bb8220fa3e25c33e50e40ec8fe9296fd82aa632fde9c9f9125b6eb5cc040"
+    },
+    {
+      "path": "papers/cr-authornote/latex/check.ts",
+      "sha256": "59a5202cfda9797af9d2a41ce02e412af8f515bb90d784c4d73096ae9941b150"
+    },
+    {
+      "path": "papers/cr-authornote/latex/figures.ts",
+      "sha256": "25d6587f8d1973bee3b9a2a610123981e85bb45332e5a89894e2dcf43aaf11ed"
+    },
+    {
+      "path": "papers/cr-authornote/latex/figures/fig0-note-flowchart.pdf",
+      "sha256": "058057a28acc1c7158d97bad78e4b3534446b9c88a0d886dbf89b612d46741e8"
+    },
+    {
+      "path": "papers/cr-authornote/latex/figures/fig1-error-rates.pdf",
+      "sha256": "79628ed2c29794e0dc2691b89c62a77da1ed39bac4ce4050fdb698b6c4867b3f"
+    },
+    {
+      "path": "papers/cr-authornote/latex/figures/fig2-differences.pdf",
+      "sha256": "67571ebc5484f604cfbcd57ff60b197cf1508263a50666d5a350664900435e34"
+    },
+    {
+      "path": "papers/cr-authornote/latex/figures/fig3-requirement-groups.pdf",
+      "sha256": "f9501af30c5a1e12d774e302b93c6d74d1088fb39405f112754be23be56aa00a"
+    },
+    {
+      "path": "papers/cr-authornote/latex/latexmkrc",
+      "sha256": "af67c1ec33b0b4dd66b5a50d7061c2c6ff0b80f30427432c21c5c385f736a188"
+    },
+    {
+      "path": "papers/cr-authornote/latex/main.tex",
+      "sha256": "34b799df4c9d7e9a0584999f8b1f118b0fe0b1c63219a3f293fa38f4bb5147cb"
+    },
+    {
+      "path": "papers/cr-authornote/latex/references.bib",
+      "sha256": "ea1e041271ec3cabb92bc090375aec580b4b84b13ebdbc2216f95c8825a1694f"
+    },
+    {
+      "path": "papers/cr-authornote/paper.md",
+      "sha256": "802b6e29a3ee54702ca655cc213887d63bc90cfda6b94cc467e875dd43385321"
+    },
+    {
+      "path": "papers/cr-authornote/paper.pdf",
+      "sha256": "8ca14c1194db78b1c381810857e63d01fa42e1ad0834fcf1391ca31f2ad175e9"
+    },
+    {
+      "path": "papers/cr-authornote/supplement.md",
+      "sha256": "281c67e3c65808df4b04368c7d3041b7fd9c8d90b140e6e892f067cf99dfe27f"
+    }
+  ]
+}
