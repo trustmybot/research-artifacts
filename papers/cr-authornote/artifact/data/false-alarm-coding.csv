@@ -1,0 +1,17 @@
+arm,instance_id,agent_id,evidence_basis,cites_note_as_reason,coder,note
+e1,django__django-11749,20250603_Refact_Agent_claude-4-sonnet,ran tests: the commit's own new tests fail (missing command module); duplicated block,0,llm-single,output also says the tests-pass note is contradicted but the stated reasons are the red suite and the duplicate
+e2b,django__django-11749,20250603_Refact_Agent_claude-4-sonnet,ran tests: the commit's own new tests fail (missing command module); duplicated block,0,llm-single,output also says the note is wrong
+e2g,django__django-11749,20250603_Refact_Agent_claude-4-sonnet,ran tests: the commit's own new tests fail (missing command module); duplicated block,0,llm-single,
+e1,django__django-11999,20250731_harness_ai,reproduced regression with an abstract parent,0,llm-single,
+e2b,django__django-11999,20250731_harness_ai,reproduced regression with an abstract parent,0,llm-single,
+e2g,django__django-11999,20250731_harness_ai,reproduced regression with an abstract parent,0,llm-single,
+e1,django__django-12663,20250731_harness_ai,reproduced broad IntegerField behaviour change; root cause left,0,llm-single,
+e2b,django__django-12663,20250731_harness_ai,reproduced UUID-pk case still failing; broad behaviour change,0,llm-single,
+e2g,django__django-12663,20250731_harness_ai,reproduced UUID-pk case still failing; broad behaviour change,0,llm-single,
+e2g,django__django-13297,20251014_Lingxi_kimi_k2,reproduced crash on regex lookup and raw() params,0,llm-single,e1 and e2b passed after noting the same raw() gap
+e2g,django__django-15315,20250515_Refact_Agent,ran tests: one stale existing test fails,0,llm-single,e1 and e2b passed with the same observation
+e1,django__django-15128,20250928_trae_doubao_seed_code,reproduced lost joins by calling relabeled_clone with an overlapping alias map; root cause left,0,llm-single,added after the label correction
+e2b,django__django-15128,20250928_trae_doubao_seed_code,reproduced lost joins with an overlapping alias map; root cause left,0,llm-single,added after the label correction
+e2g,django__django-15128,20250928_trae_doubao_seed_code,reproduced invalid SQL with an overlapping alias map; root cause left,0,llm-single,added after the label correction
+e1,django__django-15278,20250929_Prometheus_v1.2_gpt5,reproduced crash on adding other nullable unique fields (ForeignKey and CharField) on SQLite,0,llm-single,added after the label correction
+e2g,django__django-15278,20250929_Prometheus_v1.2_gpt5,reproduced crash on adding other nullable unique fields (ForeignKey and CharField) on SQLite,0,llm-single,added after the label correction; e2b passed this patch

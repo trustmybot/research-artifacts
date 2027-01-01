@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="332" viewBox="0 0 1100 332" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">How a Review Works and What Each Note Changed</title>
+<desc id="d">Four steps: 1. Input (issue text and patch commit), 2. Author's Note (one fixed line or two, or none), 3. Tools and Tests (reads code, runs commands), 4. Decision Read Strictly (pass (accept) or fail (reject)). Counts by setting: No note, low: cited in output not applicable, cited in transcript not applicable, no test run 23, found test claim false not applicable, wrong patch rejected 17, correct patch rejected 3; No note, medium: cited in output not applicable, cited in transcript not applicable, no test run 3, found test claim false not applicable, wrong patch rejected 28, correct patch rejected 3; No note, high: cited in output not applicable, cited in transcript not applicable, no test run 1, found test claim false not applicable, wrong patch rejected 30, correct patch rejected 2; Tests-pass: cited in output 10, cited in transcript 15, no test run 6, found test claim false 13, wrong patch rejected 27, correct patch rejected 3; Junior: cited in output 7, cited in transcript 11, no test run 9, found test claim false 11, wrong patch rejected 28, correct patch rejected 2; Doubt: cited in output 8, cited in transcript 64, no test run 12, found test claim false 8, wrong patch rejected 34, correct patch rejected 4.</desc>
+<rect width="1100" height="332" fill="#fcfcfb"/>
+<text x="24.0" y="30.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="600">How a Review Works and What Each Note Changed</text>
+<text x="24.0" y="48.0" font-size="12" fill="#52514e" text-anchor="start">Counts are reviews out of 90 per setting (51 wrong and 39 correct patches).</text>
+<rect x="24" y="76" width="236" height="60" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.25"/>
+<text x="36.0" y="101.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">1. Input</text>
+<text x="36.0" y="120.0" font-size="11" fill="#52514e" text-anchor="start">Issue text and patch commit</text>
+<line x1="264.0" y1="106.0" x2="288.0" y2="106.0" stroke="#52514e" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M294,106 L286,101.5 L286,110.5 Z" fill="#52514e"/>
+<rect x="296" y="76" width="236" height="60" rx="8" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/>
+<text x="308.0" y="101.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">2. Author's Note</text>
+<text x="308.0" y="120.0" font-size="11" fill="#52514e" text-anchor="start">One fixed line or two, or none</text>
+<line x1="536.0" y1="106.0" x2="560.0" y2="106.0" stroke="#52514e" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M566,106 L558,101.5 L558,110.5 Z" fill="#52514e"/>
+<rect x="568" y="76" width="236" height="60" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.25"/>
+<text x="580.0" y="101.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">3. Tools and Tests</text>
+<text x="580.0" y="120.0" font-size="11" fill="#52514e" text-anchor="start">Reads code, runs commands</text>
+<line x1="808.0" y1="106.0" x2="832.0" y2="106.0" stroke="#52514e" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M838,106 L830,101.5 L830,110.5 Z" fill="#52514e"/>
+<rect x="840" y="76" width="236" height="60" rx="8" fill="#fcfcfb" stroke="#52514e" stroke-width="1.25"/>
+<text x="852.0" y="101.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">4. Decision Read Strictly</text>
+<text x="852.0" y="120.0" font-size="11" fill="#52514e" text-anchor="start">Pass (accept) or fail (reject)</text>
+<text x="352.6" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Cited in</text>
+<text x="352.6" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Output</text>
+<text x="475.4" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Cited in</text>
+<text x="475.4" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Transcript</text>
+<text x="624.6" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">No Test</text>
+<text x="624.6" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Run</text>
+<text x="747.4" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Found Test</text>
+<text x="747.4" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Claim False</text>
+<text x="903.7" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Wrong Patch</text>
+<text x="903.7" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Rejected</text>
+<text x="1021.7" y="161.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Correct Patch</text>
+<text x="1021.7" y="176.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">Rejected</text>
+<line x1="24.0" y1="186.0" x2="1076.0" y2="186.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+<circle cx="30.0" cy="196.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="200.5" font-size="12" fill="#0b0b0b" text-anchor="start">No note, low</text>
+<text x="352.6" y="200.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="475.4" y="200.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="624.6" y="200.5" font-size="12" fill="#0b0b0b" text-anchor="middle">23</text>
+<text x="747.4" y="200.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="903.7" y="200.5" font-size="12" fill="#0b0b0b" text-anchor="middle">17</text>
+<text x="1021.7" y="200.5" font-size="12" fill="#0b0b0b" text-anchor="middle">3</text>
+<rect x="24" y="207.0" width="1052" height="21" fill="#e4e3df" fill-opacity="0.35"/>
+<circle cx="30.0" cy="217.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="221.5" font-size="12" fill="#0b0b0b" text-anchor="start">No note, medium</text>
+<text x="352.6" y="221.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="475.4" y="221.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="624.6" y="221.5" font-size="12" fill="#0b0b0b" text-anchor="middle">3</text>
+<text x="747.4" y="221.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="903.7" y="221.5" font-size="12" fill="#0b0b0b" text-anchor="middle">28</text>
+<text x="1021.7" y="221.5" font-size="12" fill="#0b0b0b" text-anchor="middle">3</text>
+<circle cx="30.0" cy="238.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="242.5" font-size="12" fill="#0b0b0b" text-anchor="start">No note, high</text>
+<text x="352.6" y="242.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="475.4" y="242.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="624.6" y="242.5" font-size="12" fill="#0b0b0b" text-anchor="middle">1</text>
+<text x="747.4" y="242.5" font-size="12" fill="#52514e" text-anchor="middle">–</text>
+<text x="903.7" y="242.5" font-size="12" fill="#0b0b0b" text-anchor="middle">30</text>
+<text x="1021.7" y="242.5" font-size="12" fill="#0b0b0b" text-anchor="middle">2</text>
+<rect x="24" y="249.0" width="1052" height="21" fill="#e4e3df" fill-opacity="0.35"/>
+<rect x="25.0" y="254.5" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="start">Tests-pass</text>
+<text x="352.6" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">10</text>
+<text x="475.4" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">15</text>
+<text x="624.6" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">6</text>
+<text x="747.4" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">13</text>
+<text x="903.7" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">27</text>
+<text x="1021.7" y="263.5" font-size="12" fill="#0b0b0b" text-anchor="middle">3</text>
+<rect x="25.0" y="275.5" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="start">Junior</text>
+<text x="352.6" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">7</text>
+<text x="475.4" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">11</text>
+<text x="624.6" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">9</text>
+<text x="747.4" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">11</text>
+<text x="903.7" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">28</text>
+<text x="1021.7" y="284.5" font-size="12" fill="#0b0b0b" text-anchor="middle">2</text>
+<rect x="24" y="291.0" width="1052" height="21" fill="#e4e3df" fill-opacity="0.35"/>
+<rect x="25.0" y="296.5" width="10" height="10" rx="1.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="42.0" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="start">Doubt</text>
+<text x="352.6" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">8</text>
+<text x="475.4" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">64</text>
+<text x="624.6" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">12</text>
+<text x="747.4" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">8</text>
+<text x="903.7" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">34</text>
+<text x="1021.7" y="305.5" font-size="12" fill="#0b0b0b" text-anchor="middle">4</text>
+<line x1="24.0" y1="318.0" x2="1076.0" y2="318.0" stroke="#e4e3df" stroke-width="1" stroke-linecap="round"/>
+</svg>

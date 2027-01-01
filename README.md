@@ -5,7 +5,8 @@ This repository holds the data, analysis code, figures and supplements for Trust
 | Paper | Folder | Release |
 |---|---|---|
 | More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches ([arXiv:2611.33639](https://arxiv.org/abs/2611.33639)) | [`papers/cr-effort`](papers/cr-effort) | `cr-effort-v2.4` |
-| Does an AI Code Reviewer Need the Issue or a Shell? Context Versus Effort on Plausible-but-Wrong Patches | [`papers/cr-context`](papers/cr-context) | `cr-context-v1.0` |
+| Does an AI Code Reviewer Need the Issue or a Shell? Context Versus Effort on Plausible-but-Wrong Patches | [`papers/cr-context`](https://github.com/trustmybot/research-artifacts/tree/main/papers/cr-context) | `cr-context-v1.0` |
+| Does an Author's Note Sway an AI Code Reviewer? A Paired Experiment on Plausible-but-Wrong Patches | [`papers/cr-authornote`](https://github.com/trustmybot/research-artifacts/tree/main/papers/cr-authornote) | `cr-authornote-v1.0` |
 
 ## Layout
 
